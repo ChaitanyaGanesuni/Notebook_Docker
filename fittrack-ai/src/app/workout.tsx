@@ -20,6 +20,7 @@ import { programmeProgress } from '../domain/programme';
 import { applySuggestions, suggestProgressions } from '../domain/training/progression';
 import { PUSH_UP_SLUGS } from '../domain/training/sessionRows';
 import { Countdown } from '../features/train/Countdown';
+import { ExerciseDemo } from '../features/train/ExerciseDemo';
 import { ExerciseFigure } from '../features/train/ExerciseFigure';
 import { Banner, Body, Bullet, Button, Card, Eyebrow, Heading, Muted, StateView, Title } from '../ui/components';
 import { PressableScale } from '../ui/motion';
@@ -227,7 +228,7 @@ function Player({ track, routine, choices, week, today, bests, build, linked, gu
 
         {(state.phase === 'work' || state.phase === 'hold') && step && move ? (
           <Animated.View key={state.index} entering={FadeInUp.duration(280)} style={{ gap: space.md }}>
-            <ExerciseFigure demoKey={demoKey(move.exercise, move.level)} build={build} height={210} showTempo label={`${move.exercise.name} demonstration`} />
+            <ExerciseDemo exercise={move.exercise} level={move.level} build={build} height={210} showTempo />
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
               <View style={{ flex: 1 }}>
                 <Eyebrow>Move {step.move + 1} of {routine.length} · Set {step.set} of {move.sets}</Eyebrow>

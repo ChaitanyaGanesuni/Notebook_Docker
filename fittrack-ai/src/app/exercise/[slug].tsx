@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useActiveProgramme, useProfile } from '../../data/DataProvider';
+import { DEMO_CLIPS } from '../../assets/demos';
 import { useSaveTrackChoices, useTrackChoices } from '../../data/trainingHooks';
 import { localDateOf } from '../../domain/dates';
 import { programmeProgress } from '../../domain/programme';
-import { demoKey, EXERCISE_BY_SLUG, formVideoUrl, swapOptions, type TrackSlug } from '../../domain/training/exercises';
+import { EXERCISE_BY_SLUG, formVideoUrl, swapOptions, type TrackSlug } from '../../domain/training/exercises';
 import { defaultChoices, resolveRoutine } from '../../domain/training/plan';
+import { ExerciseDemo } from '../../features/train/ExerciseDemo';
 import { ExerciseFigure, type Build } from '../../features/train/ExerciseFigure';
 import { Banner, Bullet, Card, Eyebrow, Muted, SectionHeader, Segmented, StateView, Title } from '../../ui/components';
 import { PressableScale } from '../../ui/motion';
@@ -67,7 +69,7 @@ export default function ExerciseDetail() {
         </PressableScale>
       </View>
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-        <ExerciseFigure demoKey={demoKey(exercise, level)} build={build} height={230} showTempo label={`${exercise.name} demonstration`} />
+        <ExerciseDemo exercise={exercise} level={level} build={build} height={230} showTempo />
         {!exercise.pair ? (
           <Segmented hideLabel label="Demo presenter" value={build} onChange={setPreview} options={[{ value: 'female', label: 'Female presenter' }, { value: 'male', label: 'Male presenter' }]} />
         ) : null}
@@ -141,7 +143,7 @@ export default function ExerciseDetail() {
           </Card>
         ) : null}
         {error ? <Banner tone="warning">{error}</Banner> : null}
-        <Muted style={{ textAlign: 'center' }}>Demo: illustrated figure drawn by the app. No licensed demo video is bundled yet.</Muted>
+        <Muted style={{ textAlign: 'center' }}>{DEMO_CLIPS[exercise.slug] ? 'Demo: video clip.' : 'Demo: illustrated figure drawn by the app. No video clip is bundled for this move yet.'}</Muted>
       </ScrollView>
     </SafeAreaView>
   );

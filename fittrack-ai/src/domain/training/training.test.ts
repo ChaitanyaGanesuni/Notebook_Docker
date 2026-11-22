@@ -2,6 +2,7 @@ import { describeLinks, type PartnerLink } from '../../data/partnerHooks';
 import { EXERCISES, EXERCISE_BY_SLUG, formVideoUrl, swapOptions, TRACKS, trackExerciseId } from './exercises';
 import { defaultChoices, estimatedMinutes, plankSeconds, resolveRoutine } from './plan';
 import { buildSteps, initialState, makeReducer, remainingMs, setsDone, totalSets, type PlayerState } from './player';
+import { pickDemo } from './demoMedia';
 import { DEMOS, JOINTS, LEN, solve, solveLimb } from './poses';
 import { applySuggestions, suggestProgressions } from './progression';
 import { buildSessionRows } from './sessionRows';
@@ -225,5 +226,17 @@ describe('partner state', () => {
   it('shows my own open invite only', () => {
     expect(describeLinks([link({ status: 'pending', addressee_id: null })], 'me')).toEqual({ linked: null, invite: { linkId: 'l1', code: 'ABC', expiresAt: '' } });
     expect(describeLinks([link({ status: 'pending', requester_id: 'other', addressee_id: null })], 'me')).toEqual({ linked: null, invite: null });
+  });
+});
+
+describe('demo choice', () => {
+  it("uses the presenter's clip, then the other presenter's, then the figure", () => {
+    expect(pickDemo({ male: 1, female: 2 }, false, 'female')).toEqual({ kind: 'clip', source: 2, presenter: 'female', substituted: false });
+    expect(pickDemo({ male: 1 }, false, 'female')).toEqual({ kind: 'clip', source: 1, presenter: 'male', substituted: true });
+    expect(pickDemo(undefined, false, 'male')).toEqual({ kind: 'figure' });
+  });
+  it('pair moves only use pair clips', () => {
+    expect(pickDemo({ pair: 3 }, true, 'male')).toMatchObject({ kind: 'clip', source: 3, presenter: 'pair' });
+    expect(pickDemo({ male: 1 }, true, 'male')).toEqual({ kind: 'figure' });
   });
 });
