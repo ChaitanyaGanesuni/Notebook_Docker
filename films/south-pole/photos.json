@@ -1,0 +1,201 @@
+{
+ "grade": "bw",
+ "photos": [
+  {
+   "id": "P01",
+   "what": "Captain Scott in his 'Den' at Cape Evans, writing, 1911",
+   "kind": "photo",
+   "file": "P01.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n376_w2400.jpg"
+  },
+  {
+   "id": "P02",
+   "what": "Roald Amundsen (frontispiece)",
+   "kind": "photo",
+   "file": "P02.jpg",
+   "credit": "Photographer not credited; from Roald Amundsen, The South Pole, Vol. I (John Murray, 1912), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/southpoleaccount01amunuoft",
+   "page_image": "https://archive.org/download/southpoleaccount01amunuoft/page/n5_w2400.jpg"
+  },
+  {
+   "id": "P03",
+   "what": "Winter Quarters at Cape Evans",
+   "kind": "photo",
+   "file": "P03.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n190_w2400.jpg"
+  },
+  {
+   "id": "P04",
+   "what": "One of the Motor Sledges",
+   "kind": "photo",
+   "file": "P04.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n518_w2400.jpg"
+  },
+  {
+   "id": "P05",
+   "what": "Captain Oates and Ponies on the 'Terra Nova'",
+   "kind": "photo",
+   "file": "P05.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n40_w2400.jpg"
+  },
+  {
+   "id": "P06",
+   "what": "Meares and Demetri with their Dog-teams leaving Hut Point",
+   "kind": "photo",
+   "file": "P06.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n506_w2400.jpg"
+  },
+  {
+   "id": "P07",
+   "what": "Mount Kyffin, Beardmore Glacier",
+   "kind": "photo",
+   "file": "P07.jpg",
+   "credit": "Lieut. H. R. Bowers; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n578_w2400.jpg"
+  },
+  {
+   "id": "P09",
+   "what": "Dr. Wilson",
+   "kind": "photo",
+   "file": "P09.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n510_w2400.jpg"
+  },
+  {
+   "id": "P10",
+   "what": "Lieut. H. R. Bowers, 'Birdie'",
+   "kind": "photo",
+   "file": "P10.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n428_w2400.jpg"
+  },
+  {
+   "id": "P11",
+   "what": "Captain L. E. G. Oates by the Stable Door",
+   "kind": "photo",
+   "file": "P11.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n442_w2400.jpg"
+  },
+  {
+   "id": "P12",
+   "what": "Petty Officer Edgar Evans, R.N.",
+   "kind": "photo",
+   "file": "P12.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n672_w2400.jpg"
+  },
+  {
+   "id": "P13",
+   "what": "Captain Scott wearing the Wallet in which he carried his Sledging Journals",
+   "kind": "photo",
+   "file": "P13.jpg",
+   "credit": "Herbert G. Ponting; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n570_w2400.jpg"
+  },
+  {
+   "id": "P14",
+   "what": "At the South Pole, December 16 and 17, 1911 (Amundsen's party and tent)",
+   "kind": "photo",
+   "file": "P14.jpg",
+   "credit": "Norwegian expedition (Amundsen); from Roald Amundsen, The South Pole, Vol. II (John Murray, 1912), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/southpoleaccount02amunuoft",
+   "page_image": "https://archive.org/download/southpoleaccount02amunuoft/page/n182_w2400.jpg"
+  },
+  {
+   "id": "P15",
+   "what": "Amundsen's Tent at the South Pole, January 1912",
+   "kind": "photo",
+   "file": "P15.jpg",
+   "credit": "Lieut. H. R. Bowers; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n650_w2400.jpg"
+  },
+  {
+   "id": "P16",
+   "what": "At the South Pole, 18 January 1912 (Bowers pulls the string)",
+   "kind": "photo",
+   "file": "P16.jpg",
+   "credit": "Lieut. H. R. Bowers; from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n638_w2400.jpg"
+  },
+  {
+   "id": "P17",
+   "what": "Victoria Daily Times, 8 March 1912, front page",
+   "kind": "paper",
+   "file": "P17.jpg",
+   "credit": "Victoria Daily Times; from Victoria Daily Times (1912-03-08), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/victoriadailytimes19120308",
+   "page_image": "https://archive.org/download/victoriadailytimes19120308/page/n0_w2400.jpg"
+  },
+  {
+   "id": "P18",
+   "what": "Facsimile of the Last Words of the Journal, 29 March 1912",
+   "kind": "doc",
+   "file": "P18.jpg",
+   "credit": "Robert Falcon Scott (handwriting); from Scott's Last Expedition, Vol. I (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi01scot",
+   "page_image": "https://archive.org/download/scottslastexpedi01scot/page/n685_w2400.jpg"
+  },
+  {
+   "id": "P19",
+   "what": "The Last Rest (The Grave of Scott, Wilson and Bowers), November 1912",
+   "kind": "photo",
+   "file": "P19.jpg",
+   "credit": "Lieut. T. Gran; from Scott's Last Expedition, Vol. II (1913), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/scottslastexpedi02scot",
+   "page_image": "https://archive.org/download/scottslastexpedi02scot/page/n388_w2400.jpg"
+  },
+  {
+   "id": "P20",
+   "what": "Victoria Daily Times, 10 February 1913, front page",
+   "kind": "paper",
+   "file": "P20.jpg",
+   "credit": "Victoria Daily Times; from Victoria Daily Times (1913-02-10), scanned by the Internet Archive",
+   "license": "Public domain (published 1912-1913)",
+   "source": "https://archive.org/details/victoriadailytimes19130210",
+   "page_image": "https://archive.org/download/victoriadailytimes19130210/page/n0_w2400.jpg"
+  }
+ ],
+ "recreations": [
+  "Amundsen's telegram to Scott, received in Melbourne, October 1910: the full wording is disputed, so the card shows only the words 'FRAM PROCEEDING ANTARCTIC'; the form is typeset in code.",
+  "Scott's diary, 17 January 1912: 'Great God! this is an awful place' is quoted from his journal; the page is typeset in code.",
+  "Scott's diary, 16-17 March 1912: Oates's words 'I am just going outside and may be some time' are quoted as Scott recorded them; the page is typeset in code."
+ ],
+ "note": "Cropped and rotated from the Internet Archive page scans; crops in assets/photos/crops_from_scans.json. Wikimedia Commons was rate-limiting, so the same public-domain plates were taken from the 1912-1913 books themselves."
+}

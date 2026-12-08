@@ -1,0 +1,341 @@
+{
+  "total_duration": 170.932,
+  "lead_in": 0.9,
+  "tail_out": 3.0,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01_cold_open",
+      "caption": "March 1912. A blizzard has trapped your tent on the Antarctic ice.",
+      "vo": "March, nineteen twelve. A blizzard has trapped your tent on the Antarctic ice.",
+      "start": 0.9,
+      "end": 5.861,
+      "duration": 4.961
+    },
+    {
+      "id": 2,
+      "scene": "T01_cold_open",
+      "caption": "Your fuel is gone. There is food for a day, maybe two.",
+      "vo": "Your fuel is gone. There is food for a day, maybe two.",
+      "start": 6.311,
+      "end": 10.144,
+      "duration": 3.833
+    },
+    {
+      "id": 3,
+      "scene": "T01_cold_open",
+      "caption": "The depot that could save you is eleven miles away.",
+      "vo": "The depot that could save you is eleven miles away.",
+      "start": 10.594,
+      "end": 13.407,
+      "duration": 2.814
+    },
+    {
+      "id": 4,
+      "scene": "T01_cold_open",
+      "caption": "You will never reach it.",
+      "vo": "You will never reach it.",
+      "start": 13.857,
+      "end": 15.089,
+      "duration": 1.232
+    },
+    {
+      "id": 5,
+      "scene": "T02_race",
+      "caption": "Seventeen months earlier, a telegram reaches you in Melbourne.",
+      "vo": "Seventeen months earlier, a telegram reaches you in Melbourne.",
+      "start": 16.689,
+      "end": 20.126,
+      "duration": 3.437
+    },
+    {
+      "id": 6,
+      "scene": "T02_race",
+      "caption": "It's from the Norwegian explorer Roald Amundsen. He is heading south too.",
+      "vo": "It's from the Norwegian explorer, Roald Amundsen. He is heading south too.",
+      "start": 20.576,
+      "end": 24.974,
+      "duration": 4.397
+    },
+    {
+      "id": 7,
+      "scene": "T02_race",
+      "caption": "You are Captain Robert Falcon Scott. And now, you are in a race.",
+      "vo": "You are Captain Robert Falcon Scott. And now, you are in a race.",
+      "start": 25.424,
+      "end": 30.254,
+      "duration": 4.831
+    },
+    {
+      "id": 8,
+      "scene": "T02_race",
+      "caption": "Your base is a wooden hut on Ross Island, at the edge of Antarctica.",
+      "vo": "Your base is a wooden hut on Ross Island, at the edge of Antarctica.",
+      "start": 30.704,
+      "end": 34.545,
+      "duration": 3.841
+    },
+    {
+      "id": 9,
+      "scene": "T02_race",
+      "caption": "On November 1st, 1911, you set out for the South Pole.",
+      "vo": "On November the first, nineteen eleven, you set out for the South Pole.",
+      "start": 34.995,
+      "end": 38.851,
+      "duration": 3.856
+    },
+    {
+      "id": 10,
+      "scene": "T02_race",
+      "caption": "It is nearly nine hundred miles away.",
+      "vo": "It is nearly nine hundred miles away.",
+      "start": 39.301,
+      "end": 41.821,
+      "duration": 2.519
+    },
+    {
+      "id": 11,
+      "scene": "T03_south",
+      "caption": "Your motor sledges break down. Your ponies are shot for food.",
+      "vo": "Your motor sledges break down. Your ponies are shot for food.",
+      "start": 42.821,
+      "end": 46.544,
+      "duration": 3.724
+    },
+    {
+      "id": 12,
+      "scene": "T03_south",
+      "caption": "Then the dog teams turn back. From here, men pull the sledges.",
+      "vo": "Then the dog teams turn back. From here, men pull the sledges.",
+      "start": 46.994,
+      "end": 51.108,
+      "duration": 4.113
+    },
+    {
+      "id": 13,
+      "scene": "T03_south",
+      "caption": "Up a glacier over a hundred miles long, onto a plateau nearly two miles high.",
+      "vo": "Up a glacier over a hundred miles long, onto a plateau nearly two miles high.",
+      "start": 51.558,
+      "end": 56.56,
+      "duration": 5.002
+    },
+    {
+      "id": 14,
+      "scene": "T03_south",
+      "caption": "On January 4th, the last support team turns back. Five of you go on.",
+      "vo": "On January the fourth, the last support team turns back. Five of you go on.",
+      "start": 57.01,
+      "end": 62.348,
+      "duration": 5.338
+    },
+    {
+      "id": 15,
+      "scene": "T03_south",
+      "caption": "Wilson. Bowers. Oates. Evans. And you.",
+      "vo": "Wilson. Bowers. Oates. Evans. And you.",
+      "start": 62.798,
+      "end": 66.527,
+      "duration": 3.729
+    },
+    {
+      "id": 16,
+      "scene": "T04_pole",
+      "caption": "January 16th. Bowers spots something on the horizon.",
+      "vo": "January the sixteenth. Bowers spots something on the horizon.",
+      "start": 67.527,
+      "end": 71.458,
+      "duration": 3.931
+    },
+    {
+      "id": 17,
+      "scene": "T04_pole",
+      "caption": "A black flag. Sledge tracks. Ski tracks. The paw prints of many dogs.",
+      "vo": "A black flag. Sledge tracks. Ski tracks. The paw prints of many dogs.",
+      "start": 71.908,
+      "end": 77.814,
+      "duration": 5.905
+    },
+    {
+      "id": 18,
+      "scene": "T04_pole",
+      "caption": "Amundsen beat you to the Pole by thirty-four days.",
+      "vo": "Amundsen beat you to the Pole by thirty-four days.",
+      "start": 78.264,
+      "end": 81.139,
+      "duration": 2.875
+    },
+    {
+      "id": 19,
+      "scene": "T04_pole",
+      "caption": "At the Pole, you write: Great God! This is an awful place.",
+      "vo": "At the Pole, you write: Great God! This is an awful place.",
+      "start": 81.589,
+      "end": 85.9,
+      "duration": 4.311
+    },
+    {
+      "id": 20,
+      "scene": "T04_pole",
+      "caption": "Nearby, you find his tent. Inside is a letter for the King of Norway.",
+      "vo": "Nearby, you find his tent. Inside is a letter for the King of Norway.",
+      "start": 86.35,
+      "end": 90.716,
+      "duration": 4.366
+    },
+    {
+      "id": 21,
+      "scene": "T04_pole",
+      "caption": "He asks you to deliver it. Proof that he won, in case he dies on the way home.",
+      "vo": "He asks you to deliver it. Proof that he won, in case he dies on the way home.",
+      "start": 91.166,
+      "end": 95.66,
+      "duration": 4.494
+    },
+    {
+      "id": 22,
+      "scene": "T04_pole",
+      "caption": "The five of you pose for a photograph. Nobody smiles.",
+      "vo": "The five of you pose for a photograph. Nobody smiles.",
+      "start": 96.11,
+      "end": 99.582,
+      "duration": 3.472
+    },
+    {
+      "id": 23,
+      "scene": "T04_pole",
+      "caption": "Then you turn around. Nearly nine hundred miles to go.",
+      "vo": "Then you turn around. Nearly nine hundred miles to go.",
+      "start": 100.032,
+      "end": 103.679,
+      "duration": 3.647
+    },
+    {
+      "id": 24,
+      "scene": "T05_return",
+      "caption": "February 17th. Edgar Evans collapses at the foot of the glacier. He dies that night.",
+      "vo": "February the seventeenth. Edgar Evans collapses at the foot of the glacier. He dies that night.",
+      "start": 104.679,
+      "end": 110.816,
+      "duration": 6.137
+    },
+    {
+      "id": 25,
+      "scene": "T05_return",
+      "caption": "In early March, Amundsen reaches Tasmania and tells the world he won. You are still walking.",
+      "vo": "In early March, Amundsen reaches Tasmania and tells the world he won. You are still walking.",
+      "start": 111.266,
+      "end": 117.827,
+      "duration": 6.561
+    },
+    {
+      "id": 26,
+      "scene": "T05_return",
+      "caption": "On the ice shelf, the temperature falls to minus forty.",
+      "vo": "On the ice shelf, the temperature falls to minus forty.",
+      "start": 118.277,
+      "end": 121.333,
+      "duration": 3.056
+    },
+    {
+      "id": 27,
+      "scene": "T05_return",
+      "caption": "Oates's feet are frozen. He asks you to leave him behind.",
+      "vo": "Oates's feet are frozen. He asks you to leave him behind.",
+      "start": 121.783,
+      "end": 125.32,
+      "duration": 3.537
+    },
+    {
+      "id": 28,
+      "scene": "T05_return",
+      "caption": "You refuse. So one morning, he says: I am just going outside and may be some time.",
+      "vo": "You refuse. So one morning, he says: I am just going outside, and may be some time.",
+      "start": 125.77,
+      "end": 131.807,
+      "duration": 6.037
+    },
+    {
+      "id": 29,
+      "scene": "T05_return",
+      "caption": "He walks out into the blizzard. You never see him again.",
+      "vo": "He walks out into the blizzard. You never see him again.",
+      "start": 132.257,
+      "end": 135.622,
+      "duration": 3.364
+    },
+    {
+      "id": 30,
+      "scene": "T06_last",
+      "caption": "Three of you are left. You get within eleven miles of the depot.",
+      "vo": "Three of you are left. You get within eleven miles of the depot.",
+      "start": 136.622,
+      "end": 140.387,
+      "duration": 3.766
+    },
+    {
+      "id": 31,
+      "scene": "T06_last",
+      "caption": "Then the blizzard comes back. For more than a week, it never stops.",
+      "vo": "Then the blizzard comes back. For more than a week, it never stops.",
+      "start": 140.837,
+      "end": 145.387,
+      "duration": 4.55
+    },
+    {
+      "id": 32,
+      "scene": "T06_last",
+      "caption": "On March 29th, you write your last words.",
+      "vo": "On March the twenty-ninth, you write your last words.",
+      "start": 145.837,
+      "end": 148.737,
+      "duration": 2.9
+    },
+    {
+      "id": 33,
+      "scene": "T06_last",
+      "caption": "For God's sake look after our people.",
+      "vo": "For God's sake, look after our people.",
+      "start": 149.187,
+      "end": 151.699,
+      "duration": 2.512
+    },
+    {
+      "id": 34,
+      "scene": "T07_close",
+      "caption": "Nearly eight months later, a search party finds your tent under the snow.",
+      "vo": "Nearly eight months later, a search party finds your tent under the snow.",
+      "start": 153.299,
+      "end": 157.42,
+      "duration": 4.121
+    },
+    {
+      "id": 35,
+      "scene": "T07_close",
+      "caption": "In February 1913, the world finally learns what happened to you.",
+      "vo": "In February, nineteen thirteen, the world finally learns what happened to you.",
+      "start": 157.87,
+      "end": 162.381,
+      "duration": 4.512
+    },
+    {
+      "id": 36,
+      "scene": "T07_close",
+      "caption": "You walked more than fourteen hundred miles.",
+      "vo": "You walked more than fourteen hundred miles.",
+      "start": 162.831,
+      "end": 165.509,
+      "duration": 2.678
+    },
+    {
+      "id": 37,
+      "scene": "T07_close",
+      "caption": "You died eleven miles short.",
+      "vo": "You died eleven miles short.",
+      "start": 165.959,
+      "end": 167.932,
+      "duration": 1.972
+    }
+  ]
+}

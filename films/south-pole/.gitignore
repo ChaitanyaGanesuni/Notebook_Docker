@@ -1,0 +1,12 @@
+# Renders and caches: rebuilt by the pipeline (see README.md)
+out/
+__pycache__/
+assets/prep/*
+!assets/prep/map_antarctica.json
+assets/data/
+# Audio that the scripts regenerate from audio/eleven/*.mp3 and the scene
+audio/takes/
+audio/lines/
+audio/trimmed/
+audio/*.wav
+audio/mix.m4a
