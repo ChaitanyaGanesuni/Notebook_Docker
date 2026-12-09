@@ -1,0 +1,143 @@
+{
+  "total_duration": 72.046,
+  "lead_in": 0.25,
+  "tail_out": 1.0,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "You are still fighting. It is 1974. The war ended 29 years ago, but nobody can make you stop.",
+      "vo": "You are still fighting. It is nineteen seventy-four. The war ended twenty-nine years ago, but nobody can make you stop.",
+      "start": 0.25,
+      "end": 7.919,
+      "duration": 7.669
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "December 1944. You are Hiroo Onoda, a Japanese lieutenant on Lubang Island, in the Philippines.",
+      "vo": "December, nineteen forty-four. You are Hiroo Onoda, a Japanese lieutenant on Lubang Island, in the Philippines.",
+      "start": 8.239,
+      "end": 15.152,
+      "duration": 6.914
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "Your orders: never surrender. Never take your own life.",
+      "vo": "Your orders: never surrender. Never take your own life.",
+      "start": 15.472,
+      "end": 19.063,
+      "duration": 3.591
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "And a promise: whatever happens, we'll come back for you.",
+      "vo": "And a promise: whatever happens, we'll come back for you.",
+      "start": 19.383,
+      "end": 22.554,
+      "duration": 3.171
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "August 1945. Japan surrenders. Leaflets fall over the jungle: the war is over.",
+      "vo": "August, nineteen forty-five. Japan surrenders. Leaflets fall over the jungle: the war is over.",
+      "start": 22.874,
+      "end": 29.362,
+      "duration": 6.488
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "You decide it's a trick.",
+      "vo": "You decide it's a trick.",
+      "start": 29.682,
+      "end": 31.13,
+      "duration": 1.448
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "For years, your group hides in the hills and raids the farms below.",
+      "vo": "For years, your group hides in the hills and raids the farms below.",
+      "start": 31.45,
+      "end": 35.341,
+      "duration": 3.891
+    },
+    {
+      "id": 8,
+      "scene": "T01",
+      "caption": "Islanders later say you killed as many as 30 people.",
+      "vo": "Islanders later say you killed as many as thirty people.",
+      "start": 35.661,
+      "end": 38.755,
+      "duration": 3.093
+    },
+    {
+      "id": 9,
+      "scene": "T01",
+      "caption": "One man walks away. Two are shot dead. By 1972, you are alone.",
+      "vo": "One man walks away. Two are shot dead. By nineteen seventy-two, you are alone.",
+      "start": 39.075,
+      "end": 44.645,
+      "duration": 5.571
+    },
+    {
+      "id": 10,
+      "scene": "T01",
+      "caption": "February 1974. A young traveller named Norio Suzuki comes looking for you.",
+      "vo": "February, nineteen seventy-four. A young traveller named Norio Suzuki comes looking for you.",
+      "start": 44.965,
+      "end": 50.252,
+      "duration": 5.287
+    },
+    {
+      "id": 11,
+      "scene": "T01",
+      "caption": "He finds you. You won't stop unless your commander orders it.",
+      "vo": "He finds you. You won't stop unless your commander orders it.",
+      "start": 50.572,
+      "end": 53.745,
+      "duration": 3.173
+    },
+    {
+      "id": 12,
+      "scene": "T01",
+      "caption": "So Suzuki finds your old major, now a bookseller.",
+      "vo": "So Suzuki finds your old major, now a bookseller.",
+      "start": 54.065,
+      "end": 56.906,
+      "duration": 2.841
+    },
+    {
+      "id": 13,
+      "scene": "T01",
+      "caption": "17 days later, Major Taniguchi reads you the order to stop.",
+      "vo": "Seventeen days later, Major Taniguchi reads you the order to stop.",
+      "start": 57.226,
+      "end": 61.169,
+      "duration": 3.942
+    },
+    {
+      "id": 14,
+      "scene": "T01",
+      "caption": "You hand over your sword, your rifle, still working, and 500 rounds.",
+      "vo": "You hand over your sword, your rifle, still working, and five hundred rounds.",
+      "start": 61.489,
+      "end": 65.879,
+      "duration": 4.39
+    },
+    {
+      "id": 15,
+      "scene": "T01",
+      "caption": "The war ended in your eighth month on the island. You fought for 29 years.",
+      "vo": "The war ended in your eighth month on the island. You fought for twenty-nine years.",
+      "start": 66.199,
+      "end": 71.046,
+      "duration": 4.847
+    }
+  ]
+}

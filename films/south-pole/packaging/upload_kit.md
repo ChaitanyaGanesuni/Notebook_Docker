@@ -93,10 +93,10 @@ Upload each as a Short. In each Short's **Related video** setting, choose the lo
 | File | Length | Title | On screen, first 2 s |
 | --- | --- | --- | --- |
 | `out/shorts/S0_full_film.mp4` | 2:58 | You Are One of These 5 Men. None of You Come Home. | NONE OF THEM CAME HOME |
-| `out/shorts/S1_black_flag.mp4` | 0:39 | You Walked 900 Miles to Be First. Then You Saw the Flag. | WHO GOT THERE FIRST? |
-| `out/shorts/S2_oates.mp4` | 0:21 | You Refused to Leave Him Behind. So He Left. | LEAVE HIM BEHIND? |
-| `out/shorts/S3_eleven_miles.mp4` | 0:38 | You Died 11 Miles From the Food That Could Save You | 11 MILES TO LIVE |
-| `out/shorts/S4_the_race.mp4` | 0:53 | One Telegram Turned Your Expedition Into a Race | THE RACE BEGINS |
+| `out/shorts/S1_black_flag.mp4` | 0:40 | You Walked 900 Miles to Be First. Then You Saw the Flag. | WHO GOT THERE FIRST? |
+| `out/shorts/S2_oates.mp4` | 0:25 | You Refused to Leave Him Behind. So He Left. | LEAVE HIM BEHIND? |
+| `out/shorts/S3_eleven_miles.mp4` | 0:39 | You Died 11 Miles From the Food That Could Save You | 11 MILES TO LIVE |
+| `out/shorts/S4_the_race.mp4` | 0:54 | One Telegram Turned Your Expedition Into a Race | THE RACE BEGINS |
 
 Use this description for each Short (the first line changes per Short):
 

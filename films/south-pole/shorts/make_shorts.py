@@ -158,6 +158,15 @@ class Overlay:
         if top:
             a = int(255 * top)
             y = 300
+            # dark backing so board labels behind never read through the hook text
+            boxes, yy = [], y
+            for line in self.top:
+                l, tt, r, b = d.textbbox((0, 0), line, font=self.f_top)
+                boxes.append(((W - (r - l)) / 2, yy + tt, (W + (r - l)) / 2, yy + b))
+                yy += (b - tt) + 44
+            bx0, by0 = min(b[0] for b in boxes) - 56, boxes[0][1] - 40
+            bx1, by1 = max(b[2] for b in boxes) + 56, boxes[-1][3] + 40
+            d.rounded_rectangle((bx0, by0, bx1, by1), radius=28, fill=(10, 9, 8, int(0.78 * a)))
             for k, line in enumerate(self.top):
                 l, tt, r, b = d.textbbox((0, 0), line, font=self.f_top)
                 x = (W - (r - l)) / 2
@@ -175,6 +184,8 @@ class Overlay:
             total = sum(widths) + sp * (len(words) - 1)
             x = (W - total) / 2
             y = int(H * 0.68)
+            l0, t0, _, b0 = d.textbbox((0, 0), "AG", font=self.f_cap)
+            d.rounded_rectangle((x - 34, y + t0 - 26, x + total + 34, y + b0 + 26), radius=24, fill=(10, 9, 8, 175))
             for i, (w, wd) in enumerate(zip(words, widths)):
                 l = d.textbbox((0, 0), w, font=self.f_cap)[0]
                 col = YELLOW if i == cap[1] else WHITE

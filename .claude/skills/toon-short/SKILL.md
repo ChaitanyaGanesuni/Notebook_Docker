@@ -1,0 +1,114 @@
+---
+name: toon-short
+description: >-
+  Makes a narrated cartoon Short (9:16, 45-75 s) from a script: one AI cartoon
+  picture per line kept on-model with a character reference sheet, camera
+  moves timed to the narrator's words, burned word-by-word captions, a year tag,
+  synthesized sound effects, score and ambience. Use for "make a cartoon short",
+  "stickman video", "animated history short", "toon explainer", "faceless
+  cartoon channel", or turning a true story into a vertical illustrated video.
+---
+
+# toon-short
+
+A Short in this style is one picture per narration line, held and moved. Motion comes from the
+camera: a push in, a pan, a punch-in on the hit word, a shake on a slam, a white flash on a date
+jump. No animated characters are needed, so a 60-second Short costs about 15 images and one
+voice take.
+
+Built for SecondPersonStories episode 2 ("You Kept Fighting World War II Until 1974"). The rules
+below come from what went wrong while making it.
+
+## Tools
+
+| Step | Command | Writes |
+| --- | --- | --- |
+| Picture prompts | `toon_short.py prompts --project P` | `art/prompts.json`, and flags any real name left in a prompt |
+| Voice | `toon_short.py voice --project P` | `audio/lines/segNN.wav`, `audio/timing.json`, `audio/narration.m4a` |
+| Sound | `toon_short.py audio --project P` | `sfx_cues.json`, `audio/score.wav`, `audio/mix_final.m4a` (about -15 LUFS) |
+| Check | `toon_short.py stills --project P` | `out/stills.jpg`: every shot at its hit word |
+| Draft | `toon_short.py render --project P --draft` | 540x960 fast render |
+| Final | `toon_short.py render --project P` | `out/short.mp4`, 1080x1920, 30 fps |
+
+The voice and audio steps call scripts from the `cinematic-film` skill (`split_takes.py`,
+`build_narration.py`, `build_sfx.py`, `mix_soundtrack.py`), so keep that skill installed. You need
+Python 3.9+, numpy, pillow and ffmpeg, plus a condensed font at `P/fonts/cond.ttf` (Bebas Neue,
+OFL). A missing picture renders as a labelled card, so you can cut the draft before the art exists.
+
+## Workflow
+
+1. **Story.** Research first. Write 12-16 lines of about 150-190 words, each line one picture.
+   Keep the fact notes and sources in `script.json`. The first line is the hook: score options
+   with `../yt-script/hookscore.py` and keep the winner.
+2. **Character sheet.** Generate one wide sheet with every recurring character side by side,
+   numbered 1, 2, 3 and so on, in the final art style. Look at it before you go on. Every scene
+   is generated with this sheet as its reference image, and that is what keeps faces and clothes
+   the same from shot to shot.
+3. **Scene prompts.** `prompts` swaps each `ONODA_YOUNG`-style token for its `ref` text
+   ("the young lieutenant (character 1 on the reference sheet)"). Real names never go into an
+   image prompt: the model then draws a real person, or puts lettering in the frame.
+4. **Pictures.** Generate one per line at 9:16 into `art/NN.png`. In ElevenLabs creative flows,
+   connect the sheet's node to every scene node (`connect_from`), and use
+   bytedance-seedream-5.5 at `{"aspect_ratio":"9:16","resolution":"2K"}`. Price the run with
+   `estimate_only` first. Check every picture: a side character drawn to look like a sheet
+   character is the usual failure. Fix the prompt (for example "clearly older and NOT one of the
+   characters on the reference sheet") and generate that scene again.
+5. **Voice.** Record the whole script as one take (`audio/takes/T01.wav`), with numbers written
+   as words in `spoken`. `voice` cuts it into lines and caps inner pauses at 0.26 s. Expect about
+   170 words a minute.
+6. **Sound.** `audio` puts a whoosh on every cut and each line's `cues` on their words, then
+   builds the score from `score` and mixes, ducked under the voice and limited.
+7. **Look.** `stills` and a `--draft` render. Look at every frame: captions over a busy part of
+   the picture, the hook text, the year tags.
+8. **Final.** Full render, then the yt-package and yt-seo skills for title, description and labels.
+
+## script.json
+
+Top level: `title`, `format`, `label` (corner tag, default `ILLUSTRATION`), `top_until` (seconds
+the hook text stays, default 2.2), `facts`, `sources`, `style`, `characters`, `takes`, `score`.
+
+- `style`: `prompt_head` and `prompt_tail` wrap every scene prompt. Ask for "no text, no letters,
+  no numbers" and for a simple top sixth and bottom third, because that is where the year tag and
+  captions go.
+- `characters`: `TOKEN: {ref, names, sheet}`. `ref` replaces the token in prompts, `names` are
+  checked for leaks, and `sheet` describes the character for the reference sheet.
+- `takes: [{take, lines: [...]}]`. Each line has:
+  - `id`, plus `text` (on-screen, digits) and `spoken` (numbers as words).
+  - `picture`: the scene, using character tokens.
+  - `hit`: the word that gets the punch-in (and the still for `stills`). `punch` sets the size,
+    default 0.05. `shake` sets the strength, 0-1.
+  - `move`: one of in, out, up, down, left, right, hold. If you leave it out, moves follow a cycle.
+  - `year`: the year tag, which changes on the cut. A line starting with a month, a year or
+    "N days later" gets a white flash; set `flash` to override.
+  - `cues`: `{type, word | t, gain, offset, dur}`, using any `build_sfx.py` kind (boom, impact,
+    stamp, pop, click, riser, heartbeat, ticks, shimmer, drop and more).
+  - `gap_after`: the pause after the line, about 0.3 s.
+  - `top`: on line 1 only, the 2-second hook text as a list of lines. The last line gets the
+    yellow box.
+- `score`:
+  - `sections`: `{from: line, chord: ["A1","E2",...], gain}`
+  - `pulse`: `{from, to, period, note, gain}` for a heartbeat-like low thump
+  - `ambience`: `{kind: jungle|rain|wind, from, to, gain}`
+
+## Rules
+
+1. **Labelled as illustration.** Every frame carries the `ILLUSTRATION` tag. The pictures are a
+   retelling, never evidence: no cartoon is passed off as a photo of a real event.
+2. **One picture per line, one move per picture.** The cut lands on the line, and the punch lands
+   on the hit word, not on the line start.
+3. **No violence on screen.** Say what happened; show the place, the aftermath or the faces.
+4. **Captions up to three words**, with the current word in yellow, at 68% of the height. Keep
+   pictures calm there.
+5. **Hook in the first two seconds**: spoken line and top text, using different words.
+6. **Contested facts get a hedge in the script** ("Islanders later say..."), and the note goes in
+   `facts`.
+
+## Cost and limits (December 2026)
+
+- **ElevenLabs:** a voice take of about 75 s cost about 1,200 credits. Each 2K seedream image
+  cost about 100-130 credits. The free plan also has a small daily image cap
+  (`free_tier_image_limit_reached`). When you hit it, stop and ask the user: upgrade, use another
+  provider, or wait for the next day. Never re-send a generation to get around a limit.
+- **Higgsfield:** seedream_5_5 costs about 1 credit per image. There is no free allowance.
+- **Canva `generate-image`:** you can only fetch a small preview here, so it is not usable for
+  final art.

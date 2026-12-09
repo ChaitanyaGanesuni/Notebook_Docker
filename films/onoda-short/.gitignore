@@ -1,0 +1,7 @@
+# Rebuilt by toon_short.py (see .claude/skills/toon-short/SKILL.md)
+out/
+audio/takes/
+audio/lines/
+audio/trimmed/
+audio/*.wav
+audio/mix.m4a

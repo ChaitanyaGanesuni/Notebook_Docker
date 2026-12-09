@@ -1,0 +1,487 @@
+{
+ "title": "You Kept Fighting World War II Until 1974",
+ "format": "60-second vertical Short, 9:16, stickman-cartoon pictures with camera moves",
+ "facts": [
+  "Onoda (born 19 Mar 1922) landed on Lubang in December 1944 as a second lieutenant; he was 22.",
+  "His orders said he must not surrender or take his own life. The 'whatever happens, we'll come back for you' promise is in his autobiography (No Surrender, 1974); accounts differ on which officer said it, so the script does not name him.",
+  "Japan surrendered on 15 August 1945; leaflets saying the war was over were dropped on Lubang late in 1945. Onoda's group judged them fakes.",
+  "Akatsu left the group in 1949 and surrendered in 1950. Shimada was shot dead on 7 May 1954. Kozuka was shot dead by police on 19 Oct 1972, leaving Onoda alone.",
+  "Villagers interviewed after 1974 alleged Onoda's group killed up to 30 civilians; Marcos pardoned him. The script says 'Islanders will later say... as many as thirty'.",
+  "Norio Suzuki found him on 20 Feb 1974; Onoda refused to surrender without orders. Major Yoshimi Taniguchi, by then a bookseller, read him the order on 9 Mar 1974.",
+  "At the surrender (11 Mar 1974) he handed over his sword, a working Arisaka Type 99 rifle, 500 rounds and several grenades.",
+  "Eighth month: Dec 1944 to Aug 1945 is about seven and a half months, so the war ended during his eighth month there."
+ ],
+ "sources": [
+  "Hiroo Onoda, No Surrender: My Thirty-Year War (1974)",
+  "https://en.wikipedia.org/wiki/Hiroo_Onoda",
+  "https://www.nippon.com/en/japan-topics/today03120/",
+  "https://www.historyhit.com/hiroo-onoda-the-japanese-soldier-who-refused-to-surrender/"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "You are still fighting. It is 1974. The war ended 29 years ago, but nobody can make you stop.",
+     "spoken": "You are still fighting. It is nineteen seventy-four. The war ended twenty-nine years ago, but nobody can make you stop.",
+     "hit": "stop",
+     "top": [
+      "1974.",
+      "STILL FIGHTING"
+     ],
+     "picture": "ONODA_OLD crouched in dense green jungle, rifle ready, peering out between huge leaves, eyes narrowed, sunlight shafts, a little hut and smoke far away in the valley",
+     "year": "1974",
+     "move": "in",
+     "punch": 0.07,
+     "shake": 1.0,
+     "cues": [
+      {
+       "type": "boom",
+       "word": "stop",
+       "gain": 0.9,
+       "offset": -0.05
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 2,
+     "text": "December 1944. You are Hiroo Onoda, a Japanese lieutenant on Lubang Island, in the Philippines.",
+     "spoken": "December, nineteen forty-four. You are Hiroo Onoda, a Japanese lieutenant on Lubang Island, in the Philippines.",
+     "hit": "Lubang",
+     "picture": "ONODA_YOUNG stepping off a small wooden boat onto a tropical beach, palm trees and green hills behind, a small island seen from the shore, bright afternoon",
+     "year": "1944",
+     "move": "up",
+     "cues": [
+      {
+       "type": "pop",
+       "word": "Lubang",
+       "gain": 0.5
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 3,
+     "text": "Your orders: never surrender. Never take your own life.",
+     "spoken": "Your orders: never surrender. Never take your own life.",
+     "hit": "never",
+     "picture": "ONODA_YOUNG standing at attention and saluting in front of a stern senior officer who holds out a folded order, inside a canvas army tent, lamp light",
+     "year": "1944",
+     "move": "in",
+     "punch": 0.06,
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "never",
+       "gain": 0.7
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 4,
+     "text": "And a promise: whatever happens, we'll come back for you.",
+     "spoken": "And a promise: whatever happens, we'll come back for you.",
+     "hit": "back",
+     "picture": "a senior officer with a neat moustache and an officer's peaked cap, clearly older and NOT one of the characters on the reference sheet, with his hand on the shoulder of ONODA_YOUNG on a jetty at dusk, a boat waiting behind them, warm orange sky",
+     "year": "1944",
+     "move": "out",
+     "gap_after": 0.32
+    },
+    {
+     "id": 5,
+     "text": "August 1945. Japan surrenders. Leaflets fall over the jungle: the war is over.",
+     "spoken": "August, nineteen forty-five. Japan surrenders. Leaflets fall over the jungle: the war is over.",
+     "hit": "Leaflets",
+     "picture": "hundreds of paper leaflets fluttering down over the jungle canopy from a small plane in a blue sky, ONODA_YOUNG and three other soldiers in the same uniform looking up from a clearing",
+     "year": "1945",
+     "move": "down",
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "Leaflets",
+       "gain": 0.6
+      },
+      {
+       "type": "drop",
+       "word": "Leaflets",
+       "gain": 0.35,
+       "offset": 0.2
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 6,
+     "text": "You decide it's a trick.",
+     "spoken": "You decide it's a trick.",
+     "hit": "trick",
+     "picture": "close-up of ONODA_YOUNG holding a leaflet, frowning with suspicion, one eyebrow raised, three other soldiers in the same uniform leaning in behind him",
+     "year": "1945",
+     "move": "in",
+     "punch": 0.08,
+     "shake": 0.7,
+     "cues": [
+      {
+       "type": "impact",
+       "word": "trick",
+       "gain": 0.8
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 7,
+     "text": "For years, your group hides in the hills and raids the farms below.",
+     "spoken": "For years, your group hides in the hills and raids the farms below.",
+     "hit": "raids",
+     "picture": "four soldiers in the same khaki uniform and cap as character 1 on the reference sheet, seen from behind, on a jungle ridge at dawn looking down on rice fields and a small village with thatched roofs, mist in the valley",
+     "year": "1945-1972",
+     "move": "left",
+     "gap_after": 0.32
+    },
+    {
+     "id": 8,
+     "text": "Islanders later say you killed as many as 30 people.",
+     "spoken": "Islanders later say you killed as many as thirty people.",
+     "hit": "thirty",
+     "picture": "a quiet Filipino village of thatched houses at night under a red moon, villagers standing together holding lanterns and looking up toward the dark hills, sad and tense, no weapons and no violence shown",
+     "year": "1945-1972",
+     "move": "hold",
+     "punch": 0.0,
+     "cues": [
+      {
+       "type": "heartbeat",
+       "t": 0.3,
+       "gain": 0.6
+      },
+      {
+       "type": "heartbeat",
+       "t": 1.3,
+       "gain": 0.5
+      },
+      {
+       "type": "heartbeat",
+       "t": 2.3,
+       "gain": 0.4
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 9,
+     "text": "One man walks away. Two are shot dead. By 1972, you are alone.",
+     "spoken": "One man walks away. Two are shot dead. By nineteen seventy-two, you are alone.",
+     "hit": "alone",
+     "picture": "ONODA_OLD sitting alone under a palm-leaf shelter in heavy rain at night, rifle across his knees, a small fire, the jungle dark around him",
+     "year": "1972",
+     "move": "out",
+     "punch": 0.05,
+     "cues": [
+      {
+       "type": "impact",
+       "word": "alone",
+       "gain": 0.6
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 10,
+     "text": "February 1974. A young traveller named Norio Suzuki comes looking for you.",
+     "spoken": "February, nineteen seventy-four. A young traveller named Norio Suzuki comes looking for you.",
+     "hit": "Suzuki",
+     "picture": "SUZUKI hiking up a jungle trail with a big backpack and a camera around his neck, waving cheerfully, bright day, parrots in the trees",
+     "year": "1974",
+     "move": "right",
+     "cues": [
+      {
+       "type": "click",
+       "word": "Suzuki",
+       "gain": 0.6
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 11,
+     "text": "He finds you. You won't stop unless your commander orders it.",
+     "spoken": "He finds you. You won't stop unless your commander orders it.",
+     "hit": "commander",
+     "picture": "ONODA_OLD facing SUZUKI in a jungle clearing, the lieutenant holding his rifle upright and shaking his head firmly, the traveller holding up his camera, a campfire between them",
+     "year": "1974",
+     "move": "in",
+     "punch": 0.05,
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "commander",
+       "gain": 0.5
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 12,
+     "text": "So Suzuki finds your old major, now a bookseller.",
+     "spoken": "So Suzuki finds your old major, now a bookseller.",
+     "hit": "bookseller",
+     "picture": "TANIGUCHI behind the counter of a small, cosy bookshop piled with books, looking up surprised as SUZUKI comes through the door holding a photograph",
+     "year": "1974",
+     "move": "up",
+     "cues": [
+      {
+       "type": "pop",
+       "word": "bookseller",
+       "gain": 0.5
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 13,
+     "text": "17 days later, Major Taniguchi reads you the order to stop.",
+     "spoken": "Seventeen days later, Major Taniguchi reads you the order to stop.",
+     "hit": "stop",
+     "picture": "TANIGUCHI reading aloud from a sheet of paper in a jungle clearing, ONODA_OLD standing stiffly at attention in front of him, saluting, SUZUKI watching from the side",
+     "year": "1974",
+     "move": "in",
+     "punch": 0.07,
+     "cues": [
+      {
+       "type": "riser",
+       "word": "Taniguchi",
+       "gain": 0.5,
+       "dur": 1.6
+      },
+      {
+       "type": "boom",
+       "word": "stop",
+       "gain": 0.8
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 14,
+     "text": "You hand over your sword, your rifle, still working, and 500 rounds.",
+     "spoken": "You hand over your sword, your rifle, still working, and five hundred rounds.",
+     "hit": "rounds",
+     "picture": "ONODA_OLD with both hands holding out his sword in its scabbard, a clean rifle and boxes of ammunition laid on a table in front of him, officials in a bright room",
+     "year": "1974",
+     "move": "down",
+     "punch": 0.05,
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "sword",
+       "gain": 0.5
+      },
+      {
+       "type": "click",
+       "word": "rifle",
+       "gain": 0.5
+      },
+      {
+       "type": "ticks",
+       "word": "rounds",
+       "gain": 0.5
+      }
+     ],
+     "gap_after": 0.32
+    },
+    {
+     "id": 15,
+     "text": "The war ended in your eighth month on the island. You fought for 29 years.",
+     "spoken": "The war ended in your eighth month on the island. You fought for twenty-nine years.",
+     "hit": "years",
+     "picture": "ONODA_OLD walking out of the jungle edge into bright light, looking back over his shoulder at the dark trees, his rifle gone, the beach ahead of him",
+     "year": "1974",
+     "move": "out",
+     "punch": 0.06,
+     "cues": [
+      {
+       "type": "impact",
+       "word": "years",
+       "gain": 0.7
+      }
+     ],
+     "gap_after": 0.5
+    }
+   ]
+  }
+ ],
+ "style": {
+  "look": "stickman cartoon: flat 2D webcomic, round heads, dot eyes, thick outlines, painted backgrounds",
+  "prompt_head": "Vertical 9:16 cartoon scene. Match the attached reference sheet exactly for how the characters look (faces, cap with neck flap, uniform, rifle, clothes) and for the art style: flat 2D cartoon in a clean webcomic look, round heads, small black dot eyes, simple eyebrows, thick clean black outlines, flat cel colours with soft shading, richly painted detailed background, cinematic lighting. Scene: ",
+  "prompt_tail": ". Keep the main action in the middle of the frame; keep the top sixth and the bottom third simple and uncluttered. No text, no letters, no numbers, no speech bubbles, no watermark.",
+  "image_model": "bytedance-seedream-5.5 (ElevenLabs), 9:16, 2K, character sheet wired in as the reference image"
+ },
+ "characters": {
+  "ONODA_YOUNG": {
+   "ref": "the young lieutenant (character 1 on the reference sheet)",
+   "names": [
+    "Onoda"
+   ],
+   "sheet": "a slim young Japanese army lieutenant from 1944, short black hair, khaki field cap with a cloth neck flap, khaki tunic, puttees, brown boots, long bolt-action rifle on a sling, sword at the hip"
+  },
+  "ONODA_OLD": {
+   "ref": "the older lieutenant (character 2 on the reference sheet)",
+   "names": [
+    "Onoda"
+   ],
+   "sheet": "the same lieutenant thirty years older, thinner face with sharper cheekbones and a few lines, the same cap and uniform faded and patched but neat, the same rifle"
+  },
+  "SUZUKI": {
+   "ref": "the young traveller with glasses and the orange backpack (character 3 on the reference sheet)",
+   "names": [
+    "Suzuki"
+   ],
+   "sheet": "a cheerful young Japanese traveller from 1974, shaggy black hair, round glasses, striped t-shirt, jeans, big orange backpack, camera on a strap"
+  },
+  "TANIGUCHI": {
+   "ref": "the grey-haired man in the grey suit (character 4 on the reference sheet)",
+   "names": [
+    "Taniguchi"
+   ],
+   "sheet": "an older Japanese man from 1974, neat grey hair, glasses, plain grey suit and tie, holding a sheet of paper"
+  }
+ },
+ "label": "ILLUSTRATION",
+ "top_until": 2.2,
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 2,
+    "chord": [
+     "F1",
+     "C2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 5,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.48
+   },
+   {
+    "from": 7,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 9,
+    "chord": [
+     "D2",
+     "A2",
+     "F3"
+    ],
+    "gain": 0.4
+   },
+   {
+    "from": 10,
+    "chord": [
+     "F1",
+     "C2",
+     "A2",
+     "C3",
+     "E3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 13,
+    "chord": [
+     "E2",
+     "B2",
+     "E3",
+     "G#3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 15,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3",
+     "E3"
+    ],
+    "gain": 0.5
+   }
+  ],
+  "pulse": [
+   {
+    "from": 7,
+    "to": 9,
+    "period": 0.86,
+    "note": "A1",
+    "gain": 0.5
+   },
+   {
+    "from": 11,
+    "to": 13,
+    "period": 0.75,
+    "note": "E1",
+    "gain": 0.5
+   }
+  ],
+  "ambience": [
+   {
+    "kind": "jungle",
+    "from": 1,
+    "to": 2,
+    "gain": 0.35
+   },
+   {
+    "kind": "jungle",
+    "from": 5,
+    "to": 9,
+    "gain": 0.3
+   },
+   {
+    "kind": "rain",
+    "from": 9,
+    "to": 10,
+    "gain": 0.45
+   },
+   {
+    "kind": "jungle",
+    "from": 10,
+    "to": 12,
+    "gain": 0.3
+   },
+   {
+    "kind": "jungle",
+    "from": 13,
+    "to": 14,
+    "gain": 0.25
+   }
+  ]
+ }
+}

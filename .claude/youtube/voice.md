@@ -53,4 +53,7 @@ Falcon Scott. And now, you are in a race."
 - The title is in second person and starts with "You". The thumbnail is three words or fewer and
   never repeats the title.
 - Shorts are cut from the long video, 9:16, with a new first line.
+- Cartoon Shorts (from episode 2): 60-75 s, 9:16, one flat 2D cartoon picture per line on one
+  character reference sheet, camera moves, a year tag and an ILLUSTRATION label on every frame.
+  Same voice and the same "You" opening. Built with the toon-short skill.
 - Clean language. No swearing.
