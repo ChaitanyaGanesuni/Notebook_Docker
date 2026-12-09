@@ -22,6 +22,7 @@ committed. To rebuild them, run `toon_short.py voice` and then `toon_short.py au
 | --- | --- |
 | `script.json` | The narration lines, picture notes, sound cues, score, facts and sources |
 | `draw_scenes.py` | The 15 scenes, using `.claude/skills/toon-short/scripts/stickdraw.py` |
+| `art/cast.png` | The four characters as drawn, a reference for later episodes |
 | `art/ai/` | The AI route: a character sheet and two seedream scenes (not used in the final cut) |
 | `art/prompts.json` | Picture prompts for the AI route, written by `toon_short.py prompts` |
 | `packaging/` | Hook drafts and the upload kit (title, description, pinned comment) |

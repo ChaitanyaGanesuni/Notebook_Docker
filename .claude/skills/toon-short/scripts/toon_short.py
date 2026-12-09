@@ -8,7 +8,8 @@
   python3 toon_short.py stills  --project P    # out/stills.jpg: a contact sheet of every shot at its hit word
   python3 toon_short.py all     --project P    # voice, audio, render
 
-The picture for line N is art/NN.png (any size; 9:16 is best). A missing picture renders as a labelled card,
+The picture for line N is art/NN.png (any size; 9:16 is best): AI pictures, or stick-figure scenes drawn in code
+with stickdraw.py (a project's draw_scenes.py). A missing picture renders as a labelled card,
 so a draft can be cut before every picture exists. See ../SKILL.md for the script.json fields.
 """
 import argparse
