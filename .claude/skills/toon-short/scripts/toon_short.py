@@ -13,8 +13,11 @@ with stickdraw.py (a project's draw_scenes.py). A missing picture renders as a l
 so a draft can be cut before every picture exists. See ../SKILL.md for the script.json fields.
 """
 import argparse
+import importlib.util
 import json
 import math
+import multiprocessing
+import os
 import pathlib
 import re
 import subprocess
@@ -297,9 +300,27 @@ def smooth(x):
     return x * x * (3 - 2 * x)
 
 
+def load_scenes(p, static=False):
+    """The project's draw_scenes.py, if it animates its scenes (ANIMATED = True and a draw(i, A, scale) function)."""
+    f = p.dir / "draw_scenes.py"
+    if static or not f.exists():
+        return None
+    spec = importlib.util.spec_from_file_location("draw_scenes", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m if getattr(m, "ANIMATED", False) else None
+
+
 class Picture:
-    def __init__(self, p, line, k, size):
+    def __init__(self, p, line, k, size, scenes=None):
         self.line = line
+        self.scenes, self.im = None, None
+        self.move = MOVES[line.get("move") or CYCLE[k % len(CYCLE)]]
+        self.focus = line.get("focus", (0.0, 0.0))     # nudge the whole move toward a point (-1..1)
+        if scenes is not None and scenes.animated(line["id"]):
+            self.scenes = scenes                        # drawn fresh for every frame
+            self.scale = 1.0 if size[0] > W * 0.6 else 0.5
+            return
         f = p.dir / "art" / f"{line['id']:02d}.png"
         if f.exists():
             im = Image.open(f).convert("RGB")
@@ -312,25 +333,24 @@ class Picture:
         if s < 1:
             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
         self.im = im
-        self.move = MOVES[line.get("move") or CYCLE[k % len(CYCLE)]]
-        self.focus = line.get("focus", (0.0, 0.0))     # nudge the whole move toward a point (-1..1)
 
-    def frame(self, u, extra_zoom, dx, dy, size):
-        """u: 0..1 through the shot. Returns the frame as an RGB image of `size`."""
+    def frame(self, u, extra_zoom, dx, dy, size, A=None):
+        """u: 0..1 through the shot; A: the scene's animation time. Returns the frame as an RGB image of `size`."""
         w, h = size
+        im = self.im if self.scenes is None else Image.fromarray(self.scenes.draw(self.line["id"], A, self.scale))
         z0, z1, (x0, y0), (x1, y1) = self.move
         e = smooth(u)
         z = (z0 + (z1 - z0) * e) * extra_zoom
         px = x0 + (x1 - x0) * e + self.focus[0]
         py = y0 + (y1 - y0) * e + self.focus[1]
-        iw, ih = self.im.size
+        iw, ih = im.size
         ch = min(ih, iw * h / w) / z
         cw = ch * w / h
         cx = iw / 2 + max(-1, min(1, px)) * (iw - cw) / 2 + dx * cw / w
         cy = ih / 2 + max(-1, min(1, py)) * (ih - ch) / 2 + dy * ch / h
         cx = min(max(cx, cw / 2), iw - cw / 2)
         cy = min(max(cy, ch / 2), ih - ch / 2)
-        return self.im.resize((w, h), Image.BICUBIC, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+        return im.resize((w, h), Image.BICUBIC, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
 
 
 def placeholder(p, line, size):
@@ -443,11 +463,26 @@ def vignette(size, strength=0.22):
     return (1 - strength * np.clip(r - 0.35, 0, 1) ** 1.5 / 0.65 ** 1.5)[..., None].astype(np.float32)
 
 
-def frame_at(p, shots, pics, ov, vig, t, size):
-    k = max(i for i, (_, t0, _) in enumerate(shots) if t >= t0 or i == 0)
+TRANS = {"cut": 0.0, "whip": 0.36, "tilt": 0.42, "push": 0.45, "dissolve": 0.6, "flash": 0.42}
+_GRAIN = {}
+
+
+def is_date(line):
+    return bool(line.get("flash") or (line.get("flash") is None and re.match(MONTHS, line["text"])))
+
+
+def entry(shots, j):
+    """How shot j comes in: {"type": cut|whip|tilt|push|dissolve|flash, "dir": left|right|up|down, "dur": s}."""
+    tr = dict(shots[j][0].get("in") or {"type": "cut"})
+    tr.setdefault("dur", TRANS.get(tr["type"], 0.0))
+    return tr
+
+
+def shot_frame(p, shots, pics, k, t, size, settle=True):
+    """Shot k at time t (t may fall a little before or after the shot, inside a transition)."""
     line, t0, t1 = shots[k]
     u = (t - t0) / max(0.01, t1 - t0)
-    ez = 1 + 0.045 * (1 - smooth((t - t0) / 0.32)) if k else 1.0          # each cut lands with a small settle
+    ez = 1 + 0.045 * (1 - smooth((t - t0) / 0.32)) if (k and settle) else 1.0      # a hard cut lands with a settle
     dx = dy = 0.0
     hit = line.get("hit")
     if hit:
@@ -461,12 +496,107 @@ def frame_at(p, shots, pics, ov, vig, t, size):
                 dec = math.exp(-x / 0.22) * line["shake"]
                 dx = dec * 14 * math.sin(x * 83.0)
                 dy = dec * 10 * math.sin(x * 61.0 + 1.3)
-    im = pics[k].frame(u, ez, dx, dy, size)
-    f = np.asarray(im, np.float32) * vig
-    if k and (line.get("flash") or (line.get("flash") is None and re.match(MONTHS, line["text"]))):
-        a = 0.7 * max(0.0, 1 - (t - t0) / 0.16)
-        if a > 0:
-            f = f * (1 - a) + 255 * a
+    A = None
+    if pics[k].scenes is not None:
+        words = {}
+        for w_, wt in reversed(p.words(line)):
+            words[re.sub(r"[^a-z0-9]", "", w_.lower())] = wt - t0
+        A = pics[k].scenes.Anim(t - t0, t1 - t0, (p.W(line, hit) - t0) if hit else None, words)
+    return np.asarray(pics[k].frame(u, ez, dx, dy, size, A), np.float32)
+
+
+def blur_axis(f, L, axis):
+    """Box blur of length L along one axis (the motion blur of a whip pan)."""
+    L = int(L)
+    if L < 3:
+        return f
+    pad = [(0, 0)] * 3
+    pad[axis] = (L // 2 + 1, L - L // 2)
+    c = np.cumsum(np.pad(f, pad, mode="edge"), axis=axis, dtype=np.float32)
+    n = f.shape[axis]
+    hi = np.take(c, np.arange(L, L + n), axis=axis)
+    lo = np.take(c, np.arange(0, n), axis=axis)
+    return (hi - lo) / L
+
+
+def zoom_center(f, z):
+    if abs(z - 1) < 1e-3:
+        return f
+    h, w = f.shape[:2]
+    im = Image.fromarray(np.clip(f, 0, 255).astype(np.uint8))
+    cw, ch = w / z, h / z
+    box = ((w - cw) / 2, (h - ch) / 2, (w + cw) / 2, (h + ch) / 2) if z > 1 else None
+    if z > 1:
+        return np.asarray(im.resize((w, h), Image.BICUBIC, box=box), np.float32)
+    small = im.resize((max(1, round(w * z)), max(1, round(h * z))), Image.BICUBIC)
+    out = Image.new("RGB", (w, h), (0, 0, 0))
+    out.paste(im.resize((w, h)), (0, 0))
+    out.paste(small, ((w - small.width) // 2, (h - small.height) // 2))
+    return np.asarray(out, np.float32)
+
+
+def compose(a, b, q, tr):
+    """Mix outgoing frame a into incoming frame b; q runs 0..1 through the transition."""
+    e = smooth(q)
+    kind, d = tr["type"], tr.get("dir", "left")
+    h, w = a.shape[:2]
+    if kind in ("whip", "tilt"):
+        vertical = kind == "tilt" or d in ("up", "down")
+        n = h if vertical else w
+        off = int(round(e * n))
+        # the camera travels toward `dir`, so the picture slides the other way
+        s = 1 if d in ("left", "up") else -1
+        out = np.empty_like(a)
+        if vertical:
+            if s > 0:
+                out[off:], out[:off] = a[:h - off], b[h - off:]
+            else:
+                out[:h - off], out[h - off:] = a[off:], b[:off]
+        else:
+            if s > 0:
+                out[:, off:], out[:, :off] = a[:, :w - off], b[:, w - off:]
+            else:
+                out[:, :w - off], out[:, w - off:] = a[:, off:], b[:, :off]
+        return blur_axis(out, 0.18 * n * math.sin(math.pi * q), 0 if vertical else 1)
+    if kind == "push":
+        m = smooth((q - 0.3) / 0.4)
+        return zoom_center(a, 1 + 0.9 * e) * (1 - m) + zoom_center(b, 1 + 0.3 * (1 - e)) * m
+    if kind == "dissolve":
+        return a * (1 - e) + b * e
+    if kind == "flash":
+        wv = (1 - abs(2 * q - 1)) ** 0.6
+        return (a if q < 0.5 else b) * (1 - wv) + 255 * wv
+    return b if q >= 0.5 else a
+
+
+def frame_at(p, shots, pics, ov, vig, t, size):
+    k = max(i for i, (_, t0, _) in enumerate(shots) if t >= t0 or i == 0)
+    f = None
+    for j in (k, k + 1):                       # a transition straddles the start of shot j
+        if 0 < j < len(shots):
+            tr = entry(shots, j)
+            d, tc = tr["dur"], shots[j][1]
+            if tr["type"] != "cut" and d > 0 and tc - d / 2 <= t < tc + d / 2:
+                q = (t - (tc - d / 2)) / d
+                a = shot_frame(p, shots, pics, j - 1, t, size, settle=False)
+                b = shot_frame(p, shots, pics, j, t, size, settle=False)
+                f = compose(a, b, q, tr)
+                if is_date(shots[j][0]) and tr["type"] != "flash":
+                    f = f * (1 - 0.6 * (1 - abs(2 * q - 1)) ** 1.5) + 255 * 0.6 * (1 - abs(2 * q - 1)) ** 1.5
+                break
+    if f is None:
+        line, t0, _ = shots[k]
+        f = shot_frame(p, shots, pics, k, t, size, settle=entry(shots, k)["type"] == "cut" if k else False)
+        if k and entry(shots, k)["type"] == "cut" and is_date(line):
+            a = 0.7 * max(0.0, 1 - (t - t0) / 0.16)
+            if a > 0:
+                f = f * (1 - a) + 255 * a
+    f = f * vig
+    key = size
+    if key not in _GRAIN:
+        rnd = np.random.default_rng(11)
+        _GRAIN[key] = [rnd.normal(0, 2.2, (size[1], size[0], 1)).astype(np.float32) for _ in range(3)]
+    f += _GRAIN[key][int(t * FPS) % 3]
     lay = ov.draw(t, size)
     if lay is not None:
         y0, y1, rgb, al = lay
@@ -474,11 +604,23 @@ def frame_at(p, shots, pics, ov, vig, t, size):
     return np.clip(f, 0, 255).astype(np.uint8)
 
 
+_STATE = None
+
+
+def _frame_bytes(i):
+    p, shots, pics, ov, vig, size = _STATE
+    return frame_at(p, shots, pics, ov, vig, i / FPS, size).tobytes()
+
+
 def cmd_render(p, a):
+    global _STATE
     size = (W // 2, H // 2) if a.draft else (W, H)
     shots = p.shots()
-    pics = [Picture(p, l, k, size) for k, (l, _, _) in enumerate(shots)]
-    missing = [l["id"] for l in p.lines if not (p.dir / "art" / f"{l['id']:02d}.png").exists()]
+    scenes = load_scenes(p, a.static)
+    pics = [Picture(p, l, k, size, scenes) for k, (l, _, _) in enumerate(shots)]
+    if scenes is not None:
+        print(f"animated scenes: {sum(1 for x in pics if x.scenes is not None)} of {len(pics)}")
+    missing = [l["id"] for l, x in zip(p.lines, pics) if x.scenes is None and not (p.dir / "art" / f"{l['id']:02d}.png").exists()]
     if missing:
         print(f"missing pictures (placeholders used): {missing}")
     ov = Overlay(p, size[0] / W)
@@ -491,19 +633,29 @@ def cmd_render(p, a):
                             "-r", str(FPS), "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
                             "-preset", "veryfast" if a.draft else "medium", "-crf", "23" if a.draft else "18", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
-    for i in range(n):
-        enc.stdin.write(frame_at(p, shots, pics, ov, vig, i / FPS, size).tobytes())
-        if i % (FPS * 10) == 0:
-            print(f"  {i / FPS:5.1f}s / {p.total:.1f}s", flush=True)
+    _STATE = (p, shots, pics, ov, vig, size)
+    jobs = a.jobs or os.cpu_count() or 1
+    if jobs > 1:                      # frames are independent: draw them on every core, write them in order
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            for i, buf in enumerate(pool.imap(_frame_bytes, range(n), chunksize=4)):
+                enc.stdin.write(buf)
+                if i % (FPS * 10) == 0:
+                    print(f"  {i / FPS:5.1f}s / {p.total:.1f}s", flush=True)
+    else:
+        for i in range(n):
+            enc.stdin.write(_frame_bytes(i))
+            if i % (FPS * 10) == 0:
+                print(f"  {i / FPS:5.1f}s / {p.total:.1f}s", flush=True)
     enc.stdin.close()
     enc.wait()
     print(f"wrote {out}  ({p.total:.1f}s, {size[0]}x{size[1]}, audio: {audio.name})")
 
 
-def cmd_stills(p):
+def cmd_stills(p, a=None):
     size = (W // 3, H // 3)
     shots = p.shots()
-    pics = [Picture(p, l, k, size) for k, (l, _, _) in enumerate(shots)]
+    scenes = load_scenes(p, bool(a and a.static))
+    pics = [Picture(p, l, k, size, scenes) for k, (l, _, _) in enumerate(shots)]
     ov, vig = Overlay(p, size[0] / W), vignette(size)
     cols = 5
     rows = math.ceil(len(shots) / cols)
@@ -526,6 +678,8 @@ def main():
     ap.add_argument("--out", help="output path inside the project (default out/short.mp4)")
     ap.add_argument("--gap", type=float, default=0.32, help="silence between lines (s)")
     ap.add_argument("--tail", type=float, default=0.8, help="hold after the last word (s): the loop point")
+    ap.add_argument("--jobs", type=int, default=0, help="render processes (default: one per CPU)")
+    ap.add_argument("--static", action="store_true", help="use art/NN.png even when draw_scenes.py animates a scene")
     a = ap.parse_args()
     p = Project(a.project)
     if a.step == "prompts":
@@ -538,7 +692,7 @@ def main():
     if a.step in ("render", "all"):
         cmd_render(p, a)
     if a.step == "stills":
-        cmd_stills(p)
+        cmd_stills(p, a)
 
 
 if __name__ == "__main__":

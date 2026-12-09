@@ -88,27 +88,48 @@ def rad(x, y, r, cols, pos=None, alphas=None, blend=None):
     return p
 
 
+_TEX = {}
+
+
+def paper_texture(w, h, amount=5.0, seed=7):
+    """Soft blotchy paper texture (int16, h x w), cached: the same for every frame of a scene."""
+    key = (w, h, amount, seed)
+    if key not in _TEX:
+        rnd = np.random.default_rng(seed)
+        small = rnd.normal(0, 1, (h // 40 + 2, w // 40 + 2)).astype(np.float32)
+        tex = np.asarray(Image.fromarray(small).resize((w, h), Image.BICUBIC), np.float32) * amount
+        _TEX[key] = np.round(tex).astype(np.int16)
+    return _TEX[key]
+
+
 class Canvas:
-    def __init__(self, w=W, h=H):
-        self.w, self.h = w, h
-        self.surface = skia.Surface(w, h)
+    """A 1440x2560 drawing space. scale < 1 renders it smaller (drafts) with the same coordinates."""
+
+    def __init__(self, w=W, h=H, scale=1.0):
+        self.w, self.h, self.scale = w, h, scale
+        self.pw, self.ph = int(round(w * scale)), int(round(h * scale))
+        self.surface = skia.Surface(self.pw, self.ph)
         self.c = self.surface.getCanvas()
         self.c.clear(color((0, 0, 0)))
+        self.c.scale(scale, scale)
 
     def array(self):
         return self.surface.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3]
 
-    def save(self, out, tint=None, tint_amt=0.0, grain=3.0, paper=5.0, seed=7):
-        a = self.array().astype(np.float32)
+    def finish(self, tint=None, tint_amt=0.0, paper=5.0, seed=7):
+        """The finished frame as uint8 RGB: colour tint (multiply) and the paper texture."""
         if tint is not None and tint_amt:
-            a = a * (1 - tint_amt) + a * (np.array(tint, np.float32) / 255.0) * tint_amt
-        rnd = np.random.default_rng(seed)
+            m = [255 * ((1 - tint_amt) + tint_amt * c / 255.0) for c in tint]
+            self.c.drawRect(skia.Rect.MakeLTRB(0, 0, self.w, self.h), paint(m, blend="multiply"))
+        a = self.array()
         if paper:
-            small = rnd.normal(0, 1, (self.h // 40 + 2, self.w // 40 + 2)).astype(np.float32)
-            tex = np.asarray(Image.fromarray(small).resize((self.w, self.h), Image.BICUBIC), np.float32)
-            a += tex[..., None] * paper
+            a = np.clip(a.astype(np.int16) + paper_texture(self.pw, self.ph, paper, seed)[..., None], 0, 255).astype(np.uint8)
+        return a
+
+    def save(self, out, tint=None, tint_amt=0.0, grain=3.0, paper=5.0, seed=7):
+        a = self.finish(tint, tint_amt, paper, seed).astype(np.float32)
         if grain:
-            a += rnd.normal(0, grain, a.shape[:2]).astype(np.float32)[..., None]
+            a += np.random.default_rng(seed).normal(0, grain, a.shape[:2]).astype(np.float32)[..., None]
         Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, optimize=True)
 
 
@@ -134,10 +155,11 @@ def moon(cv, x, y, r, rgb=(214, 74, 52), halo=3.2):
         cv.c.drawCircle(x + rnd.uniform(-0.55, 0.55) * r, y + rnd.uniform(-0.55, 0.55) * r, r * rnd.uniform(0.06, 0.16), paint(dark(rgb, 0.18), 0.6))
 
 
-def stars(cv, n=120, y1=900, seed=5):
+def stars(cv, n=120, y1=900, seed=5, t=0.0):
     rnd = random.Random(seed)
     for _ in range(n):
-        cv.c.drawCircle(rnd.uniform(0, cv.w), rnd.uniform(0, y1), rnd.uniform(1.5, 4.0), paint((255, 250, 230), rnd.uniform(0.3, 0.9)))
+        x, y, r, a, ph = rnd.uniform(0, cv.w), rnd.uniform(0, y1), rnd.uniform(1.5, 4.0), rnd.uniform(0.3, 0.9), rnd.uniform(0, 6.3)
+        cv.c.drawCircle(x, y, r, paint((255, 250, 230), a * (0.75 + 0.25 * math.sin(t * 3.0 + ph))))
 
 
 def ridge(cv, y, amp, rgb, seed=1, wl=700, a=1.0, x0=0, x1=None, sharp=0.0):
@@ -253,7 +275,7 @@ def frond(cv, x, y, L, ang, rgb, droop=0.35, w=10):
     c.restore()
 
 
-def palm(cv, x, y, h, lean=0.15, trunk=(126, 98, 66), leaves=(58, 128, 62), scale=1.0):
+def palm(cv, x, y, h, lean=0.15, trunk=(126, 98, 66), leaves=(58, 128, 62), scale=1.0, sway=0.0):
     c = cv.c
     top = (x + lean * h, y - h)
     p = skia.Path()
@@ -267,7 +289,7 @@ def palm(cv, x, y, h, lean=0.15, trunk=(126, 98, 66), leaves=(58, 128, 62), scal
         c.drawLine(bx - h * 0.025, by, bx + h * 0.025, by - h * 0.01, paint(dark(trunk, 0.3), 0.8, stroke=h * 0.008))
     L = h * 0.48 * scale
     for ang, d in ((200, 0.5), (230, 0.35), (265, 0.3), (300, 0.3), (335, 0.4), (-5, 0.55), (170, 0.6), (20, 0.7)):
-        frond(cv, top[0], top[1], L, ang, leaves, droop=d, w=h * 0.012)
+        frond(cv, top[0], top[1], L, ang + sway * (1 if 90 < ang < 270 else -1), leaves, droop=d, w=h * 0.012)
     c.drawCircle(top[0], top[1] + h * 0.02, h * 0.03, paint((96, 70, 40)))
 
 
@@ -294,11 +316,11 @@ def hut(cv, x, y, s, wall=(196, 160, 104), roof=(170, 132, 70), lit=False, stilt
     c.drawLine(x - w * 0.68, fy - hh * 0.9, x + w * 0.68, fy - hh * 0.9, paint(dark(roof, 0.35), 1, stroke=s * 0.03))
 
 
-def smoke(cv, x, y, h, rgb=(225, 225, 220), a=0.45, seed=3):
-    rnd = random.Random(seed)
-    for k in range(9):
-        t = k / 8
-        cv.c.drawCircle(x + math.sin(t * 5) * h * 0.08 + t * h * 0.15, y - t * h, h * (0.05 + 0.08 * t), paint(rgb, a * (1 - t * 0.7), blur=h * 0.03))
+def smoke(cv, x, y, h, rgb=(225, 225, 220), a=0.45, seed=3, t=0.0):
+    for k in range(12):
+        f = ((k / 12) + t * 0.08) % 1.0
+        cv.c.drawCircle(x + math.sin(f * 5 + t * 0.7) * h * 0.08 + f * h * 0.18, y - f * h, h * (0.05 + 0.08 * f),
+                        paint(rgb, a * (1 - f) * min(1.0, f * 6), blur=h * 0.03))
 
 
 def shafts(cv, x, y, angs, length, width, rgb=(255, 246, 210), a=0.16):
@@ -314,17 +336,22 @@ def shafts(cv, x, y, angs, length, width, rgb=(255, 246, 210), a=0.16):
         cv.c.drawPath(p, pp)
 
 
-def rain(cv, n=900, rgb=(190, 205, 225), a=0.35, slant=0.18, seed=9, L=(60, 140), w=3):
+def rain(cv, n=900, rgb=(190, 205, 225), a=0.35, slant=0.18, seed=9, L=(60, 140), w=3, t=0.0, speed=2200):
     rnd = random.Random(seed)
+    span = cv.h + 300
     for _ in range(n):
-        x, y, l = rnd.uniform(-200, cv.w + 50), rnd.uniform(-100, cv.h), rnd.uniform(*L)
+        x, y, l = rnd.uniform(-200, cv.w + 50), rnd.uniform(0, span), rnd.uniform(*L)
+        sp = speed * rnd.uniform(0.85, 1.15)
+        y = (y + t * sp) % span - 200
+        x += slant * (t * sp % span)
+        x = (x + 200) % (cv.w + 400) - 200
         cv.c.drawLine(x, y, x + slant * l, y + l, paint(rgb, a * rnd.uniform(0.5, 1.0), stroke=w))
 
 
-def sea(cv, y0, y1, top=(96, 186, 214), bottom=(40, 120, 170), waves=True, seed=4):
+def sea(cv, y0, y1, top=(96, 186, 214), bottom=(40, 120, 170), waves=True, seed=4, t=0.0):
     cv.c.drawRect(skia.Rect.MakeLTRB(0, y0, cv.w, y1), lin(0, y0, 0, y1, [top, bottom]))
     if waves:
-        rnd = random.Random(seed)
+        rnd = random.Random(seed + int(t * 4))       # the glints change four times a second
         for _ in range(int((y1 - y0) / 6)):
             yy = rnd.uniform(y0 + 8, y1)
             t = (yy - y0) / max(1, y1 - y0)
@@ -339,9 +366,10 @@ def sand(cv, y0, y1, top=(238, 214, 160), bottom=(214, 184, 126), seed=6):
         cv.c.drawCircle(rnd.uniform(0, cv.w), rnd.uniform(y0, y1), rnd.uniform(2, 5), paint(dark(bottom, 0.15), 0.5))
 
 
-def foam(cv, y, amp=14, seed=8, w=10):
+def foam(cv, y, amp=14, seed=8, w=10, t=0.0):
     rnd = random.Random(seed)
-    pts = [(x, y + amp * math.sin(x / 70 + rnd.uniform(0, 0.4))) for x in range(-20, cv.w + 40, 30)]
+    y = y + amp * 0.8 * math.sin(t * 1.6)                # the waterline washes in and out
+    pts = [(x, y + amp * math.sin(x / 70 + t * 1.3 + rnd.uniform(0, 0.4))) for x in range(-20, cv.w + 40, 30)]
     cv.c.drawPath(path(pts, close=False), paint((255, 255, 255), 0.85, stroke=w))
     cv.c.drawPath(path([(x, yy + 26) for x, yy in pts], close=False), paint((255, 255, 255), 0.35, stroke=w * 0.6))
 
@@ -366,9 +394,10 @@ def terraces(cv, y0, y1, cols, seed=12):
         cv.c.drawPath(path(pts, close=False), paint(light(cols[k], 0.45), 0.8, stroke=5))
 
 
-def fire(cv, x, y, s, a=1.0):
+def fire(cv, x, y, s, a=1.0, t=0.0):
     c = cv.c
-    glow(cv, x, y - s * 0.4, s * 3.2, (255, 150, 60), 0.5 * a)
+    fl = 1 + 0.06 * math.sin(t * 13.0) + 0.04 * math.sin(t * 23.0 + 1.0)
+    glow(cv, x, y - s * 0.4, s * 3.2 * fl, (255, 150, 60), 0.5 * a * fl)
     for ang in (-18, 18, 90):
         c.save()
         c.translate(x, y)
@@ -377,7 +406,8 @@ def fire(cv, x, y, s, a=1.0):
         c.restore()
     for k, (col, sc) in enumerate((((226, 82, 40), 1.0), ((250, 150, 50), 0.72), ((255, 226, 120), 0.42))):
         p = skia.Path()
-        hh, ww = s * 1.25 * sc, s * 0.5 * sc
+        hh = s * 1.25 * sc * (1 + 0.12 * math.sin(t * (11 + 4 * k) + k * 2.1) + 0.06 * math.sin(t * (27 + 3 * k)))
+        ww = s * 0.5 * sc
         p.moveTo(x - ww, y - s * 0.05)
         p.cubicTo(x - ww * 1.2, y - hh * 0.5, x - ww * 0.1, y - hh * 0.6, x, y - hh)
         p.cubicTo(x + ww * 0.3, y - hh * 0.55, x + ww * 1.2, y - hh * 0.45, x + ww, y - s * 0.05)
@@ -449,18 +479,38 @@ def lantern(cv, x, y, s, rgb=(255, 190, 90)):
     cv.c.drawRoundRect(skia.Rect.MakeLTRB(x - s * 0.4, y + s * 0.4, x + s * 0.4, y + s * 1.5), s * 0.15, s * 0.15, paint(INK, 1, stroke=s * 0.08))
 
 
-def parrot(cv, x, y, s, body=(214, 52, 44), wing=(40, 120, 200), dir=1):
+def parrot(cv, x, y, s, body=(214, 52, 44), wing=(40, 120, 200), dir=1, flap=None):
+    """flap: None for a perched bird, else the wing angle in degrees (animate it for flight)."""
     c = cv.c
     c.save()
     c.translate(x, y)
     c.scale(dir, 1)
     c.drawPath(path([(-s * 0.1, s * 0.3), (-s * 0.35, s * 1.3), (s * 0.05, s * 0.4)]), paint(wing))
     c.drawOval(skia.Rect.MakeLTRB(-s * 0.32, -s * 0.2, s * 0.32, s * 0.55), paint(body))
-    c.drawOval(skia.Rect.MakeLTRB(-s * 0.3, s * 0.0, s * 0.12, s * 0.5), paint(wing))
+    if flap is None:
+        c.drawOval(skia.Rect.MakeLTRB(-s * 0.3, s * 0.0, s * 0.12, s * 0.5), paint(wing))
+    else:
+        c.save()
+        c.translate(-s * 0.05, s * 0.1)
+        c.rotate(-flap)
+        c.drawOval(skia.Rect.MakeLTRB(-s * 0.9, -s * 0.18, s * 0.05, s * 0.18), paint(wing))
+        c.restore()
     c.drawCircle(s * 0.1, -s * 0.3, s * 0.24, paint(body))
     c.drawPath(path([(s * 0.3, -s * 0.38), (s * 0.5, -s * 0.25), (s * 0.3, -s * 0.18)]), paint((240, 200, 70)))
     c.drawCircle(s * 0.16, -s * 0.36, s * 0.05, paint(INK))
     c.restore()
+
+
+def flash(cv, x, y, r, a=1.0):
+    """A camera flash: a white burst with four rays."""
+    if a <= 0:
+        return
+    glow(cv, x, y, r * 3, (255, 255, 250), 0.8 * a)
+    for ang in (0, 90, 45, 135):
+        rr = r * (2.2 if ang % 90 == 0 else 1.3)
+        dx, dy = math.cos(math.radians(ang)) * rr, math.sin(math.radians(ang)) * rr
+        cv.c.drawLine(x - dx, y - dy, x + dx, y + dy, paint((255, 255, 255), a, stroke=r * 0.12))
+    cv.c.drawCircle(x, y, r * 0.45, paint((255, 255, 255), a))
 
 
 def branch(cv, x0, y0, x1, y1, w=26, rgb=(92, 68, 44)):
@@ -664,7 +714,8 @@ class Figure:
     """One character. Call .draw(); after that .pt holds the joints in canvas pixels (hands, head, ...)."""
 
     def __init__(self, cv, x, ground, h, kind="soldier", pose="stand", dir=1, face=None, expr="neutral", tilt=0.0,
-                 back=False, look_up=0.0, rifle=None, sword=False, hold=None, grab=None, shake=False, **over):
+                 back=False, look_up=0.0, rifle=None, sword=False, hold=None, grab=None, shake=False, blink=False, talk=False,
+                 **over):
         self.cv, self.x, self.ground, self.kind = cv, x, ground, kind
         self.k = dict(KINDS[kind], **over)
         self.h = h * self.k.get("scale", 1.0)
@@ -672,6 +723,7 @@ class Figure:
         self.dir, self.face = dir, (0.55 * dir if face is None else face)
         self.expr, self.tilt, self.back, self.look_up = expr, tilt, back, look_up
         self.rifle, self.sword, self.hold, self.grab, self.shake = rifle, sword, hold, grab, shake
+        self.blink, self.talk = blink, talk
         self._solve()
 
     def _solve(self):
@@ -876,7 +928,7 @@ class Figure:
         eyes = [(cx - sp, ey), (cx + sp, ey)]
         lw = h * 0.008
         for i, (x, y) in enumerate(eyes):
-            if e == "squint":
+            if e == "squint" or self.blink:
                 c.drawLine(x - R * 0.11, y, x + R * 0.11, y, paint(INK, 1, stroke=lw * 1.3))
             else:
                 c.drawCircle(x, y, R * (0.12 if e == "surprised" else 0.1), paint(INK))
@@ -897,7 +949,9 @@ class Figure:
             c.drawLine(*a, *b, paint(INK, 1, stroke=lw * 1.2))
         mx, my = f * R * 0.42, R * 0.46 - up * R * 0.2
         mw = R * 0.24
-        if e in ("happy",):
+        if self.talk:
+            c.drawOval(skia.Rect.MakeLTRB(mx - R * 0.1, my - R * 0.07, mx + R * 0.1, my + R * 0.13), paint(INK))
+        elif e in ("happy",):
             p = skia.Path()
             p.moveTo(mx - mw, my - R * 0.04)
             p.quadTo(mx, my + R * 0.2, mx + mw, my - R * 0.04)
@@ -1013,3 +1067,85 @@ def star(c, x, y, r, rgb):
         rr = r if i % 2 == 0 else r * 0.45
         pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
     c.drawPath(path(pts), paint(rgb))
+
+
+# ------------------------------------------------------------------ animation
+class Anim:
+    """Time inside one shot, handed to a scene's draw function for every frame.
+
+    t: seconds since the shot started; dur: shot length; hit: when the hit word is spoken (seconds into the
+    shot); words: {word: seconds into the shot}. A still (art/NN.png) uses the default, a moment just after the hit.
+    """
+
+    def __init__(self, t=None, dur=5.0, hit=None, words=None):
+        self.dur = dur
+        self.hit = dur * 0.5 if hit is None else hit
+        self.t = self.hit + 0.15 if t is None else t
+        self.words = words or {}
+
+    def ramp(self, a, b):
+        """0 before a, 1 after b, smooth between (seconds into the shot)."""
+        x = max(0.0, min(1.0, (self.t - a) / max(1e-6, b - a)))
+        return x * x * (3 - 2 * x)
+
+    def osc(self, period, phase=0.0):
+        return math.sin(2 * math.pi * self.t / period + phase)
+
+    def blink(self, seed=0.0, every=3.4):
+        return (self.t + seed * 1.37) % (every + seed * 0.3) < 0.12
+
+    def w(self, word, default=None):
+        key = "".join(ch for ch in word.lower() if ch.isalnum())
+        for k, v in self.words.items():
+            if k.startswith(key):
+                return v
+        return self.hit if default is None else default
+
+    def talk(self, t0=0.0, t1=1e9, rate=6.5, seed=0.0):
+        return t0 <= self.t <= t1 and math.sin(2 * math.pi * rate * self.t + seed) > -0.2
+
+
+def blend(p, q, k):
+    """Mix two poses: k=0 gives p, k=1 gives q. Elbow and knee directions switch halfway."""
+    k = max(0.0, min(1.0, k))
+    p = dict(POSES[p]) if isinstance(p, str) else dict(p)
+    q = dict(POSES[q]) if isinstance(q, str) else dict(q)
+    out = {}
+    for key in set(p) | set(q):
+        a, b = p.get(key, q.get(key)), q.get(key, p.get(key))
+        if isinstance(a, tuple):
+            out[key] = (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+        elif key.startswith(("b", "k")):
+            out[key] = a if k < 0.5 else b
+        else:
+            out[key] = a + (b - a) * k
+    return out
+
+
+def walk_pose(phase, stride=0.12, lift=0.06, swing=0.11, lean=4, arms=True):
+    """One frame of a walk cycle (phase in cycles, facing right). Use with walker() to keep feet on the ground."""
+    th = 2 * math.pi * phase
+    sn, cs = math.sin(th), math.cos(th)
+    pose = dict(lean=lean,
+                f1=(stride * sn, 0.43 - lift * max(0.0, cs)), k1=-1,
+                f2=(-stride * sn, 0.43 - lift * max(0.0, -cs)), k2=-1)
+    if arms:
+        pose.update(h1=(-swing * sn, 0.27), b1=1, h2=(swing * sn, 0.27), b2=1)
+    return pose
+
+
+def walker(A, x0, x1, t0, t1, h, stride=0.12, settle="stand"):
+    """Walk from x0 to x1 between t0 and t1 (seconds into the shot). Returns (x, pose).
+
+    The cycle is driven by the distance covered, so the feet do not slide. Before t0 and after t1 the
+    figure stands in `settle`.
+    """
+    k = max(0.0, min(1.0, (A.t - t0) / max(1e-6, t1 - t0)))
+    x = x0 + (x1 - x0) * k
+    phase = abs(x - x0) / (4 * stride * h)
+    walking = 0.0 < k < 1.0
+    pose = walk_pose(phase, stride)
+    if not walking:
+        edge = min(abs(A.t - t0), abs(A.t - t1))
+        pose = blend(pose, settle, min(1.0, edge / 0.25))
+    return x, pose

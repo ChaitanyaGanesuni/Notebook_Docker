@@ -60,7 +60,11 @@
        "gain": 0.5
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     }
     },
     {
      "id": 3,
@@ -78,7 +82,11 @@
        "gain": 0.7
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     }
     },
     {
      "id": 4,
@@ -88,7 +96,12 @@
      "picture": "a senior officer with a neat moustache and an officer's peaked cap, clearly older and NOT one of the characters on the reference sheet, with his hand on the shoulder of ONODA_YOUNG on a jetty at dusk, a boat waiting behind them, warm orange sky",
      "year": "1944",
      "move": "out",
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "right",
+      "dur": 0.3
+     }
     },
     {
      "id": 5,
@@ -111,7 +124,11 @@
        "offset": 0.2
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "tilt",
+      "dir": "up"
+     }
     },
     {
      "id": 6,
@@ -130,7 +147,10 @@
        "gain": 0.8
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "push"
+     }
     },
     {
      "id": 7,
@@ -140,7 +160,11 @@
      "picture": "four soldiers in the same khaki uniform and cap as character 1 on the reference sheet, seen from behind, on a jungle ridge at dawn looking down on rice fields and a small village with thatched roofs, mist in the valley",
      "year": "1945-1972",
      "move": "left",
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     }
     },
     {
      "id": 8,
@@ -168,7 +192,11 @@
        "gain": 0.4
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     }
     },
     {
      "id": 9,
@@ -186,7 +214,10 @@
        "gain": 0.6
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "dissolve"
+     }
     },
     {
      "id": 10,
@@ -203,7 +234,11 @@
        "gain": 0.6
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
     },
     {
      "id": 11,
@@ -221,7 +256,11 @@
        "gain": 0.5
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
     },
     {
      "id": 12,
@@ -238,7 +277,10 @@
        "gain": 0.5
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "flash"
+     }
     },
     {
      "id": 13,
@@ -262,7 +304,11 @@
        "gain": 0.8
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
     },
     {
      "id": 14,
@@ -290,7 +336,10 @@
        "gain": 0.5
       }
      ],
-     "gap_after": 0.32
+     "gap_after": 0.32,
+     "in": {
+      "type": "push"
+     }
     },
     {
      "id": 15,
@@ -308,7 +357,11 @@
        "gain": 0.7
       }
      ],
-     "gap_after": 0.5
+     "gap_after": 0.5,
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
     }
    ]
   }
