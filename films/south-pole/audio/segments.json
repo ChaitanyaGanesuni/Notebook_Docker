@@ -1,6 +1,13 @@
 {
  "segments": [
   {
+   "id": 0,
+   "scene": "T00_hook",
+   "caption": "You are one of the five men in this photo. In about ten weeks, all of you will be dead. This is how it happens.",
+   "vo": "You are one of the five men in this photo. In about ten weeks, all of you will be dead. This is how it happens.",
+   "gap_after": 0.9
+  },
+  {
    "id": 1,
    "scene": "T01_cold_open",
    "caption": "March 1912. A blizzard has trapped your tent on the Antarctic ice.",
@@ -257,7 +264,14 @@
    "scene": "T07_close",
    "caption": "You died eleven miles short.",
    "vo": "You died eleven miles short.",
-   "gap_after": 2.0
+   "gap_after": 4.6
+  },
+  {
+   "id": 38,
+   "scene": "T08_end",
+   "caption": "Subscribe. Next time, you'll be someone else.",
+   "vo": "Subscribe. Next time, you'll be someone else.",
+   "gap_after": 1.0
   }
  ]
 }

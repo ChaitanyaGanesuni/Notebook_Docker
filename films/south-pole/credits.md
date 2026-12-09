@@ -1,6 +1,6 @@
-# Credits: "You Walked to the South Pole. Someone Got There First."
+# Credits: "You Reached the South Pole 34 Days Late"
 
-A SecondPersonStories film (2:51). Every photograph and newspaper in it is a real 1911-1913 document in the public domain.
+A SecondPersonStories film (3:14; the on-screen title card reads "You Walked to the South Pole. Someone Got There First."), plus five Shorts cut from it. Every photograph and newspaper in it is a real 1911-1913 document in the public domain.
 
 ## Photographs and documents
 
@@ -22,9 +22,9 @@ Wikimedia Commons was rate-limiting downloads, so every plate was cropped from t
 | "YOU" (line 15) | "Captain Scott wearing the Wallet in which he carried his Sledging Journals" | Herbert G. Ponting | *Scott's Last Expedition*, Vol. I |
 | Amundsen's team at the Pole (line 17) | "At the South Pole, December 16 and 17, 1911" | Norwegian expedition | Amundsen, *The South Pole*, Vol. II (1912), [archive.org/details/southpoleaccount02amunuoft](https://archive.org/details/southpoleaccount02amunuoft) |
 | Amundsen's tent (lines 20-21) | "Amundsen's Tent at the South Pole" | Lieut. H. R. Bowers | *Scott's Last Expedition*, Vol. I |
-| The polar party (line 22) | "At the South Pole" (Bowers pulls the string) | Lieut. H. R. Bowers | *Scott's Last Expedition*, Vol. I |
+| The polar party (opening line 0, and line 22; also thumbnails A and B) | "At the South Pole" (Bowers pulls the string) | Lieut. H. R. Bowers | *Scott's Last Expedition*, Vol. I |
 | Newspaper (line 25) | *Victoria Daily Times*, 8 March 1912, front page | Victoria Daily Times | [archive.org/details/victoriadailytimes19120308](https://archive.org/details/victoriadailytimes19120308) |
-| Last diary page (lines 32-33) | "Facsimile of the Last Words of the Journal" | Robert Falcon Scott | *Scott's Last Expedition*, Vol. I |
+| Last diary page (lines 32-33; also thumbnail C) | "Facsimile of the Last Words of the Journal" | Robert Falcon Scott | *Scott's Last Expedition*, Vol. I |
 | The cairn (line 34) | "The Last Rest (The Grave of Scott, Wilson and Bowers)" | Lieut. T. Gran | *Scott's Last Expedition*, Vol. II (1913), [archive.org/details/scottslastexpedi02scot](https://archive.org/details/scottslastexpedi02scot) |
 | Newspaper (line 35) | *Victoria Daily Times*, 10 February 1913, front page | Victoria Daily Times | [archive.org/details/victoriadailytimes19130210](https://archive.org/details/victoriadailytimes19130210) |
 
@@ -36,6 +36,11 @@ Photographer credits come from each book's own list of illustrations. Vol. I say
 - **Scott's diary page, 17 January 1912 (line 19)** quotes "Great God! this is an awful place and terrible enough for us to have laboured to it without the reward of priority." The words are from his journal; the page is typeset.
 - **Scott's diary page, 16-17 March 1912 (line 28)** quotes "He said, 'I am just going outside and may be some time.' He went out into the blizzard and we have not seen him since." The words are as Scott recorded them; the page is typeset.
 
+## End card and Shorts
+
+- The end card (3:00-3:14) is drawn in code: two empty frames for YouTube's end-screen elements, no images.
+- The Shorts are cut from the same film rendered at 9:16 (`shorts/make_shorts.py`); the captions and the on-screen hook text are typeset in Bebas Neue.
+
 ## Map
 
 - Antarctic coastline and ice shelves: [Natural Earth](https://www.naturalearthdata.com/) 1:50m (public domain).
@@ -43,7 +48,7 @@ Photographer credits come from each book's own list of illustrations. Vol. I say
 
 ## Sound
 
-- **Narration:** ElevenLabs text-to-speech, voice "David - Deep, Cinematic, Documentary", generated for this film. Check your ElevenLabs plan's terms before monetising the video. Free-tier output may not be licensed for commercial use, or may need attribution.
+- **Narration:** ElevenLabs text-to-speech, voice "David - Deep, Cinematic, Documentary", generated for this film. The opening line, the end-card line and the four Shorts hooks are one later take in the same voice (`audio/eleven/T08_new_lines.mp3`). Check your ElevenLabs plan's terms before monetising the video. Free-tier output may not be licensed for commercial use, or may need attribution.
 - **Score:** original, synthesised in code for this film (`make_score.py`). No samples.
 - **Sound effects:** synthesised in code from the film's cue list (`build_sfx.py` from the cinematic-film skill). No samples.
 - **Mix:** -15 LUFS integrated, true peak below -1.5 dBTP.

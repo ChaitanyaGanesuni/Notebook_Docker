@@ -8,11 +8,12 @@ eleven miles short of a depot. Every time comes from the voiceover (doc.L / doc.
 World units are 4K pixels at zoom 1. The map is a south-polar azimuthal projection (make_polar.py).
 """
 import math
+import os
 
 import skia
 
 from engine import (HILITE, INK, WHITE, BigText, Counter, Film, GeoMap, Item, PaperDoc, PenMark, Print, Route,
-                    Stamp, StringLine, XMarker, draw_text, paint)
+                    Stamp, StringLine, XMarker, draw_text, ease_out_cubic, paint, ramp)
 
 K = 42000                                   # world px per radian of arc from the Pole
 ORIGIN = (0.115 * K, 0.044 * K)             # puts the map sheet's centre at world (0, 0)
@@ -77,6 +78,59 @@ def lerp(a, b, u):
     return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
 
 
+# 9:16 Shorts: SP_PORTRAIT=1.75 render.py --size 1080x1920 ... The engine scales the world to the frame WIDTH, so a
+# portrait frame would show the landscape width at a smaller size; multiplying every zoom by F crops the centre
+# of each shot instead (F=1.75 keeps 57% of the width and shows more board above and below, which the spotlight
+# dims). PORTRAIT_FIX re-frames the shots whose hero is wider than that.
+PORTRAIT = float(os.environ.get("SP_PORTRAIT", "0") or 0)
+
+
+def portrait(film, F, fixes):
+    """fixes: [(t0, t1, factor, dx, dy)]: camera and spotlight keys inside [t0, t1] use that zoom factor and offset."""
+    def adj(t):
+        for t0, t1, f, dx, dy in fixes:
+            if t0 <= t <= t1:
+                return f, dx, dy
+        return F, 0, 0
+    cams = []
+    for (t, x, y, z, r) in film.cam_keys:
+        f, dx, dy = adj(t)
+        cams.append((t, x + dx, y + dy, z * f, r))
+    focs = []
+    for (t, x, y, rad, st) in film.focus_keys:
+        f, dx, dy = adj(t)
+        focs.append((t, x + dx, y + dy, rad, st))
+    film.cam_keys, film.focus_keys, film._cam = cams, focs, None
+
+
+class Slot(Item):
+    """An empty frame on the end card, where YouTube's end-screen element goes: a 16:9 video, or the round
+    subscribe button. Dark so the element sits on it cleanly; labelled so the card still reads without one."""
+    z = 60
+
+    def __init__(self, x, y, w, h, t_in, label, round_=False):
+        super().__init__(t_in)
+        self.x, self.y, self.w, self.h, self.label, self.round = x, y, w, h, label, round_
+
+    def bounds(self, res):
+        return skia.Rect.MakeLTRB(self.x - self.w, self.y - self.h, self.x + self.w, self.y + self.h + 600)
+
+    def draw(self, c, res, t):
+        a = ramp(t, self.t_in, 0.6) * self.fade(t)
+        if a <= 0:
+            return
+        u = ease_out_cubic(ramp(t, self.t_in, 0.7))
+        w, h = self.w * (0.94 + 0.06 * u), self.h * (0.94 + 0.06 * u)
+        r = skia.Rect.MakeXYWH(self.x - w / 2, self.y - h / 2, w, h)
+        if self.round:
+            c.drawCircle(self.x, self.y, w / 2, paint((14, 12, 10), 0.88 * a))
+            c.drawCircle(self.x, self.y, w / 2, paint((236, 230, 218), 0.85 * a, stroke=12))
+        else:
+            c.drawRect(r, paint((14, 12, 10), 0.88 * a))
+            c.drawRect(r, paint((236, 230, 218), 0.85 * a, stroke=12))
+        draw_text(c, res, self.label, self.x, self.y + self.h / 2 + 260, 150, "cond", (240, 236, 228), a, 0.14, "center")
+
+
 def build_film(doc):
     L, E, W = doc.L, doc.E, doc.W
     res = doc.res()
@@ -92,13 +146,29 @@ def build_film(doc):
                            ("POLAR  PLATEAU", 5000, -1900, 170, 0.42), ("VICTORIA  LAND", -4300, 3700, 150, 0.4)]))
     TD = lerp(T, D, 0.5)                                   # the gap: tent to depot, 11 miles
 
+    # ============================================================ HOOK (0): open on the real photograph
+    # A second print of the Polar Party photo, above the cold open; it leaves as the camera drops to MARCH 1912.
+    HX, HY = CX, -6600
+    hookp = film.add(Print("P16", HX, HY, 3000, rot=-1.0, t_in=-1, t_out=L(1) + 0.6, label="THE SOUTH POLE · JAN 18, 1912",
+                           label_t=W(0, "photo") - 0.1))
+    hookp.dim = lambda t, t0=W(0, "dead"): 0.5 * min(1.0, max(0.0, (t - t0) / 0.9))
+    sx, sy = doc.on(hookp, 0.555, 0.205)                   # Scott: standing, centre
+    film.add(PenMark("ellipse", sx, sy, 470, 560, t_in=W(0, "You") + 0.25, dur=0.6, width=16, seed=4, rot=-4, t_out=L(1) + 0.6))
+    cue("impact", W(0, "dead") + 0.45, 0.3)
+
+    shot(0.0, HX, HY + 100, 0.62, -0.6, strength=0.35)
+    shot(W(0, "photo") + 0.3, HX + 120, HY + 330, 0.8, -0.3, strength=0.4)
+    shot(W(0, "dead") + 0.2, sx - 150, sy + 250, 1.12, 0.2, strength=0.45)
+    shot(E(0) + 0.15, sx - 160, sy + 270, 1.16, 0.3, strength=0.45)
+
     # ============================================================ COLD OPEN (1-4)
-    film.add(BigText("MARCH 1912", CX, -2700, 640, L(1) - 0.2, **DATE))
-    film.add(BigText("ROSS ICE SHELF", CX, -1850, 330, W(1, "blizzard") - 0.2, rgb=WHITE, rules=True))
+    cold_out = L(5) if PORTRAIT else None       # a 9:16 frame is tall enough to catch these again at line 32
+    film.add(BigText("MARCH 1912", CX, -2700, 640, L(1) - 0.2, t_out=cold_out, **DATE))
+    film.add(BigText("ROSS ICE SHELF", CX, -1850, 330, W(1, "blizzard") - 0.2, t_out=cold_out, rgb=WHITE, rules=True))
     film.add(XMarker(*T, "YOUR TENT", t_in=W(1, "tent"), t_out=L(3) - 0.3, side="right", **BIG))
     film.add(StringLine((CX + 1500, -1950), T, t_in=W(1, "tent") + 0.05, dur=0.8, sag=0.04, width=16))
-    film.add(BigText("FUEL: NONE", CX, -450, 440, W(2, "fuel") - 0.1, rgb=WHITE, hit=0.3))
-    film.add(BigText("FOOD: 1-2 DAYS", CX, 450, 440, W(2, "food") - 0.1, rgb=WHITE, hit=0.3))
+    film.add(BigText("FUEL: NONE", CX, -450, 440, W(2, "fuel") - 0.1, t_out=cold_out, rgb=WHITE, hit=0.3))
+    film.add(BigText("FOOD: 1-2 DAYS", CX, 450, 440, W(2, "food") - 0.1, t_out=cold_out, rgb=WHITE, hit=0.3))
     # 3: the close-up on the gap; it leaves with the flashback (off screen) and comes back for the bookend at line 30
     gap_out = L(5) + 0.4
     film.add(XMarker(*T, "YOU", t_in=L(3) + 0.1, t_out=gap_out, side="right", size=0.6, label_size=95, **MAPMK))
@@ -111,7 +181,7 @@ def build_film(doc):
     film.add(BigText("SOMEONE GOT THERE FIRST", 0, -5350, 380, title_t + 0.8, t_out=L(6), **DATE))
     cue("boom", title_t, 0.6)
 
-    shot(0.0, CX, -2500, 1.05, -1.0, strength=0.5)
+    shot(L(1) - 0.25, CX, -2500, 1.05, -1.0, strength=0.5)
     shot(W(1, "blizzard"), CX - 200, -2250, 0.86, -0.6, strength=0.5)
     shot(W(1, "tent") + 0.5, -7200, -300, 0.3, 0.0, radius=6500, strength=0.25)   # the string runs to the tent
     shot(E(1), -4200, 700, 0.42, 0.3, radius=4200, strength=0.3)
@@ -350,7 +420,37 @@ def build_film(doc):
     shot(E(36), 300, 100, 0.25, 0.0, radius=9000, strength=0.2)
     shot(W(37, "eleven") + 0.1, TD[0] + 500, TD[1] - 1100, 0.4, 0.0, radius=3400, strength=0.35)
     shot(E(37) + 1.0, -1500, 0, 0.24, 0.0, radius=9000, strength=0.25)
-    shot(film.duration, 700, -800, 0.095, 0.0, radius=30000, strength=0.05)     # the whole wall
+    shot(E(37) + 3.0, 700, -800, 0.095, 0.0, radius=30000, strength=0.05)     # the whole wall
+    shot(E(37) + 3.5, 700, -700, 0.093, 0.0, radius=30000, strength=0.05)
+
+    # ============================================================ END CARD (38): below the wall
+    # Two dark frames for YouTube's end-screen elements (a video on the left, subscribe on the right).
+    ECX, ECY = 700, 17600
+    end_t = E(37) + 3.7
+    film.add(BigText("NEXT TIME, YOU'LL BE SOMEONE ELSE", ECX, ECY - 1500, 400, end_t + 0.3, **DATE))
+    film.add(Slot(ECX - 1900, ECY + 250, 3600, 2025, end_t + 0.6, "WATCH NEXT"))
+    film.add(Slot(ECX + 2650, ECY + 250, 1500, 1500, end_t + 0.9, "SUBSCRIBE", round_=True))
+    film.add(BigText("SECOND PERSON STORIES", ECX, ECY + 2300, 210, end_t + 1.2, rgb=(236, 230, 218), rules=True, shadow=False))
+    shot(end_t + 0.8, ECX, ECY + 300, 0.42, 0.0, radius=7000, strength=0.15)
+    shot(film.duration, ECX, ECY + 300, 0.425, 0.0, radius=7000, strength=0.15)
 
     film.fade_in, film.fade_out = 0.9, 2.4
+    if PORTRAIT:
+        portrait(film, PORTRAIT, [
+            (0.0, 0.1, 1.65, 0, 0),                                  # the whole photograph...
+            (0.2, W(0, "photo") + 0.6, 1.35, 0, 0),                  # ...its label, then the push on Scott
+            (W(0, "dead"), E(0) + 0.2, 1.35, 0, 0),
+            (L(1) - 0.3, E(1) + 0.1, 1.3, 0, -400),                  # MARCH 1912 whole
+            (L(2) + 0.2, E(2) + 0.2, 1.35, 0, -700),                 # FUEL / FOOD under the date
+            (L(3) + 0.2, E(4) + 0.2, 1.15, 0, 0),                    # ONE TON DEPOT and YOU both in
+            (title_t + 0.4, L(5) + 0.6, 1.15, 0, -900),              # the title
+            (W(5, "telegram"), E(5) + 0.1, 1.2, 0, -300),            # the telegram and its date line
+            (W(7, "race") - 0.4, E(7) + 0.2, 1.15, 0, 0),            # Amundsen and Scott on one string
+            (W(8, "edge") - 0.2, E(10) + 0.5, 1.25, 0, 0),           # the map: Cape Evans to the Pole
+            (L(14) + 0.3, E(14) + 0.2, 1.3, 0, 0),
+            (L(17) + 0.3, W(17, "Ski") + 0.5, 1.15, 0, 0),           # Amundsen's route
+            (W(18, "thirty"), E(18) + 0.2, 1.4, 1500, 0),            # 34 DAYS and SECOND
+            (L(30) + 0.2, E(31), 1.2, 0, 0),
+            (W(35, "February"), E(35) + 0.05, 1.3, 0, 0),            # the 1913 headline
+        ])
     return film
