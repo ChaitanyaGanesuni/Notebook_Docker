@@ -108,6 +108,29 @@ The full story is on the channel: "You Reached the South Pole 34 Days Late".
 
 A good order to post them: S1 the same day as the long video, then S2, S3, S4, one every day or two, and S0 last. The full-film Short is the biggest ask of a stranger, so post it once the clips have found some viewers.
 
+## Series and posting rhythm
+
+Make the format the thing people subscribe for: true stories where **you** are the one it happens to. Every
+title starts with "You", every film opens on a real photo with the line that makes you stay, and every film
+ends on "Next time, you'll be someone else."
+
+One week, using this episode:
+
+| Day | Post |
+| --- | --- |
+| 1 | The long video, and S1 two or three hours later |
+| 2 | S2 |
+| 4 | S3 |
+| 5 | S4 |
+| 7 | S0, the full film as a Short |
+| 8 | Episode 2, and the cycle starts again |
+
+Keep to one long video and 3 or 4 Shorts a week for the first two months. Post on the same day each week, so
+the channel's subscribers learn when to expect you. The next three stories from the niche research are Hiroo
+Onoda (29 years in the jungle), the Franklin expedition and Ada Blackjack on Wrangel Island. Let the long
+videos grow to 6-10 minutes: episodes that length on these subjects did better in the research. When episode 2
+is up, change this video's end screen from "Best for viewer" to episode 2.
+
 ## After 48 hours
 
 - **Click-through rate.** If it's under about 4% once a few hundred people have seen the thumbnail, let Test & Compare finish, then try title 2.

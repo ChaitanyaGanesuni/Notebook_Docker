@@ -48,6 +48,8 @@ The four Shorts hooks become `audio/new/hook_s1..s4.wav`. The cut points are the
 ```bash
 python3 $S/build_narration.py --project . --tail 10        # then the same cues / sfx / score / mix steps as above
 python3 $S/render.py --project . --size 1920x1080 --out out/long_v2.mp4 --audio audio/mix_final.m4a
+ffmpeg -i out/long_v2.mp4 -c:v libx264 -preset medium -b:v 12M -maxrate 16M -bufsize 24M -pix_fmt yuv420p \
+  -c:a copy -movflags +faststart out/south_pole_v2_1080p.mp4          # the upload file
 python3 $S/burn_captions.py --project . --srt-only --out out/captions_v2.srt
 SP_PORTRAIT=1.75 python3 $S/render.py --project . --size 1080x1920 --out out/vertical.mp4      # the 9:16 film
 python3 shorts/make_shorts.py                                # out/shorts/S0..S4
