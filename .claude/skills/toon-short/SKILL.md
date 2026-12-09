@@ -1,8 +1,9 @@
 ---
 name: toon-short
 description: >-
-  Makes a narrated cartoon Short (9:16, 45-75 s) from a script: one AI cartoon
-  picture per line kept on-model with a character reference sheet, camera
+  Makes a narrated cartoon Short (9:16, 45-75 s) from a script: one cartoon
+  picture per line (stick figures drawn in code for free, or AI pictures kept
+  on-model with a character reference sheet), camera
   moves timed to the narrator's words, burned word-by-word captions, a year tag,
   synthesized sound effects, score and ambience. Use for "make a cartoon short",
   "stickman video", "animated history short", "toon explainer", "faceless
@@ -47,7 +48,7 @@ OFL). A missing picture renders as a labelled card, so you can cut the draft bef
 3. **Scene prompts.** `prompts` swaps each `ONODA_YOUNG`-style token for its `ref` text
    ("the young lieutenant (character 1 on the reference sheet)"). Real names never go into an
    image prompt: the model then draws a real person, or puts lettering in the frame.
-4. **Pictures.** Generate one per line at 9:16 into `art/NN.png`. In ElevenLabs creative flows,
+4. **Pictures.** Draw them in code (next section), or generate one per line at 9:16 into `art/NN.png`. In ElevenLabs creative flows,
    connect the sheet's node to every scene node (`connect_from`), and use
    bytedance-seedream-5.5 at `{"aspect_ratio":"9:16","resolution":"2K"}`. Price the run with
    `estimate_only` first. Check every picture: a side character drawn to look like a sheet
@@ -61,6 +62,45 @@ OFL). A missing picture renders as a labelled card, so you can cut the draft bef
 7. **Look.** `stills` and a `--draft` render. Look at every frame: captions over a busy part of
    the picture, the hook text, the year tags.
 8. **Final.** Full render, then the yt-package and yt-seo skills for title, description and labels.
+
+## Pictures drawn in code (free)
+
+`scripts/stickdraw.py` draws stick-figure scenes with no image service at all. A project keeps a
+`draw_scenes.py` with one function per line that writes `art/NN.png` (see
+`films/onoda-short/draw_scenes.py`, 15 scenes):
+
+```python
+from stickdraw import *
+cv = Canvas()                                   # 1440x2560
+sky(cv, [(108, 176, 228), (214, 236, 244)])
+sea(cv, 1000, 1470); sand(cv, 1460, 2560); foam(cv, 1470); palm(cv, 140, 1760, 1180)
+Figure(cv, x=720, ground=1700, h=960, kind="soldier", pose="walk", dir=-1, rifle="slung", sword=True).draw()
+cv.save("art/02.png", tint=(255, 200, 140), tint_amt=0.1)
+```
+
+- **Kinds** (the outfit): soldier, soldier_old, officer, traveller, suit, villager, official. You
+  can override any part, for example `torso=(r, g, b)`.
+- **Poses:** stand, attention, walk, salute, kneel_aim, sit, wave, point_up, hold_out, read,
+  camera_up, hold_upright, reach, lantern, hold_paper, hold_photo, hands_counter.
+  - `grab=(x, y)` sends the far hand to a point, such as a hand on someone's shoulder.
+- **Look and face:**
+  - `dir`: 1 faces right, -1 faces left.
+  - `face`: where the eyes look; it can differ from `dir`, to look back over a shoulder.
+  - `expr`: neutral, stern, squint, happy, sad, worried, surprised, suspicious, speak.
+  - `look_up`, `tilt`: raise the eyes or tilt the head.
+  - `back=True`: draws the figure from behind.
+  - `shake=True`: adds head-shake marks.
+- **Props on the figure:** `rifle` (slung, aim, upright, knees), `sword` (True, or "held"), `hold`
+  (paper, leaflet, photo, camera, camera_strap, lantern).
+- **Backgrounds:** sky, sun, moon, stars, ridge, canopy, trunks, vines, leaf_fan, palm, hut, smoke,
+  shafts, rain, sea, sand, foam, grass, terraces, band (mist).
+- **Props in the scene:** fire, plane, leaflet, boat, lamp, lantern, parrot, books, book_stack,
+  ammo_box, paper, camera.
+- **Placement:** keep figures' feet near 65% of the height and heads below 30%, so the
+  captions and the year tag stay clear. Keep the action inside the middle 80% of the width,
+  because the camera crops up to 20%.
+- **Review:** look at a contact sheet of all the scenes before rendering. The usual fixes are
+  props that cross a body, a figure off its ground, and small items lost at phone size.
 
 ## script.json
 

@@ -1,8 +1,7 @@
 # Upload kit: Onoda cartoon Short (episode 2)
 
-File: `out/short.mp4` (1080x1920, 30 fps, 1:12, about -15 LUFS). Build it with
-`python3 .claude/skills/toon-short/scripts/toon_short.py render --project films/onoda-short`
-once all 15 pictures are in `art/`.
+File: `out/short.mp4` (1080x1920, 30 fps, 1:12, about -15 LUFS). How to rebuild it is in
+`../README.md`.
 
 ## Title
 

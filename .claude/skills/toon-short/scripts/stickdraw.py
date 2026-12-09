@@ -1,0 +1,1015 @@
+"""Stick-figure cartoon kit: characters, poses, props and painted backgrounds, all drawn in code with skia.
+
+Use it when a Short needs pictures and no AI image service is wanted or available. Everything is vector,
+so scenes render at any size; the default canvas is 1440x2560 (9:16), enough room for toon_short.py's
+camera moves. A project's scenes file imports this module and writes art/NN.png:
+
+    from stickdraw import *
+    cv = Canvas()
+    sky(cv, [(250, 214, 150), (120, 170, 190)])
+    Figure(cv, x=720, ground=1640, h=900, kind="soldier", pose="salute", dir=1, expr="stern").draw()
+    cv.save("art/03.png", tint=(255, 200, 140), tint_amt=0.12)
+
+Figures: a round head with dot eyes and brows for the expression, a coloured torso, thin limbs, round
+hands. Kinds set the outfit (soldier, soldier_old, officer, traveller, suit, villager, official). Poses
+are written as hand and foot targets, so they read the same at any size; dir=1 faces right, -1 left.
+"""
+import math
+import random
+
+import numpy as np
+import skia
+from PIL import Image
+
+W, H = 1440, 2560
+INK = (26, 23, 21)
+SKIN = (250, 238, 214)
+
+
+# ------------------------------------------------------------------ basics
+def color(rgb, a=1.0):
+    return skia.Color(int(rgb[0]), int(rgb[1]), int(rgb[2]), int(255 * max(0.0, min(1.0, a))))
+
+
+def paint(rgb=INK, a=1.0, stroke=None, blur=None, cap="round", blend=None):
+    p = skia.Paint(AntiAlias=True, Color=color(rgb, a))
+    if stroke is not None:
+        p.setStyle(skia.Paint.kStroke_Style)
+        p.setStrokeWidth(stroke)
+        p.setStrokeCap(skia.Paint.kRound_Cap if cap == "round" else skia.Paint.kButt_Cap)
+        p.setStrokeJoin(skia.Paint.kRound_Join)
+    if blur:
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+    if blend == "screen":
+        p.setBlendMode(skia.BlendMode.kScreen)
+    elif blend == "multiply":
+        p.setBlendMode(skia.BlendMode.kMultiply)
+    return p
+
+
+def mix(a, b, t):
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+
+def light(c, t):
+    return mix(c, (255, 255, 255), t)
+
+
+def dark(c, t):
+    return mix(c, (0, 0, 0), t)
+
+
+def path(points, close=True):
+    p = skia.Path()
+    p.moveTo(*points[0])
+    for q in points[1:]:
+        p.lineTo(*q)
+    if close:
+        p.close()
+    return p
+
+
+def lin(x0, y0, x1, y1, cols, pos=None, alphas=None):
+    alphas = alphas or [1.0] * len(cols)
+    sh = skia.GradientShader.MakeLinear([skia.Point(x0, y0), skia.Point(x1, y1)],
+                                        [color(c, a) for c, a in zip(cols, alphas)], pos)
+    p = skia.Paint(AntiAlias=True)
+    p.setShader(sh)
+    return p
+
+
+def rad(x, y, r, cols, pos=None, alphas=None, blend=None):
+    alphas = alphas or [1.0] * len(cols)
+    sh = skia.GradientShader.MakeRadial(skia.Point(x, y), max(1.0, r), [color(c, a) for c, a in zip(cols, alphas)], pos)
+    p = skia.Paint(AntiAlias=True)
+    p.setShader(sh)
+    if blend == "screen":
+        p.setBlendMode(skia.BlendMode.kScreen)
+    return p
+
+
+class Canvas:
+    def __init__(self, w=W, h=H):
+        self.w, self.h = w, h
+        self.surface = skia.Surface(w, h)
+        self.c = self.surface.getCanvas()
+        self.c.clear(color((0, 0, 0)))
+
+    def array(self):
+        return self.surface.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3]
+
+    def save(self, out, tint=None, tint_amt=0.0, grain=3.0, paper=5.0, seed=7):
+        a = self.array().astype(np.float32)
+        if tint is not None and tint_amt:
+            a = a * (1 - tint_amt) + a * (np.array(tint, np.float32) / 255.0) * tint_amt
+        rnd = np.random.default_rng(seed)
+        if paper:
+            small = rnd.normal(0, 1, (self.h // 40 + 2, self.w // 40 + 2)).astype(np.float32)
+            tex = np.asarray(Image.fromarray(small).resize((self.w, self.h), Image.BICUBIC), np.float32)
+            a += tex[..., None] * paper
+        if grain:
+            a += rnd.normal(0, grain, a.shape[:2]).astype(np.float32)[..., None]
+        Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out, optimize=True)
+
+
+# ------------------------------------------------------------------ backgrounds
+def sky(cv, cols, pos=None, y0=0, y1=None):
+    cv.c.drawRect(skia.Rect.MakeLTRB(0, y0, cv.w, y1 or cv.h), lin(0, y0, 0, y1 or cv.h, cols, pos))
+
+
+def glow(cv, x, y, r, rgb, a=0.6):
+    cv.c.drawCircle(x, y, r, rad(x, y, r, [rgb, rgb, rgb], [0, 0.25, 1], [a, a * 0.45, 0], blend="screen"))
+
+
+def sun(cv, x, y, r, rgb=(255, 240, 200), halo=4.0, a=0.55):
+    glow(cv, x, y, r * halo, rgb, a)
+    cv.c.drawCircle(x, y, r, paint(rgb))
+
+
+def moon(cv, x, y, r, rgb=(214, 74, 52), halo=3.2):
+    glow(cv, x, y, r * halo, rgb, 0.45)
+    cv.c.drawCircle(x, y, r, paint(rgb))
+    rnd = random.Random(3)
+    for _ in range(6):
+        cv.c.drawCircle(x + rnd.uniform(-0.55, 0.55) * r, y + rnd.uniform(-0.55, 0.55) * r, r * rnd.uniform(0.06, 0.16), paint(dark(rgb, 0.18), 0.6))
+
+
+def stars(cv, n=120, y1=900, seed=5):
+    rnd = random.Random(seed)
+    for _ in range(n):
+        cv.c.drawCircle(rnd.uniform(0, cv.w), rnd.uniform(0, y1), rnd.uniform(1.5, 4.0), paint((255, 250, 230), rnd.uniform(0.3, 0.9)))
+
+
+def ridge(cv, y, amp, rgb, seed=1, wl=700, a=1.0, x0=0, x1=None, sharp=0.0):
+    """A hill line from x0 to x1, filled to the bottom of the frame."""
+    rnd = random.Random(seed)
+    x1 = cv.w if x1 is None else x1
+    comps = [(rnd.uniform(0.6, 1.4) * 2 * math.pi / (wl * f), rnd.uniform(0, 6.28), amp / f) for f in (1, 2.1, 4.3)]
+    pts = [(x0, cv.h)]
+    for x in range(int(x0), int(x1) + 21, 20):
+        yy = y - sum(A * (math.sin(k * x + ph) + sharp * abs(math.sin(k * x * 0.5 + ph))) for k, ph, A in comps)
+        pts.append((x, yy))
+    pts.append((x1, cv.h))
+    cv.c.drawPath(path(pts), paint(rgb, a))
+
+
+def band(cv, y0, y1, rgb, a=0.5):
+    """Soft horizontal band (mist, haze): fades in and out vertically."""
+    cv.c.drawRect(skia.Rect.MakeLTRB(0, y0, cv.w, y1), lin(0, y0, 0, y1, [rgb, rgb, rgb], [0, 0.5, 1], [0, a, 0]))
+
+
+def canopy(cv, y, rgb, seed=1, r=110, jitter=0.6, hi=None, a=1.0, x0=None, x1=None):
+    """A row of round tree crowns at height y, solid below. hi = highlight colour on the crowns."""
+    rnd = random.Random(seed)
+    x0 = -r if x0 is None else x0
+    x1 = cv.w + r if x1 is None else x1
+    p = skia.Path()
+    p.addRect(skia.Rect.MakeLTRB(x0, y, x1, cv.h))
+    blobs, x = [], x0
+    while x < x1:
+        rr = r * rnd.uniform(0.7, 1.25)
+        yy = y - rnd.uniform(0.0, jitter * r)
+        p.addCircle(x, yy, rr)
+        blobs.append((x, yy, rr))
+        x += rr * rnd.uniform(0.8, 1.3)
+    cv.c.drawPath(p, paint(rgb, a))
+    if hi:
+        cv.c.save()
+        cv.c.clipPath(p, skia.ClipOp.kIntersect, True)
+        for bx, by, br in blobs:
+            cv.c.drawCircle(bx - br * 0.28, by - br * 0.34, br * 0.6, paint(hi, 0.32 * a, blur=br * 0.15))
+        cv.c.restore()
+
+
+def trunks(cv, xs, y0, y1, rgb, w=34):
+    for x in xs:
+        cv.c.drawLine(x, y0, x + w * 0.3, y1, paint(rgb, 1.0, stroke=w))
+
+
+def vines(cv, n, rgb, seed=2, y1=900, w=8):
+    rnd = random.Random(seed)
+    for _ in range(n):
+        x = rnd.uniform(0, cv.w)
+        L = rnd.uniform(0.4, 1.0) * y1
+        p = skia.Path()
+        p.moveTo(x, -10)
+        p.cubicTo(x + rnd.uniform(-60, 60), L * 0.3, x + rnd.uniform(-80, 80), L * 0.7, x + rnd.uniform(-40, 40), L)
+        cv.c.drawPath(p, paint(rgb, 0.9, stroke=w))
+        for k in range(int(L // 90)):
+            t = (k + 0.5) / (L / 90)
+            yy = t * L
+            leaf(cv, x + rnd.uniform(-30, 30), yy, rnd.uniform(40, 70), rnd.choice([30, 150]) + rnd.uniform(-20, 20), rgb, wid=0.38, vein=False)
+
+
+def leaf(cv, x, y, L, ang, rgb, wid=0.34, vein=True, a=1.0, outline=None):
+    """A leaf from (x, y) pointing at angle ang (degrees, 0 = right, clockwise)."""
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    p = skia.Path()
+    p.moveTo(0, 0)
+    p.cubicTo(L * 0.25, -L * wid, L * 0.75, -L * wid * 0.85, L, 0)
+    p.cubicTo(L * 0.75, L * wid * 0.85, L * 0.25, L * wid, 0, 0)
+    p.close()
+    c.drawPath(p, paint(rgb, a))
+    if outline:
+        c.drawPath(p, paint(outline, a, stroke=max(2, L * 0.012)))
+    if vein:
+        vp = paint(dark(rgb, 0.25), 0.8 * a, stroke=max(2, L * 0.018))
+        c.drawLine(0, 0, L * 0.92, 0, vp)
+        for k in range(1, 6):
+            t = k / 6.5
+            c.drawLine(L * t, 0, L * (t + 0.1), -L * wid * 0.55, vp)
+            c.drawLine(L * t, 0, L * (t + 0.1), L * wid * 0.55, vp)
+    c.restore()
+
+
+def leaf_fan(cv, x, y, n, L, ang, spread, rgb, seed=1, wid=0.3, shade=0.18):
+    """A clump of big leaves fanning out from one point: jungle foreground framing."""
+    rnd = random.Random(seed)
+    for k in range(n):
+        t = k / max(1, n - 1) - 0.5
+        col = dark(rgb, rnd.uniform(0, shade)) if rnd.random() < 0.6 else light(rgb, rnd.uniform(0, shade * 0.6))
+        leaf(cv, x, y, L * rnd.uniform(0.75, 1.1), ang + t * spread + rnd.uniform(-6, 6), col, wid=wid)
+
+
+def frond(cv, x, y, L, ang, rgb, droop=0.35, w=10):
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    sp = skia.Path()
+    sp.moveTo(0, 0)
+    sp.quadTo(L * 0.5, -L * 0.12, L, L * droop)
+    c.drawPath(sp, paint(dark(rgb, 0.2), 1, stroke=w))
+    for k in range(1, 16):
+        t = k / 16
+        px = L * (2 * (1 - t) * t * 0.5 + t * t)
+        py = 2 * (1 - t) * t * (-L * 0.12) + t * t * L * droop
+        ln = L * 0.28 * (1 - t * 0.7)
+        for s in (-1, 1):
+            c.drawLine(px, py, px + ln * 0.35, py + s * ln * 0.55 + ln * 0.5, paint(rgb, 1, stroke=w * 1.1))
+    c.restore()
+
+
+def palm(cv, x, y, h, lean=0.15, trunk=(126, 98, 66), leaves=(58, 128, 62), scale=1.0):
+    c = cv.c
+    top = (x + lean * h, y - h)
+    p = skia.Path()
+    p.moveTo(x, y)
+    p.quadTo(x + lean * h * 0.1, y - h * 0.55, *top)
+    c.drawPath(p, paint(trunk, 1, stroke=h * 0.055))
+    for k in range(1, 9):
+        t = k / 9
+        bx = (1 - t) ** 2 * x + 2 * (1 - t) * t * (x + lean * h * 0.1) + t * t * top[0]
+        by = (1 - t) ** 2 * y + 2 * (1 - t) * t * (y - h * 0.55) + t * t * top[1]
+        c.drawLine(bx - h * 0.025, by, bx + h * 0.025, by - h * 0.01, paint(dark(trunk, 0.3), 0.8, stroke=h * 0.008))
+    L = h * 0.48 * scale
+    for ang, d in ((200, 0.5), (230, 0.35), (265, 0.3), (300, 0.3), (335, 0.4), (-5, 0.55), (170, 0.6), (20, 0.7)):
+        frond(cv, top[0], top[1], L, ang, leaves, droop=d, w=h * 0.012)
+    c.drawCircle(top[0], top[1] + h * 0.02, h * 0.03, paint((96, 70, 40)))
+
+
+def hut(cv, x, y, s, wall=(196, 160, 104), roof=(170, 132, 70), lit=False, stilts=True):
+    """A thatched stilt hut, base centre at (x, y), width s."""
+    c = cv.c
+    w, hh = s, s * 0.55
+    fy = y - (s * 0.28 if stilts else 0)
+    if stilts:
+        for k in (-0.42, -0.14, 0.14, 0.42):
+            c.drawLine(x + k * w, fy, x + k * w, y, paint(dark(wall, 0.45), 1, stroke=s * 0.04))
+    c.drawRect(skia.Rect.MakeLTRB(x - w / 2, fy - hh, x + w / 2, fy), paint(wall))
+    for k in range(1, 8):
+        xx = x - w / 2 + k * w / 8
+        c.drawLine(xx, fy - hh, xx, fy, paint(dark(wall, 0.2), 0.6, stroke=s * 0.01))
+    dc = (255, 200, 110) if lit else dark(wall, 0.55)
+    c.drawRect(skia.Rect.MakeLTRB(x - w * 0.1, fy - hh * 0.75, x + w * 0.1, fy), paint(dc))
+    if lit:
+        glow(cv, x, fy - hh * 0.4, s * 0.6, (255, 180, 90), 0.35)
+    c.drawPath(path([(x - w * 0.68, fy - hh * 0.9), (x, fy - hh * 1.95), (x + w * 0.68, fy - hh * 0.9)]), paint(roof))
+    for k in range(9):
+        t = k / 8
+        c.drawLine(x - w * 0.68 + t * w * 1.36, fy - hh * 0.9, x, fy - hh * 1.9, paint(dark(roof, 0.22), 0.5, stroke=s * 0.012))
+    c.drawLine(x - w * 0.68, fy - hh * 0.9, x + w * 0.68, fy - hh * 0.9, paint(dark(roof, 0.35), 1, stroke=s * 0.03))
+
+
+def smoke(cv, x, y, h, rgb=(225, 225, 220), a=0.45, seed=3):
+    rnd = random.Random(seed)
+    for k in range(9):
+        t = k / 8
+        cv.c.drawCircle(x + math.sin(t * 5) * h * 0.08 + t * h * 0.15, y - t * h, h * (0.05 + 0.08 * t), paint(rgb, a * (1 - t * 0.7), blur=h * 0.03))
+
+
+def shafts(cv, x, y, angs, length, width, rgb=(255, 246, 210), a=0.16):
+    for ang in angs:
+        r = math.radians(ang)
+        dx, dy = math.sin(r), math.cos(r)
+        px, py = -dy, dx
+        ex, ey = x + dx * length, y + dy * length
+        p = path([(x + px * width * 0.15, y + py * width * 0.15), (ex + px * width, ey + py * width),
+                  (ex - px * width, ey - py * width), (x - px * width * 0.15, y - py * width * 0.15)])
+        pp = lin(x, y, ex, ey, [rgb, rgb], None, [a, 0])
+        pp.setBlendMode(skia.BlendMode.kScreen)
+        cv.c.drawPath(p, pp)
+
+
+def rain(cv, n=900, rgb=(190, 205, 225), a=0.35, slant=0.18, seed=9, L=(60, 140), w=3):
+    rnd = random.Random(seed)
+    for _ in range(n):
+        x, y, l = rnd.uniform(-200, cv.w + 50), rnd.uniform(-100, cv.h), rnd.uniform(*L)
+        cv.c.drawLine(x, y, x + slant * l, y + l, paint(rgb, a * rnd.uniform(0.5, 1.0), stroke=w))
+
+
+def sea(cv, y0, y1, top=(96, 186, 214), bottom=(40, 120, 170), waves=True, seed=4):
+    cv.c.drawRect(skia.Rect.MakeLTRB(0, y0, cv.w, y1), lin(0, y0, 0, y1, [top, bottom]))
+    if waves:
+        rnd = random.Random(seed)
+        for _ in range(int((y1 - y0) / 6)):
+            yy = rnd.uniform(y0 + 8, y1)
+            t = (yy - y0) / max(1, y1 - y0)
+            xx, L = rnd.uniform(0, cv.w), 20 + 90 * t
+            cv.c.drawLine(xx, yy, xx + L, yy, paint((255, 255, 255), 0.25 + 0.2 * t, stroke=2 + 4 * t))
+
+
+def sand(cv, y0, y1, top=(238, 214, 160), bottom=(214, 184, 126), seed=6):
+    cv.c.drawRect(skia.Rect.MakeLTRB(0, y0, cv.w, y1), lin(0, y0, 0, y1, [top, bottom]))
+    rnd = random.Random(seed)
+    for _ in range(260):
+        cv.c.drawCircle(rnd.uniform(0, cv.w), rnd.uniform(y0, y1), rnd.uniform(2, 5), paint(dark(bottom, 0.15), 0.5))
+
+
+def foam(cv, y, amp=14, seed=8, w=10):
+    rnd = random.Random(seed)
+    pts = [(x, y + amp * math.sin(x / 70 + rnd.uniform(0, 0.4))) for x in range(-20, cv.w + 40, 30)]
+    cv.c.drawPath(path(pts, close=False), paint((255, 255, 255), 0.85, stroke=w))
+    cv.c.drawPath(path([(x, yy + 26) for x, yy in pts], close=False), paint((255, 255, 255), 0.35, stroke=w * 0.6))
+
+
+def grass(cv, y0, y1, rgb, n=400, seed=11, L=40, w=6):
+    rnd = random.Random(seed)
+    for _ in range(n):
+        x, y = rnd.uniform(0, cv.w), rnd.uniform(y0, y1)
+        l = L * rnd.uniform(0.5, 1.2) * (0.6 + 0.6 * (y - y0) / max(1, y1 - y0))
+        cv.c.drawLine(x, y, x + rnd.uniform(-0.4, 0.4) * l, y - l, paint(rgb, 0.8, stroke=w))
+
+
+def terraces(cv, y0, y1, cols, seed=12):
+    """Rice paddies stepping down a valley: curved bands with bright water edges."""
+    rnd = random.Random(seed)
+    n = len(cols)
+    for k in range(n):
+        ya = y0 + (y1 - y0) * k / n
+        ph = rnd.uniform(0, 6)
+        pts = [(x, ya + 26 * math.sin(x / 260 + ph)) for x in range(-20, cv.w + 40, 30)]
+        cv.c.drawPath(path(pts + [(cv.w + 40, cv.h), (-20, cv.h)]), paint(cols[k]))
+        cv.c.drawPath(path(pts, close=False), paint(light(cols[k], 0.45), 0.8, stroke=5))
+
+
+def fire(cv, x, y, s, a=1.0):
+    c = cv.c
+    glow(cv, x, y - s * 0.4, s * 3.2, (255, 150, 60), 0.5 * a)
+    for ang in (-18, 18, 90):
+        c.save()
+        c.translate(x, y)
+        c.rotate(ang if ang != 90 else 0)
+        c.drawRoundRect(skia.Rect.MakeLTRB(-s * 0.7, -s * 0.07, s * 0.7, s * 0.07), s * 0.06, s * 0.06, paint((92, 60, 36), a))
+        c.restore()
+    for k, (col, sc) in enumerate((((226, 82, 40), 1.0), ((250, 150, 50), 0.72), ((255, 226, 120), 0.42))):
+        p = skia.Path()
+        hh, ww = s * 1.25 * sc, s * 0.5 * sc
+        p.moveTo(x - ww, y - s * 0.05)
+        p.cubicTo(x - ww * 1.2, y - hh * 0.5, x - ww * 0.1, y - hh * 0.6, x, y - hh)
+        p.cubicTo(x + ww * 0.3, y - hh * 0.55, x + ww * 1.2, y - hh * 0.45, x + ww, y - s * 0.05)
+        p.close()
+        c.drawPath(p, paint(col, a))
+
+
+def plane(cv, x, y, s, rgb=(96, 104, 92), dir=1):
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.scale(dir, 1)
+    body = skia.Path()
+    body.moveTo(-s, 0)
+    body.cubicTo(-s * 0.6, -s * 0.16, s * 0.6, -s * 0.2, s, -s * 0.04)
+    body.cubicTo(s * 0.95, s * 0.1, -s * 0.5, s * 0.12, -s, 0)
+    c.drawPath(body, paint(rgb))
+    c.drawPath(path([(-s * 0.9, -s * 0.02), (-s * 1.05, -s * 0.34), (-s * 0.82, -s * 0.32), (-s * 0.66, -s * 0.06)]), paint(dark(rgb, 0.1)))
+    c.drawPath(path([(-s * 0.1, -s * 0.02), (s * 0.25, -s * 0.03), (s * 0.05, s * 0.36), (-s * 0.28, s * 0.36)]), paint(dark(rgb, 0.2)))
+    c.drawCircle(s * 0.55, -s * 0.12, s * 0.07, paint((180, 210, 230)))
+    c.drawLine(s * 1.02, -s * 0.3, s * 1.02, s * 0.22, paint((60, 60, 60), 0.5, stroke=s * 0.03))
+    c.restore()
+
+
+def leaflet(cv, x, y, s, ang, rgb=(250, 248, 238)):
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.drawRect(skia.Rect.MakeXYWH(-s * 0.5 + s * 0.06, -s * 0.36 + s * 0.06, s, s * 0.72), paint((0, 0, 0), 0.18, blur=s * 0.05))
+    c.drawRect(skia.Rect.MakeXYWH(-s * 0.5, -s * 0.36, s, s * 0.72), paint(rgb))
+    for k in range(4):
+        yy = -s * 0.22 + k * s * 0.13
+        c.drawLine(-s * 0.36, yy, s * (0.36 if k % 2 == 0 else 0.15), yy, paint((150, 145, 135), 0.9, stroke=max(2, s * 0.045)))
+    c.drawRect(skia.Rect.MakeXYWH(-s * 0.5, -s * 0.36, s, s * 0.72), paint(dark(rgb, 0.3), 0.8, stroke=max(1.5, s * 0.02)))
+    c.restore()
+
+
+def boat(cv, x, y, w, rgb=(140, 92, 54), dir=1):
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.scale(dir, 1)
+    p = skia.Path()
+    p.moveTo(-w * 0.5, -w * 0.12)
+    p.lineTo(w * 0.5, -w * 0.18)
+    p.cubicTo(w * 0.42, w * 0.02, w * 0.25, w * 0.08, 0, w * 0.08)
+    p.cubicTo(-w * 0.3, w * 0.08, -w * 0.45, w * 0.04, -w * 0.5, -w * 0.12)
+    p.close()
+    c.drawPath(p, paint(rgb))
+    c.drawPath(p, paint(INK, 1, stroke=w * 0.012))
+    c.drawLine(-w * 0.48, -w * 0.06, w * 0.46, -w * 0.11, paint(dark(rgb, 0.3), 1, stroke=w * 0.012))
+    c.drawLine(-w * 0.5, -w * 0.12, w * 0.5, -w * 0.18, paint(dark(rgb, 0.4), 1, stroke=w * 0.025))
+    c.restore()
+
+
+def lamp(cv, x, y, s, rgb=(255, 196, 110)):
+    glow(cv, x, y, s * 9, rgb, 0.5)
+    cv.c.drawLine(x, y - s * 3, x, -10, paint(INK, 1, stroke=s * 0.12))
+    cv.c.drawRoundRect(skia.Rect.MakeLTRB(x - s * 0.5, y - s * 0.7, x + s * 0.5, y + s * 0.7), s * 0.2, s * 0.2, paint(light(rgb, 0.4)))
+    cv.c.drawRect(skia.Rect.MakeLTRB(x - s * 0.6, y - s * 0.9, x + s * 0.6, y - s * 0.7), paint(INK))
+    cv.c.drawRect(skia.Rect.MakeLTRB(x - s * 0.6, y + s * 0.7, x + s * 0.6, y + s * 0.85), paint(INK))
+
+
+def lantern(cv, x, y, s, rgb=(255, 190, 90)):
+    glow(cv, x, y + s, s * 5, rgb, 0.55)
+    cv.c.drawLine(x, y, x, y + s * 0.4, paint(INK, 1, stroke=s * 0.1))
+    cv.c.drawRoundRect(skia.Rect.MakeLTRB(x - s * 0.4, y + s * 0.4, x + s * 0.4, y + s * 1.5), s * 0.15, s * 0.15, paint(light(rgb, 0.35)))
+    cv.c.drawRoundRect(skia.Rect.MakeLTRB(x - s * 0.4, y + s * 0.4, x + s * 0.4, y + s * 1.5), s * 0.15, s * 0.15, paint(INK, 1, stroke=s * 0.08))
+
+
+def parrot(cv, x, y, s, body=(214, 52, 44), wing=(40, 120, 200), dir=1):
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.scale(dir, 1)
+    c.drawPath(path([(-s * 0.1, s * 0.3), (-s * 0.35, s * 1.3), (s * 0.05, s * 0.4)]), paint(wing))
+    c.drawOval(skia.Rect.MakeLTRB(-s * 0.32, -s * 0.2, s * 0.32, s * 0.55), paint(body))
+    c.drawOval(skia.Rect.MakeLTRB(-s * 0.3, s * 0.0, s * 0.12, s * 0.5), paint(wing))
+    c.drawCircle(s * 0.1, -s * 0.3, s * 0.24, paint(body))
+    c.drawPath(path([(s * 0.3, -s * 0.38), (s * 0.5, -s * 0.25), (s * 0.3, -s * 0.18)]), paint((240, 200, 70)))
+    c.drawCircle(s * 0.16, -s * 0.36, s * 0.05, paint(INK))
+    c.restore()
+
+
+def branch(cv, x0, y0, x1, y1, w=26, rgb=(92, 68, 44)):
+    p = skia.Path()
+    p.moveTo(x0, y0)
+    p.quadTo((x0 + x1) / 2, (y0 + y1) / 2 + 40, x1, y1)
+    cv.c.drawPath(p, paint(rgb, 1, stroke=w))
+
+
+def books(cv, x0, y0, x1, h, seed=1, lean=True):
+    """A shelf row of book spines from x0 to x1 standing on y0, up to height h."""
+    rnd = random.Random(seed)
+    cols = [(164, 52, 44), (52, 86, 132), (196, 156, 72), (62, 112, 84), (122, 72, 110), (214, 196, 160), (92, 60, 40), (36, 52, 70)]
+    x = x0
+    while x < x1 - 20:
+        w = rnd.uniform(0.09, 0.2) * h
+        bh = h * rnd.uniform(0.7, 1.0)
+        col = rnd.choice(cols)
+        if lean and rnd.random() < 0.08 and x + bh * 0.7 < x1:
+            cv.c.save()
+            cv.c.translate(x, y0)
+            cv.c.rotate(-24)
+            cv.c.drawRect(skia.Rect.MakeLTRB(0, -bh, w, 0), paint(col))
+            cv.c.restore()
+            x += bh * 0.45 + w
+            continue
+        cv.c.drawRect(skia.Rect.MakeLTRB(x, y0 - bh, x + w, y0), paint(col))
+        cv.c.drawLine(x + w * 0.2, y0 - bh * 0.85, x + w * 0.8, y0 - bh * 0.85, paint(light(col, 0.45), 0.8, stroke=max(2, w * 0.08)))
+        cv.c.drawLine(x + w * 0.2, y0 - bh * 0.2, x + w * 0.8, y0 - bh * 0.2, paint(light(col, 0.45), 0.8, stroke=max(2, w * 0.08)))
+        x += w + rnd.uniform(0, 3)
+
+
+def book_stack(cv, x, y, w, n, seed=2):
+    rnd = random.Random(seed)
+    cols = [(164, 52, 44), (52, 86, 132), (196, 156, 72), (62, 112, 84), (214, 196, 160)]
+    for k in range(n):
+        ww = w * rnd.uniform(0.8, 1.0)
+        hh = w * rnd.uniform(0.12, 0.2)
+        dx = rnd.uniform(-0.08, 0.08) * w
+        cv.c.drawRect(skia.Rect.MakeLTRB(x - ww / 2 + dx, y - hh, x + ww / 2 + dx, y), paint(rnd.choice(cols)))
+        cv.c.drawRect(skia.Rect.MakeLTRB(x - ww / 2 + dx + 4, y - hh + 4, x + ww / 2 + dx - 4, y - hh * 0.35), paint((244, 236, 216)))
+        y -= hh
+
+
+def ammo_box(cv, x, y, w, rgb=(98, 104, 66)):
+    h = w * 0.55
+    cv.c.drawRect(skia.Rect.MakeLTRB(x - w / 2, y - h, x + w / 2, y), paint(rgb))
+    cv.c.drawRect(skia.Rect.MakeLTRB(x - w / 2, y - h, x + w / 2, y - h * 0.78), paint(dark(rgb, 0.25)))
+    cv.c.drawRect(skia.Rect.MakeLTRB(x - w / 2, y - h, x + w / 2, y), paint(INK, 1, stroke=w * 0.02))
+    cv.c.drawLine(x - w * 0.15, y - h * 0.5, x + w * 0.15, y - h * 0.5, paint(light(rgb, 0.25), 1, stroke=w * 0.05))
+
+
+# ------------------------------------------------------------------ props held by figures
+def rifle(cv, butt, muzzle, s, sling=True):
+    """An Arisaka-style rifle from butt to muzzle; s is the figure height (sets the thickness)."""
+    c = cv.c
+    (bx, by), (mx, my) = butt, muzzle
+    L = math.hypot(mx - bx, my - by)
+    ang = math.degrees(math.atan2(my - by, mx - bx))
+    c.save()
+    c.translate(bx, by)
+    c.rotate(ang)
+    wood, metal = (150, 96, 52), (44, 44, 46)
+    flip = 1 if math.cos(math.radians(ang)) >= 0 else -1
+    if flip < 0:
+        c.scale(1, -1)
+    if sling:
+        sp = skia.Path()
+        sp.moveTo(L * 0.18, s * 0.02)
+        sp.quadTo(L * 0.45, s * 0.12, L * 0.72, s * 0.015)
+        c.drawPath(sp, paint((86, 62, 40), 1, stroke=s * 0.008))
+    c.drawLine(L * 0.4, 0, L, 0, paint(metal, 1, stroke=s * 0.016))
+    stock = path([(0, -s * 0.028), (L * 0.2, -s * 0.012), (L * 0.84, -s * 0.011), (L * 0.84, s * 0.011),
+                  (L * 0.32, s * 0.012), (L * 0.27, s * 0.026), (L * 0.2, s * 0.016), (0, s * 0.05)])
+    c.drawPath(stock, paint(wood))
+    c.drawPath(stock, paint(INK, 1, stroke=s * 0.006))
+    c.drawLine(0, -s * 0.028, 0, s * 0.05, paint(INK, 1, stroke=s * 0.012))
+    c.drawLine(L * 0.34, -s * 0.004, L * 0.34, s * 0.03, paint(metal, 1, stroke=s * 0.008))
+    c.drawCircle(L * 0.34, s * 0.032, s * 0.008, paint(metal))
+    c.drawLine(L * 0.985, 0, L * 0.985, -s * 0.014, paint(metal, 1, stroke=s * 0.006))
+    c.restore()
+
+
+def katana(cv, hilt, ang, L, w=None, lacquer=(64, 30, 28)):
+    """A sword in its scabbard: the hilt end at `hilt`, the scabbard pointing at angle ang (degrees), length L."""
+    c = cv.c
+    w = w or L * 0.06
+    c.save()
+    c.translate(*hilt)
+    c.rotate(ang)
+    p = skia.Path()
+    p.moveTo(0, 0)
+    p.quadTo(L * 0.6, -L * 0.035, L, -L * 0.09)
+    c.drawPath(p, paint(INK, 1, stroke=w * 1.45))
+    c.drawPath(p, paint(lacquer, 1, stroke=w))
+    c.drawLine(L * 0.15, -w * 0.15, L * 0.75, -L * 0.04, paint(light(lacquer, 0.35), 0.7, stroke=w * 0.18))
+    c.drawLine(-L * 0.32, 0, -w * 0.3, 0, paint(INK, 1, stroke=w * 1.35))
+    c.drawLine(-L * 0.32, 0, -w * 0.3, 0, paint((40, 36, 40), 1, stroke=w * 0.95))
+    for k in range(5):
+        xx = -L * 0.3 + k * L * 0.055
+        c.drawLine(xx, -w * 0.4, xx + L * 0.028, w * 0.4, paint((236, 230, 214), 1, stroke=w * 0.22))
+    c.drawOval(skia.Rect.MakeLTRB(-w * 0.55, -w * 1.15, w * 0.15, w * 1.15), paint((206, 168, 70)))
+    c.drawOval(skia.Rect.MakeLTRB(-w * 0.55, -w * 1.15, w * 0.15, w * 1.15), paint(INK, 1, stroke=w * 0.15))
+    c.restore()
+
+
+def paper(cv, x, y, w, ang=0, rgb=(250, 247, 236), lines=5, photo=False):
+    c = cv.c
+    h = w * 1.3
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.drawRect(skia.Rect.MakeLTRB(-w / 2 + w * 0.05, -h / 2 + w * 0.05, w / 2 + w * 0.05, h / 2 + w * 0.05), paint((0, 0, 0), 0.2, blur=w * 0.04))
+    c.drawRect(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2), paint(rgb))
+    if photo:
+        c.drawRect(skia.Rect.MakeLTRB(-w * 0.4, -h * 0.4, w * 0.4, h * 0.25), paint((92, 120, 84)))
+        c.drawCircle(0, -h * 0.12, w * 0.09, paint((230, 220, 200)))
+        c.drawLine(0, -h * 0.03, 0, h * 0.2, paint((120, 104, 70), 1, stroke=w * 0.09))
+    else:
+        for k in range(lines):
+            yy = -h * 0.34 + k * h * 0.14
+            c.drawLine(-w * 0.34, yy, w * (0.34 if k % 3 else 0.1), yy, paint((140, 135, 125), 0.9, stroke=max(2, w * 0.035)))
+    c.drawRect(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2), paint(dark(rgb, 0.35), 1, stroke=max(1.5, w * 0.015)))
+    c.restore()
+
+
+def camera(cv, x, y, s, ang=0):
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.drawRoundRect(skia.Rect.MakeLTRB(-s, -s * 0.62, s, s * 0.62), s * 0.15, s * 0.15, paint((36, 36, 38)))
+    c.drawRect(skia.Rect.MakeLTRB(-s, -s * 0.25, s, s * 0.2), paint((150, 150, 150)))
+    c.drawCircle(0, 0, s * 0.45, paint((20, 20, 22)))
+    c.drawCircle(0, 0, s * 0.3, paint((70, 90, 120)))
+    c.drawCircle(-s * 0.1, -s * 0.1, s * 0.08, paint((230, 240, 255)))
+    c.restore()
+
+
+def shake_marks(cv, x, y, r, w):
+    for side in (-1, 1):
+        for k in (0, 1):
+            rr = r * (1.25 + 0.22 * k)
+            oval = skia.Rect.MakeLTRB(x - rr, y - rr, x + rr, y + rr)
+            p = skia.Path()
+            p.addArc(oval, (180 if side < 0 else 0) - 22, 44)
+            cv.c.drawPath(p, paint(INK, 0.85, stroke=w))
+
+
+# ------------------------------------------------------------------ figures
+KINDS = {
+    "soldier": dict(torso=(178, 160, 108), legs=(150, 134, 90), boots=(84, 58, 38), cap="field", belt=True, pockets=True),
+    "soldier_old": dict(torso=(190, 178, 140), legs=(160, 148, 112), boots=(84, 62, 44), cap="field_old", belt=True,
+                        pockets=True, patches=True, stubble=True, gaunt=True),
+    "officer": dict(torso=(112, 112, 80), legs=(98, 98, 70), boots=(40, 32, 28), cap="peaked", belt=True, moustache=True,
+                    tabs=True, scale=1.06),
+    "traveller": dict(torso=(246, 244, 236), stripes=[(206, 58, 50), (36, 64, 120)], legs=(64, 96, 150), boots=(230, 230, 230),
+                      hair="shaggy", glasses=True, backpack=(236, 128, 40)),
+    "suit": dict(torso=(120, 124, 130), legs=(104, 108, 114), boots=(30, 28, 28), hair="grey", glasses=True, tie=(170, 40, 44),
+                 shirt=True),
+    "villager": dict(torso=(206, 120, 80), legs=(90, 80, 70), boots=(80, 60, 44), hair="dark"),
+    "official": dict(torso=(70, 84, 72), legs=(60, 72, 62), boots=(30, 28, 28), cap="peaked_plain", belt=True, tabs=False,
+                     hair="dark"),
+}
+
+# Poses, authored facing right (dir=1); mirrored for dir=-1. Units are figure heights.
+# h1/h2: hand targets from the near (left) / far (right) shoulder; f1/f2: foot targets from the hip.
+# b*, k*: which way the elbow or knee bends (+1 or -1, see ik()).
+POSES = {
+    "stand": dict(h1=(-0.05, 0.30), b1=1, h2=(0.05, 0.30), b2=-1, f1=(-0.07, 0.43), f2=(0.07, 0.43), k1=-1, k2=-1),
+    "attention": dict(h1=(-0.012, 0.32), b1=1, h2=(0.012, 0.32), b2=-1, f1=(-0.03, 0.437), f2=(0.03, 0.437), k1=-1, k2=-1),
+    "walk": dict(lean=4, h1=(-0.11, 0.27), b1=1, h2=(0.12, 0.26), b2=1, f1=(-0.13, 0.41), f2=(0.15, 0.405), k1=-1, k2=-1),
+    "salute": dict(h1=(-0.012, 0.32), b1=1, h2=(0.03, -0.19), b2=1, f1=(-0.03, 0.437), f2=(0.03, 0.437), k1=-1, k2=-1),
+    "kneel_aim": dict(lean=16, h1=(0.07, -0.02), b1=1, h2=(0.26, -0.035), b2=1, f1=(-0.2, 0.22), f2=(0.19, 0.22), k1=-1, k2=-1),
+    "sit": dict(lean=-6, h1=(0.15, 0.17), b1=1, h2=(0.2, 0.15), b2=1, f1=(0.30, 0.07), f2=(0.27, 0.08), k1=-1, k2=-1),
+    "wave": dict(lean=3, h1=(0.02, 0.13), b1=1, h2=(0.13, -0.25), b2=1, f1=(-0.12, 0.415), f2=(0.14, 0.41), k1=-1, k2=-1),
+    "point_up": dict(h1=(-0.05, 0.30), b1=1, h2=(0.07, -0.32), b2=1, f1=(-0.07, 0.43), f2=(0.07, 0.43), k1=-1, k2=-1),
+    "hold_out": dict(h1=(-0.06, 0.15), b1=1, h2=(0.06, 0.15), b2=-1, f1=(-0.06, 0.433), f2=(0.06, 0.433), k1=-1, k2=-1),
+    "read": dict(h1=(0.09, 0.13), b1=1, h2=(0.15, 0.10), b2=1, f1=(-0.06, 0.433), f2=(0.06, 0.433), k1=-1, k2=-1),
+    "camera_up": dict(h1=(0.10, -0.02), b1=1, h2=(0.14, -0.05), b2=1, f1=(-0.08, 0.43), f2=(0.09, 0.43), k1=-1, k2=-1),
+    "hold_upright": dict(h1=(-0.03, 0.31), b1=1, h2=(0.11, 0.12), b2=1, f1=(-0.06, 0.433), f2=(0.06, 0.433), k1=-1, k2=-1),
+    "reach": dict(h1=(-0.03, 0.31), b1=1, h2=(0.28, 0.0), b2=1, f1=(-0.07, 0.43), f2=(0.08, 0.43), k1=-1, k2=-1),
+    "lantern": dict(h1=(-0.03, 0.30), b1=1, h2=(0.12, 0.13), b2=1, f1=(-0.06, 0.433), f2=(0.06, 0.433), k1=-1, k2=-1),
+    "hold_paper": dict(h1=(0.05, 0.13), b1=1, h2=(0.12, 0.12), b2=1, f1=(-0.07, 0.43), f2=(0.07, 0.43), k1=-1, k2=-1),
+    "hold_photo": dict(lean=2, h1=(-0.06, 0.29), b1=1, h2=(0.15, -0.06), b2=1, f1=(-0.1, 0.42), f2=(0.12, 0.415), k1=-1, k2=-1),
+    "hands_counter": dict(h1=(0.03, 0.2), b1=1, h2=(0.12, 0.2), b2=1, f1=(-0.06, 0.433), f2=(0.06, 0.433), k1=-1, k2=-1),
+}
+
+
+def ik(root, target, l1, l2, bend):
+    """Two-bone reach: the joint position and the (clamped) end. bend=+1 turns the joint clockwise on screen."""
+    dx, dy = target[0] - root[0], target[1] - root[1]
+    d = max(abs(l1 - l2) + 1e-4, min(math.hypot(dx, dy), l1 + l2 - 1e-4))
+    a = math.atan2(dy, dx)
+    b = math.acos(max(-1.0, min(1.0, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
+    j = a + bend * b
+    return (root[0] + l1 * math.cos(j), root[1] + l1 * math.sin(j)), (root[0] + d * math.cos(a), root[1] + d * math.sin(a))
+
+
+class Figure:
+    """One character. Call .draw(); after that .pt holds the joints in canvas pixels (hands, head, ...)."""
+
+    def __init__(self, cv, x, ground, h, kind="soldier", pose="stand", dir=1, face=None, expr="neutral", tilt=0.0,
+                 back=False, look_up=0.0, rifle=None, sword=False, hold=None, grab=None, shake=False, **over):
+        self.cv, self.x, self.ground, self.kind = cv, x, ground, kind
+        self.k = dict(KINDS[kind], **over)
+        self.h = h * self.k.get("scale", 1.0)
+        self.pose = dict(POSES[pose]) if isinstance(pose, str) else dict(pose)
+        self.dir, self.face = dir, (0.55 * dir if face is None else face)
+        self.expr, self.tilt, self.back, self.look_up = expr, tilt, back, look_up
+        self.rifle, self.sword, self.hold, self.grab, self.shake = rifle, sword, hold, grab, shake
+        self._solve()
+
+    def _solve(self):
+        h, d, P = self.h, self.dir, self.pose
+        lean = math.radians(P.get("lean", 0) * d)
+        T, R = 0.30, 0.105
+        neck = (math.sin(lean) * T, -math.cos(lean) * T)
+
+        def rot(v):
+            return (v[0] * math.cos(lean) - v[1] * math.sin(lean), v[0] * math.sin(lean) + v[1] * math.cos(lean))
+
+        s1, s2 = rot((-0.048, 0.04)), rot((0.048, 0.04))
+        s1, s2 = (neck[0] + s1[0], neck[1] + s1[1]), (neck[0] + s2[0], neck[1] + s2[1])
+        hc = rot((0, -(R + 0.012)))
+        head = (neck[0] + hc[0], neck[1] + hc[1])
+        hip1, hip2 = (-0.03, 0.0), (0.03, 0.0)
+
+        def m(v):
+            return (v[0] * d, v[1])
+
+        # the arm nearer the facing direction is the "far" arm h2 in the authored pose
+        sa, sb = (s1, s2) if d > 0 else (s2, s1)
+        ha, hb = (hip1, hip2) if d > 0 else (hip2, hip1)
+        e1, hand1 = ik(sa, (sa[0] + m(P["h1"])[0], sa[1] + P["h1"][1]), 0.17, 0.16, P["b1"] * d)
+        e2, hand2 = ik(sb, (sb[0] + m(P["h2"])[0], sb[1] + P["h2"][1]), 0.17, 0.16, P["b2"] * d)
+        k1, foot1 = ik(ha, (ha[0] + m(P["f1"])[0], P["f1"][1]), 0.22, 0.22, P["k1"] * d)
+        k2, foot2 = ik(hb, (hb[0] + m(P["f2"])[0], P["f2"][1]), 0.22, 0.22, P["k2"] * d)
+        low = max(foot1[1], foot2[1], k1[1], k2[1])
+        ox, oy = self.x, self.ground - low * h
+
+        def px(v):
+            return (ox + v[0] * h, oy + v[1] * h)
+
+        self.pt = dict(hip=px((0, 0)), neck=px(neck), head=px(head), s1=px(sa), s2=px(sb), e1=px(e1), e2=px(e2),
+                       hand1=px(hand1), hand2=px(hand2), hip1=px(ha), hip2=px(hb), k1=px(k1), k2=px(k2),
+                       foot1=px(foot1), foot2=px(foot2))
+        self.lean_deg = math.degrees(lean)
+        self.R = R * h
+        if self.grab:  # re-solve the far arm to an absolute canvas point
+            gx, gy = self.grab
+            root = ((self.pt["s2"][0] - ox) / h, (self.pt["s2"][1] - oy) / h)
+            e, hand = ik(root, ((gx - ox) / h, (gy - oy) / h), 0.17, 0.16, P["b2"] * d)
+            self.pt["e2"], self.pt["hand2"] = px(e), px(hand)
+
+    # -------------------------------------------------------------- parts
+    def limb(self, a, b, c_, col, w):
+        o = self.h * 0.0105
+        p = skia.Path()
+        p.moveTo(*a)
+        p.lineTo(*b)
+        p.lineTo(*c_)
+        self.cv.c.drawPath(p, paint(INK, 1, stroke=w + 2 * o))
+        self.cv.c.drawPath(p, paint(col, 1, stroke=w))
+
+    def boot(self, knee, foot):
+        h, c = self.h, self.cv.c
+        dx = self.dir if abs(self.face) > 0.15 or self.back else (1 if foot[0] >= self.pt["hip"][0] else -1)
+        L = h * 0.07
+        r = skia.Rect.MakeLTRB(foot[0] - L * 0.45 + dx * L * 0.25, foot[1] - h * 0.035, foot[0] + L * 0.45 + dx * L * 0.25, foot[1] + h * 0.005)
+        c.drawRoundRect(r, h * 0.016, h * 0.016, paint(self.k["boots"]))
+        c.drawRoundRect(r, h * 0.016, h * 0.016, paint(INK, 1, stroke=h * 0.009))
+
+    def torso(self):
+        h, c, k = self.h, self.cv.c, self.k
+        hip = self.pt["hip"]
+        tw = h * 0.125
+        top = -h * 0.315
+        c.save()
+        c.translate(*hip)
+        c.rotate(self.lean_deg)
+        rr = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-tw / 2, top, tw / 2, h * 0.035), tw * 0.42, tw * 0.42)
+        c.drawRRect(rr, paint(k["torso"]))
+        c.save()
+        c.clipRRect(rr, skia.ClipOp.kIntersect, True)
+        if k.get("stripes"):
+            for i in range(14):
+                y = top + i * h * 0.028
+                c.drawRect(skia.Rect.MakeLTRB(-tw, y, tw, y + h * 0.012), paint(k["stripes"][i % 2]))
+        if k.get("shirt") and not self.back:
+            c.drawPath(path([(-tw * 0.22, top), (tw * 0.22, top), (0, top + h * 0.12)]), paint((244, 242, 236)))
+            c.drawPath(path([(-tw * 0.06, top + h * 0.015), (tw * 0.06, top + h * 0.015), (tw * 0.04, top + h * 0.15), (0, top + h * 0.17),
+                             (-tw * 0.04, top + h * 0.15)]), paint(k["tie"]))
+            c.drawLine(0, top + h * 0.12, 0, h * 0.03, paint(dark(k["torso"], 0.3), 1, stroke=h * 0.004))
+        if k.get("patches"):
+            c.drawRect(skia.Rect.MakeLTRB(-tw * 0.4, top + h * 0.17, -tw * 0.05, top + h * 0.23), paint(dark(k["torso"], 0.2)))
+            c.drawRect(skia.Rect.MakeLTRB(tw * 0.1, top + h * 0.06, tw * 0.42, top + h * 0.1), paint(light(k["torso"], 0.15)))
+        if k.get("pockets") and not self.back:
+            for sx in (-1, 1):
+                c.drawRect(skia.Rect.MakeLTRB(sx * tw * 0.33 - tw * 0.13, top + h * 0.05, sx * tw * 0.33 + tw * 0.13, top + h * 0.1),
+                           paint(dark(k["torso"], 0.25), 1, stroke=h * 0.004))
+            for i in range(4):
+                c.drawCircle(0, top + h * (0.04 + i * 0.055), h * 0.0055, paint(dark(k["torso"], 0.45)))
+        if k.get("belt"):
+            c.drawRect(skia.Rect.MakeLTRB(-tw, -h * 0.03, tw, -h * 0.005), paint((86, 60, 40)))
+            if not self.back:
+                c.drawRect(skia.Rect.MakeLTRB(-h * 0.012, -h * 0.03, h * 0.012, -h * 0.005), paint((200, 170, 90)))
+        if k.get("tabs") and not self.back:
+            for sx in (-1, 1):
+                c.drawRect(skia.Rect.MakeLTRB(sx * tw * 0.3 - tw * 0.12, top + h * 0.005, sx * tw * 0.3 + tw * 0.12, top + h * 0.03), paint((190, 50, 44)))
+        c.restore()
+        c.drawRRect(rr, paint(INK, 1, stroke=h * 0.0105))
+        c.restore()
+
+    def backpack(self, front):
+        k, h, c = self.k, self.h, self.cv.c
+        if not k.get("backpack"):
+            return
+        hip, neck = self.pt["hip"], self.pt["neck"]
+        if not front:
+            off = -self.dir * h * 0.06 if abs(self.face) > 0.15 else 0
+            r = skia.Rect.MakeLTRB(neck[0] - h * 0.1 + off, neck[1] - h * 0.04, neck[0] + h * 0.1 + off, hip[1] - h * 0.02)
+            c.drawRoundRect(r, h * 0.04, h * 0.04, paint(k["backpack"]))
+            c.drawRoundRect(r, h * 0.04, h * 0.04, paint(INK, 1, stroke=h * 0.0105))
+            c.drawRoundRect(skia.Rect.MakeLTRB(r.left() + h * 0.02, r.top() - h * 0.04, r.right() - h * 0.02, r.top() + h * 0.03), h * 0.03, h * 0.03,
+                            paint(dark(k["backpack"], 0.15)))
+        else:
+            for sx in (-1, 1):
+                c.drawLine(neck[0] + sx * h * 0.035, neck[1] + h * 0.01, neck[0] + sx * h * 0.045, neck[1] + h * 0.16, paint((70, 50, 40), 1, stroke=h * 0.014))
+
+    def head(self):
+        h, c, k, R = self.h, self.cv.c, self.k, self.R
+        hx, hy = self.pt["head"]
+        c.save()
+        c.translate(hx, hy)
+        c.rotate(self.tilt * self.dir + self.lean_deg * 0.5)
+        f = 0.0 if self.back else self.face
+        cap = k.get("cap")
+        if cap in ("field", "field_old"):
+            capc = k["torso"] if cap == "field" else light(k["torso"], 0.05)
+            fl = dark(capc, 0.06)
+            if self.back:
+                pass
+            else:
+                for side in (-1, 1):
+                    if f * side > 0.35:
+                        continue
+                    sx = side
+                    c.drawPath(path([(sx * R * 0.95, -R * 0.3), (sx * R * 1.14, R * 0.8), (sx * R * 0.5, R * 0.88), (sx * R * 0.45, 0)]), paint(fl))
+                    c.drawPath(path([(sx * R * 0.95, -R * 0.3), (sx * R * 1.14, R * 0.8), (sx * R * 0.5, R * 0.88)], close=False),
+                               paint(INK, 1, stroke=h * 0.009))
+                    c.drawLine(sx * R * 1.0, R * 0.1, sx * R * 1.04, R * 0.78, paint(dark(fl, 0.25), 1, stroke=h * 0.004))
+        if k.get("hair") == "shaggy":
+            c.drawCircle(0, 0, R * 1.08, paint((24, 22, 22)))
+        c.drawCircle(0, 0, R, paint(SKIN))
+        c.drawCircle(0, 0, R, paint(INK, 1, stroke=h * 0.0105))
+        if not self.back:
+            self.face_features(f)
+        hair = k.get("hair")
+        if hair == "shaggy":
+            pts = [(R * 1.08 * math.cos(math.radians(a)), R * 1.08 * math.sin(math.radians(a))) for a in range(170, 371, 10)]
+            fr = [(R * x, R * (-0.32 + (0.14 if i % 2 else 0))) for i, x in enumerate([0.95, 0.75, 0.55, 0.35, 0.15, -0.05, -0.25, -0.45, -0.65, -0.85, -0.98])]
+            hp = path(pts + fr)
+            c.drawPath(hp, paint((24, 22, 22)))
+        elif hair == "grey" or hair == "dark":
+            hc = (196, 196, 196) if hair == "grey" else (30, 28, 26)
+            p = skia.Path()
+            p.addArc(skia.Rect.MakeLTRB(-R * 0.98, -R * 0.98, R * 0.98, R * 0.98), 195, 150)
+            c.drawPath(p, paint(hc, 1, stroke=R * 0.3, cap="butt"))
+            if self.back:
+                c.drawCircle(0, 0, R * 0.93, paint(hc))
+        if cap in ("field", "field_old"):
+            capc = k["torso"] if cap == "field" else light(k["torso"], 0.05)
+            if self.back:
+                c.drawPath(path([(-R * 1.02, -R * 0.3), (-R * 1.15, R * 0.95), (R * 1.15, R * 0.95), (R * 1.02, -R * 0.3)]), paint(dark(capc, 0.06)))
+                c.drawPath(path([(-R * 1.02, -R * 0.3), (-R * 1.15, R * 0.95), (R * 1.15, R * 0.95), (R * 1.02, -R * 0.3)]), paint(INK, 1, stroke=h * 0.009))
+            dome = skia.Path()
+            dome.moveTo(-R * 1.05, -R * 0.22)
+            dome.cubicTo(-R * 1.05, -R * 1.42, R * 1.05, -R * 1.42, R * 1.05, -R * 0.22)
+            dome.quadTo(0, -R * 0.36, -R * 1.05, -R * 0.22)
+            dome.close()
+            c.drawPath(dome, paint(capc))
+            c.drawPath(dome, paint(INK, 1, stroke=h * 0.0105))
+            if cap == "field_old":
+                c.drawRect(skia.Rect.MakeLTRB(-R * 0.6, -R * 0.95, -R * 0.25, -R * 0.62), paint(dark(capc, 0.18)))
+            if not self.back:
+                vis = skia.Rect.MakeLTRB(f * R * 0.55 - R * 0.62, -R * 0.36, f * R * 0.55 + R * 0.62, -R * 0.1)
+                c.drawOval(vis, paint(dark(capc, 0.3)))
+                c.drawOval(vis, paint(INK, 1, stroke=h * 0.008))
+                star(c, f * R * 0.5, -R * 0.66, R * 0.14, (236, 200, 70))
+        elif cap in ("peaked", "peaked_plain"):
+            capc = k["torso"]
+            crown = path([(-R * 0.95, -R * 0.4), (-R * 1.25, -R * 1.12), (R * 1.25, -R * 1.12), (R * 0.95, -R * 0.4)])
+            c.drawPath(crown, paint(capc))
+            c.drawPath(crown, paint(INK, 1, stroke=h * 0.0105))
+            if cap == "peaked":
+                c.drawRect(skia.Rect.MakeLTRB(-R * 1.0, -R * 0.62, R * 1.0, -R * 0.42), paint((176, 46, 40)))
+            if not self.back:
+                vis = skia.Rect.MakeLTRB(f * R * 0.5 - R * 0.75, -R * 0.5, f * R * 0.5 + R * 0.75, -R * 0.2)
+                c.drawOval(vis, paint((22, 20, 20)))
+                star(c, f * R * 0.45, -R * 0.83, R * 0.13, (236, 200, 70))
+        c.restore()
+        if self.shake:
+            shake_marks(self.cv, hx, hy, R, h * 0.009)
+
+    def face_features(self, f):
+        h, c, R, e = self.h, self.cv.c, self.R, self.expr
+        k = self.k
+        up = self.look_up
+        cx = f * R * 0.38
+        sp = R * 0.34 * (1 - 0.35 * abs(f))
+        ey = -R * 0.02 - up * R * 0.25
+        eyes = [(cx - sp, ey), (cx + sp, ey)]
+        lw = h * 0.008
+        for i, (x, y) in enumerate(eyes):
+            if e == "squint":
+                c.drawLine(x - R * 0.11, y, x + R * 0.11, y, paint(INK, 1, stroke=lw * 1.3))
+            else:
+                c.drawCircle(x, y, R * (0.12 if e == "surprised" else 0.1), paint(INK))
+                c.drawCircle(x + R * 0.03, y - R * 0.04, R * 0.03, paint((255, 255, 255)))
+        by = ey - R * 0.27 - (0.1 * R if e in ("surprised",) else 0)
+        for i, (x, y) in enumerate(eyes):
+            s = -1 if i == 0 else 1  # outer side
+            if e in ("stern", "squint", "angry"):
+                a, b = (x - s * R * 0.04, by + R * 0.1), (x + s * R * 0.16, by - R * 0.02)
+            elif e in ("worried", "sad"):
+                a, b = (x - s * R * 0.04, by - R * 0.06), (x + s * R * 0.16, by + R * 0.06)
+            elif e == "suspicious":
+                a, b = ((x - R * 0.14, by - R * 0.12), (x + R * 0.14, by - R * 0.18)) if i == 1 else ((x - R * 0.14, by + R * 0.08), (x + R * 0.14, by + R * 0.08))
+            elif e in ("surprised", "happy", "up"):
+                a, b = (x - R * 0.13, by - R * 0.02), (x + R * 0.13, by - R * 0.06)
+            else:
+                a, b = (x - R * 0.13, by), (x + R * 0.13, by)
+            c.drawLine(*a, *b, paint(INK, 1, stroke=lw * 1.2))
+        mx, my = f * R * 0.42, R * 0.46 - up * R * 0.2
+        mw = R * 0.24
+        if e in ("happy",):
+            p = skia.Path()
+            p.moveTo(mx - mw, my - R * 0.04)
+            p.quadTo(mx, my + R * 0.2, mx + mw, my - R * 0.04)
+            c.drawPath(p, paint(INK, 1, stroke=lw))
+        elif e in ("sad", "worried"):
+            p = skia.Path()
+            p.moveTo(mx - mw * 0.8, my + R * 0.06)
+            p.quadTo(mx, my - R * 0.1, mx + mw * 0.8, my + R * 0.06)
+            c.drawPath(p, paint(INK, 1, stroke=lw))
+        elif e in ("surprised", "speak"):
+            c.drawOval(skia.Rect.MakeLTRB(mx - R * 0.09, my - R * 0.08, mx + R * 0.09, my + R * 0.12), paint(INK))
+        elif e == "suspicious":
+            p = skia.Path()
+            p.moveTo(mx - mw * 0.7, my + R * 0.02)
+            p.quadTo(mx, my - R * 0.03, mx + mw * 0.7, my - R * 0.06)
+            c.drawPath(p, paint(INK, 1, stroke=lw))
+        else:
+            c.drawLine(mx - mw * 0.6, my, mx + mw * 0.6, my, paint(INK, 1, stroke=lw))
+        if k.get("gaunt"):
+            for s in (-1, 1):
+                c.drawLine(cx + s * sp * 1.25, ey + R * 0.25, cx + s * sp * 1.05, ey + R * 0.42, paint(dark(SKIN, 0.3), 1, stroke=lw * 0.7))
+        if k.get("stubble"):
+            rnd = random.Random(4)
+            for _ in range(22):
+                a = math.radians(rnd.uniform(35, 145))
+                r = R * rnd.uniform(0.62, 0.9)
+                c.drawCircle(r * math.cos(a) + f * R * 0.15, r * math.sin(a), R * 0.022, paint((90, 80, 70), 0.8))
+        if k.get("moustache"):
+            c.drawPath(path([(mx - R * 0.26, my - R * 0.06), (mx, my - R * 0.17), (mx + R * 0.26, my - R * 0.06), (mx, my - R * 0.1)]), paint((40, 34, 30)))
+        if k.get("glasses"):
+            for x, y in eyes:
+                c.drawCircle(x, y, R * 0.22, paint(INK, 1, stroke=lw * 0.9))
+            c.drawLine(eyes[0][0] + R * 0.22, ey, eyes[1][0] - R * 0.22, ey, paint(INK, 1, stroke=lw * 0.8))
+
+    def hand(self, p):
+        self.cv.c.drawCircle(*p, self.h * 0.024, paint(SKIN))
+        self.cv.c.drawCircle(*p, self.h * 0.024, paint(INK, 1, stroke=self.h * 0.0085))
+
+    # -------------------------------------------------------------- draw
+    def draw(self):
+        h, P, k = self.h, self.pt, self.k
+        lw = h * 0.036
+        slung = self.rifle == "slung"
+        if slung and not self.back:
+            hip, neck = P["hip"], P["neck"]
+            rifle(self.cv, (hip[0] - self.dir * h * 0.16, hip[1] + h * 0.06), (neck[0] + self.dir * h * 0.12, neck[1] - h * 0.3), h)
+        self.backpack(front=False)
+        if self.sword and self.sword != "held":
+            hip = P["hip"]
+            katana(self.cv, (hip[0] + self.dir * h * 0.08, hip[1] - h * 0.06), 90 + self.dir * 62, h * 0.36, h * 0.022)
+        self.limb(P["hip1"], P["k1"], P["foot1"], k["legs"], lw)
+        self.limb(P["hip2"], P["k2"], P["foot2"], k["legs"], lw)
+        self.boot(P["k1"], P["foot1"])
+        self.boot(P["k2"], P["foot2"])
+        self.torso()
+        self.backpack(front=True)
+        if k.get("backpack") and not self.back:
+            pass
+        if self.hold == "camera_strap":
+            n = P["neck"]
+            self.cv.c.drawLine(n[0] - h * 0.04, n[1], n[0], n[1] + h * 0.13, paint(INK, 1, stroke=h * 0.006))
+            self.cv.c.drawLine(n[0] + h * 0.04, n[1], n[0], n[1] + h * 0.13, paint(INK, 1, stroke=h * 0.006))
+            camera(self.cv, n[0], n[1] + h * 0.15, h * 0.04)
+        if self.back:
+            self.head()
+            if slung:
+                hip, neck = P["hip"], P["neck"]
+                rifle(self.cv, (hip[0] - h * 0.13, hip[1] + h * 0.05), (neck[0] + h * 0.14, neck[1] - h * 0.3), h)
+        self.limb(P["s1"], P["e1"], P["hand1"], k["torso"], lw)
+        self.limb(P["s2"], P["e2"], P["hand2"], k["torso"], lw)
+        self.held()
+        self.hand(P["hand1"])
+        self.hand(P["hand2"])
+        if not self.back:
+            self.head()
+        return self
+
+    def held(self):
+        h, P, cv = self.h, self.pt, self.cv
+        a, b = P["hand1"], P["hand2"]
+        if self.rifle == "aim":
+            ux, uy = b[0] - a[0], b[1] - a[1]
+            n = math.hypot(ux, uy) or 1
+            ux, uy = ux / n, uy / n
+            butt = (a[0] - ux * h * 0.12, a[1] - uy * h * 0.12)
+            rifle(cv, butt, (butt[0] + ux * h * 0.64, butt[1] + uy * h * 0.64), h)
+        elif self.rifle == "upright":
+            x = b[0] + self.dir * h * 0.005
+            rifle(cv, (x, self.ground), (x, self.ground - h * 0.64), h, sling=False)
+        elif self.rifle == "knees":
+            y = (a[1] + b[1]) / 2
+            rifle(cv, (a[0] - self.dir * h * 0.25, y + h * 0.01), (a[0] + self.dir * h * 0.42, y - h * 0.02), h)
+        if self.sword == "held":
+            y = (a[1] + b[1]) / 2
+            x0 = min(a[0], b[0]) - h * 0.06
+            katana(cv, (x0, y), -4, h * 0.56, h * 0.034)
+        if self.hold == "paper":
+            paper(cv, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - h * 0.05, h * 0.13, ang=-6 * self.dir)
+        elif self.hold == "leaflet":
+            leaflet(cv, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - h * 0.04, h * 0.16, -8 * self.dir)
+        elif self.hold == "photo":
+            paper(cv, b[0], b[1] - h * 0.06, h * 0.09, ang=8 * self.dir, photo=True)
+        elif self.hold == "camera":
+            camera(cv, (a[0] + b[0]) / 2 + self.dir * h * 0.02, (a[1] + b[1]) / 2 - h * 0.02, h * 0.05)
+        elif self.hold == "lantern":
+            lantern(cv, b[0], b[1], h * 0.06)
+
+
+def star(c, x, y, r, rgb):
+    pts = []
+    for i in range(10):
+        a = math.radians(-90 + i * 36)
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+    c.drawPath(path(pts), paint(rgb))

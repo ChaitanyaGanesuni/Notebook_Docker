@@ -164,8 +164,9 @@ class Overlay:
                 l, tt, r, b = d.textbbox((0, 0), line, font=self.f_top)
                 boxes.append(((W - (r - l)) / 2, yy + tt, (W + (r - l)) / 2, yy + b))
                 yy += (b - tt) + 44
-            bx0, by0 = min(b[0] for b in boxes) - 56, boxes[0][1] - 40
-            bx1, by1 = max(b[2] for b in boxes) + 56, boxes[-1][3] + 40
+            half = max(W * 0.42, (max(b[2] for b in boxes) - min(b[0] for b in boxes)) / 2 + 56)
+            bx0, by0 = W / 2 - half, boxes[0][1] - 40
+            bx1, by1 = W / 2 + half, boxes[-1][3] + 40
             d.rounded_rectangle((bx0, by0, bx1, by1), radius=28, fill=(10, 9, 8, int(0.78 * a)))
             for k, line in enumerate(self.top):
                 l, tt, r, b = d.textbbox((0, 0), line, font=self.f_top)
