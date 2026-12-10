@@ -41,12 +41,27 @@ def norm(word):
 
 
 def letters(text):
-    """How many letters a word or line has (Devanagari vowel signs count too): the basis of its timing."""
-    return sum(1 for ch in text if unicodedata.category(ch)[0] in "LM")
+    """How many letters a word or line has: the basis of its timing.
+
+    Devanagari and Latin: letters plus combining marks. Telugu: aksharas (spoken syllables), because one
+    Telugu syllable is 1 to 3 code points (నువ్వు is 6 code points but 2 syllables)."""
+    n, prev = 0, ""
+    for ch in text:
+        if is_telugu(ch):
+            if unicodedata.category(ch) == "Lo" and prev != "\u0c4d":   # a consonant or vowel not joined by a virama
+                n += 1
+        elif unicodedata.category(ch)[0] in "LM":
+            n += 1
+        prev = ch
+    return n
 
 
 def is_hindi(text):
     return any("\u0900" <= ch <= "\u097f" for ch in text)
+
+
+def is_telugu(text):
+    return any("\u0c00" <= ch <= "\u0c7f" for ch in text)
 
 
 def run(cmd, **kw):
@@ -73,6 +88,8 @@ class Project:
         self.font = str(font)
         hi = self.dir / "fonts" / "hindi.ttf"            # Devanagari captions and hook text (Mukta ExtraBold, OFL)
         self.font_hi = str(hi) if hi.exists() else None
+        te = self.dir / "fonts" / "telugu.ttf"           # Telugu captions and hook text (Noto Sans Telugu ExtraBold, OFL)
+        self.font_te = str(te) if te.exists() else None
 
     def L(self, i): return self.seg[i]["start"]
     def E(self, i): return self.seg[i]["end"]
@@ -457,7 +474,8 @@ class Overlay:
             part, cur = [], []
             for i, (w, t) in enumerate(ws):
                 cur.append((w, t))
-                if len(cur) >= 3 or w[-1] in STOPS or i == len(ws) - 1:
+                most = 2 if is_telugu(w) else 3       # Telugu words are long: two per caption
+                if len(cur) >= most or w[-1] in STOPS or i == len(ws) - 1:
                     part.append({"words": cur, "t0": cur[0][1]})
                     cur = []
             for x, y in zip(part, part[1:]):
@@ -468,12 +486,16 @@ class Overlay:
         self.key, self.layer = None, None
 
     def font(self, text, role, shrink=1.0):
-        """The font for a piece of text: Bebas Neue for English, the project's Devanagari font for Hindi."""
-        hi = is_hindi(text) and self.p.font_hi
-        size = {"cap": 104, "top": 128, "small": 34, "tag": 66}[role] * (0.8 if hi else 1.0) * shrink
-        key = (bool(hi), round(size * self.s))
+        """The font for a piece of text: Bebas Neue for English, the project's Devanagari or Telugu font otherwise."""
+        path, k = self.p.font, 1.0
+        if is_telugu(text) and self.p.font_te:
+            path, k = self.p.font_te, (1.0 if role == "small" else 0.7)   # Telugu letters are wide and stack; small text stays readable
+        elif is_hindi(text) and self.p.font_hi:
+            path, k = self.p.font_hi, 0.8
+        size = {"cap": 104, "top": 128, "small": 34, "tag": 66}[role] * k * shrink
+        key = (path, round(size * self.s))
         if key not in self._fonts:
-            self._fonts[key] = ImageFont.truetype(self.p.font_hi if hi else self.p.font, key[1])
+            self._fonts[key] = ImageFont.truetype(path, key[1], layout_engine=ImageFont.Layout.RAQM)
         return self._fonts[key]
 
     def state(self, t):

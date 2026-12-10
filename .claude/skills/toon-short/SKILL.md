@@ -174,6 +174,18 @@ Worked example: `films/hindi/` (Saragarhi, Dashrath Manjhi, Ramanujan).
 - ElevenLabs `eleven_v4` reads Hindi well; one take per Short, lines separated by `[pause]`.
 - `htext(cv, x, y, s, size, font)` draws shaped Devanagari on the canvas (through PIL and raqm): stamps, name lists.
 
+## Telugu Shorts
+
+Worked example: `films/telugu-mythology/01-gajendra/` (channel "Katha Sagaram").
+
+- Put a Telugu font at `<project>/fonts/telugu.ttf`; Noto Sans Telugu ExtraBold (OFL, weight 800 from Google Fonts)
+  works. Captions, top text and badges in Telugu use it at 0.7 of the Latin size (badges and labels at full size).
+  raqm is required: without it Telugu conjuncts and vowel signs fall apart.
+- Timing counts Telugu in aksharas (spoken syllables), not code points: నువ్వు is 6 code points but 2 syllables.
+  `letters()` here and `n_letters()` in `split_takes.py` both do this; Hindi and English counts are unchanged.
+- Telugu captions hold at most two Telugu words (words are long). Write `text` with digits and `spoken` with words.
+- ElevenLabs: only `eleven_v3` and `eleven_v4` speak Telugu. A 50-55 s Telugu script is about 800-1,000 characters.
+
 ## Pace and punch (script.json "score", voice options)
 
 - `voice --target 53 --gap 0.2`: speeds the read (pitch kept, at most 15%) and tightens gaps to land on a length.

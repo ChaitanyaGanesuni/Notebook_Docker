@@ -6,6 +6,21 @@ No paid credits were spent to write it. Everything below was checked on 10 Decem
 
 ---
 
+## 0. Decisions so far (10 December 2026)
+
+| Decision | Choice |
+| --- | --- |
+| Channel name | **Katha Sagaram (కథా సాగరం)**, series badge "కథా సాగరం #N". Handle to check: @KathaSagaramTelugu or @KathaSagaram |
+| Visual route | **Route C** (3D-look AI pictures + motion in code, AI video for 2-3 hero shots), chosen by Claude as asked. **Route B** (drawn in code, free) whenever credits are short |
+| Short #1 | Gajendra Moksham (`01-gajendra/`): script with fact notes and sources, hook scored, scenes 1-3 drawn in code |
+| Telugu code support | Done and tested (section 4 items 1-3): Telugu font slot, syllable timing, 2-word captions |
+
+Blocked on credits: Route C pictures need Higgsfield credits (balance 0). Canva returns only a small preview image
+here, so it can't supply final art. ElevenLabs has 1,122 characters, enough for one take of Short #1
+(904 characters with pause tags).
+
+---
+
 ## 1. Summary
 
 - **We can start almost for free.** The Hindi Shorts pipeline (toon-short) carries over to Telugu with

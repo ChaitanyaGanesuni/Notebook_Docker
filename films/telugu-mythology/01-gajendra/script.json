@@ -1,0 +1,307 @@
+{
+ "title": "1000 ఏళ్ల యుద్ధం: గజేంద్ర మోక్షం",
+ "format": "Telugu, about 55-second vertical Short, 3D-look illustrations moved in code, second person (నువ్వు)",
+ "label": "చిత్రణ · ILLUSTRATION",
+ "series": "కథా సాగరం #1",
+ "top_until": 2.2,
+ "version": "Bhagavata Purana, Canto 8, chapters 2-4, with Pothana's Telugu Andhra Maha Bhagavatamu for lines 8, 10 and 11",
+ "facts": [
+  "Setting: Trikuta mountain in the ocean of milk; the elephant king (Gajendra) goes into a lake with his herd and a crocodile seizes his leg (Bhagavata 8.2).",
+  "They struggled for a thousand years (Bhagavata 8.2.29); the crocodile grew stronger in the water while the elephant weakened (8.2.30).",
+  "His herd could not free him (8.2). Line 4 keeps to 'could not free you'.",
+  "Line 8 quotes the end of Pothana's verse 'లావొక్కింతయు లేదు... రావే ఈశ్వర; కావవే వరద; సంరక్షింపు భద్రాత్మకా' (Gajendra's plea).",
+  "Lines 10-11 paraphrase Pothana's verse 'సిరికిం జెప్పడు...': Vishnu does not tell Lakshmi, does not take conch and discus, does not call his attendants or Garuda, does not even let go of the end of Lakshmi's upper garment. Pothana's prose then has Lakshmi follow him. This is Pothana's telling; in the Sanskrit Bhagavata (8.3.31) Vishnu arrives on Garuda. The script says 'పోతన రాశాడు' (Pothana wrote) so the version is named.",
+  "When Vishnu appeared, Gajendra lifted a lotus flower with his trunk (Bhagavata 8.3.32); the Sudarshana discus freed him (8.3.33). Not shown graphically.",
+  "Previous lives (Bhagavata 8.4): the crocodile was the Gandharva Huhu, cursed by the sage Devala; Gajendra was King Indradyumna (a Pandya king), cursed by the sage Agastya. Sources differ on why Devala cursed Huhu, so the script says only 'a cursed Gandharva'.",
+  "Line 14 is a reflection, not a claim from the text."
+ ],
+ "sources": [
+  "https://vedabase.io/en/library/sb/8/2/",
+  "https://vedabase.net/sb/8/2/29.htm",
+  "https://vedabase.io/en/library/sb/8/4/3-4/",
+  "https://te.wikipedia.org/wiki/గజేంద్ర_మోక్షం",
+  "https://en.wikipedia.org/wiki/Gajendra_Moksha"
+ ],
+ "comment_prompt": "నీ జీవితంలో 'మొసలి' ఏది? 👇",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "నువ్వు 1000 ఏళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+     "spoken": "నువ్వు వెయ్యేళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+     "hit": "మొసలితో",
+     "move": "in",
+     "top": [
+      "ఏనుగు vs మొసలి",
+      "1000 ఏళ్ల యుద్ధం"
+     ],
+     "punch": 0.07,
+     "shake": 0.8,
+     "cues": [
+      {
+       "type": "impact",
+       "word": "మొసలితో",
+       "gain": 0.9
+      }
+     ],
+     "picture": "An elephant king half in a dark lotus lake, straining, a huge crocodile's jaws on its hind leg, churning water"
+    },
+    {
+     "id": 2,
+     "text": "నువ్వు గజేంద్రుడివి. త్రికూట పర్వతం మీద ఏనుగులకు రాజువి.",
+     "spoken": "నువ్వు గజేంద్రుడివి. త్రికూట పర్వతం మీద ఏనుగులకు రాజువి.",
+     "hit": "గజేంద్రుడివి",
+     "move": "up",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "picture": "The three-peaked mountain in a milky ocean, golden forests; a majestic elephant leads his herd"
+    },
+    {
+     "id": 3,
+     "text": "దాహంతో సరస్సులోకి దిగావు. ఒక మొసలి నీ కాలు పట్టుకుంది.",
+     "spoken": "దాహంతో సరస్సులోకి దిగావు. ఒక మొసలి నీ కాలు పట్టుకుంది.",
+     "hit": "పట్టుకుంది",
+     "move": "in",
+     "shake": 0.7,
+     "cues": [
+      {
+       "type": "boom",
+       "word": "పట్టుకుంది",
+       "gain": 0.8
+      }
+     ],
+     "picture": "The elephant drinking and playing in a lotus lake; dark shape rising under the water"
+    },
+    {
+     "id": 4,
+     "text": "నీ వాళ్లంతా లాగారు. కానీ ఎవరి బలమూ సరిపోలేదు.",
+     "spoken": "నీ వాళ్లంతా లాగారు. కానీ ఎవరి బలమూ సరిపోలేదు.",
+     "hit": "సరిపోలేదు",
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "picture": "The herd on the shore pulling with their trunks, then backing away"
+    },
+    {
+     "id": 5,
+     "text": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
+     "spoken": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
+     "hit": "తగ్గుతూ",
+     "move": "down",
+     "picture": "Close on the tired elephant's eye; the water darker"
+    },
+    {
+     "id": 6,
+     "text": "అలా 1000 ఏళ్లు గడిచాయి.",
+     "spoken": "అలా వెయ్యి ఏళ్లు గడిచాయి.",
+     "year": "1000 ఏళ్లు",
+     "hit": "గడిచాయి",
+     "move": "hold",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "t": 0.0,
+       "gain": 0.5,
+       "dur": 2.0
+      }
+     ],
+     "picture": "Seasons racing over the lake: sun, rain, moon, the struggle unchanged"
+    },
+    {
+     "id": 7,
+     "text": "చివరికి నీకు అర్థమైంది... నీ బలం సరిపోదు.",
+     "spoken": "చివరికి నీకు అర్థమైంది... నీ బలం సరిపోదు.",
+     "hit": "సరిపోదు",
+     "move": "in",
+     "punch": 0.06,
+     "picture": "The elephant stops struggling and goes still; silence"
+    },
+    {
+     "id": 8,
+     "text": "నువ్వు ఆకాశం వైపు చూసి పిలిచావు: రావే ఈశ్వర! కావవే వరద!",
+     "spoken": "నువ్వు ఆకాశం వైపు చూసి పిలిచావు: రావే ఈశ్వర! కావవే వరద!",
+     "hit": "రావే",
+     "move": "up",
+     "in": {
+      "type": "tilt",
+      "dir": "up"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "పిలిచావు",
+       "gain": 0.6
+      }
+     ],
+     "picture": "The elephant raises its trunk to the sky; light breaks through clouds"
+    },
+    {
+     "id": 9,
+     "text": "వైకుంఠంలో విష్ణువు ఆ పిలుపు విన్నాడు.",
+     "spoken": "వైకుంఠంలో విష్ణువు ఆ పిలుపు విన్నాడు.",
+     "hit": "విన్నాడు",
+     "move": "in",
+     "in": {
+      "type": "flash"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "విన్నాడు",
+       "gain": 0.7
+      }
+     ],
+     "picture": "Vaikuntha: a palace of light; Vishnu turns his head, listening"
+    },
+    {
+     "id": 10,
+     "text": "పోతన రాశాడు: లక్ష్మీదేవికి చెప్పలేదు. శంఖచక్రాలు పట్టలేదు. గరుడుణ్ణి పిలవలేదు.",
+     "spoken": "పోతన రాశాడు: లక్ష్మీదేవికి చెప్పలేదు. శంఖచక్రాలు పట్టలేదు. గరుడుణ్ణి పిలవలేదు.",
+     "hit": "పిలవలేదు",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "picture": "Vishnu rising and rushing; conch, discus and Garuda left behind in surprise"
+    },
+    {
+     "id": 11,
+     "text": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
+     "spoken": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
+     "hit": "వదలకుండా",
+     "move": "right",
+     "picture": "Vishnu running through the sky, still holding the end of Lakshmi's garment; she follows"
+    },
+    {
+     "id": 12,
+     "text": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
+     "spoken": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
+     "hit": "మెరిసింది",
+     "move": "in",
+     "punch": 0.08,
+     "shake": 1.0,
+     "in": {
+      "type": "tilt",
+      "dir": "down"
+     },
+     "cues": [
+      {
+       "type": "impact",
+       "word": "మెరిసింది",
+       "gain": 1.0
+      }
+     ],
+     "picture": "The elephant lifts a lotus to Vishnu in the sky; a blazing discus streaks down to the water (no gore)"
+    },
+    {
+     "id": 13,
+     "text": "మొసలి ఒక శాపం పొందిన గంధర్వుడు. నువ్వు శాపం పొందిన రాజువి. ఆ రోజు ఇద్దరికీ విముక్తి.",
+     "spoken": "మొసలి ఒక శాపం పొందిన గంధర్వుడు. నువ్వు శాపం పొందిన రాజువి. ఆ రోజు ఇద్దరికీ విముక్తి.",
+     "hit": "విముక్తి",
+     "move": "up",
+     "in": {
+      "type": "flash"
+     },
+     "picture": "Two figures of light rise from the lake: a celestial musician and a king, hands folded"
+    },
+    {
+     "id": 14,
+     "text": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
+     "spoken": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
+     "hit": "పరుగు",
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     },
+     "picture": "Wide: the calm lotus lake at dawn, the mountain beyond; loops back to the struggle"
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 7,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.35
+   },
+   {
+    "from": 9,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3",
+     "A3"
+    ],
+    "gain": 0.55
+   },
+   {
+    "from": 13,
+    "chord": [
+     "G2",
+     "D3",
+     "G3",
+     "B3"
+    ],
+    "gain": 0.5
+   }
+  ],
+  "pulse": [
+   {
+    "from": 3,
+    "to": 7,
+    "period": 0.75,
+    "note": "D1",
+    "gain": 0.5
+   }
+  ],
+  "hush": [
+   {
+    "line": 7,
+    "word": "సరిపోదు",
+    "dur": 0.6
+   }
+  ],
+  "ambience": [
+   {
+    "kind": "wind",
+    "from": 1,
+    "to": "end",
+    "gain": 0.25
+   }
+  ]
+ },
+ "hooks_scored": [
+  {
+   "te": "నువ్వు 1000 ఏళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+   "en": "You have fought for 1000 years. Your strength is gone. Now what? / Nobody comes to save you.",
+   "score": "57 and 55 (WORKABLE), hookscore.py on English glosses"
+  }
+ ]
+}
