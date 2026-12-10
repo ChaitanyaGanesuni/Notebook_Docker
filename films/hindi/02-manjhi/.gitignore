@@ -1,0 +1,9 @@
+# Rebuilt by toon_short.py (see .claude/skills/toon-short/SKILL.md)
+out/
+audio/takes/
+audio/lines/
+audio/trimmed/
+audio/*.wav
+audio/mix.m4a
+# Scenes drawn by draw_scenes.py (45 s to rebuild; the AI versions live in art/ai/)
+art/[0-9][0-9].png

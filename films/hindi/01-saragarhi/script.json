@@ -1,0 +1,277 @@
+{
+ "title": "21 सैनिक बनाम 10,000: सारागढ़ी की आख़िरी लड़ाई",
+ "format": "Hindi, 50-second vertical Short, animated stick-figure cartoon, second person",
+ "label": "चित्रण · ILLUSTRATION",
+ "top_until": 2.2,
+ "facts": [
+  "12 September 1897, Saragarhi signal post (Samana range, North-West Frontier), between Fort Lockhart and Fort Gulistan.",
+  "21 men of the 36th Sikhs (today 4 Sikh) led by Havildar Ishar Singh. Some accounts count 20 soldiers and a non-combatant; the script follows the usual 21.",
+  "Attackers were Orakzai and Afridi tribesmen; estimates run from about 8,000 to over 12,000, so the script says 'करीब 10,000' and later 'हज़ारों'.",
+  "Sepoy Gurmukh Singh signalled the fight to Fort Lockhart by heliograph; accounts say he finally asked permission to stop signalling and take up his rifle.",
+  "Relief from Fort Lockhart could not get through. Accounts say the defenders were offered terms and refused.",
+  "All 21 received the Indian Order of Merit posthumously, the highest gallantry award then open to Indian soldiers. 12 September is Saragarhi Day."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Battle_of_Saragarhi",
+  "https://www.tribuneindia.com/news/exam-mentor/the-battle-of-saragarhi-1897-a-saga-of-valour",
+  "https://www.thestatesman.com/india/battle-saragarhi-heroic-last-stand-1502747618.html"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "तुम 21 सैनिक हो। सामने करीब 10,000 लड़ाके हैं। और तुम भागने से मना कर देते हो।",
+     "spoken": "तुम इक्कीस सैनिक हो। सामने करीब दस हज़ार लड़ाके हैं। और तुम भागने से मना कर देते हो।",
+     "hit": "भागने",
+     "year": "1897",
+     "move": "in",
+     "cues": [
+      {
+       "type": "boom",
+       "word": "भागने",
+       "gain": 0.9
+      }
+     ],
+     "top": [
+      "21 बनाम",
+      "10,000"
+     ],
+     "punch": 0.07,
+     "shake": 1.0
+    },
+    {
+     "id": 2,
+     "text": "12 सितंबर 1897। तुम हवलदार ईशर सिंह हो, 36वीं सिख रेजिमेंट के।",
+     "spoken": "बारह सितंबर, अठारह सौ सत्तानवे। तुम हवलदार ईशर सिंह हो, छत्तीसवीं सिख रेजिमेंट के।",
+     "hit": "ईशर",
+     "move": "up",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "flash": true
+    },
+    {
+     "id": 3,
+     "text": "तुम्हारी चौकी है सारागढ़ी: दो किलों के बीच एक छोटी सी सिग्नल पोस्ट।",
+     "spoken": "तुम्हारी चौकी है सारागढ़ी: दो किलों के बीच एक छोटी सी सिग्नल पोस्ट।",
+     "hit": "सारागढ़ी",
+     "move": "out",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
+    },
+    {
+     "id": 4,
+     "text": "सुबह होते ही, पहाड़ियों से हज़ारों कबायली लड़ाके उतर आते हैं।",
+     "spoken": "सुबह होते ही, पहाड़ियों से हज़ारों कबायली लड़ाके उतर आते हैं।",
+     "hit": "हज़ारों",
+     "move": "left",
+     "in": {
+      "type": "tilt",
+      "dir": "up"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "सुबह",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "text": "किले से मदद नहीं पहुँच सकती। तुम अकेले हो।",
+     "spoken": "किले से मदद नहीं पहुँच सकती। तुम अकेले हो।",
+     "hit": "अकेले",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
+    },
+    {
+     "id": 6,
+     "text": "कहते हैं, तुम्हें हथियार डालने का मौका दिया गया। तुम्हारा जवाब: नहीं।",
+     "spoken": "कहते हैं, तुम्हें हथियार डालने का मौका दिया गया। तुम्हारा जवाब: नहीं।",
+     "hit": "नहीं",
+     "move": "in",
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "नहीं",
+       "gain": 0.9
+      }
+     ],
+     "punch": 0.08,
+     "shake": 0.8
+    },
+    {
+     "id": 7,
+     "text": "सिपाही गुरमुख सिंह शीशे की चमक से किले को पल-पल की खबर भेजता रहता है।",
+     "spoken": "सिपाही गुरमुख सिंह शीशे की चमक से किले को पल-पल की खबर भेजता रहता है।",
+     "hit": "चमक",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "चमक",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "text": "घंटों तक, 21 लोग इस छोटी सी चौकी को थामे रहते हैं।",
+     "spoken": "घंटों तक, इक्कीस लोग इस छोटी सी चौकी को थामे रहते हैं।",
+     "hit": "थामे",
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     }
+    },
+    {
+     "id": 9,
+     "text": "आख़िर में गुरमुख इजाज़त माँगता है: सिग्नल छोड़कर राइफ़ल उठाने की।",
+     "spoken": "आख़िर में गुरमुख इजाज़त माँगता है: सिग्नल छोड़कर राइफ़ल उठाने की।",
+     "hit": "राइफ़ल",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "click",
+       "word": "राइफ़ल",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "text": "आख़िरकार सारागढ़ी गिर जाती है। 21 में से कोई पीछे नहीं हटा।",
+     "spoken": "आख़िरकार सारागढ़ी गिर जाती है। इक्कीस में से कोई पीछे नहीं हटा।",
+     "hit": "पीछे",
+     "move": "hold",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "boom",
+       "word": "गिर",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "text": "सभी 21 को, भारतीय सैनिकों के लिए उस दौर का सबसे बड़ा वीरता सम्मान मिलता है।",
+     "spoken": "सभी इक्कीस को, भारतीय सैनिकों के लिए उस दौर का सबसे बड़ा वीरता सम्मान मिलता है।",
+     "hit": "सम्मान",
+     "move": "in",
+     "in": {
+      "type": "flash"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "सम्मान",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "text": "21 सैनिक। एक चौकी। और एक जवाब: नहीं।",
+     "spoken": "इक्कीस सैनिक। एक चौकी। और एक जवाब: नहीं।",
+     "hit": "नहीं",
+     "move": "out",
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "impact",
+       "word": "नहीं",
+       "gain": 0.8
+      }
+     ],
+     "punch": 0.06
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 4,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 7,
+    "chord": [
+     "F1",
+     "C2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 10,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3"
+    ],
+    "gain": 0.5
+   }
+  ],
+  "pulse": [
+   {
+    "from": 4,
+    "to": 10,
+    "period": 0.8,
+    "note": "D1",
+    "gain": 0.55
+   }
+  ],
+  "ambience": [
+   {
+    "kind": "wind",
+    "from": 1,
+    "to": "end",
+    "gain": 0.4
+   }
+  ]
+ }
+}

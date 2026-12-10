@@ -1,0 +1,316 @@
+{
+ "title": "कॉलेज में फेल, फिर भी गणित का जादूगर: रामानुजन",
+ "format": "Hindi, 55-second vertical Short, animated stick-figure cartoon, second person",
+ "label": "चित्रण · ILLUSTRATION",
+ "top_until": 2.2,
+ "facts": [
+  "Srinivasa Ramanujan, born 22 December 1887 in Erode, grew up in Kumbakonam; died 26 April 1920, aged 32.",
+  "He lost his college scholarship by neglecting non-mathematics subjects and never completed a degree.",
+  "In 1912 he became a clerk at the Madras Port Trust. He worked on a slate to save paper; accounts say he wiped it with his elbow.",
+  "In January 1913 he wrote to G. H. Hardy at Cambridge with about 120 theorems; Hardy said he had never seen anything like some of them.",
+  "He reached Cambridge in 1914; cold, unfamiliar food and isolation are well documented. He fell ill in 1917.",
+  "Elected a Fellow of the Royal Society in 1918 (the second Indian FRS) and the first Indian Fellow of Trinity College.",
+  "Hardy's hospital visit (taxi 1729, 'rather a dull number'): 1729 = 1^3 + 12^3 = 9^3 + 10^3, the smallest number that is a sum of two cubes in two ways.",
+  "India marks 22 December, his birthday, as National Mathematics Day (since 2012)."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
+  "https://en.wikipedia.org/wiki/1729_(number)",
+  "https://en.wikipedia.org/wiki/National_Mathematics_Day_(India)",
+  "Robert Kanigel, The Man Who Knew Infinity (1991)"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "तुम कॉलेज में फेल हो चुके हो। पर तुम्हारी नोटबुक में ऐसा गणित है, जो दुनिया ने कभी नहीं देखा।",
+     "spoken": "तुम कॉलेज में फेल हो चुके हो। पर तुम्हारी नोटबुक में ऐसा गणित है, जो दुनिया ने कभी नहीं देखा।",
+     "hit": "गणित",
+     "year": "1913",
+     "move": "in",
+     "cues": [
+      {
+       "type": "boom",
+       "word": "गणित",
+       "gain": 0.8
+      }
+     ],
+     "top": [
+      "कॉलेज में फेल",
+      "गणित का जादूगर"
+     ],
+     "punch": 0.07,
+     "shake": 0.8
+    },
+    {
+     "id": 2,
+     "text": "1913, मद्रास। तुम श्रीनिवास रामानुजन हो, एक दफ़्तर में मामूली क्लर्क।",
+     "spoken": "उन्नीस सौ तेरह, मद्रास। तुम श्रीनिवास रामानुजन हो, एक दफ़्तर में मामूली क्लर्क।",
+     "hit": "रामानुजन",
+     "move": "up",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
+    },
+    {
+     "id": 3,
+     "text": "गणित के सिवा हर विषय में तुम कमज़ोर थे, इसलिए डिग्री कभी नहीं मिली।",
+     "spoken": "गणित के सिवा हर विषय में तुम कमज़ोर थे, इसलिए डिग्री कभी नहीं मिली।",
+     "hit": "डिग्री",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "डिग्री",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "text": "कागज़ महँगा है, तो तुम स्लेट पर हिसाब लगाते हो, और कोहनी से मिटाते हो।",
+     "spoken": "कागज़ महँगा है, तो तुम स्लेट पर हिसाब लगाते हो, और कोहनी से मिटाते हो।",
+     "hit": "कोहनी",
+     "move": "in",
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "pencil",
+       "word": "स्लेट",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "text": "तुम कैम्ब्रिज के मशहूर गणितज्ञ जी. एच. हार्डी को एक चिट्ठी भेजते हो।",
+     "spoken": "तुम कैम्ब्रिज के मशहूर गणितज्ञ जी एच हार्डी को एक चिट्ठी भेजते हो।",
+     "hit": "चिट्ठी",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "whoosh",
+       "word": "चिट्ठी",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "text": "उसमें सौ से ज़्यादा फ़ॉर्मूले हैं। कुछ ऐसे, जो हार्डी ने कभी देखे ही नहीं थे।",
+     "spoken": "उसमें सौ से ज़्यादा फ़ॉर्मूले हैं। कुछ ऐसे, जो हार्डी ने कभी देखे ही नहीं थे।",
+     "hit": "सौ",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "सौ",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "text": "1914 में हार्डी तुम्हें इंग्लैंड बुला लेते हैं।",
+     "spoken": "उन्नीस सौ चौदह में हार्डी तुम्हें इंग्लैंड बुला लेते हैं।",
+     "hit": "इंग्लैंड",
+     "year": "1914",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
+    },
+    {
+     "id": 8,
+     "text": "ठंड, अनजाना खाना, अकेलापन। फिर भी तुम लिखते रहते हो।",
+     "spoken": "ठंड, अनजाना खाना, अकेलापन। फिर भी तुम लिखते रहते हो।",
+     "hit": "अकेलापन",
+     "move": "in",
+     "in": {
+      "type": "dissolve"
+     }
+    },
+    {
+     "id": 9,
+     "text": "बीमारी के बीच, 1918 में तुम रॉयल सोसाइटी के फ़ेलो चुने जाते हो।",
+     "spoken": "बीमारी के बीच, उन्नीस सौ अठारह में तुम रॉयल सोसाइटी के फ़ेलो चुने जाते हो।",
+     "hit": "रॉयल",
+     "year": "1918",
+     "move": "in",
+     "in": {
+      "type": "flash"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "रॉयल",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "text": "हार्डी अस्पताल में मिलने आते हैं: मेरी टैक्सी का नंबर 1729 था, बड़ा बोरिंग।",
+     "spoken": "हार्डी अस्पताल में मिलने आते हैं: मेरी टैक्सी का नंबर सत्रह सौ उनतीस था, बड़ा बोरिंग।",
+     "hit": "1729",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "click",
+       "word": "1729",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "text": "तुम फ़ौरन कहते हो: नहीं! ये दो घनों के जोड़ से, दो तरीक़ों से बनने वाली सबसे छोटी संख्या है।",
+     "spoken": "तुम फ़ौरन कहते हो: नहीं! ये दो घनों के जोड़ से, दो तरीक़ों से बनने वाली सबसे छोटी संख्या है।",
+     "hit": "छोटी",
+     "move": "in",
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "impact",
+       "word": "नहीं",
+       "gain": 0.8
+      },
+      {
+       "type": "shimmer",
+       "word": "छोटी",
+       "gain": 0.6
+      }
+     ],
+     "punch": 0.08,
+     "shake": 0.6
+    },
+    {
+     "id": 12,
+     "text": "तुम सिर्फ़ 32 साल जिए। पर तुम्हारे फ़ॉर्मूलों पर आज भी रिसर्च होती है।",
+     "spoken": "तुम सिर्फ़ बत्तीस साल जिए। पर तुम्हारे फ़ॉर्मूलों पर आज भी रिसर्च होती है।",
+     "hit": "32",
+     "year": "1920",
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     }
+    },
+    {
+     "id": 13,
+     "text": "और 22 दिसंबर, तुम्हारा जन्मदिन, आज राष्ट्रीय गणित दिवस है।",
+     "spoken": "और बाईस दिसंबर, तुम्हारा जन्मदिन, आज राष्ट्रीय गणित दिवस है।",
+     "hit": "गणित",
+     "year": "आज",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "गणित",
+       "gain": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "G2",
+     "D3",
+     "G3",
+     "B3"
+    ],
+    "gain": 0.4
+   },
+   {
+    "from": 5,
+    "chord": [
+     "E2",
+     "B2",
+     "E3",
+     "G3"
+    ],
+    "gain": 0.42
+   },
+   {
+    "from": 7,
+    "chord": [
+     "C2",
+     "G2",
+     "C3",
+     "E3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 9,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 11,
+    "chord": [
+     "G2",
+     "D3",
+     "G3",
+     "B3",
+     "D4"
+    ],
+    "gain": 0.5
+   }
+  ],
+  "pulse": [
+   {
+    "from": 9,
+    "to": 11,
+    "period": 0.9,
+    "note": "A1",
+    "gain": 0.45
+   }
+  ],
+  "ambience": [
+   {
+    "kind": "rain",
+    "from": 7,
+    "to": 9,
+    "gain": 0.35
+   }
+  ]
+ }
+}

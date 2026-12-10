@@ -22,6 +22,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import unicodedata
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -29,7 +30,23 @@ from PIL import Image, ImageDraw, ImageFont
 SK = pathlib.Path(__file__).resolve().parents[2] / "cinematic-film" / "scripts"
 W, H, FPS, SR = 1080, 1920, 30, 48000
 YELLOW, INK, WHITE, RED = (244, 196, 48), (20, 18, 16), (250, 247, 240), (196, 38, 38)
-MONTHS = r"^(January|February|March|April|May|June|July|August|September|October|November|December|\d{4}\b|\d+ (days|years|months) later)"
+MONTHS = (r"^(January|February|March|April|May|June|July|August|September|October|November|December|\d{4}\b|\d+ (days|years|months) later"
+          r"|जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर|\d+ (दिन|साल|महीने) बाद)")
+STOPS = ".,:;?!।"
+
+
+def norm(word):
+    """A word reduced to its letters and digits, for matching: works for Hindi as well as English."""
+    return "".join(ch for ch in word.lower() if ch.isalnum() or unicodedata.category(ch).startswith("M"))
+
+
+def letters(text):
+    """How many letters a word or line has (Devanagari vowel signs count too): the basis of its timing."""
+    return sum(1 for ch in text if unicodedata.category(ch)[0] in "LM")
+
+
+def is_hindi(text):
+    return any("\u0900" <= ch <= "\u097f" for ch in text)
 
 
 def run(cmd, **kw):
@@ -54,6 +71,8 @@ class Project:
         if not font.exists():
             sys.exit(f"{font} missing: run {SK / 'get_fonts.py'} --project {self.dir} (Bebas Neue, open licence)")
         self.font = str(font)
+        hi = self.dir / "fonts" / "hindi.ttf"            # Devanagari captions and hook text (Mukta ExtraBold, OFL)
+        self.font_hi = str(hi) if hi.exists() else None
 
     def L(self, i): return self.seg[i]["start"]
     def E(self, i): return self.seg[i]["end"]
@@ -64,9 +83,9 @@ class Project:
 
     def W(self, line, word):
         """Time the narrator reaches `word` in `line` (first caption word that starts with it)."""
-        key = re.sub(r"[^a-z0-9]", "", word.lower())
+        key = norm(word)
         for w, t in self.words(line):
-            if re.sub(r"[^a-z0-9]", "", w.lower()).startswith(key):
+            if norm(w).startswith(key):
                 return t
         return self.L(line["id"]) + 0.4 * (self.E(line["id"]) - self.L(line["id"]))
 
@@ -81,11 +100,11 @@ def word_times(text, t0, t1):
     disp = text.replace('"', "").split()
     lens = []
     for w in disp:
-        n = len(re.sub(r"[^A-Za-z]", "", w))
+        n = letters(w)
         digits = re.sub(r"[^0-9]", "", w)
         if digits:                       # "1944" is spoken as four syllables, not four letters
             n = max(n, 3 * len(digits) + 4)
-        lens.append(max(1, n) + (3 if w[-1] in ".,:;?!" else 0))
+        lens.append(max(1, n) + (3 if w[-1] in STOPS else 0))
     s, acc, out = sum(lens), 0, []
     for w, n in zip(disp, lens):
         out.append((w, t0 + (t1 - t0) * acc / s))
@@ -375,6 +394,7 @@ class Overlay:
         self.f_top = ImageFont.truetype(p.font, round(128 * scale))
         self.f_tag = ImageFont.truetype(p.font, round(66 * scale))
         self.f_small = ImageFont.truetype(p.font, round(34 * scale))
+        self._fonts = {}
         first = p.lines[0]
         self.top = first.get("top", [])
         self.top_until = p.script.get("top_until", 2.2)
@@ -385,7 +405,7 @@ class Overlay:
             part, cur = [], []
             for i, (w, t) in enumerate(ws):
                 cur.append((w, t))
-                if len(cur) >= 3 or w[-1] in ".,?!;:" or i == len(ws) - 1:
+                if len(cur) >= 3 or w[-1] in STOPS or i == len(ws) - 1:
                     part.append({"words": cur, "t0": cur[0][1]})
                     cur = []
             for x, y in zip(part, part[1:]):
@@ -394,6 +414,15 @@ class Overlay:
             self.caps += part
         self.years = [(t0, l.get("year")) for l, t0, _ in p.shots()]
         self.key, self.layer = None, None
+
+    def font(self, text, role, shrink=1.0):
+        """The font for a piece of text: Bebas Neue for English, the project's Devanagari font for Hindi."""
+        hi = is_hindi(text) and self.p.font_hi
+        size = {"cap": 104, "top": 128, "small": 34, "tag": 66}[role] * (0.8 if hi else 1.0) * shrink
+        key = (bool(hi), round(size * self.s))
+        if key not in self._fonts:
+            self._fonts[key] = ImageFont.truetype(self.p.font_hi if hi else self.p.font, key[1])
+        return self._fonts[key]
 
     def state(self, t):
         cap = None
@@ -420,34 +449,41 @@ class Overlay:
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         if year:
-            l, tt, r, b = d.textbbox((0, 0), year, font=self.f_tag)
+            f_tag = self.font(year, "tag")
+            l, tt, r, b = d.textbbox((0, 0), year, font=f_tag)
             x, y = round(56 * s), round(150 * s)
             d.rectangle((x, y, x + (r - l) + round(36 * s), y + (b - tt) + round(28 * s)), fill=YELLOW + (240,))
-            d.text((x + round(18 * s) - l, y + round(14 * s) - tt), year, font=self.f_tag, fill=INK + (255,))
-            d.text((x + 2, y + (b - tt) + round(40 * s)), self.label, font=self.f_small, fill=(255, 255, 255, 170),
+            d.text((x + round(18 * s) - l, y + round(14 * s) - tt), year, font=f_tag, fill=INK + (255,))
+            d.text((x + 2, y + (b - tt) + round(40 * s)), self.label, font=self.font(self.label, "small"), fill=(255, 255, 255, 170),
                    stroke_width=round(3 * s), stroke_fill=(0, 0, 0, 120))
         if top:
             a = int(255 * top)
             y = round(330 * s)
             for k, line in enumerate(self.top):
-                l, tt, r, b = d.textbbox((0, 0), line, font=self.f_top)
+                f_top = self.font(line, "top")
+                l, tt, r, b = d.textbbox((0, 0), line, font=f_top)
                 x = (w - (r - l)) / 2
                 if k == len(self.top) - 1:
                     d.rectangle((x - 24 * s, y + tt - 16 * s, x + (r - l) + 24 * s, y + b + 16 * s), fill=YELLOW + (int(0.95 * a),))
-                    d.text((x - l, y), line, font=self.f_top, fill=INK + (a,))
+                    d.text((x - l, y), line, font=f_top, fill=INK + (a,))
                 else:
-                    d.text((x - l, y), line, font=self.f_top, fill=WHITE + (a,), stroke_width=round(7 * s), stroke_fill=(0, 0, 0, int(0.8 * a)))
+                    d.text((x - l, y), line, font=f_top, fill=WHITE + (a,), stroke_width=round(7 * s), stroke_fill=(0, 0, 0, int(0.8 * a)))
                 y += (b - tt) + 44 * s
         if cap is not None:
             c = self.caps[cap[0]]
             words = [x.upper() for x, _ in c["words"]]
             sp = 26 * s
-            boxes = [d.textbbox((0, 0), x, font=self.f_cap) for x in words]
+            f_cap = self.font(" ".join(words), "cap")
+            boxes = [d.textbbox((0, 0), x, font=f_cap) for x in words]
             total = sum(b[2] - b[0] for b in boxes) + sp * (len(words) - 1)
+            if total > 0.88 * w:              # a long caption shrinks to fit rather than running off the edge
+                f_cap = self.font(" ".join(words), "cap", 0.88 * w / total)
+                boxes = [d.textbbox((0, 0), x, font=f_cap) for x in words]
+                total = sum(b[2] - b[0] for b in boxes) + sp * (len(words) - 1)
             x = (w - total) / 2
             y = int(h * 0.68)
             for i, (x_, bb) in enumerate(zip(words, boxes)):
-                d.text((x - bb[0], y), x_, font=self.f_cap, fill=(YELLOW if i == cap[1] else WHITE) + (255,),
+                d.text((x - bb[0], y), x_, font=f_cap, fill=(YELLOW if i == cap[1] else WHITE) + (255,),
                        stroke_width=round(8 * s), stroke_fill=(0, 0, 0, 235))
                 x += bb[2] - bb[0] + sp
         arr = np.asarray(im, np.float32)
@@ -500,7 +536,7 @@ def shot_frame(p, shots, pics, k, t, size, settle=True):
     if pics[k].scenes is not None:
         words = {}
         for w_, wt in reversed(p.words(line)):
-            words[re.sub(r"[^a-z0-9]", "", w_.lower())] = wt - t0
+            words[norm(w_)] = wt - t0
         A = pics[k].scenes.Anim(t - t0, t1 - t0, (p.W(line, hit) - t0) if hit else None, words)
     return np.asarray(pics[k].frame(u, ez, dx, dy, size, A), np.float32)
 

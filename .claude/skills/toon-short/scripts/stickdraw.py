@@ -15,6 +15,7 @@ hands. Kinds set the outfit (soldier, soldier_old, officer, traveller, suit, vil
 are written as hand and foot targets, so they read the same at any size; dir=1 faces right, -1 left.
 """
 import math
+import unicodedata
 import random
 
 import numpy as np
@@ -1095,7 +1096,7 @@ class Anim:
         return (self.t + seed * 1.37) % (every + seed * 0.3) < 0.12
 
     def w(self, word, default=None):
-        key = "".join(ch for ch in word.lower() if ch.isalnum())
+        key = "".join(ch for ch in word.lower() if ch.isalnum() or unicodedata.category(ch).startswith("M"))
         for k, v in self.words.items():
             if k.startswith(key):
                 return v
