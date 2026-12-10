@@ -1,6 +1,6 @@
 # Upload kit: ఏనుగు vs మొసలి: 1000 ఏళ్ల యుద్ధం (Katha Sagaram #1)
 
-Video: `../final/01_gajendra_moksham_1080p.mp4` (1080x1920, 30 fps, 64 s, -15 LUFS). Upload as a Short.
+Video: `../final/01_gajendra_moksham_1080p.mp4` (1080x1920, 30 fps, 65 s, -14 LUFS). Upload as a Short.
 
 ## Title (pick one; A/B test the others later)
 1. ఏనుగు vs మొసలి: 1000 ఏళ్ల యుద్ధం #Shorts  (title.py 100/100, 40 characters)
@@ -8,7 +8,7 @@ Video: `../final/01_gajendra_moksham_1080p.mp4` (1080x1920, 30 fps, 64 s, -15 LU
 3. 1000 Years vs a Crocodile | Gajendra Moksham Telugu #Shorts  (94/100; English search)
 
 ## Cover frame
-In the YouTube app's Short editor, pick the frame at about **0:38**: Vishnu rising from the throne, all four
+In the YouTube app's Short editor, pick the frame at about **0:39**: Vishnu rising from the throne, all four
 arms visible, Lakshmi watching. It promises what the title does not say: who answered him? A copy is in
 `packaging/cover_frame.jpg`.
 

@@ -1,134 +1,135 @@
 {
-  "total_duration": 64.077,
-  "lead_in": 0.25,
-  "tail_out": 0.8,
-  "tempo": 1.0765,
-  "segments": [
-    {
-      "id": 1,
-      "scene": "T01",
-      "caption": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 1000 \u0c0f\u0c33\u0c4d\u0c32\u0c41\u0c17\u0c3e \u0c12\u0c15 \u0c2e\u0c4a\u0c38\u0c32\u0c3f\u0c24\u0c4b \u0c2a\u0c4b\u0c30\u0c3e\u0c21\u0c41\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c35\u0c41. \u0c0e\u0c35\u0c30\u0c42 \u0c30\u0c3e\u0c35\u0c1f\u0c4d\u0c32\u0c47\u0c26\u0c41.",
-      "vo": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c35\u0c46\u0c2f\u0c4d\u0c2f\u0c47\u0c33\u0c4d\u0c32\u0c41\u0c17\u0c3e \u0c12\u0c15 \u0c2e\u0c4a\u0c38\u0c32\u0c3f\u0c24\u0c4b \u0c2a\u0c4b\u0c30\u0c3e\u0c21\u0c41\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c35\u0c41. \u0c0e\u0c35\u0c30\u0c42 \u0c30\u0c3e\u0c35\u0c1f\u0c4d\u0c32\u0c47\u0c26\u0c41.",
-      "start": 0.25,
-      "end": 4.416,
-      "duration": 4.166
-    },
-    {
-      "id": 2,
-      "scene": "T01",
-      "caption": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c17\u0c1c\u0c47\u0c02\u0c26\u0c4d\u0c30\u0c41\u0c21\u0c3f\u0c35\u0c3f. \u0c24\u0c4d\u0c30\u0c3f\u0c15\u0c42\u0c1f \u0c2a\u0c30\u0c4d\u0c35\u0c24\u0c02 \u0c2e\u0c40\u0c26 \u0c0f\u0c28\u0c41\u0c17\u0c41\u0c32\u0c15\u0c41 \u0c30\u0c3e\u0c1c\u0c41\u0c35\u0c3f.",
-      "vo": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c17\u0c1c\u0c47\u0c02\u0c26\u0c4d\u0c30\u0c41\u0c21\u0c3f\u0c35\u0c3f. \u0c24\u0c4d\u0c30\u0c3f\u0c15\u0c42\u0c1f \u0c2a\u0c30\u0c4d\u0c35\u0c24\u0c02 \u0c2e\u0c40\u0c26 \u0c0f\u0c28\u0c41\u0c17\u0c41\u0c32\u0c15\u0c41 \u0c30\u0c3e\u0c1c\u0c41\u0c35\u0c3f.",
-      "start": 4.666,
-      "end": 9.575,
-      "duration": 4.908
-    },
-    {
-      "id": 3,
-      "scene": "T01",
-      "caption": "\u0c26\u0c3e\u0c39\u0c02\u0c24\u0c4b \u0c38\u0c30\u0c38\u0c4d\u0c38\u0c41\u0c32\u0c4b\u0c15\u0c3f \u0c26\u0c3f\u0c17\u0c3e\u0c35\u0c41. \u0c12\u0c15 \u0c2e\u0c4a\u0c38\u0c32\u0c3f \u0c28\u0c40 \u0c15\u0c3e\u0c32\u0c41 \u0c2a\u0c1f\u0c4d\u0c1f\u0c41\u0c15\u0c41\u0c02\u0c26\u0c3f.",
-      "vo": "\u0c26\u0c3e\u0c39\u0c02\u0c24\u0c4b \u0c38\u0c30\u0c38\u0c4d\u0c38\u0c41\u0c32\u0c4b\u0c15\u0c3f \u0c26\u0c3f\u0c17\u0c3e\u0c35\u0c41. \u0c12\u0c15 \u0c2e\u0c4a\u0c38\u0c32\u0c3f \u0c28\u0c40 \u0c15\u0c3e\u0c32\u0c41 \u0c2a\u0c1f\u0c4d\u0c1f\u0c41\u0c15\u0c41\u0c02\u0c26\u0c3f.",
-      "start": 9.825,
-      "end": 13.365,
-      "duration": 3.541
-    },
-    {
-      "id": 4,
-      "scene": "T01",
-      "caption": "\u0c28\u0c40 \u0c35\u0c3e\u0c33\u0c4d\u0c32\u0c02\u0c24\u0c3e \u0c32\u0c3e\u0c17\u0c3e\u0c30\u0c41. \u0c15\u0c3e\u0c28\u0c40 \u0c0e\u0c35\u0c30\u0c3f \u0c2c\u0c32\u0c2e\u0c42 \u0c38\u0c30\u0c3f\u0c2a\u0c4b\u0c32\u0c47\u0c26\u0c41.",
-      "vo": "\u0c28\u0c40 \u0c35\u0c3e\u0c33\u0c4d\u0c32\u0c02\u0c24\u0c3e \u0c32\u0c3e\u0c17\u0c3e\u0c30\u0c41. \u0c15\u0c3e\u0c28\u0c40 \u0c0e\u0c35\u0c30\u0c3f \u0c2c\u0c32\u0c2e\u0c42 \u0c38\u0c30\u0c3f\u0c2a\u0c4b\u0c32\u0c47\u0c26\u0c41.",
-      "start": 13.615,
-      "end": 17.71,
-      "duration": 4.094
-    },
-    {
-      "id": 5,
-      "scene": "T01",
-      "caption": "\u0c28\u0c40\u0c33\u0c4d\u0c32\u0c32\u0c4b \u0c2e\u0c4a\u0c38\u0c32\u0c3f \u0c2c\u0c32\u0c02 \u0c2a\u0c46\u0c30\u0c3f\u0c17\u0c3f\u0c02\u0c26\u0c3f. \u0c28\u0c40 \u0c2c\u0c32\u0c02 \u0c24\u0c17\u0c4d\u0c17\u0c41\u0c24\u0c42 \u0c35\u0c1a\u0c4d\u0c1a\u0c3f\u0c02\u0c26\u0c3f.",
-      "vo": "\u0c28\u0c40\u0c33\u0c4d\u0c32\u0c32\u0c4b \u0c2e\u0c4a\u0c38\u0c32\u0c3f \u0c2c\u0c32\u0c02 \u0c2a\u0c46\u0c30\u0c3f\u0c17\u0c3f\u0c02\u0c26\u0c3f. \u0c28\u0c40 \u0c2c\u0c32\u0c02 \u0c24\u0c17\u0c4d\u0c17\u0c41\u0c24\u0c42 \u0c35\u0c1a\u0c4d\u0c1a\u0c3f\u0c02\u0c26\u0c3f.",
-      "start": 17.96,
-      "end": 22.748,
-      "duration": 4.789
-    },
-    {
-      "id": 6,
-      "scene": "T01",
-      "caption": "\u0c05\u0c32\u0c3e 1000 \u0c0f\u0c33\u0c4d\u0c32\u0c41 \u0c17\u0c21\u0c3f\u0c1a\u0c3e\u0c2f\u0c3f.",
-      "vo": "\u0c05\u0c32\u0c3e \u0c35\u0c46\u0c2f\u0c4d\u0c2f\u0c3f \u0c0f\u0c33\u0c4d\u0c32\u0c41 \u0c17\u0c21\u0c3f\u0c1a\u0c3e\u0c2f\u0c3f.",
-      "start": 22.998,
-      "end": 24.548,
-      "duration": 1.55
-    },
-    {
-      "id": 7,
-      "scene": "T01",
-      "caption": "\u0c1a\u0c3f\u0c35\u0c30\u0c3f\u0c15\u0c3f \u0c28\u0c40\u0c15\u0c41 \u0c05\u0c30\u0c4d\u0c25\u0c2e\u0c48\u0c02\u0c26\u0c3f... \u0c28\u0c40 \u0c2c\u0c32\u0c02 \u0c38\u0c30\u0c3f\u0c2a\u0c4b\u0c26\u0c41.",
-      "vo": "\u0c1a\u0c3f\u0c35\u0c30\u0c3f\u0c15\u0c3f \u0c28\u0c40\u0c15\u0c41 \u0c05\u0c30\u0c4d\u0c25\u0c2e\u0c48\u0c02\u0c26\u0c3f... \u0c28\u0c40 \u0c2c\u0c32\u0c02 \u0c38\u0c30\u0c3f\u0c2a\u0c4b\u0c26\u0c41.",
-      "start": 24.798,
-      "end": 27.853,
-      "duration": 3.055
-    },
-    {
-      "id": 8,
-      "scene": "T01",
-      "caption": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c06\u0c15\u0c3e\u0c36\u0c02 \u0c35\u0c48\u0c2a\u0c41 \u0c1a\u0c42\u0c38\u0c3f \u0c2a\u0c3f\u0c32\u0c3f\u0c1a\u0c3e\u0c35\u0c41: \u0c30\u0c3e\u0c35\u0c47 \u0c08\u0c36\u0c4d\u0c35\u0c30! \u0c15\u0c3e\u0c35\u0c35\u0c47 \u0c35\u0c30\u0c26!",
-      "vo": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c06\u0c15\u0c3e\u0c36\u0c02 \u0c35\u0c48\u0c2a\u0c41 \u0c1a\u0c42\u0c38\u0c3f \u0c2a\u0c3f\u0c32\u0c3f\u0c1a\u0c3e\u0c35\u0c41: \u0c30\u0c3e\u0c35\u0c47 \u0c08\u0c36\u0c4d\u0c35\u0c30! \u0c15\u0c3e\u0c35\u0c35\u0c47 \u0c35\u0c30\u0c26!",
-      "start": 28.103,
-      "end": 33.119,
-      "duration": 5.016
-    },
-    {
-      "id": 9,
-      "scene": "T01",
-      "caption": "\u0c35\u0c48\u0c15\u0c41\u0c02\u0c20\u0c02\u0c32\u0c4b \u0c35\u0c3f\u0c37\u0c4d\u0c23\u0c41\u0c35\u0c41 \u0c06 \u0c2a\u0c3f\u0c32\u0c41\u0c2a\u0c41 \u0c35\u0c3f\u0c28\u0c4d\u0c28\u0c3e\u0c21\u0c41.",
-      "vo": "\u0c35\u0c48\u0c15\u0c41\u0c02\u0c20\u0c02\u0c32\u0c4b \u0c35\u0c3f\u0c37\u0c4d\u0c23\u0c41\u0c35\u0c41 \u0c06 \u0c2a\u0c3f\u0c32\u0c41\u0c2a\u0c41 \u0c35\u0c3f\u0c28\u0c4d\u0c28\u0c3e\u0c21\u0c41.",
-      "start": 33.369,
-      "end": 35.953,
-      "duration": 2.584
-    },
-    {
-      "id": 10,
-      "scene": "T01",
-      "caption": "\u0c2a\u0c4b\u0c24\u0c28 \u0c30\u0c3e\u0c36\u0c3e\u0c21\u0c41: \u0c32\u0c15\u0c4d\u0c37\u0c4d\u0c2e\u0c40\u0c26\u0c47\u0c35\u0c3f\u0c15\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c32\u0c47\u0c26\u0c41. \u0c36\u0c02\u0c16\u0c1a\u0c15\u0c4d\u0c30\u0c3e\u0c32\u0c41 \u0c2a\u0c1f\u0c4d\u0c1f\u0c32\u0c47\u0c26\u0c41. \u0c17\u0c30\u0c41\u0c21\u0c41\u0c23\u0c4d\u0c23\u0c3f \u0c2a\u0c3f\u0c32\u0c35\u0c32\u0c47\u0c26\u0c41.",
-      "vo": "\u0c2a\u0c4b\u0c24\u0c28 \u0c30\u0c3e\u0c36\u0c3e\u0c21\u0c41: \u0c32\u0c15\u0c4d\u0c37\u0c4d\u0c2e\u0c40\u0c26\u0c47\u0c35\u0c3f\u0c15\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c32\u0c47\u0c26\u0c41. \u0c36\u0c02\u0c16\u0c1a\u0c15\u0c4d\u0c30\u0c3e\u0c32\u0c41 \u0c2a\u0c1f\u0c4d\u0c1f\u0c32\u0c47\u0c26\u0c41. \u0c17\u0c30\u0c41\u0c21\u0c41\u0c23\u0c4d\u0c23\u0c3f \u0c2a\u0c3f\u0c32\u0c35\u0c32\u0c47\u0c26\u0c41.",
-      "start": 36.203,
-      "end": 42.587,
-      "duration": 6.384
-    },
-    {
-      "id": 11,
-      "scene": "T01",
-      "caption": "\u0c32\u0c15\u0c4d\u0c37\u0c4d\u0c2e\u0c40\u0c26\u0c47\u0c35\u0c3f \u0c15\u0c4a\u0c02\u0c17\u0c41 \u0c15\u0c42\u0c21\u0c3e \u0c35\u0c26\u0c32\u0c15\u0c41\u0c02\u0c21\u0c3e \u0c2a\u0c30\u0c41\u0c17\u0c46\u0c24\u0c4d\u0c24\u0c3e\u0c21\u0c41.",
-      "vo": "\u0c32\u0c15\u0c4d\u0c37\u0c4d\u0c2e\u0c40\u0c26\u0c47\u0c35\u0c3f \u0c15\u0c4a\u0c02\u0c17\u0c41 \u0c15\u0c42\u0c21\u0c3e \u0c35\u0c26\u0c32\u0c15\u0c41\u0c02\u0c21\u0c3e \u0c2a\u0c30\u0c41\u0c17\u0c46\u0c24\u0c4d\u0c24\u0c3e\u0c21\u0c41.",
-      "start": 42.837,
-      "end": 45.93,
-      "duration": 3.093
-    },
-    {
-      "id": 12,
-      "scene": "T01",
-      "caption": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c24\u0c4a\u0c02\u0c21\u0c02\u0c24\u0c4b \u0c12\u0c15 \u0c24\u0c3e\u0c2e\u0c30\u0c2a\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c0e\u0c24\u0c4d\u0c24\u0c3e\u0c35\u0c41. \u0c38\u0c41\u0c26\u0c30\u0c4d\u0c36\u0c28 \u0c1a\u0c15\u0c4d\u0c30\u0c02 \u0c2e\u0c46\u0c30\u0c3f\u0c38\u0c3f\u0c02\u0c26\u0c3f.",
-      "vo": "\u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c24\u0c4a\u0c02\u0c21\u0c02\u0c24\u0c4b \u0c12\u0c15 \u0c24\u0c3e\u0c2e\u0c30\u0c2a\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c0e\u0c24\u0c4d\u0c24\u0c3e\u0c35\u0c41. \u0c38\u0c41\u0c26\u0c30\u0c4d\u0c36\u0c28 \u0c1a\u0c15\u0c4d\u0c30\u0c02 \u0c2e\u0c46\u0c30\u0c3f\u0c38\u0c3f\u0c02\u0c26\u0c3f.",
-      "start": 46.18,
-      "end": 50.785,
-      "duration": 4.604
-    },
-    {
-      "id": 13,
-      "scene": "T01",
-      "caption": "\u0c2e\u0c4a\u0c38\u0c32\u0c3f \u0c12\u0c15 \u0c36\u0c3e\u0c2a\u0c02 \u0c2a\u0c4a\u0c02\u0c26\u0c3f\u0c28 \u0c17\u0c02\u0c27\u0c30\u0c4d\u0c35\u0c41\u0c21\u0c41. \u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c36\u0c3e\u0c2a\u0c02 \u0c2a\u0c4a\u0c02\u0c26\u0c3f\u0c28 \u0c30\u0c3e\u0c1c\u0c41\u0c35\u0c3f. \u0c06 \u0c30\u0c4b\u0c1c\u0c41 \u0c07\u0c26\u0c4d\u0c26\u0c30\u0c3f\u0c15\u0c40 \u0c35\u0c3f\u0c2e\u0c41\u0c15\u0c4d\u0c24\u0c3f.",
-      "vo": "\u0c2e\u0c4a\u0c38\u0c32\u0c3f \u0c12\u0c15 \u0c36\u0c3e\u0c2a\u0c02 \u0c2a\u0c4a\u0c02\u0c26\u0c3f\u0c28 \u0c17\u0c02\u0c27\u0c30\u0c4d\u0c35\u0c41\u0c21\u0c41. \u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41 \u0c36\u0c3e\u0c2a\u0c02 \u0c2a\u0c4a\u0c02\u0c26\u0c3f\u0c28 \u0c30\u0c3e\u0c1c\u0c41\u0c35\u0c3f. \u0c06 \u0c30\u0c4b\u0c1c\u0c41 \u0c07\u0c26\u0c4d\u0c26\u0c30\u0c3f\u0c15\u0c40 \u0c35\u0c3f\u0c2e\u0c41\u0c15\u0c4d\u0c24\u0c3f.",
-      "start": 51.035,
-      "end": 57.9,
-      "duration": 6.866
-    },
-    {
-      "id": 14,
-      "scene": "T01",
-      "caption": "\u0c28\u0c40 \u0c2c\u0c32\u0c02 \u0c05\u0c2f\u0c3f\u0c2a\u0c4b\u0c2f\u0c3f\u0c28 \u0c1a\u0c4b\u0c1f\u0c47... \u0c06\u0c2f\u0c28 \u0c2a\u0c30\u0c41\u0c17\u0c41 \u0c2e\u0c4a\u0c26\u0c32\u0c35\u0c41\u0c24\u0c41\u0c02\u0c26\u0c3f. \u0c2e\u0c30\u0c3f \u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41... \u0c07\u0c02\u0c15\u0c3e \u0c12\u0c02\u0c1f\u0c30\u0c3f\u0c17\u0c3e\u0c28\u0c47 \u0c2a\u0c4b\u0c30\u0c3e\u0c21\u0c41\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c35\u0c3e?",
-      "vo": "\u0c28\u0c40 \u0c2c\u0c32\u0c02 \u0c05\u0c2f\u0c3f\u0c2a\u0c4b\u0c2f\u0c3f\u0c28 \u0c1a\u0c4b\u0c1f\u0c47... \u0c06\u0c2f\u0c28 \u0c2a\u0c30\u0c41\u0c17\u0c41 \u0c2e\u0c4a\u0c26\u0c32\u0c35\u0c41\u0c24\u0c41\u0c02\u0c26\u0c3f. \u0c2e\u0c30\u0c3f \u0c28\u0c41\u0c35\u0c4d\u0c35\u0c41... \u0c07\u0c02\u0c15\u0c3e \u0c12\u0c02\u0c1f\u0c30\u0c3f\u0c17\u0c3e\u0c28\u0c47 \u0c2a\u0c4b\u0c30\u0c3e\u0c21\u0c41\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c35\u0c3e?",
-      "start": 58.15,
-      "end": 63.277,
-      "duration": 5.127
-    }
-  ]
+ "total_duration": 64.977,
+ "lead_in": 0.25,
+ "tail_out": 0.8,
+ "tempo": 1.0765,
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "నువ్వు 1000 ఏళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+   "vo": "నువ్వు వెయ్యేళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+   "start": 1.15,
+   "end": 5.316,
+   "duration": 4.166
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "నువ్వు గజేంద్రుడివి. త్రికూట పర్వతం మీద ఏనుగులకు రాజువి.",
+   "vo": "నువ్వు గజేంద్రుడివి. త్రికూట పర్వతం మీద ఏనుగులకు రాజువి.",
+   "start": 5.566,
+   "end": 10.475,
+   "duration": 4.908
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "దాహంతో సరస్సులోకి దిగావు. ఒక మొసలి నీ కాలు పట్టుకుంది.",
+   "vo": "దాహంతో సరస్సులోకి దిగావు. ఒక మొసలి నీ కాలు పట్టుకుంది.",
+   "start": 10.725,
+   "end": 14.265,
+   "duration": 3.541
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "నీ వాళ్లంతా లాగారు. కానీ ఎవరి బలమూ సరిపోలేదు.",
+   "vo": "నీ వాళ్లంతా లాగారు. కానీ ఎవరి బలమూ సరిపోలేదు.",
+   "start": 14.515,
+   "end": 18.61,
+   "duration": 4.094
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
+   "vo": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
+   "start": 18.86,
+   "end": 23.648,
+   "duration": 4.789
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "అలా 1000 ఏళ్లు గడిచాయి.",
+   "vo": "అలా వెయ్యి ఏళ్లు గడిచాయి.",
+   "start": 23.898,
+   "end": 25.448,
+   "duration": 1.55
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "చివరికి నీకు అర్థమైంది... నీ బలం సరిపోదు.",
+   "vo": "చివరికి నీకు అర్థమైంది... నీ బలం సరిపోదు.",
+   "start": 25.698,
+   "end": 28.753,
+   "duration": 3.055
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "నువ్వు ఆకాశం వైపు చూసి పిలిచావు: రావే ఈశ్వర! కావవే వరద!",
+   "vo": "నువ్వు ఆకాశం వైపు చూసి పిలిచావు: రావే ఈశ్వర! కావవే వరద!",
+   "start": 29.003,
+   "end": 34.019,
+   "duration": 5.016
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "వైకుంఠంలో విష్ణువు ఆ పిలుపు విన్నాడు.",
+   "vo": "వైకుంఠంలో విష్ణువు ఆ పిలుపు విన్నాడు.",
+   "start": 34.269,
+   "end": 36.853,
+   "duration": 2.584
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "పోతన రాశాడు: లక్ష్మీదేవికి చెప్పలేదు. శంఖచక్రాలు పట్టలేదు. గరుడుణ్ణి పిలవలేదు.",
+   "vo": "పోతన రాశాడు: లక్ష్మీదేవికి చెప్పలేదు. శంఖచక్రాలు పట్టలేదు. గరుడుణ్ణి పిలవలేదు.",
+   "start": 37.103,
+   "end": 43.487,
+   "duration": 6.384
+  },
+  {
+   "id": 11,
+   "scene": "T01",
+   "caption": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
+   "vo": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
+   "start": 43.737,
+   "end": 46.83,
+   "duration": 3.093
+  },
+  {
+   "id": 12,
+   "scene": "T01",
+   "caption": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
+   "vo": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
+   "start": 47.08,
+   "end": 51.685,
+   "duration": 4.604
+  },
+  {
+   "id": 13,
+   "scene": "T01",
+   "caption": "మొసలి ఒక శాపం పొందిన గంధర్వుడు. నువ్వు శాపం పొందిన రాజువి. ఆ రోజు ఇద్దరికీ విముక్తి.",
+   "vo": "మొసలి ఒక శాపం పొందిన గంధర్వుడు. నువ్వు శాపం పొందిన రాజువి. ఆ రోజు ఇద్దరికీ విముక్తి.",
+   "start": 51.935,
+   "end": 58.8,
+   "duration": 6.866
+  },
+  {
+   "id": 14,
+   "scene": "T01",
+   "caption": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
+   "vo": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
+   "start": 59.05,
+   "end": 64.177,
+   "duration": 5.127
+  }
+ ],
+ "cold_open": 0.9
 }
