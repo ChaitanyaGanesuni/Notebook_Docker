@@ -4,7 +4,7 @@
  "label": "చిత్రణ · ILLUSTRATION",
  "series": "కథా సాగరం #1",
  "top_until": 3.0,
- "version": "Bhagavata Purana, Canto 8, chapters 2-4, with Pothana's Telugu Andhra Maha Bhagavatamu for lines 8, 10 and 11",
+ "version": 2,
  "facts": [
   "Setting: Trikuta mountain in the ocean of milk; the elephant king (Gajendra) goes into a lake with his herd and a crocodile seizes his leg (Bhagavata 8.2).",
   "They struggled for a thousand years (Bhagavata 8.2.29); the crocodile grew stronger in the water while the elephant weakened (8.2.30).",
@@ -46,7 +46,7 @@
        "gain": 0.9
       }
      ],
-     "picture": "An elephant king half in a dark lotus lake, straining, a huge crocodile's jaws on its hind leg, churning water"
+     "picture": "Moonlit lake: Gajendra cries out in pain, the crocodile's jaws on his leg (art/v2/01, clip v2_01)"
     },
     {
      "id": 2,
@@ -58,7 +58,7 @@
       "type": "whip",
       "dir": "right"
      },
-     "picture": "The three-peaked mountain in a milky ocean, golden forests; a majestic elephant leads his herd"
+     "picture": "Trikuta's three peaks above a sea of clouds; Gajendra leads his herd (v2_02)"
     },
     {
      "id": 3,
@@ -74,7 +74,7 @@
        "gain": 0.8
       }
      ],
-     "picture": "The elephant drinking and playing in a lotus lake; dark shape rising under the water",
+     "picture": "Split view: Gajendra sprays water; under the surface the crocodile glides in and strikes (v2_03)",
      "in": {
       "type": "push"
      }
@@ -89,7 +89,7 @@
       "type": "whip",
       "dir": "left"
      },
-     "picture": "The herd on the shore pulling with their trunks, then backing away"
+     "picture": "Sunset shore: the herd pulls with their trunks; the crocodile holds (v2_04)"
     },
     {
      "id": 5,
@@ -97,7 +97,7 @@
      "spoken": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
      "hit": "తగ్గుతూ",
      "move": "down",
-     "picture": "Close on the tired elephant's eye; the water darker",
+     "picture": "Close on Gajendra's tired, tearful eye; the crocodile looms behind (v2_05)",
      "in": {
       "type": "push"
      }
@@ -120,7 +120,7 @@
        "dur": 2.0
       }
      ],
-     "picture": "Seasons racing over the lake: sun, rain, moon, the struggle unchanged"
+     "picture": "One frame, many seasons: sun, monsoon, moon and star trails; the struggle unchanged (v2_06)"
     },
     {
      "id": 7,
@@ -129,7 +129,7 @@
      "hit": "సరిపోదు",
      "move": "in",
      "punch": 0.06,
-     "picture": "The elephant stops struggling and goes still; silence"
+     "picture": "Twilight, mirror-still lake: Gajendra stops, eyes closed in surrender (v2_07)"
     },
     {
      "id": 8,
@@ -148,7 +148,7 @@
        "gain": 0.6
       }
      ],
-     "picture": "The elephant raises its trunk to the sky; light breaks through clouds",
+     "picture": "Gajendra raises his trunk and calls; clouds part, golden light pours down; no god yet (v2_08)",
      "punch": 0.07,
      "shake": 0.5
     },
@@ -168,7 +168,7 @@
        "gain": 0.7
       }
      ],
-     "picture": "Vaikuntha: a palace of light; Vishnu turns his head, listening"
+     "picture": "Vaikuntha: four-armed Vishnu beside Lakshmi turns his head, listening (v2_09)"
     },
     {
      "id": 10,
@@ -180,7 +180,7 @@
       "type": "whip",
       "dir": "right"
      },
-     "picture": "Vishnu rising and rushing; conch, discus and Garuda left behind in surprise",
+     "picture": "Vishnu springs up empty-handed; conch and discus left on the throne; Garuda and Lakshmi startled (v2_10)",
      "punch": 0.05
     },
     {
@@ -189,7 +189,7 @@
      "spoken": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
      "hit": "వదలకుండా",
      "move": "right",
-     "picture": "Vishnu's run out of Vaikuntha in slow motion (clip B, shot 5) (until clip C exists)",
+     "picture": "Vishnu (four arms, empty hands) runs across the clouds still holding the end of Lakshmi's sari (v2_11)",
      "in": {
       "type": "whip",
       "dir": "right"
@@ -215,7 +215,7 @@
        "gain": 1.0
       }
      ],
-     "picture": "Footage of the moonlit struggle (clip A, shot 1) with the Sudarshana discus drawn in code striking from the sky (until clip C exists)"
+     "picture": "Gajendra lifts a lotus; Vishnu in the clouds sends the Sudarshana discus streaking down (v2_12)"
     },
     {
      "id": 13,
@@ -226,7 +226,7 @@
      "in": {
       "type": "flash"
      },
-     "picture": "The still moonlit lake (clip B, shot 2) with two golden lights rising from the water (until clip C exists)",
+     "picture": "Dawn: the Gandharva (with veena) and the king rise as golden spirits; Vishnu blesses; the elephant is free (v2_13)",
      "punch": 0.06
     },
     {
@@ -238,7 +238,7 @@
      "in": {
       "type": "dissolve"
      },
-     "picture": "The golden herd at peace (clip A, shot 2) (until clip C exists)"
+     "picture": "Sunrise: Vishnu's hand on Gajendra's forehead in blessing, Trikuta behind (v2_14)"
     }
    ]
   }
@@ -365,5 +365,11 @@
    "en": "You have fought for 1000 years. Your strength is gone. Now what? / Nobody comes to save you.",
    "score": "57 and 55 (WORKABLE), hookscore.py on English glosses"
   }
- ]
+ ],
+ "voice": {
+  "voice_id": "ZkN6a6cgdOqImz0vUUT1",
+  "name": "Punnamaraju - Telugu Narrator (male)",
+  "model": "eleven_v3",
+  "prompt": "audio/voice_prompt_male.txt"
+ }
 }

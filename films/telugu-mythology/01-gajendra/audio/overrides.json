@@ -1,18 +1,18 @@
 {
  "cut_before": {
-  "2": 7.34,
-  "3": 13.48,
-  "4": 18.22,
-  "5": 24.98,
-  "6": 31.44,
-  "7": 34.66,
-  "8": 39.38,
-  "9": 46.72,
-  "10": 50.72,
-  "11": 59.9,
-  "12": 64.13,
-  "13": 70.9,
-  "14": 80.09
+  "2": 5.45,
+  "3": 10.8,
+  "4": 15.35,
+  "5": 20.4,
+  "6": 26.35,
+  "7": 28.55,
+  "8": 32.5,
+  "9": 38.65,
+  "10": 42.3,
+  "11": 49.05,
+  "12": 52.6,
+  "13": 59.63,
+  "14": 68.5
  },
- "source": "ElevenLabs word timestamps of the eleven_v3 Sindhuja take: midway between a line's last word and the next line's first word"
+ "source": "eleven_v3 Punnamaraju (male) take: midpoints of detected silences (-40 dB) at each line boundary, matched to the script's clause order"
 }

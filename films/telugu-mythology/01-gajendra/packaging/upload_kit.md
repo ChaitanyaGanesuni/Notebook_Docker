@@ -8,9 +8,9 @@ Video: `../final/01_gajendra_moksham_1080p.mp4` (1080x1920, 30 fps, 65 s, -14 LU
 3. 1000 Years vs a Crocodile | Gajendra Moksham Telugu #Shorts  (94/100; English search)
 
 ## Cover frame
-In the YouTube app's Short editor, pick the frame at about **0:39**: Vishnu rising from the throne, all four
-arms visible, Lakshmi watching. It promises what the title does not say: who answered him? A copy is in
-`packaging/cover_frame.jpg`.
+In the YouTube app's Short editor, pick the frame at about **0:37**: Vishnu springing up from the throne in
+Vaikuntha, all four arms visible and empty-handed, Garuda and Lakshmi startled behind him. It promises what the
+title does not say: who answered him? A copy is in `packaging/cover_frame.jpg`.
 
 On-screen hook (first 2 s): **ఏనుగు vs మొసలి / 1000 ఏళ్ల యుద్ధం**
 
@@ -27,7 +27,7 @@ Sources:
 - https://te.wikipedia.org/wiki/గజేంద్ర_మోక్షం
 - https://en.wikipedia.org/wiki/Gajendra_Moksha
 
-Narration is AI-generated (ElevenLabs). Pictures and animation are AI-generated illustrations (Canva).
+Narration is AI-generated (ElevenLabs). Pictures and animation are AI-generated illustrations (ElevenLabs: GPT Image, Kling).
 కథా సాగరం #1. తర్వాతి కథ త్వరలో.
 #గజేంద్రమోక్షం #GajendraMoksham #Pothana #Bhagavatam #TeluguMythology #పురాణకథలు #Vishnu #Telugu #Shorts
 ```
