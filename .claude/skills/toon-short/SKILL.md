@@ -154,6 +154,25 @@ def s02(cv, A):                              # A.t: seconds into the shot
 - **Speed:** about 0.1 s per full-size frame per core. `--jobs` sets the number of processes;
   the default is one per CPU.
 
+## Hindi (and other Devanagari) Shorts
+
+Worked example: `films/hindi/` (Saragarhi, Dashrath Manjhi, Ramanujan).
+
+- Put a Devanagari font at `<project>/fonts/hindi.ttf`; Mukta ExtraBold (OFL) from google/fonts works. Captions,
+  top text and year tags written in Devanagari use it automatically, at 0.8 of the Latin size. PIL needs raqm
+  (`PIL.features.check("raqm")`) to join the letters properly.
+- Write `text` with digits ("1897") and `spoken` with words ("अठारह सौ सत्तानवे"); end sentences with "।".
+  `hit` words and `A.w("...")` take the Devanagari word as written in `text` (nuktas and matras kept).
+- Line lengths are counted in letters plus combining marks, so Hindi splits and word times line up.
+- stickdraw has Indian figures: `sikh`, `sikh_signal` (turban, beard), `manjhi`, `manjhi_old` (kurta, dhoti,
+  gamchha), `falguni` (sari, bun), `dehati`, `dehati2`, `ramanujan`, `ramanujan_uk`, `hardy`, `student`,
+  `student2`. Any kind takes `skin=`, `beard=`, `turban=`, `cap="turban"|"gamchha"`, `hair="bun"`, `long=True`.
+  New holds: `hammer`, `chisel`, `hammer_chisel`, `slate`, `letter`, `pot`, `pot_head`. Props: `fort`,
+  `crowd`, `heliograph`, `medal`, `rockface` (with a `cut`), `chips`, `steamship`, `taxi`, `bed`, `gopuram`,
+  `spires`, `snow`, `matka`, `envelope`, `slate`, `hammer`.
+- `text()` draws Latin text and digits on the canvas (no Devanagari shaping there): keep Hindi in the captions.
+- ElevenLabs `eleven_v4` reads Hindi well; one take per Short, lines separated by `[pause]`.
+
 ## script.json
 
 Top level: `title`, `format`, `label` (corner tag, default `ILLUSTRATION`), `top_until` (seconds
