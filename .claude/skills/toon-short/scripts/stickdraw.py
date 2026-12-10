@@ -1429,7 +1429,10 @@ def fort(cv, x, y, w, hgt, rgb=(196, 170, 128), tower=0.0, seed=3, door=True):
             off = (r % 2) * m * 0.5
             for xx in range(int(x0 + off), int(x1), int(m)):
                 c.drawLine(xx, yy, xx, yy - m * 0.6, paint(dark(rgb, 0.18), 1, stroke=max(1.5, m * 0.04)))
-        c.drawRect(skia.Rect.MakeLTRB(x0, top, x0 + (x1 - x0) * 0.18, y), paint(dark(rgb, 0.2), 0.35))
+        if STYLE == 2 and LIGHT[0] < 0:   # the shaded side faces away from the light
+            c.drawRect(skia.Rect.MakeLTRB(x1 - (x1 - x0) * 0.22, top - m, x1, y), paint(dark(rgb, 0.3), 0.4))
+        else:
+            c.drawRect(skia.Rect.MakeLTRB(x0, top - (m if STYLE == 2 else 0), x0 + (x1 - x0) * 0.18, y), paint(dark(rgb, 0.2), 0.35))
         c.restore()
         c.drawPath(sh, paint(INK, 1, stroke=max(2.5, m * 0.08)))
 
@@ -1452,6 +1455,128 @@ def crowd(cv, x0, x1, y, n, h, rgb=(70, 52, 44), seed=4, t=0.0, slope=0.0, a=1.0
         col = mix(rgb, (0, 0, 0), rnd.uniform(0, 0.25))
         cv.c.drawRoundRect(skia.Rect.MakeLTRB(x - s * 0.17, yy - s * 0.8 + bob, x + s * 0.17, yy), s * 0.12, s * 0.12, paint(col, a))
         cv.c.drawCircle(x, yy - s * 0.92 + bob, s * 0.15, paint(col, a))
+
+
+def crowd2(cv, x0, x1, y, n, h, rgb=(70, 52, 44), seed=4, t=0.0, slope=0.0, a=1.0, rim=None, banners=0.04, march=0.0):
+    """Distant tribesmen as silhouettes: headcloth with a trailing end, long shirt, legs; a few carry banners.
+    rim: a light colour traced on the side toward stickdraw.LIGHT (backlit crowds). No weapons."""
+    c = cv.c
+    rnd = random.Random(seed)
+    side = 1 if LIGHT[0] > 0 else -1
+    people = []
+    for i in range(n):
+        x = rnd.uniform(x0, x1)
+        yy = y + (x - x0) * slope + rnd.uniform(-h * 0.6, h * 0.6)
+        people.append((yy, x, i, rnd.uniform(0.8, 1.15), rnd.uniform(0, 0.25), rnd.random(), rnd.random()))
+    people.sort()
+    for yy, x, i, k, dk, r1, r2 in people:
+        s = h * k
+        ph = t * 6 * (1 + march) + i
+        bob = math.sin(ph) * s * 0.03
+        col = mix(rgb, (0, 0, 0), dk)
+        p = paint(col, a)
+        st = s * 0.07 * (1 + 0.5 * march * math.sin(ph))
+        c.drawLine(x - s * 0.06, yy - s * 0.3, x - s * 0.07 - st, yy, paint(col, a, stroke=s * 0.07))
+        c.drawLine(x + s * 0.06, yy - s * 0.3, x + s * 0.07 + st, yy, paint(col, a, stroke=s * 0.07))
+        top = yy - s * 0.78 + bob
+        shirt = path([(x - s * 0.15, top), (x + s * 0.15, top), (x + s * 0.21, yy - s * 0.26), (x - s * 0.21, yy - s * 0.26)])
+        c.drawPath(shirt, p)
+        hx, hy = x, top - s * 0.13
+        c.drawCircle(hx, hy, s * 0.13, p)
+        c.drawOval(skia.Rect.MakeLTRB(hx - s * 0.17, hy - s * 0.2, hx + s * 0.17, hy - s * 0.02), p)   # the headcloth
+        tail = -side if r2 < 0.6 else side
+        c.drawPath(path([(hx + tail * s * 0.1, hy - s * 0.05), (hx + tail * s * (0.3 + 0.04 * math.sin(ph * 0.7)), hy + s * 0.22),
+                         (hx + tail * s * 0.2, hy + s * 0.25)]), p)
+        if rim and a > 0.05:
+            rp = paint(rim, 0.8 * a, stroke=max(1.5, s * 0.03))
+            c.drawLine(x + side * s * 0.16, top + s * 0.02, x + side * s * 0.21, yy - s * 0.28, rp)
+            arc = skia.Path()
+            arc.addArc(skia.Rect.MakeLTRB(hx - s * 0.17, hy - s * 0.2, hx + s * 0.17, hy - s * 0.02), -90 + side * 10, side * 90)
+            c.drawPath(arc, rp)
+        if r1 < banners:   # a banner on a pole, waving
+            px, py = x + s * 0.2, yy - s * 1.6
+            c.drawLine(x + s * 0.2, yy - s * 0.2, px, py, paint(dark(col, 0.2), a, stroke=s * 0.04))
+            w = math.sin(t * 4 + i) * s * 0.06
+            bcol = [(160, 40, 40), (40, 110, 60), (230, 220, 200)][i % 3]
+            c.drawPath(path([(px, py), (px + s * 0.55, py + s * 0.1 + w), (px + s * 0.5, py + s * 0.3 + w), (px, py + s * 0.35)]),
+                       paint(mix(bcol, col, 0.45), a))
+
+
+def dustcloud(cv, x0, x1, y, h, rgb=(220, 190, 150), a=0.5, t=0.0, seed=7, n=18, wind=60):
+    """A rolling bank of dust along y (its base), h tall."""
+    rnd = random.Random(seed)
+    for i in range(n):
+        u = (rnd.random() + t * wind / max(1, x1 - x0)) % 1
+        x = x0 + (x1 - x0) * u
+        r = h * rnd.uniform(0.35, 0.7) * (1 + 0.08 * math.sin(t * 0.8 + i))
+        cy = y - r * rnd.uniform(0.4, 0.9)
+        cv.c.drawCircle(x, cy, r, paint(mix(rgb, (255, 255, 255), rnd.uniform(0, 0.15)), a * rnd.uniform(0.5, 1.0), blur=r * 0.35))
+
+
+def post(cv, x, y, w, hgt, rgb=(190, 160, 118), tower=None, seed=3, door=True, bags=True, mast=True):
+    """The Saragarhi post: a stone blockhouse with loopholes, a taller signal tower, sandbags along the foot
+    and a signal mast. (x, y) is the middle of the foot."""
+    c = cv.c
+    tower = hgt * 1.25 if tower is None else tower
+    fort(cv, x, y, w, hgt, rgb=rgb, tower=tower, seed=seed, door=door)
+    m = w / 11
+    slit = paint((34, 26, 22))
+    for k in range(5):   # loopholes along the wall
+        sx = x - w * 0.42 + k * w * 0.105
+        c.drawRect(skia.Rect.MakeXYWH(sx, y - hgt * 0.72, m * 0.16, m * 0.55), slit)
+    for row in range(2):   # and up the tower
+        for k in range(2):
+            sx = x + w * 0.16 + k * w * 0.18
+            c.drawRect(skia.Rect.MakeXYWH(sx, y - hgt - tower * (0.25 + 0.35 * row), m * 0.16, m * 0.55), slit)
+    if mast:
+        mx, top = x + w * 0.4, y - hgt - tower - m * 0.7
+        c.drawLine(mx, top, mx, top - tower * 0.9, paint(INK, 1, stroke=max(3, m * 0.12)))
+        c.drawLine(mx, top - tower * 0.7, mx + m * 1.2, top - tower * 0.7, paint(INK, 1, stroke=max(2, m * 0.08)))
+    if bags:
+        rnd = random.Random(seed + 5)
+        bw, bh = m * 0.9, m * 0.42
+        for row in range(2):
+            xx = x - w / 2 - m * 0.6 + row * bw * 0.5
+            while xx < x + w / 2 + m * 0.3:
+                if not (door and x - w * 0.14 < xx < x + w * 0.04):
+                    r = skia.Rect.MakeXYWH(xx, y - bh * (row + 1), bw, bh)
+                    col = mix((176, 156, 116), rgb, 0.3) if (rnd.random() > 0.3) else (160, 140, 104)
+                    c.drawRoundRect(r, bh * 0.45, bh * 0.45, paint(col))
+                    c.drawRoundRect(r, bh * 0.45, bh * 0.45, paint(INK, 1, stroke=max(1.5, m * 0.05)))
+                xx += bw
+
+
+def scrub(cv, y0, y1, n=30, rgb=(112, 104, 60), seed=5, x0=-40, x1=1480, stones=True):
+    """Dry hill scrub and stones scattered between y0 and y1; nearer (lower) ones are bigger."""
+    rnd = random.Random(seed)
+    items = sorted(((rnd.uniform(y0, y1), rnd.uniform(x0, x1), rnd.random(), rnd.random()) for _ in range(n)))
+    for y, x, r1, r2 in items:
+        k = 0.5 + 1.2 * (y - y0) / max(1, y1 - y0)
+        if stones and r1 < 0.35:
+            col = mix((150, 130, 104), (90, 76, 62), r2)
+            rr = skia.Rect.MakeLTRB(x - 26 * k, y - 18 * k, x + 26 * k, y + 4 * k)
+            cv.c.drawOval(rr, paint(col))
+            cv.c.drawOval(skia.Rect.MakeLTRB(x - 18 * k, y - 16 * k, x + 8 * k, y - 8 * k), paint(light(col, 0.25), 0.7))
+            cv.c.drawOval(rr, paint(INK, 0.6, stroke=2.5 * k))
+        else:
+            col = mix(rgb, (60, 56, 34), r2 * 0.6)
+            for j in range(4):
+                bx, by = x + (j - 1.5) * 16 * k, y - (8 + 10 * (j % 2)) * k
+                cv.c.drawCircle(bx, by, 17 * k, paint(col))
+            for j in range(3):
+                cv.c.drawCircle(x + (j - 1) * 16 * k - 4 * k, y - 22 * k, 9 * k, paint(light(col, 0.25), 0.8))
+
+
+def lens_flare(cv, x, y, a=1.0, rgb=(255, 244, 210)):
+    """A camera flare from a bright point: glow, a horizontal streak and rings toward the frame centre."""
+    if a <= 0.01:
+        return
+    glow(cv, x, y, 160, rgb, 0.6 * a)
+    cv.c.drawLine(x - 520, y, x + 520, y, paint(rgb, 0.5 * a, stroke=10, blur=6, blend="screen"))
+    cv.c.drawLine(x, y - 160, x, y + 160, paint(rgb, 0.35 * a, stroke=6, blur=4, blend="screen"))
+    vx, vy = 720 - x, 1280 - y
+    for f, r, col in ((0.5, 40, (160, 220, 255)), (0.9, 70, (255, 200, 140)), (1.3, 26, (200, 255, 200)), (1.7, 110, (180, 160, 255))):
+        cv.c.drawCircle(x + vx * f, y + vy * f, r, paint(col, 0.16 * a, blur=r * 0.15, blend="screen"))
 
 
 def heliograph(cv, x, y, s, glint=0.0, dir=1):

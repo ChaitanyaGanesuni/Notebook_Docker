@@ -88,137 +88,261 @@ def ishar(cv, A, x, ground, h, pose="attention", dir=-1, **kw):
     return Figure(cv, x=x, ground=ground, h=h, kind="sikh", pose=pose, dir=dir, **kw).draw()
 
 
-# ------------------------------------------------------------------ 1. hook: 21 against 10,000
-def wall_scene(cv, A, dusk=False, hit="भागने"):
-    """Ishar Singh on the parapet, the crowd on the hills (the loop shot, at sunset)."""
+class cam:
+    """with cam(cv, zoom, cx, cy, dx, dy): zoom about (cx, cy), then shift by (dx, dy)."""
+
+    def __init__(self, cv, z=1.0, cx=720, cy=1280, dx=0.0, dy=0.0):
+        self.cv, self.z, self.cx, self.cy, self.dx, self.dy = cv, z, cx, cy, dx, dy
+
+    def __enter__(self):
+        c = self.cv.c
+        c.save()
+        c.translate(self.cx + self.dx, self.cy + self.dy)
+        c.scale(self.z, self.z)
+        c.translate(-self.cx, -self.cy)
+
+    def __exit__(self, *a):
+        self.cv.c.restore()
+
+
+def ease(k):
+    return k * k * (3 - 2 * k)
+
+
+def slam(A, t0, dur=0.45, amp=22):
+    """Screen shake after a hit at t0: (dx, dy)."""
+    k = window(A, t0, t0 + dur, 0.03) * (1 - A.ramp(t0, t0 + dur))
+    return amp * k * math.sin(A.t * 70), amp * 0.6 * k * math.cos(A.t * 53)
+
+
+# ------------------------------------------------------------------ 1 and 12: the 21 against the hills (the loop shot)
+DAWN = [(96, 104, 150), (230, 160, 124), (252, 220, 168)]
+DUSK = [(52, 42, 86), (190, 92, 84), (250, 170, 100)]
+
+
+def hook_scene(cv, A, dusk=False, hit="भागने", fill=1.0, shake=(0, 0)):
+    """Twenty men on the parapet, Ishar Singh in front; the hills behind them fill with the crowd.
+    Dawn for the opening, dusk for the last line, same framing so the Short loops."""
     t = A.t
-    sky(cv, SKY_DUSK if dusk else SKY_DAY, [0, 0.45, 0.6])
-    sx, sy = (1150, 760) if dusk else (1150, 420)
-    sun(cv, sx, sy, 80, (255, 220, 160) if dusk else (255, 246, 220), halo=5, a=0.5)
-    with layer(cv, A, 0.0):
-        ridge(cv, 1060, 140, (178, 118, 104) if dusk else (204, 180, 146), seed=2, wl=900)
-    haze(cv, 950, 1150, (250, 170, 130) if dusk else (240, 226, 200), 0.3)
-    with layer(cv, A, 0.4):
-        ridge(cv, 1180, 110, (150, 104, 84) if dusk else (176, 140, 98), seed=3, wl=700)
-        crowd(cv, -40, 760, 1090, 150, 46, rgb=(70, 46, 40) if dusk else (92, 66, 52), seed=11, t=t, slope=0.12)
-        crowd(cv, -40, 520, 1200, 90, 60, rgb=(60, 40, 36) if dusk else (84, 58, 46), seed=12, t=t + 1, slope=0.05)
-    haze(cv, 1150, 1400, (250, 180, 140) if dusk else (236, 214, 176), 0.25)
-    dust(cv, t, rgb=(246, 200, 150) if dusk else (230, 210, 170))
-    with layer(cv, A, 1.0):
-        backlight(cv, 860, 1250, 560, (255, 190, 120) if dusk else (255, 236, 200), 0.55)
-        wall_top(cv, 1760, rgb=(150, 104, 80) if dusk else (190, 160, 118))
-        cast_shadow(cv, 860, 1760, 930, length=0.7)
-        th = A.w(hit)
-        plant = A.ramp(th - 0.25, th)
-        shake = window(A, th + 0.1, th + 1.3, 0.15) * math.sin((t - th) * 16)
-        pose = blend("hold_upright", dict(POSES["hold_upright"], h2=(0.13, 0.06)), plant)
-        ishar(cv, A, 860, 1760 - 30 * (1 - plant) * (t < th) * A.ramp(th - 0.5, th - 0.25), 930, pose=pose, dir=-1,
-              rifle="upright", face=-0.55 + 0.35 * shake + 0.4 * A.ramp(th + 1.4, th + 2.0),
-              expr="stern", blink=A.blink(0.4))
-    sunlight(cv, sx, sy, (255, 190, 130) if dusk else (255, 236, 190), a=0.4, t=t)
-    grade(cv, (255, 110, 70) if dusk else (255, 200, 140), 0.3)
+    sky(cv, DUSK if dusk else DAWN, [0, 0.42, 0.6])
+    sx, sy = (1110, 930) if dusk else (330, 930)
+    sunc = (255, 196, 130) if dusk else (255, 226, 170)
+    sun(cv, sx, sy, 95, sunc, halo=6, a=0.7)
+    th = A.w(hit)
+    with cam(cv, 1.0, dx=shake[0], dy=shake[1]):
+        with layer(cv, A, 0.0):
+            ridge(cv, 1000, 150, (150, 96, 104) if dusk else (176, 140, 140), seed=2, wl=900)
+        haze(cv, 880, 1080, sunc, 0.35)
+        rim = light(sunc, 0.2)
+        with layer(cv, A, 0.4):
+            for j in range(6):   # rows of the crowd, filling down the hillside
+                y = 960 + j * 100
+                dustcloud(cv, -100, 1540, y - 10, 90 + 15 * j, rgb=mix(sunc, (200, 160, 130), 0.5), a=0.28, t=t, seed=70 + j)
+                n = int(lerp(10, 150, fill) * (0.6 + 0.08 * j))
+                crowd2(cv, -60, 1500, y, n, 54 + 10 * j, rgb=mix((80, 56, 50), (40, 26, 30), 0.3 * dusk + 0.08 * j),
+                       seed=60 + j, t=t + j, rim=rim, banners=0.05)
+        haze(cv, 1280, 1560, mix(sunc, (230, 200, 170), 0.5), 0.3)
+        dust(cv, t, rgb=light(sunc, 0.1), a=0.3)
+        with layer(cv, A, 1.0):
+            cv.c.drawRect(skia.Rect.MakeLTRB(-100, 1560, 1540, 2700),
+                          lin(0, 1560, 0, 2560, [(150, 104, 84), (84, 56, 50)] if dusk else [(196, 164, 122), (140, 110, 82)]))
+            for i in range(20):   # the 21: twenty in a line behind the parapet, Ishar Singh in front
+                x = 70 + i * 68 + (150 if i >= 10 else 0)
+                Figure(cv, x=x, ground=1700, h=280, kind="sikh_signal" if i == 13 else "sikh", pose="hold_upright", dir=-1,
+                       rifle="upright", face=-0.5 + 0.2 * math.sin(t * 0.7 + i)).draw()
+            fort(cv, 720, 2100, 1700, 2100 - 1650, rgb=(132, 92, 74) if dusk else (176, 146, 108), door=False, seed=9)
+            backlight(cv, 760, 1380, 520, sunc, 0.4)
+            cast_shadow(cv, 760, 1780, 620, length=0.6)
+            plant = A.ramp(th - 0.25, th)
+            nod = window(A, th + 0.1, th + 1.3, 0.15) * math.sin((t - th) * 16)
+            pose = blend("hold_upright", dict(POSES["hold_upright"], h2=(0.13, 0.06)), plant)
+            ishar(cv, A, 760, 1780 - 30 * (1 - plant) * (t < th) * A.ramp(th - 0.5, th - 0.25), 620, pose=pose, dir=-1,
+                  rifle="upright", face=-0.5 + 0.35 * nod + 0.45 * A.ramp(th + 1.4, th + 2.0), expr="stern", blink=A.blink(0.4))
+    sunlight(cv, sx, sy, sunc, a=0.45, t=t)
+    grade(cv, (255, 110, 80) if dusk else (255, 196, 150), 0.3)
     vignette_dark(cv, 0.5)
     return th
 
 
 def s01(cv, A):
-    """21 in a line at the bottom; the crowd fills the screen above them while the count races to 10,000."""
-    t = A.t
-    sky(cv, [(206, 176, 140), (236, 214, 176)], [0, 0.5])
-    fill = A.ramp(0.0, 1.7)
-    for j in range(6):   # rows of the crowd, filling down the screen
-        y = 900 + j * 105
-        n = int(lerp(10, 150, fill) * (0.6 + 0.08 * j))
-        crowd(cv, -60, 1500, y, n, 58 + 10 * j, rgb=(96 - 8 * j, 68 - 5 * j, 54 - 4 * j), seed=60 + j, t=t + j)
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, 1530, 1440, 2560), lin(0, 1530, 0, 2560, [(196, 166, 124), (150, 120, 88)]))
-    cv.c.drawLine(0, 1530, 1440, 1530, paint(INK, 1, stroke=6))
-    th = A.w("भागने")
-    plant = A.ramp(th - 0.25, th)
-    for i in range(20):   # the 21: twenty in a line, Ishar Singh in front
-        x = 90 + i * 66 + (130 if i >= 10 else 0)
-        Figure(cv, x=x, ground=1700, h=250, kind="sikh", pose="hold_upright", dir=-1, rifle="upright",
-               face=-0.5 + 0.2 * math.sin(t * 0.7 + i)).draw()
-    shake = window(A, th + 0.1, th + 1.3, 0.15) * math.sin((t - th) * 16)
-    Figure(cv, x=760, ground=1720, h=560, kind="sikh", dir=-1, rifle="upright",
-           pose=blend("hold_upright", dict(POSES["hold_upright"], h2=(0.13, 0.06)), plant),
-           face=-0.45 + 0.35 * shake + 0.45 * A.ramp(th + 1.4, th + 2.0), expr="stern", blink=A.blink(0.4)).draw()
+    shake = slam(A, 1.7)
+    hook_scene(cv, A, dusk=False, hit="भागने", fill=A.ramp(0.0, 1.7), shake=shake)
     n = int(10000 * A.ramp(0.15, 1.7) ** 0.7 / 10) * 10
-    pop = 1 + 0.18 * window(A, 1.7, 1.9, 0.08)
-    box = skia.Rect.MakeXYWH(720 - 260 * pop, 960 - 70 * pop, 520 * pop, 150 * pop)
-    cv.c.drawRoundRect(box, 18, 18, paint((246, 196, 40), 0.96))
-    text(cv, 720, 960 + 46 * pop, f"{n:,}", int(130 * pop), (20, 18, 16), FONT)
+    pop = 1 + 0.25 * window(A, 1.7, 1.85, 0.05)
+    with cam(cv, 1.0, dx=shake[0], dy=shake[1]):
+        box = skia.Rect.MakeXYWH(720 - 270 * pop, 960 - 75 * pop, 540 * pop, 160 * pop)
+        cv.c.drawRoundRect(box.makeOffset(8, 10), 20, 20, paint((0, 0, 0), 0.35, blur=10))
+        cv.c.drawRoundRect(box, 20, 20, paint((246, 196, 40), 0.97))
+        cv.c.drawRoundRect(box, 20, 20, paint(INK, 1, stroke=6))
+        text(cv, 720, 960 + 48 * pop, f"{n:,}", int(134 * pop), (20, 18, 16), FONT)
 
 
-# ------------------------------------------------------------------ 2. Ishar Singh
+# ------------------------------------------------------------------ 2. Ishar Singh, with his name card
+def name_card(cv, A, t0):
+    k = ease(A.ramp(t0, t0 + 0.35))
+    if k <= 0:
+        return
+    out = A.ramp(A.dur - 0.5, A.dur - 0.15)
+    x0 = lerp(1500, 700, k) + 900 * out
+    r = skia.Rect.MakeLTRB(x0, 1190, x0 + 720, 1430)
+    cv.c.drawRect(r.makeOffset(10, 12), paint((0, 0, 0), 0.35, blur=12))
+    cv.c.drawRect(r, paint((28, 22, 20), 0.92))
+    cv.c.drawRect(skia.Rect.MakeLTRB(x0, 1190, x0 + 18, 1430), paint((240, 150, 40)))
+    htext(cv, x0 + 360, 1280, "हवलदार ईशर सिंह", 64, HINDI, (255, 255, 255))
+    htext(cv, x0 + 360, 1372, "36वीं सिख रेजिमेंट · 1897", 44, HINDI, (246, 196, 90))
+
+
 def s02(cv, A):
     t = A.t
-    sky(cv, SKY_DAY, [0, 0.4, 0.55])
-    hills(cv, 1300, seed=21)
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, 1690, 1440, 2560), lin(0, 1690, 0, 2560, [(206, 176, 130), (170, 138, 100)]))
-    pole = (1120, 1700)
-    cv.c.drawLine(pole[0], pole[1], pole[0], 820, paint((90, 70, 50), 1, stroke=14))
-    wave = A.osc(1.3)
-    fl = path([(pole[0], 830), (pole[0] + 220, 860 + 20 * wave), (pole[0] + 230, 960 + 10 * wave), (pole[0], 980)])
-    cv.c.drawPath(fl, paint((200, 60, 50)))
-    cv.c.drawPath(fl, paint(INK, 1, stroke=6))
+    sky(cv, [(130, 160, 200), (238, 196, 150), (250, 226, 180)], [0, 0.45, 0.6])
+    sun(cv, 240, 1000, 80, (255, 230, 180), halo=5, a=0.5)
+    with layer(cv, A, 0.0):
+        ridge(cv, 1150, 140, (186, 150, 130), seed=21, wl=900)
+    haze(cv, 1000, 1250, (250, 214, 170), 0.35)
+    with layer(cv, A, 0.4):
+        ridge(cv, 1330, 110, (176, 140, 98), seed=22, wl=700)
+        post(cv, 1170, 1350, 360, 140, tower=170, seed=23, door=False)
+    cv.c.drawRect(skia.Rect.MakeLTRB(-100, 1690, 1540, 2700), lin(0, 1690, 0, 2560, [(206, 176, 130), (160, 128, 92)]))
+    scrub(cv, 1700, 1760, n=10, seed=24)
     dust(cv, t, n=30)
     th = A.w("ईशर")
-    x, pose = walker(A, -200, 640, -0.4, th - 0.5, 960)
+    x, pose = walker(A, -200, 470, -0.4, th - 0.5, 960)
     sal = A.ramp(th - 0.3, th + 0.05) * (1 - A.ramp(A.dur - 0.8, A.dur - 0.4))
     pose = blend(pose, "salute", sal)
+    freeze = window(A, th, th + 0.5, 0.05)
+    backlight(cv, x, 1250, 480, (255, 236, 190), 0.3 + 0.15 * freeze)
+    cast_shadow(cv, x, 1720, 960, length=0.5)
     ishar(cv, A, x, 1720, 960, pose=pose, dir=1, face=0.55 - 0.45 * A.ramp(th - 0.4, th), rifle="slung",
           expr="stern", blink=A.blink(1.1))
+    sunlight(cv, 240, 1000, (255, 220, 160), a=0.35, t=t)
+    grade(cv, (255, 200, 150), 0.25)
+    vignette_dark(cv, 0.4)
+    cv.c.drawRect(skia.Rect.MakeLTRB(-100, -100, 1540, 2700), paint((255, 255, 255), 0.5 * window(A, th, th + 0.08, 0.03)))
+    name_card(cv, A, th + 0.05)
 
 
-# ------------------------------------------------------------------ 3. the post (close, quick)
+# ------------------------------------------------------------------ 3. the post on its ridge, with a map
+def minimap(cv, A, k, on):
+    if k <= 0:
+        return
+    x0, y0, x1, y1 = 50, 1470, 700, 1690
+    cv.c.saveLayerAlpha(None, int(255 * k))
+    r = skia.Rect.MakeLTRB(x0, y0, x1, y1)
+    cv.c.drawRoundRect(r.makeOffset(6, 8), 18, 18, paint((0, 0, 0), 0.3, blur=8))
+    cv.c.drawRoundRect(r, 18, 18, paint((244, 232, 204), 0.95))
+    cv.c.drawRoundRect(r, 18, 18, paint(INK, 1, stroke=5))
+    ridge_p = path([(x0 + 20, y0 + 120), (x0 + 160, y0 + 92), (x0 + 330, y0 + 104), (x0 + 480, y0 + 86), (x1 - 20, y0 + 112)], close=False)
+    cv.c.drawPath(ridge_p, paint((170, 140, 100), 0.6, stroke=26))
+    pts = [(x0 + 100, y0 + 105, "गुलिस्तान"), (x0 + 325, y0 + 100, "सारागढ़ी"), (x0 + 550, y0 + 98, "लॉकहार्ट")]
+    for a, b in ((pts[1], pts[0]), (pts[1], pts[2])):
+        L = 22
+        for j in range(L):
+            u0, u1 = j / L, (j + 0.5) / L
+            if j % 2 == 0:
+                cv.c.drawLine(lerp(a[0], b[0], u0), lerp(a[1], b[1], u0), lerp(a[0], b[0], u1), lerp(a[1], b[1], u1),
+                              paint((200, 60, 40), 0.8, stroke=5))
+        u = (A.t * 0.9) % 1
+        cv.c.drawCircle(lerp(a[0], b[0], u), lerp(a[1], b[1], u), 9, paint((255, 214, 80), 0.3 + 0.7 * on))
+    for i, (x, y, nm) in enumerate(pts):
+        big = i == 1
+        if big:
+            glow(cv, x, y, 50, (255, 120, 80), 0.4 + 0.3 * math.sin(A.t * 6))
+        cv.c.drawRect(skia.Rect.MakeXYWH(x - (14 if big else 18), y - (14 if big else 18), (28 if big else 36), (28 if big else 36)),
+                      paint((200, 50, 40) if big else (90, 70, 50)))
+        htext(cv, x, y + 66, nm, 34 if big else 30, HINDI, (200, 50, 40) if big else INK)
+    cv.c.restore()
+
+
 def s03(cv, A):
     t = A.t
-    sky(cv, SKY_DAY, [0, 0.45, 0.6])
-    ridge(cv, 1450, 120, (180, 146, 108), seed=32, wl=800)
-    th = A.w("सारागढ़ी")
-    lit = A.ramp(th - 0.1, th + 0.3)
-    glow(cv, 720, 1150, 520, (255, 236, 170), 0.5 * lit)
-    fort(cv, 720, 1600, 820, 300, tower=380, seed=35)
-    on = (math.sin(t * 9) > 0.1) * A.ramp(0.2, 0.5)
-    heliograph(cv, 950, 920, 130, glint=on * 0.8, dir=-1)
-    for sx in (-1, 1):   # the two forts it links, off each side
-        for k in range(6):
-            u = ((k / 6) + t * 0.6) % 1
-            cv.c.drawCircle(720 + sx * lerp(260, 760, u), lerp(1000, 940, u), 8, paint((255, 250, 220), 0.85 * on + 0.15))
-    dust(cv, t, n=25, a=0.25)
+    sky(cv, [(110, 140, 196), (246, 196, 140), (255, 224, 168)], [0, 0.5, 0.65])
+    sun(cv, 230, 1080, 90, (255, 226, 160), halo=6, a=0.6)
+    with layer(cv, A, 0.0):
+        ridge(cv, 1250, 160, (170, 130, 120), seed=31, wl=1000)
+    haze(cv, 1100, 1350, (255, 210, 160), 0.35)
+    with layer(cv, A, 0.6):
+        peak = path([(-100, 1800), (-100, 1560), (300, 1470), (620, 1400), (820, 1400), (1140, 1470), (1540, 1580), (1540, 1800)])
+        cv.c.drawPath(peak, lin(0, 1400, 0, 1800, [(196, 150, 104), (150, 112, 80)]))
+        cv.c.drawPath(peak, paint(INK, 1, stroke=6))
+        scrub(cv, 1440, 1700, n=22, seed=33)
+        th = A.w("सारागढ़ी")
+        lit = A.ramp(th - 0.1, th + 0.3)
+        glow(cv, 720, 1150, 500, (255, 236, 170), 0.45 * lit)
+        post(cv, 720, 1410, 560, 210, tower=270, seed=35)
+        on = (math.sin(t * 9) > 0.1) * A.ramp(0.2, 0.5)
+        hx, hy = 880, 930
+        heliograph(cv, hx, hy, 80, glint=on * 0.8, dir=-1)
+        for sx in (-1, 1):   # the two forts it links, off each side
+            for k in range(7):
+                u = ((k / 7) + t * 0.6) % 1
+                cv.c.drawCircle(hx + sx * lerp(60, 900, u), lerp(hy - 100, hy - 200, u), 8, paint((255, 250, 220), 0.85 * on + 0.15))
+        cast_shadow(cv, 720, 1410, 300, length=1.2, a=0.25)
+    sunlight(cv, 230, 1080, (255, 214, 150), a=0.45, t=t)
+    grade(cv, (255, 190, 120), 0.3)
+    vignette_dark(cv, 0.4)
+    minimap(cv, A, A.ramp(th - 0.2, th + 0.2), on)
 
 
 # ------------------------------------------------------------------ 4. thousands come down the hills
 def s04(cv, A):
     t, dur = A.t, A.dur
     rise = A.ramp(-0.5, A.w("हज़ारों"))
-    sky(cv, [mix((90, 90, 130), (150, 190, 222), rise), mix((200, 130, 100), (230, 220, 200), rise), (246, 210, 160)], [0, 0.5, 0.65])
-    sun(cv, 1200, 1050 - 300 * rise, 90, (255, 230, 180), halo=6, a=0.6)
-    ridge(cv, 900, 260, (168, 132, 100), seed=41, wl=1100)
-    ridge(cv, 1250, 160, (182, 146, 106), seed=42, wl=900)
+    sky(cv, [mix((70, 70, 120), (140, 170, 210), rise), mix((200, 120, 100), (246, 190, 150), rise), (252, 214, 160)], [0, 0.5, 0.65])
+    sx, sy = 330, 1000 - 250 * rise
+    sun(cv, sx, sy, 100, (255, 226, 170), halo=7, a=0.75)
+    ridge(cv, 900, 260, (150, 112, 104), seed=41, wl=1100)
+    haze(cv, 800, 1100, (255, 210, 160), 0.35)
+    ridge(cv, 1250, 160, (172, 134, 100), seed=42, wl=900)
     k = A.ramp(0.0, dur + 0.5)
-    for j, (n, hgt, sd) in enumerate(((140, 40, 1), (110, 55, 2), (80, 72, 3))):
+    for j, (n, hgt, sd) in enumerate(((150, 40, 1), (120, 55, 2), (90, 74, 3))):
         dx, dy = 520 * k * (1 + j * 0.3), 300 * k * (1 + j * 0.2)
-        crowd(cv, -500 + dx - j * 120, 260 + dx, 820 + j * 160 + dy, n, hgt, rgb=(84 - j * 10, 58, 46), seed=40 + sd, t=t + j, slope=0.3)
-    fort(cv, 1280, 1700, 260, 140, tower=150, seed=43)
+        y0 = 820 + j * 160 + dy
+        dustcloud(cv, -600 + dx, 400 + dx, y0 + 20, 130 + 40 * j, rgb=(236, 196, 150), a=0.22, t=t, seed=44 + j, wind=120)
+        crowd2(cv, -500 + dx - j * 120, 260 + dx, y0, n, hgt, rgb=(60 - j * 10, 40, 36), seed=40 + sd, t=t + j, slope=0.3,
+               rim=(255, 220, 160), banners=0.06, march=1.0)
+    haze(cv, 1300, 1700, (240, 200, 160), 0.12)
+    post(cv, 1270, 1700, 300, 120, tower=150, seed=43, door=False)
+    scrub(cv, 1650, 1720, n=12, seed=45, x0=900)
     dust(cv, t, n=90, a=0.4, wind=260)
+    sunlight(cv, sx, sy, (255, 214, 150), a=0.5, t=t)
+    grade(cv, (255, 180, 120), 0.3)
+    vignette_dark(cv, 0.45)
 
 
-# ------------------------------------------------------------------ 5. alone
+# ------------------------------------------------------------------ 5. alone: the wide shot
 def s05(cv, A):
-    t = A.t
-    sky(cv, SKY_DAY, [0, 0.45, 0.6])
-    ridge(cv, 1120, 120, (196, 170, 136), seed=51, wl=900)
-    fort(cv, 1290, 1080, 200, 80, tower=60, seed=52)
-    cut = A.ramp(A.w("नहीं") - 0.2, A.w("सकती"))
-    for k in range(9):   # the line to the fort, going dark
-        x = lerp(820, 1200, k / 9)
-        cv.c.drawCircle(x, lerp(1180, 1060, k / 9), 8, paint((255, 250, 220), 0.85 * (1 - cut) * (0.6 + 0.4 * math.sin(t * 6 + k))))
-    wall_top(cv, 1700)
-    th = A.w("अकेले")
-    turn = A.ramp(th - 0.5, th)
-    Figure(cv, x=640, ground=1700, h=940, kind="sikh", pose="hold_upright", dir=1, rifle="upright",
-           face=0.6 - 0.6 * turn, look_up=0.1 * (1 - turn), expr="neutral" if turn < 0.5 else "stern", blink=A.blink(0.8)).draw()
+    t, dur = A.t, A.dur
+    z = lerp(1.2, 0.92, ease(A.ramp(0, dur)))
+    sky(cv, [(120, 160, 210), (220, 214, 196), (240, 220, 180)], [0, 0.55, 0.7])
+    sun(cv, 1060, 520, 70, (255, 248, 220), halo=5, a=0.45)
+    with cam(cv, z, 560, 1340):
+        ridge(cv, 1120, 120, (190, 168, 150), seed=51, wl=900)
+        haze(cv, 1000, 1250, (240, 226, 200), 0.4)
+        ridge(cv, 1260, 100, (196, 170, 136), seed=53, wl=700)
+        post(cv, 1300, 1160, 120, 40, tower=30, seed=52, door=False, bags=False, mast=False)   # the far fort
+        ridge(cv, 1400, 80, (184, 152, 112), seed=54, wl=600)
+        post(cv, 560, 1380, 150, 60, tower=70, seed=55, door=False)
+        Figure(cv, x=520, ground=1320, h=60, kind="sikh", pose="hold_upright", dir=1, rifle="upright", face=0.6).draw()
+        snap = A.w("नहीं")
+        cut = A.ramp(snap - 0.1, A.w("सकती"))
+        mx, my = 620, 1180
+        for kk in range(14):   # the signal line to the fort; it snaps in the middle and dies
+            u = kk / 14
+            x, y = lerp(mx, 1290, u), lerp(my, 1110, u)
+            gap = abs(u - 0.5) * 2
+            a = 0.85 * (0.6 + 0.4 * math.sin(t * 6 + kk)) * (1 - A.ramp(snap + gap * 0.3, snap + 0.3 + gap * 0.6))
+            if a > 0.02:
+                cv.c.drawCircle(x, y, 6, paint((255, 250, 220), a))
+        if 0 < cut < 1:
+            flash(cv, lerp(mx, 1290, 0.5), lerp(my, 1110, 0.5), 50, 1 - cut)
+        cv.c.drawRect(skia.Rect.MakeLTRB(-400, 1500, 1840, 3200), lin(0, 1500, 0, 2400, [(190, 158, 116), (150, 118, 84)]))
+        cv.c.drawPath(path([(-400, 1500), (300, 1450), (900, 1480), (1840, 1440), (1840, 1520), (-400, 1520)]), paint((190, 158, 116)))
+        scrub(cv, 1500, 1700, n=26, seed=56, x0=-300, x1=1740)
+    alone = A.ramp(A.w("अकेले") - 0.3, A.w("अकेले") + 0.5)
+    cv.c.drawRect(skia.Rect.MakeLTRB(-100, -100, 1540, 2700), rad(720, 1300, 1300, [(20, 14, 20), (20, 14, 20)], pos=[0.3, 1.0], alphas=[0, 0.4 * alone]))
+    fg_rocks(cv, 1820, rgb=(90, 70, 52), seed=57, blur=8)
+    grade(cv, (255, 226, 170), 0.2)
+    vignette_dark(cv, 0.35)
 
 
 # ------------------------------------------------------------------ 6. the answer: no
@@ -233,19 +357,28 @@ def stamp_no(cv, A, tw, y=1150):
 
 def s06(cv, A):
     t = A.t
-    sky(cv, [(206, 190, 160), (236, 214, 170)])
-    ridge(cv, 1500, 120, (190, 160, 124), seed=61)
     th = A.w("नहीं")
-    flag_in = A.ramp(0.2, 1.4) * (1 - A.ramp(th + 0.6, th + 1.4))
-    fx = lerp(-260, 220, flag_in)
-    cv.c.drawLine(fx - 120, 1650, fx + 40, 860, paint((110, 84, 56), 1, stroke=16))
-    w = A.osc(0.9)
-    fl = path([(fx + 40, 870), (fx + 250, 900 + 25 * w), (fx + 240, 1010 + 15 * w), (fx + 20, 990)])
-    cv.c.drawPath(fl, paint((246, 244, 236)))
-    cv.c.drawPath(fl, paint(INK, 1, stroke=6))
-    shake = window(A, th - 0.05, th + 1.1, 0.12) * math.sin((t - th) * 15)
-    Figure(cv, x=900, ground=2550, h=1700, kind="sikh", pose="attention", dir=-1, face=-0.3 + 0.45 * shake,
-           expr="stern" if t > th - 0.6 else "neutral", talk=A.talk(A.w("तुम्हारा"), th + 0.3), blink=A.blink(0.6)).draw()
+    sh = slam(A, th, 0.4, 26)
+    sky(cv, [(150, 170, 200), (240, 214, 170), (250, 230, 190)], [0, 0.5, 0.7])
+    sun(cv, 1060, 720, 110, (255, 248, 220), halo=6, a=0.8)
+    ridge(cv, 1560, 140, (190, 160, 124), seed=61)
+    haze(cv, 1300, 1700, (250, 230, 200), 0.4)
+    with cam(cv, 1.0, dx=sh[0], dy=sh[1]):
+        flag_in = A.ramp(0.2, 1.4) * (1 - A.ramp(th + 0.6, th + 1.4))
+        fx = lerp(-260, 200, flag_in)
+        cv.c.drawLine(fx - 120, 1700, fx + 40, 880, paint((110, 84, 56), 1, stroke=16))
+        w = A.osc(0.9)
+        fl = path([(fx + 40, 890), (fx + 250, 920 + 25 * w), (fx + 240, 1030 + 15 * w), (fx + 20, 1010)])
+        cv.c.drawPath(fl, paint((246, 244, 236)))
+        cv.c.drawPath(fl, paint(INK, 1, stroke=6))
+        backlight(cv, 980, 900, 620, (255, 240, 200), 0.55)
+        nod = window(A, th - 0.05, th + 1.1, 0.12) * math.sin((t - th) * 15)
+        expr = "neutral" if t < th - 1.2 else ("suspicious" if t < th else "stern")
+        Figure(cv, x=940, ground=2800, h=2050, kind="sikh", pose="attention", dir=-1, face=-0.3 + 0.45 * nod, look_up=0.12,
+               expr=expr, talk=A.talk(A.w("तुम्हारा"), th + 0.3), blink=A.blink(0.6) if t < th - 1.2 else 0).draw()
+    sunlight(cv, 1060, 720, (255, 236, 200), a=0.4, rays=True, t=t)
+    grade(cv, (255, 200, 150), 0.25)
+    vignette_dark(cv, 0.5)
     stamp_no(cv, A, th, y=1180)
 
 
@@ -281,9 +414,9 @@ def morse_row(cv, sent, y=860, a=1.0):
         x += 56 if s_ == "-" else 40
 
 
-def tower_roof(cv, y):
-    cv.c.drawRect(skia.Rect.MakeLTRB(-20, y, 1460, 2600), lin(0, y, 0, 2600, [(196, 166, 124), (150, 120, 88)]))
-    fort(cv, 720, y + 40, 1700, 60, door=False, seed=71, rgb=(190, 160, 118))
+def tower_roof(cv, y, rgb=(196, 166, 124)):
+    cv.c.drawRect(skia.Rect.MakeLTRB(-400, y, 1840, 3000), lin(0, y, 0, 2600, [rgb, dark(rgb, 0.25)]))
+    fort(cv, 720, y + 40, 1700, 60, door=False, seed=71, rgb=light(rgb, 0.0))
 
 
 def gurmukh(cv, x, ground, pose, **kw):
@@ -292,83 +425,139 @@ def gurmukh(cv, x, ground, pose, **kw):
 
 def s07(cv, A):
     t = A.t
-    sky(cv, SKY_DAY, [0, 0.5, 0.65])
-    ridge(cv, 1300, 100, (196, 170, 136), seed=72)
-    fort(cv, 1320, 1270, 180, 70, tower=55, seed=73)
+    sky(cv, [(120, 160, 210), (230, 220, 196), (246, 226, 180)], [0, 0.5, 0.65])
+    sun(cv, 160, 520, 90, (255, 250, 226), halo=6, a=0.7)
+    ridge(cv, 1300, 110, (190, 166, 136), seed=72)
+    haze(cv, 1150, 1400, (246, 230, 200), 0.35)
+    post(cv, 1320, 1270, 160, 60, tower=60, seed=73, door=False, bags=False, mast=False)
     tower_roof(cv, 1700)
+    mx, my = 1010, 1700 - 300 * 1.22
+    shafts(cv, 160, 520, [180 - math.degrees(math.atan2(mx - 160, my - 520))], 1400, 60, a=0.35)
     on, sent = morse(max(0.0, t - 0.4))
+    cast_shadow(cv, 560, 1700, 920, length=0.5)
     gurmukh(cv, 560, 1700, dict(POSES["reach"], h2=(0.30, -0.10)), dir=1, face=0.6, expr="neutral", blink=A.blink(0.2))
-    heliograph(cv, 1010, 1700, 300, glint=0.7 * on, dir=1)
+    heliograph(cv, 1010, 1700, 300, glint=0.45 * on, dir=1)
     if on:
-        cv.c.drawLine(1030, 1335, 1320, 1180, paint((255, 252, 220), 0.6, stroke=14, blur=8))
+        glow(cv, 640, 860, 160, (255, 240, 200), 0.25)   # the mirror lights his face
+        cv.c.drawLine(mx + 20, my, 1320, 1180, paint((255, 252, 220), 0.6, stroke=14, blur=8))
+    sunlight(cv, 160, 520, (255, 236, 190), a=0.35, t=t)
+    grade(cv, (255, 214, 160), 0.2)
+    lens_flare(cv, mx, my, 0.4 * on)
+    vignette_dark(cv, 0.4)
     morse_row(cv, sent)
 
 
-# ------------------------------------------------------------------ 8. hours: the sun crosses
+# ------------------------------------------------------------------ 8. hours: a time-lapse over the post
 def s08(cv, A):
     t, dur = A.t, A.dur
     k = A.ramp(-0.3, dur + 0.3)
-    sky(cv, [mix((150, 190, 222), (120, 110, 150), k), mix((214, 222, 214), (230, 160, 110), k), (236, 220, 180)], [0, 0.5, 0.62])
     a = math.radians(200 + 140 * k)
-    sun(cv, 720 + 640 * math.cos(a), 1250 + 700 * math.sin(a), 70, (255, 240, 200), halo=5, a=0.5)
-    ridge(cv, 1350, 120, (180, 146, 108), seed=81)
-    fort(cv, 720, 1560, 900, 260, tower=240, seed=82)
+    sxn, syn = math.cos(a), math.sin(a)
+    stickdraw.LIGHT = (sxn, -0.8)
+    sky(cv, [mix((130, 170, 214), (90, 80, 130), k), mix((214, 222, 214), (236, 150, 100), k), mix((236, 220, 180), (250, 190, 130), k)],
+        [0, 0.5, 0.62])
+    sx, sy = 720 + 640 * sxn, 1250 + 700 * syn
+    sun(cv, sx, sy, 70, mix((255, 246, 220), (255, 190, 120), k), halo=5, a=0.6)
+    for i in range(5):   # clouds racing over: the time-lapse
+        rnd = random.Random(80 + i)
+        cx = (rnd.uniform(0, 1800) + t * rnd.uniform(500, 800)) % 2200 - 400
+        cy = rnd.uniform(560, 900)
+        for j in range(4):
+            cv.c.drawOval(skia.Rect.MakeXYWH(cx + j * 70, cy - 30 * (j % 2), 200, 70), paint(mix((255, 255, 255), (255, 200, 170), k), 0.55, blur=10))
+    ridge(cv, 1350, 120, mix((180, 146, 108), (150, 100, 90), k), seed=81)
+    haze(cv, 1200, 1450, mix((240, 226, 200), (250, 180, 140), k), 0.3)
+    for j in range(2):
+        smoke(cv, 300 + 700 * j, 1400, 500 + 200 * k, rgb=(150, 140, 130), a=0.15 + 0.3 * k, seed=84 + j, t=t * 3)
+    gx, gy, gw, gh, tw = 720, 1560, 900, 260, 240
+    cv.c.drawRect(skia.Rect.MakeLTRB(-100, gy, 1540, 2700), lin(0, gy, 0, 2560, [mix((200, 170, 128), (170, 120, 96), k), (130, 100, 76)]))
+    L = -sxn
+    sh = path([(gx - gw / 2, gy), (gx + gw / 2, gy), (gx + gw / 2 + L * 380, gy + 140), (gx - gw / 2 + L * 380, gy + 140)])
+    cv.c.drawPath(sh, paint((40, 24, 20), 0.35, blur=6))   # the post's shadow sweeps across the ground
+    post(cv, gx, gy, gw, gh, tower=tw, seed=82)
+    cv.c.save()
+    cv.c.clipRect(skia.Rect.MakeLTRB(gx - gw / 2, gy - gh - tw - 80, gx + gw / 2, gy))
+    band_h = 40 + 120 * abs(sxn)
+    cv.c.drawRect(skia.Rect.MakeLTRB(gx - gw / 2, gy - gh, gx + gw / 2, gy - gh + band_h), paint((40, 24, 20), 0.25))
+    cv.c.restore()
     xs = [x for x in range(300, 1160, 52) if not 800 < x < 1140][:21]
     xs += [820 + 50 * j for j in range(21 - len(xs))]
-    for i, x in enumerate(xs):   # 21 on the wall
+    step = math.floor(t * 2.2)
+    for i, x in enumerate(xs):   # 21 on the wall, shifting between frames of the time-lapse
         ground = 1300 if x < 800 else 1060
-        Figure(cv, x=x, ground=ground, h=150, kind="sikh", pose="hold_upright", dir=-1, rifle="upright",
-               face=-0.6 + 0.25 * math.sin(t * 0.8 + i)).draw()
+        jx = 10 * math.sin(step * 1.7 + i * 2.3)
+        Figure(cv, x=x + jx, ground=ground, h=150, kind="sikh_signal" if i == 18 else "sikh", pose="hold_upright",
+               dir=-1 if math.sin(step + i) > -0.6 else 1, rifle="upright", face=-0.6 + 0.25 * math.sin(step + i)).draw()
     dust(cv, t, n=30, a=0.25)
+    grade(cv, mix((255, 230, 180), (255, 140, 90), k), 0.25)
+    vignette_dark(cv, 0.4)
 
 
-# ------------------------------------------------------------------ 9. the rifle
+# ------------------------------------------------------------------ 9. the rifle: close on Gurmukh
 def s09(cv, A):
     t, dur = A.t, A.dur
-    sky(cv, [(214, 170, 120), (236, 200, 150)])
-    ridge(cv, 1300, 100, (186, 150, 112), seed=91)
-    tower_roof(cv, 1700)
     stop = A.w("सिग्नल")
-    tl = t + 3.0                                 # the signal carries on from the last shot, slowing to a stop
-    rate = 1.0 - 0.55 * A.ramp(0.0, stop)
-    on, sent = morse(tl * rate, 1.0, t_stop=(stop + 3.0) * rate)
-    on = on and t < stop
-    heliograph(cv, 1010, 1700, 300, glint=0.7 * on, dir=1)
-    morse_row(cv, sent, a=1 - A.ramp(stop + 0.3, stop + 0.9))
     th = A.w("राइफ़ल")
     go = A.w("छोड़कर") + 0.15                       # a beat of stillness, then he goes for the rifle
-    rifle_up = A.ramp(th - 0.15, th + 0.15)
-    if rifle_up < 0.5:
-        rifle(cv, (330, 1700), (420, 1080), 1000, sling=True)   # leaning on the parapet
-    x, pose = walker(A, 640, 440, go, th - 0.2, 920, settle="hold_upright")
-    if t < go:
-        pose = blend(dict(POSES["reach"], h2=(0.30, -0.10)), "stand", A.ramp(stop - 0.1, stop + 0.3))
-    talking = A.talk(0.1, A.w("माँगता") + 0.3)
-    turned = A.ramp(go - 0.2, go)
-    gurmukh(cv, x, 1700, pose, dir=-1 if turned > 0.5 else 1, rifle="upright" if rifle_up >= 0.5 else None,
-            face=(0.6 * (1 - turned) - 0.55 * turned) + 0.5 * A.ramp(th + 0.2, th + 0.8), talk=talking,
-            expr="stern", blink=A.blink(0.9))
+    zk = 1 - ease(A.ramp(go - 0.2, go + 0.5))
+    z = 1 + 0.85 * zk
+    sky(cv, [(150, 150, 190), (240, 176, 120), (250, 200, 150)], [0, 0.5, 0.7])
+    with cam(cv, z, 600, 880, dx=120 * zk, dy=260 * zk):
+        sun(cv, 1240, 1000, 80, (255, 220, 160), halo=5, a=0.5)
+        ridge(cv, 1300, 100, (186, 140, 112), seed=91)
+        haze(cv, 1150, 1400, (255, 200, 150), 0.35)
+        tower_roof(cv, 1700, rgb=(200, 160, 118))
+        tl = t + 3.0                                 # the signal carries on from the last shot, slowing to a stop
+        rate = 1.0 - 0.55 * A.ramp(0.0, stop)
+        on, sent = morse(tl * rate, 1.0, t_stop=(stop + 3.0) * rate)
+        on = on and t < stop
+        heliograph(cv, 1010, 1700, 300, glint=0.7 * on, dir=1)
+        rifle_up = A.ramp(th - 0.15, th + 0.15)
+        if rifle_up < 0.5:
+            rifle(cv, (330, 1700), (420, 1080), 1000, sling=True)   # leaning on the parapet
+        x, pose = walker(A, 640, 440, go, th - 0.2, 920, settle="hold_upright")
+        if t < go:
+            pose = blend(dict(POSES["reach"], h2=(0.30, -0.10)), "stand", A.ramp(stop - 0.1, stop + 0.3))
+        talking = A.talk(0.1, A.w("माँगता") + 0.3)
+        turned = A.ramp(go - 0.2, go)
+        cast_shadow(cv, x, 1700, 920, length=0.5)
+        gurmukh(cv, x, 1700, pose, dir=-1 if turned > 0.5 else 1, rifle="upright" if rifle_up >= 0.5 else None,
+                face=(0.6 * (1 - turned) - 0.55 * turned) + 0.5 * A.ramp(th + 0.2, th + 0.8), talk=talking,
+                expr="stern", blink=A.blink(0.9))
+        glow(cv, 700, 880, 150, (255, 240, 200), 0.3 * on)   # the mirror on his face, until it goes dark
+    sunlight(cv, 1240, 1000, (255, 200, 140), a=0.4, t=t)
+    grade(cv, (255, 160, 100), 0.28)
+    vignette_dark(cv, 0.5)
+    morse_row(cv, sent, y=760, a=1 - A.ramp(stop + 0.3, stop + 0.9))
 
 
-# ------------------------------------------------------------------ 10. the fall
+# ------------------------------------------------------------------ 10. the fall: the post against the sunset
 def s10(cv, A):
     t = A.t
-    sky(cv, [(36, 34, 66), (120, 70, 80), (210, 120, 80)], [0, 0.5, 0.65])
+    sky(cv, [(30, 28, 62), (110, 62, 96), (236, 120, 80), (255, 190, 110)], [0, 0.4, 0.62, 0.72])
     th = A.w("पीछे")
+    sun(cv, 760, 1520, 170, (255, 170, 90), halo=4, a=0.8)
     t0 = 0.6
     for i in range(21):   # the stars come out
         rnd = random.Random(100 + i)
         tf = lerp(t0, th, i / 20)
         a = A.ramp(tf, tf + 0.3)
         if a > 0:
-            x, y = rnd.uniform(140, 1300), rnd.uniform(620, 1060)
+            x, y = rnd.uniform(140, 1300), rnd.uniform(620, 1000)
             star(cv.c, x, y, 16 + 6 * a, (255, 240, 190))
             glow(cv, x, y, 50, (255, 236, 180), 0.4 * a)
-    ridge(cv, 1450, 110, (70, 50, 52), seed=101)
-    fort(cv, 720, 1560, 480, 170, tower=160, rgb=(96, 70, 64), seed=102)
-    smoke(cv, 600, 1350, 600, rgb=(150, 130, 130), a=0.55, seed=103, t=t)
-    smoke(cv, 860, 1300, 700, rgb=(170, 150, 150), a=0.5, seed=104, t=t + 2)
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, 1600, 1440, 2560), paint((52, 40, 42)))
+    ridge(cv, 1470, 110, (84, 52, 66), seed=101)
+    smoke(cv, 600, 1380, 640, rgb=(110, 80, 90), a=0.5, seed=103, t=t)
+    smoke(cv, 880, 1330, 720, rgb=(130, 96, 100), a=0.45, seed=104, t=t + 2)
+    sil = (36, 24, 34)
+    cv.c.drawPath(path([(-100, 1900), (-100, 1640), (400, 1580), (720, 1560), (1100, 1590), (1540, 1660), (1540, 1900)]), paint(sil))
+    cv.c.drawRect(skia.Rect.MakeLTRB(-100, 1700, 1540, 2700), paint(sil))
+    post(cv, 720, 1580, 520, 180, tower=200, rgb=(48, 32, 42), seed=102, door=False, bags=False)
+    last = 1 - A.ramp(1.0, th)
+    hx, hy = 720 + 520 * 0.28, 1580 - 180 - 200 - 30
+    heliograph(cv, hx, hy, 70, glint=0.9 * last * (0.6 + 0.4 * math.sin(t * 3)), dir=-1)
+    lens_flare(cv, hx, hy - 85, 0.5 * last, rgb=(255, 210, 150))
+    grade(cv, (160, 90, 150), 0.2)
+    vignette_dark(cv, 0.55)
 
 
 # ------------------------------------------------------------------ 11. the honour: the 21 names
@@ -379,17 +568,21 @@ NAMES = ["नायक लाल सिंह", "लांस नायक च�
 
 def s11(cv, A):
     t = A.t
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, 0, 1440, 2560), rad(720, 1200, 1300, [(60, 40, 70), (24, 18, 30)]))
+    cv.c.drawRect(skia.Rect.MakeLTRB(0, 0, 1440, 2560), rad(720, 1100, 1400, [(70, 46, 70), (22, 16, 28)]))
     rnd = random.Random(110)
     for i in range(21):
-        x, y = rnd.uniform(60, 1380), rnd.uniform(200, 640)
+        x, y = rnd.uniform(60, 1380), rnd.uniform(200, 600)
         star(cv.c, x, y, 12, (255, 240, 190))
+    cv.c.saveLayerAlpha(None, int(255 * 0.13))   # the post, faint behind the names
+    post(cv, 720, 1720, 1100, 380, tower=420, rgb=(200, 170, 130), seed=111, door=False)
+    cv.c.restore()
     th = A.w("सम्मान")
     shine = window(A, th - 0.1, th + 0.8, 0.2)
-    glow(cv, 720, 760, 260, (255, 230, 160), 0.3 + 0.4 * shine)
-    medal(cv, 720, 800, 90 * (1 + 0.12 * shine))
+    glow(cv, 720, 800, 340, (255, 230, 160), 0.35 + 0.4 * shine)
+    sunlight(cv, 720, 800, (255, 220, 150), a=0.2 + 0.3 * shine, r=900, t=t)
+    medal(cv, 720, 830, 130 * (1 + 0.1 * shine))
     k0 = A.ramp(0.0, 0.3)
-    htext(cv, 720, 1000, "हवलदार ईशर सिंह", 66, HINDI, (255, 214, 120), a=k0)
+    htext(cv, 720, 1020, "हवलदार ईशर सिंह", 70, HINDI, (255, 214, 120), a=k0)
     t1 = A.dur - 0.6
     for i, nm in enumerate(NAMES):
         tf = lerp(0.25, t1, i / 19)
@@ -397,17 +590,24 @@ def s11(cv, A):
         if a <= 0:
             continue
         col, row = divmod(i, 10)
-        htext(cv, 400 + col * 640, 1090 + row * 58, nm, 42, HINDI, (240, 234, 220), a=a)
+        x, y = 400 + col * 640, 1110 + row * 58
+        hot = 1 - A.ramp(tf + 0.25, tf + 0.9)
+        if hot > 0:
+            glow(cv, x, y - 14, 160, (255, 210, 120), 0.35 * hot)
+        htext(cv, x, y, nm, 42, HINDI, tuple(int(v) for v in mix((240, 234, 220), (255, 210, 110), hot)), a=a)
+    vignette_dark(cv, 0.4)
 
 
-# ------------------------------------------------------------------ 12. no
+# ------------------------------------------------------------------ 12. no: the loop shot at dusk
 def s12(cv, A):
-    th = wall_scene(cv, A, dusk=True, hit="नहीं")
+    th = A.w("नहीं")
+    hook_scene(cv, A, dusk=True, hit="नहीं", shake=slam(A, th, 0.4, 24))
     stamp_no(cv, A, th, y=1100)
 
 
 SCENES = {i: globals()[f"s{i:02d}"] for i in range(1, 13)}
-LIGHTS = {12: (0.6, -0.8), 1: (0.6, -0.8)}
+# where the light comes from, scene by scene: sunrise on the left, the sun overhead, then low on the right by dusk
+LIGHTS = {5: (0.3, -0.95), 6: (0.5, -0.85), 9: (0.6, -0.8), 10: (0.6, -0.8), 12: (0.6, -0.8)}
 TINT = {1: ((240, 220, 180), 0.08), 10: ((120, 90, 140), 0.12), 12: ((255, 170, 120), 0.12)}
 
 
