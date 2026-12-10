@@ -2,9 +2,19 @@
  "duration": 53.109,
  "cues": [
   {
+   "type": "boom",
+   "t": -0.2,
+   "gain": 0.9
+  },
+  {
    "type": "ticks",
    "t": 0.1,
    "gain": 0.5
+  },
+  {
+   "type": "stamp",
+   "t": 0.68,
+   "gain": 0.7
   },
   {
    "type": "boom",
