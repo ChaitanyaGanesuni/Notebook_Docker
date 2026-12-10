@@ -194,7 +194,7 @@ def cmd_audio(p):
     run([sys.executable, SK / "mix_soundtrack.py", "--project", p.dir, "--voice", p.dir / "audio" / "narration.m4a",
          "--sfx", p.dir / "audio" / "sfx.wav", "--music", p.dir / "audio" / "score.wav", "--out", mix,
          "--music-db", "-3", "--sfx-db", "-2", "--duck-ratio", "3", "--duck-threshold", "0.03", "--music-level", "0.08",
-         "--music-eq-dip", "4", "--fade-in", "0.02", "--fade-out", "0.3"])
+         "--music-eq-dip", "4", "--fade-in", "0.02", "--fade-out", str(p.script.get("fade_out", 0.3))])
     lim = p.dir / "audio" / "mix_lim.wav"
     run(["ffmpeg", "-v", "error", "-y", "-i", mix, "-af", "alimiter=limit=0.708:attack=3:release=60:level=disabled:asc=1", "-c:a", "pcm_s24le", lim])
     run(["ffmpeg", "-v", "error", "-y", "-i", lim, "-c:a", "aac", "-b:a", "256k", p.dir / "audio" / "mix_final.m4a"])
@@ -450,6 +450,7 @@ class Overlay:
         self.top = first.get("top", [])
         self.top_until = p.script.get("top_until", 2.2)
         self.label = p.script.get("label", "ILLUSTRATION")
+        self.series = p.script.get("series")      # a small badge, top right, all film long ("Part 1 · ...")
         self.caps = []
         for l in p.lines:
             ws = p.words(l)
@@ -507,6 +508,13 @@ class Overlay:
             d.text((x + round(18 * s) - l, y + round(14 * s) - tt), year, font=f_tag, fill=INK + (255,))
             d.text((x + 2, y + (b - tt) + round(40 * s)), self.label, font=self.font(self.label, "small"), fill=(255, 255, 255, 170),
                    stroke_width=round(3 * s), stroke_fill=(0, 0, 0, 120))
+        if self.series:
+            f_s = self.font(self.series, "small")
+            l, tt, r, b = d.textbbox((0, 0), self.series, font=f_s)
+            x1, y = w - round(56 * s), round(150 * s)
+            x0 = x1 - (r - l) - round(32 * s)
+            d.rounded_rectangle((x0, y, x1, y + (b - tt) + round(28 * s)), radius=round(12 * s), fill=(20, 16, 14, 190))
+            d.text((x0 + round(16 * s) - l, y + round(14 * s) - tt), self.series, font=f_s, fill=YELLOW + (255,))
         if top:
             a = int(255 * top)
             y = round(330 * s)

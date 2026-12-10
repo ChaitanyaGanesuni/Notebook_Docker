@@ -165,10 +165,12 @@ def hook_scene(cv, A, dusk=False, hit="भागने", fill=1.0, shake=(0, 0))
 
 
 def s01(cv, A):
-    shake = slam(A, 1.7)
-    hook_scene(cv, A, dusk=False, hit="भागने", fill=A.ramp(0.0, 1.7), shake=shake)
-    n = int(10000 * A.ramp(0.15, 1.7) ** 0.7 / 10) * 10
-    pop = 1 + 0.25 * window(A, 1.7, 1.85, 0.05)
+    """The hills are already full on the first frame; the count races to 10,000 and slams."""
+    hit = 0.9
+    shake = slam(A, hit)
+    hook_scene(cv, A, dusk=False, hit="भागने", fill=1.0, shake=shake)
+    n = int(10000 * A.ramp(0.0, hit) ** 0.6 / 10) * 10
+    pop = 1 + 0.25 * window(A, hit, hit + 0.15, 0.05)
     with cam(cv, 1.0, dx=shake[0], dy=shake[1]):
         box = skia.Rect.MakeXYWH(720 - 270 * pop, 960 - 75 * pop, 540 * pop, 160 * pop)
         cv.c.drawRoundRect(box.makeOffset(8, 10), 20, 20, paint((0, 0, 0), 0.35, blur=10))
@@ -603,6 +605,24 @@ def s12(cv, A):
     th = A.w("नहीं")
     hook_scene(cv, A, dusk=True, hit="नहीं", shake=slam(A, th, 0.4, 24))
     stamp_no(cv, A, th, y=1100)
+    ask(cv, A, A.dur - 1.0)
+
+
+def ask(cv, A, t0):
+    """The comment prompt in the last second: would you have stayed?"""
+    k = ease(A.ramp(t0, t0 + 0.15))
+    if k <= 0:
+        return
+    y = 800 + 40 * (1 - k)
+    r = skia.Rect.MakeLTRB(330, y - 80, 1110, y + 60)
+    cv.c.saveLayerAlpha(None, int(255 * k))
+    cv.c.drawRoundRect(r.makeOffset(8, 10), 24, 24, paint((0, 0, 0), 0.4, blur=10))
+    cv.c.drawRoundRect(r, 24, 24, paint((246, 196, 40)))
+    cv.c.drawRoundRect(r, 24, 24, paint(INK, 1, stroke=6))
+    htext(cv, 690, y - 6, "क्या तुम रुकते?", 72, HINDI, INK)
+    ax, ay = 1040, y - 10 + 10 * math.sin(A.t * 12)   # a bouncing arrow down to the comments
+    cv.c.drawPath(path([(ax - 26, ay - 30), (ax + 26, ay - 30), (ax + 26, ay), (ax + 44, ay), (ax, ay + 44), (ax - 44, ay), (ax - 26, ay)]), paint((200, 40, 36)))
+    cv.c.restore()
 
 
 SCENES = {i: globals()[f"s{i:02d}"] for i in range(1, 13)}
