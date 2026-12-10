@@ -1,308 +1,289 @@
 #!/usr/bin/env python3
-"""Gajendra Moksham: animated scenes drawn in code (the free route), first the hook.
+"""Gajendra Moksham: 3D-look pictures (made in Canva, full size in art/ai/NN.png) brought to life in code.
 
-    python3 draw_scenes.py 1 2 3        # a still of each scene (art/NN.png)
+    python3 draw_scenes.py 1 5 12      # a still of each scene at its hit word (art/NN.png)
 
-Gajendra always faces RIGHT; the crocodile holds his rear (left) leg from the water. Night and moonlight for
-the struggle, gold for Trikuta. No blood and no wounds: the fight is water, strain and splashes.
+Every scene is the picture plus effects drawn fresh for each frame: water glints, drifting mist, floating light,
+fireflies, rain, god rays, ripples, the discus streak and the rising glow. The renderer's camera moves, punch-ins
+and shakes run on top. A scene with no picture in art/ai/ falls back to the code-drawn version
+(draw_scenes_code.py) or, if there is none, to the renderer's labelled placeholder.
 
-  1  hook        night lake: the elephant strains, trunk up; jaws on his rear leg; splashes on "మొసలితో".
-  2  Trikuta     three golden peaks in a milky sea; Gajendra leads his herd along the shore.   -> whip right
-  3  the lake    he drinks among lotuses; a dark shape rises; the jaws close on "పట్టుకుంది".
+Positions are fractions of the frame (x, y in 0..1), so they survive a re-generated picture.
 """
+import importlib.util
 import math
 import pathlib
 import random
 import sys
+
+import numpy as np
+from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / ".claude" / "skills" / "toon-short" / "scripts"))
 import stickdraw  # noqa: E402
 from stickdraw import *  # noqa: E402,F403
 
-ART = HERE / "art"
+ART, AI, PREVIEW = HERE / "art", HERE / "art" / "ai", HERE / "art" / "ai_preview"
 ANIMATED = True
 
-GREY = (124, 126, 140)
-NIGHT = [(14, 18, 44), (30, 46, 86), (58, 84, 118)]
-GOLD = [(70, 60, 110), (220, 140, 90), (250, 206, 130)]
-WATER_N = ((40, 70, 96), (12, 24, 40))
-WATER_D = ((96, 170, 178), (30, 84, 104))
+_code = None
+_img = {}
+
+
+def code_scenes():
+    global _code
+    if _code is None:
+        spec = importlib.util.spec_from_file_location("draw_scenes_code", HERE / "draw_scenes_code.py")
+        _code = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_code)
+    return _code
+
+
+def picture(i):
+    """The scene's picture as a skia image covering 1440x2560 (cropped to 9:16), or None."""
+    if i not in _img:
+        f = next((d / f"{i:02d}.{e}" for d in (AI, PREVIEW) for e in ("png", "jpg", "jpeg", "webp")
+                  if (d / f"{i:02d}.{e}").exists()), None)        # full size first, then Canva's small preview
+        if f is None:
+            _img[i] = None
+        else:
+            im = Image.open(f).convert("RGB")
+            s = max(W / im.width, H / im.height)
+            im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+            x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+            im = im.crop((x0, y0, x0 + W, y0 + H))
+            a = np.dstack([np.asarray(im), np.full((H, W, 1), 255, np.uint8)])
+            _img[i] = skia.Image.fromarray(a, colorType=skia.ColorType.kRGBA_8888_ColorType)
+    return _img[i]
 
 
 def animated(i):
-    return i in SCENES
+    return picture(i) is not None or i in code_scenes().SCENES
 
 
-def lerp(a, b, k):
-    return a + (b - a) * k
-
-
-# ------------------------------------------------------------------ characters
-def elephant(cv, x, ground, h, dir=1, trunk_up=0.0, sway=0.0, ear=0.0, body=GREY, crown=True, eye_close=0.0,
-             drink=0.0, step=None):
-    """A shaded side-view elephant. h = shoulder height. trunk_up 0 (hanging) .. 1 (raised high);
-    drink 0..1 curls the trunk down to the water; step = walk phase (radians) or None."""
+# ------------------------------------------------------------------ effects (x, y as fractions of the frame)
+def breathe(cv, img, A, amp=0.012, period=7.0):
+    """The picture with a slow breathing scale, so a held frame never goes dead."""
+    k = 1.0 + amp * (0.5 + 0.5 * math.sin(2 * math.pi * A.t / period))
     c = cv.c
     c.save()
-    c.translate(x, ground)
-    c.scale(dir, 1)
-    c.rotate(sway * 4)
-    u = h
-    lx, ly = -0.6, -0.8                                   # light from top-left
-    dk, lt = dark(body, 0.35), light(body, 0.18)
+    c.translate(W / 2, H / 2); c.scale(k, k); c.translate(-W / 2, -H / 2)
+    c.drawImageRect(img, skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+    c.restore()
 
-    def leg(px, far, ph):
-        lift = 0.0 if step is None else max(0.0, math.sin(step + ph)) * 0.08 * u
-        sw = 0.0 if step is None else math.sin(step + ph) * 0.06 * u
-        col = dark(body, 0.22) if far else body
-        r = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(px * u - 0.1 * u + sw, -0.5 * u, px * u + 0.1 * u + sw, -lift),
-                                  0.07 * u, 0.07 * u)
-        c.drawRRect(r, lin(px * u - 0.1 * u, 0, px * u + 0.1 * u, 0, [lt if not far else col, dark(col, 0.25)]))
-        for k in range(3):                                 # toenails
-            c.drawCircle(px * u - 0.055 * u + k * 0.055 * u + sw, -lift - 0.02 * u, 0.022 * u, paint((226, 220, 200), 0.9))
 
-    leg(-0.34, True, 0.0); leg(0.30, True, math.pi)
-    # body
-    bp = paint(); bp.setShader(skia.GradientShader.MakeRadial(skia.Point(-0.2 * u, -0.95 * u), 1.0 * u,
-                                                              [color(lt), color(body), color(dk)], [0.0, 0.5, 1.0]))
-    c.drawOval(skia.Rect.MakeLTRB(-0.66 * u, -1.12 * u, 0.6 * u, -0.38 * u), bp)
-    # tail
-    c.drawPath(path([(-0.62 * u, -0.9 * u), (-0.74 * u, -0.6 * u + sway * 20), (-0.72 * u, -0.5 * u)], close=False),
-               paint(dk, stroke=0.03 * u))
-    leg(-0.48, False, math.pi); leg(0.16, False, 0.0)
-    # royal cloth on the back
-    if crown:
-        cl = path([(-0.25 * u, -1.1 * u), (0.25 * u, -1.1 * u), (0.3 * u, -0.72 * u), (-0.3 * u, -0.72 * u)])
-        c.drawPath(cl, lin(0, -1.1 * u, 0, -0.72 * u, [(190, 40, 52), (128, 20, 36)]))
-        c.drawPath(path([(-0.3 * u, -0.72 * u), (0.3 * u, -0.72 * u)], close=False), paint((240, 196, 90), stroke=0.025 * u))
-        for k in range(7):
-            c.drawCircle(-0.27 * u + k * 0.09 * u, -0.69 * u, 0.018 * u, paint((246, 206, 100)))
-    # head
-    hx, hy = 0.62 * u, -0.98 * u
-    hp = paint(); hp.setShader(skia.GradientShader.MakeRadial(skia.Point(hx - 0.1 * u, hy - 0.12 * u), 0.42 * u,
-                                                              [color(lt), color(body), color(dk)], [0.0, 0.55, 1.0]))
-    c.drawCircle(hx, hy, 0.3 * u, hp)
-    # tusk: one curved, tapering ivory horn from the mouth, forward and slightly up at the tip
-    for k in range(10):
-        t0, t1 = k / 10, (k + 1) / 10
-        def tq(t):
-            a0, a1, a2 = (hx + 0.14 * u, hy + 0.17 * u), (hx + 0.3 * u, hy + 0.36 * u), (hx + 0.44 * u, hy + 0.24 * u)
-            return ((1 - t) ** 2 * a0[0] + 2 * (1 - t) * t * a1[0] + t * t * a2[0],
-                    (1 - t) ** 2 * a0[1] + 2 * (1 - t) * t * a1[1] + t * t * a2[1])
-        c.drawLine(*tq(t0), *tq(t1), paint(lerp_col((236, 226, 200), (252, 248, 236), t0), stroke=(0.05 - 0.035 * t0) * u))
-    # trunk: a tapered curve; raised trumpets up, hanging falls to the ground, drink curls to the water
-    root = (hx + 0.2 * u, hy + 0.1 * u)
-    if drink:
-        tip = (lerp(hx + 0.42 * u, hx + 0.3 * u, drink), lerp(-0.25 * u, 0.02 * u, drink))
-        mid = (hx + 0.48 * u, lerp(hy + 0.4 * u, hy + 0.5 * u, drink))
-    else:
-        tip = (lerp(hx + 0.36 * u, hx + 0.3 * u, trunk_up), lerp(-0.12 * u, hy - 0.72 * u, trunk_up))
-        mid = (lerp(hx + 0.42 * u, hx + 0.62 * u, trunk_up), lerp(hy + 0.45 * u, hy - 0.05 * u, trunk_up))
-    n = 16
+def glints(cv, A, y0, y1, n=90, rgb=(255, 248, 225), a=0.5, seed=3):
+    """Sparkles on water between heights y0 and y1, each flickering on its own rhythm."""
+    rnd = random.Random(seed)
+    for _ in range(n):
+        x, y = rnd.uniform(0, 1) * W, rnd.uniform(y0, y1) * H
+        ph, sp = rnd.uniform(0, 6.3), rnd.uniform(1.5, 3.5)
+        f = max(0.0, math.sin(A.t * sp + ph)) ** 6
+        L = rnd.uniform(14, 46) * (0.5 + (y / H - y0) / max(0.01, y1 - y0))
+        if f > 0.02:
+            cv.c.drawLine(x - L / 2, y, x + L / 2, y, paint(rgb, a * f, stroke=3, blur=1.5))
+
+
+def mist(cv, A, y, h=0.08, a=0.22, rgb=(230, 236, 246), speed=18, seed=4):
+    """Soft bands of mist drifting sideways at height y."""
+    rnd = random.Random(seed)
+    for k in range(5):
+        x = (rnd.uniform(0, W) + speed * A.t * (1 + 0.3 * k)) % (W + 1000) - 500
+        yy = (y + rnd.uniform(-h, h)) * H
+        r = rnd.uniform(260, 520)
+        cv.c.drawOval(skia.Rect.MakeLTRB(x - r, yy - r * 0.22, x + r, yy + r * 0.22), paint(rgb, a, blur=60))
+
+
+def motes(cv, A, n=40, rgb=(255, 226, 150), a=0.7, rise=40, y0=0.2, y1=0.9, size=(3, 8), seed=5, sway=30):
+    """Floating specks of light (fireflies, pollen, divine dust) drifting up and swaying."""
+    rnd = random.Random(seed)
+    for _ in range(n):
+        x0, yy0 = rnd.uniform(0, W), rnd.uniform(y0, y1) * H
+        sp, ph = rnd.uniform(0.6, 1.4), rnd.uniform(0, 6.3)
+        y = yy0 - rise * sp * A.t
+        span = (y1 - y0) * H
+        y = y1 * H - ((y1 * H - y) % span)
+        x = x0 + sway * math.sin(A.t * 0.7 * sp + ph)
+        f = 0.5 + 0.5 * math.sin(A.t * 2.2 * sp + ph)
+        r = rnd.uniform(*size)
+        cv.c.drawCircle(x, y, r * 2.5, paint(rgb, a * 0.25 * f, blur=r * 2))
+        cv.c.drawCircle(x, y, r, paint(light(rgb, 0.5), a * f))
+
+
+def rays(cv, A, x, y, angs, length=2600, width=160, rgb=(255, 236, 180), a=0.14, period=5.0):
+    """God rays from (x, y), gently pulsing."""
+    k = 0.75 + 0.25 * math.sin(2 * math.pi * A.t / period)
+    for j, ang in enumerate(angs):
+        g = math.radians(ang)
+        dx, dy = math.cos(g), math.sin(g)
+        px, py = -dy, dx
+        w0, w1 = width * 0.15, width * (1.0 + 0.2 * math.sin(A.t * 0.9 + j))
+        X, Y = x * W, y * H
+        pts = [(X + px * w0, Y + py * w0), (X + dx * length + px * w1, Y + dy * length + py * w1),
+               (X + dx * length - px * w1, Y + dy * length - py * w1), (X - px * w0, Y - py * w0)]
+        cv.c.drawPath(path(pts), paint(rgb, a * k, blur=30, blend="screen"))
+
+
+def ripples(cv, A, x, y, n=3, period=2.4, r_max=360, a=0.35, squash=0.24):
     for k in range(n):
-        t0, t1 = k / n, (k + 1) / n
-        def q(t):
-            return ((1 - t) ** 2 * root[0] + 2 * (1 - t) * t * mid[0] + t * t * tip[0],
-                    (1 - t) ** 2 * root[1] + 2 * (1 - t) * t * mid[1] + t * t * tip[1])
-        a, b = q(t0), q(t1)
-        wdt = (0.15 - 0.1 * t0) * u
-        c.drawLine(*a, *b, paint(lerp_col(body, dk, t0 * 0.5), stroke=wdt))
-        if k % 2 == 0 and k > 2:                       # wrinkles
-            c.drawLine(a[0] - wdt * 0.35, a[1], a[0] + wdt * 0.35, a[1], paint(dk, 0.45, stroke=0.008 * u))
-    # tusk
-
-    # ear (flaps with `ear`)
-    ew = 0.24 * u * (1 + 0.12 * ear)
-    c.drawOval(skia.Rect.MakeLTRB(hx - 0.28 * u - ew * 0.3, hy - 0.22 * u, hx - 0.28 * u + ew, hy + 0.3 * u),
-               lin(hx - 0.3 * u, 0, hx, 0, [dark(body, 0.3), lerp_col(body, (200, 140, 140), 0.25)]))
-    # forehead ornament (a king)
-    if crown:
-        c.drawPath(path([(hx - 0.06 * u, hy - 0.29 * u), (hx + 0.18 * u, hy - 0.24 * u), (hx + 0.22 * u, hy - 0.02 * u),
-                         (hx + 0.06 * u, hy + 0.04 * u)]), lin(hx, hy - 0.3 * u, hx, hy, [(250, 214, 110), (200, 140, 40)]))
-        c.drawCircle(hx + 0.1 * u, hy - 0.13 * u, 0.035 * u, paint((210, 40, 60)))
-    # eye
-    ey = hy - 0.02 * u
-    c.drawOval(skia.Rect.MakeLTRB(hx + 0.08 * u, ey - 0.03 * u, hx + 0.15 * u, ey + 0.03 * u), paint((248, 244, 236)))
-    c.drawCircle(hx + 0.12 * u, ey, 0.022 * u, paint(INK))
-    c.drawCircle(hx + 0.125 * u, ey - 0.008 * u, 0.007 * u, paint((255, 255, 255)))
-    if eye_close:
-        c.drawRect(skia.Rect.MakeLTRB(hx + 0.07 * u, ey - 0.04 * u, hx + 0.16 * u, ey - 0.04 * u + 0.08 * u * eye_close),
-                   paint(body))
-    c.drawLine(hx + 0.07 * u, ey - 0.045 * u, hx + 0.16 * u, ey - 0.03 * u, paint(dk, stroke=0.012 * u))
-    c.restore()
+        u = ((A.t / period) + k / n) % 1.0
+        r = 40 + u * r_max
+        cv.c.drawOval(skia.Rect.MakeLTRB(x * W - r, y * H - r * squash, x * W + r, y * H + r * squash),
+                      paint((235, 245, 250), a * (1 - u), stroke=5))
 
 
-def lerp_col(a, b, t):
-    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+def glow(cv, x, y, r, rgb, a):
+    cv.c.drawCircle(x * W, y * H, r, rad(x * W, y * H, r, [rgb, rgb], alphas=[a, 0.0], blend="screen"))
 
 
-def crocodile(cv, x, y, s, dir=1, open_=0.0, a=1.0):
-    """Crocodile head breaking the surface at (x, y), snout pointing `dir`. open_ 0..1 opens the jaws."""
-    c = cv.c
-    c.save(); c.translate(x, y); c.scale(dir * s, s * 1.35)
-    G, D = (66, 96, 64), (34, 52, 36)
-    ang = -0.45 * open_
-    # lower jaw
-    c.save(); c.rotate(math.degrees(-ang) * 0.4)
-    c.drawPath(path([(-60, 0), (320, 10), (330, 30), (-60, 40)]), lin(0, 0, 0, 40, [(200, 190, 140), D], alphas=[a, a]))
-    for k in range(9):
-        c.drawPath(path([(10 + k * 34, 4), (24 + k * 34, -14), (34 + k * 34, 6)]), paint((246, 240, 220), a))
-    c.restore()
-    # upper jaw
-    c.save(); c.rotate(math.degrees(ang))
-    c.drawPath(path([(-80, -70), (40, -64), (330, -10), (330, 6), (-80, 10)]), lin(0, -70, 0, 6, [G, D], alphas=[a, a]))
-    for k in range(9):
-        c.drawPath(path([(14 + k * 34, 0), (26 + k * 34, 16), (36 + k * 34, 0)]), paint((246, 240, 220), a))
-    for k in range(6):
-        c.drawCircle(60 + k * 40, -40 + k * 5, 7, paint(D, a))        # scales
-    c.drawCircle(-30, -78, 22, paint(G, a)); c.drawCircle(-24, -82, 9, paint((230, 200, 60), a))  # eye bump, eye
-    c.drawCircle(-22, -82, 4, paint(INK, a))
-    c.drawCircle(316, -16, 8, paint(D, a))                             # nostril
-    c.restore()
-    c.restore()
+def flashwash(cv, a, rgb=(255, 250, 235)):
+    if a > 0.01:
+        cv.c.drawRect(skia.Rect.MakeWH(W, H), paint(rgb, min(1.0, a), blend="screen"))
 
 
-def lotus(cv, x, y, s, open_=1.0, rgb=(240, 140, 170)):
-    c = cv.c
-    for k in range(-3, 4):
-        ang = k * (0.32 + 0.12 * open_)
-        L = s * (1.0 - 0.12 * abs(k))
-        px, py = x + math.sin(ang) * L * 0.55, y - math.cos(ang) * L * 0.55
-        c.save(); c.translate(px, py); c.rotate(math.degrees(ang))
-        c.drawOval(skia.Rect.MakeLTRB(-s * 0.16, -L * 0.5, s * 0.16, L * 0.5),
-                   lin(0, -L * 0.5, 0, L * 0.5, [light(rgb, 0.5), rgb, dark(rgb, 0.2)]))
-        c.restore()
-    c.drawCircle(x, y - s * 0.15, s * 0.12, paint((250, 210, 90)))
+def discus(cv, A, t_hit, x0, y0, x1, y1, r=70):
+    """The Sudarshana discus streaking from (x0, y0) to (x1, y1), arriving on the hit word, then a flash."""
+    u = A.ramp(t_hit - 0.55, t_hit)
+    if 0 < u < 1 or (A.t >= t_hit and A.t < t_hit + 0.8):
+        e = u * u
+        x, y = (x0 + (x1 - x0) * e) * W, (y0 + (y1 - y0) * e) * H
+        for k in range(8):                                   # trail
+            ek = max(0.0, e - k * 0.04)
+            tx, ty = (x0 + (x1 - x0) * ek) * W, (y0 + (y1 - y0) * ek) * H
+            cv.c.drawCircle(tx, ty, r * (1 - k * 0.1), paint((255, 220, 120), 0.18 * (1 - k / 8), blur=20, blend="screen"))
+        cv.c.save(); cv.c.translate(x, y); cv.c.rotate(A.t * 900)
+        cv.c.drawCircle(0, 0, r * 1.8, paint((255, 214, 110), 0.45, blur=30, blend="screen"))
+        cv.c.drawCircle(0, 0, r, paint((255, 236, 170), 0.95, stroke=14))
+        for s in range(12):
+            g = s * math.pi / 6
+            cv.c.drawLine(r * 0.2 * math.cos(g), r * 0.2 * math.sin(g), r * math.cos(g), r * math.sin(g),
+                          paint((255, 240, 190), 0.9, stroke=5))
+        cv.c.restore()
+    flashwash(cv, 0.9 * math.exp(-max(0.0, A.t - t_hit) * 5) if A.t >= t_hit else 0.0)
 
 
-def pad(cv, x, y, r, rgb=(48, 104, 62)):
-    c = cv.c
-    c.drawOval(skia.Rect.MakeLTRB(x - r, y - r * 0.3, x + r, y + r * 0.3), paint(rgb))
-    c.drawPath(path([(x, y), (x + r, y - r * 0.08), (x + r, y + r * 0.08)]), paint(dark(rgb, 0.3)))
-
-
-def lake(cv, y0, y1, cols, t=0.0, a=1.0, seed=3):
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, y0, cv.w, y1), lin(0, y0, 0, y1, list(cols), alphas=[a, min(1.0, a + 0.1)]))
+def twinkle(cv, A, n=60, y1=0.3, seed=8):
     rnd = random.Random(seed)
-    for _ in range(70):
-        yy = rnd.uniform(y0 + 10, y1); k = (yy - y0) / (y1 - y0)
-        xx = (rnd.uniform(0, cv.w) + 40 * math.sin(t * 0.8 + yy * 0.01)) % cv.w
-        cv.c.drawLine(xx, yy, xx + 30 + 120 * k, yy, paint((255, 255, 255), 0.08 + 0.12 * k, stroke=2 + 3 * k))
+    for _ in range(n):
+        x, y = rnd.uniform(0, W), rnd.uniform(0, y1) * H
+        f = max(0.0, math.sin(A.t * rnd.uniform(1, 3) + rnd.uniform(0, 6.3))) ** 4
+        cv.c.drawCircle(x, y, rnd.uniform(2, 4), paint((255, 255, 240), 0.8 * f))
 
 
-def splash(cv, x, y, s, t, seed=1, a=1.0):
-    """Drops thrown up and falling back (t = seconds since the splash)."""
-    if t < 0 or t > 1.2:
-        return
-    rnd = random.Random(seed)
-    for _ in range(26):
-        vx, vy = rnd.uniform(-1, 1) * 420, rnd.uniform(-1.4, -0.5) * 900
-        px, py = x + vx * t * s, y + (vy * t + 1300 * t * t) * s
-        if py < y + 20:
-            cv.c.drawCircle(px, py, rnd.uniform(6, 16) * s, paint((220, 236, 246), a * (1 - t / 1.2)))
+def time_lapse(cv, A):
+    """Scene 6: the sky's light cycles quickly (day, rain, night) over the held picture."""
+    ph = (A.t / 1.2) % 1.0
+    tint = [(255, 230, 170), (120, 140, 170), (40, 50, 110)][int(ph * 3) % 3]
+    cv.c.drawRect(skia.Rect.MakeWH(W, H * 0.55), paint(tint, 0.18, blend="soft"))
+    if int(ph * 3) % 3 == 1:
+        rain(cv, n=500, a=0.3, t=A.t)
 
 
-def ring(cv, x, y, r, a):
-    cv.c.drawOval(skia.Rect.MakeLTRB(x - r, y - r * 0.22, x + r, y + r * 0.22), paint((220, 236, 246), a, stroke=6))
-
-
-def trikuta(cv, y, cols=((120, 96, 120), (200, 150, 110)), glow_=0.0, forest=None, seed=11):
-    """Three ragged peaks (Trikuta), the middle one tallest, with an optional forest on the lower slopes."""
-    c = cv.c
-    rnd = random.Random(seed)
-    for px, ph, pw in [(300, 700, 560), (1140, 640, 540), (740, 940, 640)]:
-        pts = [(px - pw, y)]
-        n = 24
-        for k in range(1, n):
-            u = k / n
-            xx = px - pw + 2 * pw * u
-            prof = (1 - abs(2 * u - 1)) ** 0.8 * (0.85 + 0.15 * math.sin(u * 9 + seed))                      # a rounded, not straight, slope
-            yy = y - ph * prof + rnd.uniform(-1, 1) * 30 * prof
-            pts.append((xx, yy))
-        pts.append((px + pw, y))
-        c.drawPath(path(pts), lin(0, y - ph, 0, y, [light(cols[1], 0.12 + glow_ * 0.25), cols[0]]))
-        shade = [pts[len(pts) // 2]] + pts[len(pts) // 2 + 1:] + [(px + pw * 0.15, y)]
-        c.drawPath(path(shade), paint(dark(cols[0], 0.3), 0.4))
-    if forest:
-        canopy(cv, y - 40, forest, seed=seed, r=70, x0=-40, x1=cv.w + 40)
-
-
-# ------------------------------------------------------------------ scenes
-def s01(cv, A):
-    """Hook: night lake, the struggle. Splash and trumpet on the hit word."""
-    sky(cv, NIGHT)
-    stars(cv, n=140, y1=900, t=A.t)
-    moon(cv, 1100, 420, 110, rgb=(236, 232, 214), halo=3.0)
-    trikuta(cv, 1380, cols=((30, 38, 66), (66, 78, 116)), forest=(20, 34, 40))
-    lake(cv, 1340, 2560, WATER_N, t=A.t, a=1.0)
+# ------------------------------------------------------------------ scenes (the picture, then what moves in it)
+def fx01(cv, A):        # night struggle: splash glints, ripples, mist, twinkling stars
+    twinkle(cv, A, y1=0.25)
+    glints(cv, A, 0.62, 0.95, n=110, a=0.55)
+    ripples(cv, A, 0.5, 0.72)
+    mist(cv, A, 0.66, a=0.16)
     hit = A.w("మొసలితో")
-    pull = 0.5 + 0.5 * A.osc(1.6)                       # tug of war
-    x = 760 + 30 * pull
-    elephant(cv, x, 1760, 560, trunk_up=0.6 + 0.4 * A.ramp(hit - 0.3, hit), sway=-0.6 + 0.5 * pull,
-             ear=A.osc(0.9), eye_close=0.4)
-    crocodile(cv, x - 259 - 560, 1575, 1.75, dir=1, open_=0.12)
-    lake(cv, 1560, 2560, WATER_N, t=A.t, a=0.78, seed=9)  # water in front, over the legs
-    for k, (px, py) in enumerate([(220, 1900), (1240, 2000), (420, 2240)]):
-        pad(cv, px, py, 90); lotus(cv, px + 30, py - 10, 90)
-    splash(cv, x - 260, 1580, 1.0, A.t - hit, seed=2)
-    splash(cv, x + 200, 1590, 0.8, A.t - hit - 0.1, seed=5)
-    for k in range(3):
-        r = ((A.t * 140 + k * 160) % 480)
-        ring(cv, x - 180, 1590, 120 + r, 0.4 * (1 - r / 480))
+    flashwash(cv, 0.35 * math.exp(-max(0.0, A.t - hit) * 6) if A.t >= hit else 0.0, rgb=(200, 220, 255))
 
 
-def s02(cv, A):
-    """Trikuta in gold; Gajendra leads his herd along the shore, walking right."""
-    sky(cv, GOLD)
-    sun(cv, 1150, 820, 110, rgb=(255, 228, 170), halo=5.0)
-    trikuta(cv, 1500, cols=((150, 108, 96), (240, 186, 120)), glow_=0.6, forest=(86, 112, 60))
-    lake(cv, 1640, 2560, ((240, 222, 196), (150, 186, 196)), t=A.t)   # the milky sea in evening light
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, 1480, 1440, 1660), lin(0, 1480, 0, 1660, [(150, 150, 90), (190, 170, 120)]))
-    walk = A.t * 2.6
-    for k, (dx, hh) in enumerate([(-520, 360), (-880, 330), (-1180, 300)]):
-        elephant(cv, 760 + dx * 0.8 + 40 * A.t, 1640, hh * 0.85, crown=False, step=walk + k, trunk_up=0.1, body=(132, 130, 140))
-    ramp = A.ramp(A.w("గజేంద్రుడివి") - 0.2, A.w("గజేంద్రుడివి") + 0.3)
-    elephant(cv, 720 + 40 * A.t, 1660, 440, step=walk, trunk_up=0.2 + 0.6 * ramp, ear=A.osc(1.2))
+def fx02(cv, A):        # golden Trikuta: pollen drifting, sea glints
+    motes(cv, A, n=50, rgb=(255, 220, 140), a=0.6, rise=20, y0=0.25, y1=0.8)
+    glints(cv, A, 0.7, 0.98, n=80, rgb=(255, 236, 190), a=0.5)
 
 
-def s03(cv, A):
-    """He drinks among the lotuses; a shadow rises; the jaws close on 'పట్టుకుంది'."""
-    sky(cv, [(90, 120, 150), (150, 170, 170), (200, 190, 160)])
-    trikuta(cv, 1300, cols=((84, 100, 104), (150, 160, 150)), forest=(50, 84, 66))
-    lake(cv, 1250, 2560, WATER_D, t=A.t)
+def fx03(cv, A):        # bright lake, then the snap
+    glints(cv, A, 0.6, 0.98, n=100, a=0.6)
+    ripples(cv, A, 0.45, 0.7, period=3.0, a=0.25)
     hit = A.w("పట్టుకుంది")
-    rise = A.ramp(hit - 2.2, hit)
-    # the shadow under the water, moving toward the leg
-    sx = lerp(150, 420, rise)
-    cv.c.drawOval(skia.Rect.MakeLTRB(sx - 300, 1900 - 60, sx + 300, 1900 + 60), paint((10, 30, 40), 0.55 * rise, blur=30))
-    snap = A.ramp(hit - 0.15, hit + 0.05)
-    elephant(cv, 760, 1780, 560, drink=1.0 - snap, trunk_up=0.9 * snap, sway=-0.4 * snap, eye_close=0.0)
-    if snap > 0:
-        crocodile(cv, 501 - 560, 1615, 1.75, open_=0.6 * (1 - snap) + 0.1, a=snap)
-    lake(cv, 1640, 2560, WATER_D, t=A.t, a=0.72, seed=7)
-    for px, py in [(1180, 1760), (240, 2150), (1100, 2300)]:
-        pad(cv, px, py, 80); lotus(cv, px + 20, py - 8, 80, open_=0.8)
-    splash(cv, 500, 1600, 1.1, A.t - hit, seed=3)
+    flashwash(cv, 0.4 * math.exp(-max(0.0, A.t - hit) * 7) if A.t >= hit else 0.0)
 
 
-SCENES = {1: s01, 2: s02, 3: s03}
-TINT = {1: ((150, 170, 230), 0.12)}
+def fx04(cv, A):        # the herd pulls: dust and splashes glinting
+    motes(cv, A, n=30, rgb=(240, 210, 160), a=0.45, rise=10, y0=0.45, y1=0.75, sway=60)
+    glints(cv, A, 0.65, 0.98, n=90, a=0.5)
+
+
+def fx05(cv, A):        # tired eye: dark water, slow mist
+    mist(cv, A, 0.7, a=0.2, rgb=(180, 190, 210), speed=10)
+    glints(cv, A, 0.7, 0.98, n=50, a=0.3)
+
+
+def fx06(cv, A):        # 1000 years: the sky cycles
+    time_lapse(cv, A)
+    glints(cv, A, 0.68, 0.98, n=60, a=0.4)
+
+
+def fx07(cv, A):        # stillness: very little moves
+    mist(cv, A, 0.68, a=0.18, speed=6)
+    twinkle(cv, A, n=30, y1=0.2)
+
+
+def fx08(cv, A):        # the call: rays from the parting clouds, rising light
+    rays(cv, A, 0.5, 0.05, [70, 80, 90, 100, 110], a=0.16)
+    motes(cv, A, n=45, rgb=(255, 230, 160), a=0.7, rise=60, y0=0.15, y1=0.85)
+
+
+def fx09(cv, A):        # Vaikuntha: divine dust, soft halo pulse on 'విన్నాడు'
+    motes(cv, A, n=60, rgb=(255, 236, 180), a=0.6, rise=25, y0=0.1, y1=0.9)
+    hit = A.w("విన్నాడు")
+    glow(cv, 0.5, 0.38, 700, (255, 230, 170), 0.35 * A.ramp(hit - 0.3, hit + 0.4))
+
+
+def fx10(cv, A):        # the rush: streaking light
+    motes(cv, A, n=50, rgb=(255, 230, 170), a=0.6, rise=0, sway=0, y0=0.1, y1=0.9)
+    for k in range(10):
+        y = (0.15 + 0.07 * k) * H
+        x = ((A.t * 2400 + k * 377) % (W + 900)) - 450
+        cv.c.drawLine(x, y, x + 420, y, paint((255, 245, 220), 0.12, stroke=6, blur=6, blend="screen"))
+
+
+def fx11(cv, A):        # running through the sky: clouds of light streaming past
+    fx10(cv, A)
+
+
+def fx12(cv, A):        # the lotus and the discus
+    rays(cv, A, 0.35, 0.15, [60, 75, 90, 105], a=0.12)
+    discus(cv, A, A.w("మెరిసింది"), 0.36, 0.26, 0.16, 0.76)
+
+
+def fx13(cv, A):        # release: two lights rise
+    motes(cv, A, n=70, rgb=(255, 240, 200), a=0.8, rise=90, y0=0.2, y1=0.9)
+    glow(cv, 0.5, 0.45, 650, (255, 240, 210), 0.25 + 0.1 * math.sin(A.t * 2))
+    hit = A.w("విముక్తి")
+    flashwash(cv, 0.5 * math.exp(-max(0.0, A.t - hit) * 4) if A.t >= hit else 0.0)
+
+
+def fx14(cv, A):        # dawn: birds of light, mist, calm glints
+    mist(cv, A, 0.64, a=0.2, rgb=(255, 236, 210), speed=8)
+    glints(cv, A, 0.62, 0.98, n=70, rgb=(255, 230, 190), a=0.45)
+    motes(cv, A, n=25, rgb=(255, 224, 170), a=0.4, rise=15, y0=0.3, y1=0.7)
+
+
+FX = {i: globals()[f"fx{i:02d}"] for i in range(1, 15)}
+GRADE = {5: ((150, 160, 200), 0.1), 7: ((140, 150, 210), 0.12)}
 
 
 def draw(i, A=None, scale=1.0):
-    cv = Canvas(scale=scale)
     A = A or Anim()
+    img = picture(i)
+    if img is None:
+        return code_scenes().draw(i, A, scale)
+    cv = Canvas(scale=scale)
     stickdraw.ANIM_T = A.t
-    SCENES[i](cv, A)
-    tint, amt = TINT.get(i, (None, 0.0))
-    return cv.finish(tint, amt, paper=4.0, seed=7)
+    breathe(cv, img, A)
+    FX[i](cv, A)
+    tint, amt = GRADE.get(i, (None, 0.0))
+    return cv.finish(tint, amt, paper=0.0, seed=7)
 
 
 if __name__ == "__main__":
-    from PIL import Image
-    want = [int(a) for a in sys.argv[1:]] or list(SCENES)
+    want = [int(a) for a in sys.argv[1:]] or list(FX)
     ART.mkdir(exist_ok=True)
     for i in want:
-        Image.fromarray(draw(i)).save(ART / f"{i:02d}.png", optimize=True)
-        print(f"art/{i:02d}.png")
+        if animated(i):
+            Image.fromarray(draw(i)).save(ART / f"{i:02d}.png", optimize=True)
+            print(f"art/{i:02d}.png")
