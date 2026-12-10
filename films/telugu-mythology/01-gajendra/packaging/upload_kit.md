@@ -1,6 +1,6 @@
 # Upload kit: ఏనుగు vs మొసలి: 1000 ఏళ్ల యుద్ధం (Katha Sagaram #1)
 
-Video: `../final/01_gajendra_moksham_1080p.mp4` (1080x1920, 30 fps, 65 s, -14 LUFS). Upload as a Short.
+Video: `../final/01_gajendra_moksham_1080p.mp4` (1080x1920, 30 fps, 65 s, -14.7 LUFS, male narration). Upload as a Short.
 
 ## Title (pick one; A/B test the others later)
 1. ఏనుగు vs మొసలి: 1000 ఏళ్ల యుద్ధం #Shorts  (title.py 100/100, 40 characters)
