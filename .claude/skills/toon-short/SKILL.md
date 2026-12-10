@@ -172,6 +172,16 @@ Worked example: `films/hindi/` (Saragarhi, Dashrath Manjhi, Ramanujan).
   `spires`, `snow`, `matka`, `envelope`, `slate`, `hammer`.
 - `text()` draws Latin text and digits on the canvas (no Devanagari shaping there): keep Hindi in the captions.
 - ElevenLabs `eleven_v4` reads Hindi well; one take per Short, lines separated by `[pause]`.
+- `htext(cv, x, y, s, size, font)` draws shaped Devanagari on the canvas (through PIL and raqm): stamps, name lists.
+
+## Pace and punch (script.json "score", voice options)
+
+- `voice --target 53 --gap 0.2`: speeds the read (pitch kept, at most 15%) and tightens gaps to land on a length.
+- `"drums": [{"from": 4, "to": 11, "beat": [0.34, 0.19], "gain": 0.7}]`: a synthesised dhol rhythm that speeds up
+  from one beat length to the other across the lines.
+- `"hush": [{"line": 6, "word": "नहीं", "dur": 0.5}]`: the music and ambience drop to silence for `dur` before the
+  word, and a big drum lands on it. Pair it with `punch`, `shake` and a hard `"in": {"type": "cut"}` on the next
+  line, so an on-screen stamp is not blurred by a whip.
 
 ## script.json
 

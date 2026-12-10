@@ -33,6 +33,7 @@ from stickdraw import *  # noqa: E402,F403
 ART = HERE / "art"
 ANIMATED = True
 FONT = HERE / "fonts" / "cond.ttf"
+HINDI = HERE / "fonts" / "hindi.ttf"
 
 
 def animated(i):
@@ -84,8 +85,9 @@ def ishar(cv, A, x, ground, h, pose="attention", dir=-1, **kw):
     return Figure(cv, x=x, ground=ground, h=h, kind="sikh", pose=pose, dir=dir, **kw).draw()
 
 
-# ------------------------------------------------------------------ 1. hook
-def s01(cv, A, dusk=False, hit="भागने"):
+# ------------------------------------------------------------------ 1. hook: 21 against 10,000
+def wall_scene(cv, A, dusk=False, hit="भागने"):
+    """Ishar Singh on the parapet, the crowd on the hills (the loop shot, at sunset)."""
     t = A.t
     sky(cv, SKY_DUSK if dusk else SKY_DAY, [0, 0.45, 0.6])
     sun(cv, 1150, 760 if dusk else 420, 80, (255, 220, 160) if dusk else (255, 246, 220), halo=5, a=0.5)
@@ -101,6 +103,35 @@ def s01(cv, A, dusk=False, hit="भागने"):
     ishar(cv, A, 860, 1760 - 30 * (1 - plant) * (t < th) * A.ramp(th - 0.5, th - 0.25), 930, pose=pose, dir=-1,
           rifle="upright", face=-0.55 + 0.35 * shake + 0.4 * A.ramp(th + 1.4, th + 2.0),
           expr="stern", blink=A.blink(0.4))
+    return th
+
+
+def s01(cv, A):
+    """21 in a line at the bottom; the crowd fills the screen above them while the count races to 10,000."""
+    t = A.t
+    sky(cv, [(206, 176, 140), (236, 214, 176)], [0, 0.5])
+    fill = A.ramp(0.0, 1.7)
+    for j in range(6):   # rows of the crowd, filling down the screen
+        y = 900 + j * 105
+        n = int(lerp(10, 150, fill) * (0.6 + 0.08 * j))
+        crowd(cv, -60, 1500, y, n, 58 + 10 * j, rgb=(96 - 8 * j, 68 - 5 * j, 54 - 4 * j), seed=60 + j, t=t + j)
+    cv.c.drawRect(skia.Rect.MakeLTRB(0, 1530, 1440, 2560), lin(0, 1530, 0, 2560, [(196, 166, 124), (150, 120, 88)]))
+    cv.c.drawLine(0, 1530, 1440, 1530, paint(INK, 1, stroke=6))
+    th = A.w("भागने")
+    plant = A.ramp(th - 0.25, th)
+    for i in range(20):   # the 21: twenty in a line, Ishar Singh in front
+        x = 90 + i * 66 + (130 if i >= 10 else 0)
+        Figure(cv, x=x, ground=1700, h=250, kind="sikh", pose="hold_upright", dir=-1, rifle="upright",
+               face=-0.5 + 0.2 * math.sin(t * 0.7 + i)).draw()
+    shake = window(A, th + 0.1, th + 1.3, 0.15) * math.sin((t - th) * 16)
+    Figure(cv, x=760, ground=1720, h=560, kind="sikh", dir=-1, rifle="upright",
+           pose=blend("hold_upright", dict(POSES["hold_upright"], h2=(0.13, 0.06)), plant),
+           face=-0.45 + 0.35 * shake + 0.45 * A.ramp(th + 1.4, th + 2.0), expr="stern", blink=A.blink(0.4)).draw()
+    n = int(10000 * A.ramp(0.15, 1.7) ** 0.7 / 10) * 10
+    pop = 1 + 0.18 * window(A, 1.7, 1.9, 0.08)
+    box = skia.Rect.MakeXYWH(720 - 260 * pop, 960 - 70 * pop, 520 * pop, 150 * pop)
+    cv.c.drawRoundRect(box, 18, 18, paint((246, 196, 40), 0.96))
+    text(cv, 720, 960 + 46 * pop, f"{n:,}", int(130 * pop), (20, 18, 16), FONT)
 
 
 # ------------------------------------------------------------------ 2. Ishar Singh
@@ -124,23 +155,21 @@ def s02(cv, A):
           expr="stern", blink=A.blink(1.1))
 
 
-# ------------------------------------------------------------------ 3. the post between two forts
+# ------------------------------------------------------------------ 3. the post (close, quick)
 def s03(cv, A):
     t = A.t
     sky(cv, SKY_DAY, [0, 0.45, 0.6])
-    ridge(cv, 1250, 220, (190, 160, 124), seed=31, wl=1300)
-    ridge(cv, 1420, 90, (172, 138, 100), seed=32, wl=800)
-    fort(cv, 170, 1150, 300, 120, tower=90, seed=33)
-    fort(cv, 1290, 1130, 300, 120, tower=90, seed=34)
+    ridge(cv, 1450, 120, (180, 146, 108), seed=32, wl=800)
     th = A.w("सारागढ़ी")
-    lit = A.ramp(th - 0.1, th + 0.4)
-    glow(cv, 720, 1240, 380, (255, 236, 170), 0.55 * lit)
-    fort(cv, 720, 1330, 260, 120, tower=170, seed=35)
-    for x0, x1 in ((320, 600), (850, 1140)):   # the signal line, passing through the post
-        for k in range(10):
-            u = ((k / 10) + t * 0.5) % 1
-            x = lerp(x0, x1, u)
-            cv.c.drawCircle(x, lerp(1100, 1130, u) if x0 < 700 else lerp(1110, 1080, u), 7, paint((255, 250, 220), 0.8))
+    lit = A.ramp(th - 0.1, th + 0.3)
+    glow(cv, 720, 1150, 520, (255, 236, 170), 0.5 * lit)
+    fort(cv, 720, 1600, 820, 300, tower=380, seed=35)
+    on = (math.sin(t * 9) > 0.1) * A.ramp(0.2, 0.5)
+    heliograph(cv, 950, 920, 130, glint=on * 0.8, dir=-1)
+    for sx in (-1, 1):   # the two forts it links, off each side
+        for k in range(6):
+            u = ((k / 6) + t * 0.6) % 1
+            cv.c.drawCircle(720 + sx * lerp(260, 760, u), lerp(1000, 940, u), 8, paint((255, 250, 220), 0.85 * on + 0.15))
     dust(cv, t, n=25, a=0.25)
 
 
@@ -178,6 +207,15 @@ def s05(cv, A):
 
 
 # ------------------------------------------------------------------ 6. the answer: no
+def stamp_no(cv, A, tw, y=1150):
+    """A red NAHIN stamp that slams in on the word."""
+    k = A.ramp(tw - 0.02, tw + 0.1)
+    if k <= 0:
+        return
+    z = 1.7 - 0.7 * k
+    htext(cv, 720, y, "नहीं", 330, HINDI, (206, 34, 34), a=min(1.0, k * 1.5), angle=-8, zoom=z, stroke=12, stroke_rgb=(255, 255, 255))
+
+
 def s06(cv, A):
     t = A.t
     sky(cv, [(206, 190, 160), (236, 214, 170)])
@@ -193,9 +231,41 @@ def s06(cv, A):
     shake = window(A, th - 0.05, th + 1.1, 0.12) * math.sin((t - th) * 15)
     Figure(cv, x=900, ground=2550, h=1700, kind="sikh", pose="attention", dir=-1, face=-0.3 + 0.45 * shake,
            expr="stern" if t > th - 0.6 else "neutral", talk=A.talk(A.w("तुम्हारा"), th + 0.3), blink=A.blink(0.6)).draw()
+    stamp_no(cv, A, th, y=1180)
 
 
 # ------------------------------------------------------------------ 7. the heliograph
+MORSE = "-.-. .- --- -.. ..-. -- .-. -.- -.- .-.. .--. .-. -.-- ... .- -.-. --.. .-"
+
+
+def morse(t, rate=1.0, t_stop=1e9):
+    """Is the mirror lit at time t, and the symbols sent so far. rate < 1 slows the signal down."""
+    unit = 0.12 / rate
+    seq = []
+    for ch in MORSE:
+        seq += [(1, 1)] if ch == "." else ([(1, 3)] if ch == "-" else [(0, 2)])
+        seq.append((0, 1))
+    tt, sent = 0.0, []
+    for k, (on, n) in enumerate(seq):
+        d = n * unit
+        if t < tt + d:
+            return (bool(on) and t < t_stop), sent
+        if on and tt + d <= t_stop:
+            sent.append("." if n == 1 else "-")
+        tt += d
+    return False, sent
+
+
+def morse_row(cv, sent, y=860, a=1.0):
+    x = 720 - min(len(sent), 14) * 28
+    for s_ in sent[-14:]:
+        if s_ == ".":
+            cv.c.drawCircle(x + 14, y, 13, paint((255, 248, 210), a))
+        else:
+            cv.c.drawRoundRect(skia.Rect.MakeXYWH(x - 4, y - 12, 44, 24), 12, 12, paint((255, 248, 210), a))
+        x += 56 if s_ == "-" else 40
+
+
 def tower_roof(cv, y):
     cv.c.drawRect(skia.Rect.MakeLTRB(-20, y, 1460, 2600), lin(0, y, 0, 2600, [(196, 166, 124), (150, 120, 88)]))
     fort(cv, 720, y + 40, 1700, 60, door=False, seed=71, rgb=(190, 160, 118))
@@ -211,12 +281,12 @@ def s07(cv, A):
     ridge(cv, 1300, 100, (196, 170, 136), seed=72)
     fort(cv, 1320, 1270, 180, 70, tower=55, seed=73)
     tower_roof(cv, 1700)
-    th = A.w("चमक")
-    on = A.ramp(th - 0.3, th) * (0.5 + 0.5 * (math.sin(t * 9) > -0.3)) * (A.t > 0.6)
+    on, sent = morse(max(0.0, t - 0.4))
     gurmukh(cv, 560, 1700, dict(POSES["reach"], h2=(0.30, -0.10)), dir=1, face=0.6, expr="neutral", blink=A.blink(0.2))
-    heliograph(cv, 1010, 1700, 300, glint=on * 0.7, dir=1)
-    if on > 0.05:
-        cv.c.drawLine(1030, 1335, 1320, 1180, paint((255, 252, 220), 0.6 * on, stroke=14, blur=8))
+    heliograph(cv, 1010, 1700, 300, glint=0.7 * on, dir=1)
+    if on:
+        cv.c.drawLine(1030, 1335, 1320, 1180, paint((255, 252, 220), 0.6, stroke=14, blur=8))
+    morse_row(cv, sent)
 
 
 # ------------------------------------------------------------------ 8. hours: the sun crosses
@@ -243,16 +313,25 @@ def s09(cv, A):
     sky(cv, [(214, 170, 120), (236, 200, 150)])
     ridge(cv, 1300, 100, (186, 150, 112), seed=91)
     tower_roof(cv, 1700)
+    stop = A.w("सिग्नल")
+    tl = t + 3.0                                 # the signal carries on from the last shot, slowing to a stop
+    rate = 1.0 - 0.55 * A.ramp(0.0, stop)
+    on, sent = morse(tl * rate, 1.0, t_stop=(stop + 3.0) * rate)
+    on = on and t < stop
+    heliograph(cv, 1010, 1700, 300, glint=0.7 * on, dir=1)
+    morse_row(cv, sent, a=1 - A.ramp(stop + 0.3, stop + 0.9))
     th = A.w("राइफ़ल")
-    flashing = 1 - A.ramp(A.w("सिग्नल") - 0.2, A.w("सिग्नल") + 0.2)
-    heliograph(cv, 1100, 1700, 300, glint=flashing * (math.sin(t * 9) > 0.2), dir=1)
-    rifle_up = A.ramp(th - 0.2, th + 0.2)
+    go = A.w("छोड़कर") + 0.15                       # a beat of stillness, then he goes for the rifle
+    rifle_up = A.ramp(th - 0.15, th + 0.15)
     if rifle_up < 0.5:
         rifle(cv, (330, 1700), (420, 1080), 1000, sling=True)   # leaning on the parapet
-    x, pose = walker(A, 900, 420, A.w("सिग्नल") - 0.1, th - 0.25, 920, settle="hold_upright")
+    x, pose = walker(A, 640, 440, go, th - 0.2, 920, settle="hold_upright")
+    if t < go:
+        pose = blend(dict(POSES["reach"], h2=(0.30, -0.10)), "stand", A.ramp(stop - 0.1, stop + 0.3))
     talking = A.talk(0.1, A.w("माँगता") + 0.3)
-    gurmukh(cv, x, 1700, pose, dir=-1 if t > A.w("सिग्नल") - 0.2 else 1, rifle="upright" if rifle_up >= 0.5 else None,
-            face=(0.0 if t < A.w("सिग्नल") - 0.2 else -0.55) + 0.5 * A.ramp(th + 0.2, th + 0.8), talk=talking,
+    turned = A.ramp(go - 0.2, go)
+    gurmukh(cv, x, 1700, pose, dir=-1 if turned > 0.5 else 1, rifle="upright" if rifle_up >= 0.5 else None,
+            face=(0.6 * (1 - turned) - 0.55 * turned) + 0.5 * A.ramp(th + 0.2, th + 0.8), talk=talking,
             expr="stern", blink=A.blink(0.9))
 
 
@@ -277,28 +356,39 @@ def s10(cv, A):
     cv.c.drawRect(skia.Rect.MakeLTRB(0, 1600, 1440, 2560), paint((52, 40, 42)))
 
 
-# ------------------------------------------------------------------ 11. the honour
+# ------------------------------------------------------------------ 11. the honour: the 21 names
+NAMES = ["नायक लाल सिंह", "लांस नायक चंदा सिंह", "सुंदर सिंह", "राम सिंह", "उत्तम सिंह", "साहिब सिंह", "हीरा सिंह",
+         "दया सिंह", "जीवन सिंह", "भोला सिंह", "नारायण सिंह", "गुरमुख सिंह", "जीवन सिंह", "गुरमुख सिंह", "राम सिंह",
+         "भगवान सिंह", "भगवान सिंह", "बूटा सिंह", "जीवन सिंह", "नंद सिंह"]
+
+
 def s11(cv, A):
     t = A.t
     cv.c.drawRect(skia.Rect.MakeLTRB(0, 0, 1440, 2560), rad(720, 1200, 1300, [(60, 40, 70), (24, 18, 30)]))
+    rnd = random.Random(110)
+    for i in range(21):
+        x, y = rnd.uniform(60, 1380), rnd.uniform(200, 640)
+        star(cv.c, x, y, 12, (255, 240, 190))
     th = A.w("सम्मान")
     shine = window(A, th - 0.1, th + 0.8, 0.2)
-    for i in range(21):
-        r, cidx = divmod(i, 7)
-        x, y = 210 + cidx * 170, 880 + r * 290
-        tf = lerp(0.2, th - 0.3, i / 20)
-        a = A.ramp(tf, tf + 0.2)
+    glow(cv, 720, 760, 260, (255, 230, 160), 0.3 + 0.4 * shine)
+    medal(cv, 720, 800, 90 * (1 + 0.12 * shine))
+    k0 = A.ramp(0.0, 0.3)
+    htext(cv, 720, 1000, "हवलदार ईशर सिंह", 66, HINDI, (255, 214, 120), a=k0)
+    t1 = A.dur - 0.6
+    for i, nm in enumerate(NAMES):
+        tf = lerp(0.25, t1, i / 19)
+        a = A.ramp(tf, tf + 0.25)
         if a <= 0:
             continue
-        s = 62 * (0.6 + 0.4 * a) * (1 + 0.15 * shine)
-        medal(cv, x, y + 30 * (1 - a), s, a=a)
-        if shine > 0:
-            glow(cv, x, y, 90, (255, 230, 160), 0.35 * shine)
+        col, row = divmod(i, 10)
+        htext(cv, 400 + col * 640, 1090 + row * 58, nm, 42, HINDI, (240, 234, 220), a=a)
 
 
 # ------------------------------------------------------------------ 12. no
 def s12(cv, A):
-    s01(cv, A, dusk=True, hit="नहीं")
+    th = wall_scene(cv, A, dusk=True, hit="नहीं")
+    stamp_no(cv, A, th, y=1100)
 
 
 SCENES = {i: globals()[f"s{i:02d}"] for i in range(1, 13)}

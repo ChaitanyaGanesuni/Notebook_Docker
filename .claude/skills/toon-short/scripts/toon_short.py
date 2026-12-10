@@ -167,7 +167,8 @@ def cmd_voice(p, a):
     print(run([sys.executable, SK / "split_takes.py", "--project", p.dir, "--gap", str(a.gap), "--take-gap", "0.5"]))
     saved = sum(tighten(f) for f in sorted((p.dir / "audio" / "lines").glob("seg*.wav")))
     print(f"tightened pauses: -{saved:.2f}s")
-    print(run([sys.executable, SK / "build_narration.py", "--project", p.dir, "--lead", "0.25", "--tail", str(a.tail)]))
+    print(run([sys.executable, SK / "build_narration.py", "--project", p.dir, "--lead", "0.25", "--tail", str(a.tail),
+               "--target", str(a.target)]))
 
 
 # ------------------------------------------------------------------ audio
@@ -264,6 +265,44 @@ def make_bed(p):
     m = signal.sosfilt(signal.butter(2, 2400, fs=SR, output="sos"), m)
     m /= np.max(np.abs(m)) + 1e-9
 
+    def dhol(kind, seed):
+        """One drum stroke, synthesised: "bass" (low skin, pitch drops), "slap" (high crack), "big" (nagara)."""
+        r = np.random.default_rng(seed)
+        n = int((0.9 if kind == "big" else 0.35) * SR)
+        x = np.arange(n) / SR
+        if kind == "slap":
+            nz = signal.sosfilt(signal.butter(2, [1500, 5000], btype="band", fs=SR, output="sos"), r.standard_normal(n))
+            return (0.7 * nz * np.exp(-x / 0.035) + 0.5 * np.sin(2 * np.pi * 420 * x) * np.exp(-x / 0.06))
+        f0, f1, dec = (95, 58, 0.22) if kind == "bass" else (70, 40, 0.5)
+        ph = 2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-x * 18)) / SR
+        body = np.sin(ph) * np.exp(-x / dec) * (1 - np.exp(-x * 600))
+        nz = signal.sosfilt(signal.butter(2, 900, fs=SR, output="sos"), r.standard_normal(n)) * np.exp(-x / 0.03)
+        return body + 0.4 * nz
+
+    drums = np.zeros(N)
+    pattern = [("bass", 1.0), (None, 0), ("slap", 0.6), ("bass", 0.8), ("bass", 0.9), ("slap", 0.7), ("slap", 0.5), ("slap", 0.8)]
+    for k, d in enumerate(sc.get("drums", [])):    # {"from": id, "to": id|"end", "beat": [s at start, s at end], "gain": g}
+        a, b = at(d["from"]) + 0.3, at(d["to"])
+        b0, b1 = d.get("beat", [0.3, 0.2])
+        t, i = a, 0
+        while t < b - 0.2:
+            kind, g = pattern[i % len(pattern)]
+            if kind:
+                s_ = dhol(kind, 100 + i)
+                j = int(t * SR); e = min(j + len(s_), N)
+                drums[j:e] += s_[:e - j] * g * d.get("gain", 0.6)
+            u = (t - a) / max(1e-6, b - a)
+            t += b0 + (b1 - b0) * u
+            i += 1
+    for h in sc.get("hush", []):                   # {"line": id, "word": w, "dur": s}: silence, then a big drum on the word
+        line = next(l for l in p.lines if l["id"] == h["line"])
+        tw = p.W(line, h["word"])
+        s_ = dhol("big", 7)
+        j = int(tw * SR); e = min(j + len(s_), N)
+        drums[j:e] += s_[:e - j] * h.get("gain", 1.0)
+    if np.max(np.abs(drums)) > 0:
+        drums = drums / np.max(np.abs(drums))
+
     amb = np.zeros(N)
     for s in sc.get("ambience", []):               # {"kind": "jungle"|"rain"|"wind", "from": id, "to": id|"end", "gain": g}
         a, b = at(s["from"]), at(s["to"])
@@ -292,9 +331,21 @@ def make_bed(p):
                 t += rng.uniform(0.9, 2.6)
         x /= np.max(np.abs(x)) + 1e-9
         amb += x * g
-    left = 0.8 * m + 0.6 * amb
-    right = 0.8 * np.roll(m, int(0.011 * SR)) + 0.6 * np.roll(amb, int(0.23 * SR))
+    left = 0.8 * m + 0.6 * amb + 0.9 * drums
+    right = 0.8 * np.roll(m, int(0.011 * SR)) + 0.6 * np.roll(amb, int(0.23 * SR)) + 0.9 * drums
     st = np.stack([left, right], 1)
+    gate = np.ones(N)
+    for h in sc.get("hush", []):                   # the bed drops out for `dur` before the word, comes back on it
+        line = next(l for l in p.lines if l["id"] == h["line"])
+        tw = p.W(line, h["word"])
+        a, b = tw - h.get("dur", 0.5), tw
+        ia, ib = int(a * SR), int(b * SR)
+        f_ = int(0.08 * SR)
+        gate[max(0, ia - f_):ia] = np.minimum(gate[max(0, ia - f_):ia], np.linspace(1, 0, ia - max(0, ia - f_)))
+        gate[ia:ib] = 0
+        st[ia:ib] = 0
+    keep = gate.copy()
+    st *= keep[:, None]
     f = int(0.05 * SR)
     st[:f] *= np.linspace(0, 1, f)[:, None]
     st[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -714,6 +765,7 @@ def main():
     ap.add_argument("--out", help="output path inside the project (default out/short.mp4)")
     ap.add_argument("--gap", type=float, default=0.32, help="silence between lines (s)")
     ap.add_argument("--tail", type=float, default=0.8, help="hold after the last word (s): the loop point")
+    ap.add_argument("--target", type=float, default=0.0, help="finished length (s): speeds the read up to 15%% to fit; 0 keeps it")
     ap.add_argument("--jobs", type=int, default=0, help="render processes (default: one per CPU)")
     ap.add_argument("--static", action="store_true", help="use art/NN.png even when draw_scenes.py animates a scene")
     a = ap.parse_args()

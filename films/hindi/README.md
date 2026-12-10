@@ -4,7 +4,7 @@ Three second-person ("तुम") Indian history Shorts, animated stick figures 
 
 | # | Short | Length | Hook |
 | - | ----- | ------ | ---- |
-| 1 | `01-saragarhi`: 21 soldiers against about 10,000, 1897 | 60 s | 21 बनाम 10,000 |
+| 1 | `01-saragarhi`: 21 soldiers against about 10,000, 1897 (v2: count-up hook, drums, stamp, Morse, the 21 names) | 53 s | 21 सैनिक बनाम + counter |
 | 2 | `02-manjhi`: Dashrath Manjhi cuts a road through a hill | 57 s | पहाड़ बनाम एक हथौड़ा |
 | 3 | `03-ramanujan`: failed college, Fellow of the Royal Society, 1729 | 68 s | कॉलेज में फेल / गणित का जादूगर |
 
@@ -16,7 +16,7 @@ Each folder has `script.json` (with fact notes, hedges and sources), `draw_scene
 ```bash
 cd films/hindi/01-saragarhi
 S=../../../.claude/skills/toon-short/scripts/toon_short.py
-python3 $S voice --project .     # audio/takes/T01.wav (from audio/take.mp3) -> timed lines
+python3 $S voice --project . --gap 0.2 --target 53   # Saragarhi v2 timing; the others use the defaults
 python3 $S audio --project .     # effects, score, ambience
 python3 $S render --project .    # out/short.mp4
 ```

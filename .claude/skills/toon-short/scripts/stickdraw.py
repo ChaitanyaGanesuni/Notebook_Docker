@@ -1238,6 +1238,35 @@ def text(cv, x, y, s, size, rgb=(255, 255, 255), font=None, align="center", a=1.
     return w
 
 
+_HTEXT = {}
+
+
+def htext(cv, x, y, s, size, font, rgb=(255, 255, 255), a=1.0, angle=0.0, zoom=1.0, stroke=0, stroke_rgb=(0, 0, 0)):
+    """Shaped text (Devanagari or any script) centred on (x, y), drawn through PIL with raqm. font: a .ttf path."""
+    from PIL import Image, ImageDraw, ImageFont
+    import numpy as np
+    k = (s, size, str(font), rgb, stroke, stroke_rgb, round(cv.scale, 3))
+    if k not in _HTEXT:
+        px = max(4, int(size * cv.scale))
+        f = ImageFont.truetype(str(font), px, layout_engine=ImageFont.Layout.RAQM)
+        st = max(0, int(stroke * cv.scale))
+        l, t, r, b = ImageDraw.Draw(Image.new("L", (4, 4))).textbbox((0, 0), s, font=f, stroke_width=st)
+        im = Image.new("RGBA", (r - l + 8, b - t + 8), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((4 - l, 4 - t), s, font=f, fill=rgb + (255,), stroke_width=st, stroke_fill=stroke_rgb + (255,))
+        _HTEXT[k] = skia.Image.fromarray(np.ascontiguousarray(np.array(im)), colorType=skia.ColorType.kRGBA_8888_ColorType)
+    img = _HTEXT[k]
+    w, h = img.width() / cv.scale, img.height() / cv.scale
+    c = cv.c
+    c.save()
+    c.translate(x, y)
+    c.rotate(angle)
+    c.scale(zoom, zoom)
+    p = skia.Paint(Alphaf=max(0.0, min(1.0, a)), AntiAlias=True)
+    c.drawImageRect(img, skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), skia.SamplingOptions(skia.FilterMode.kLinear), p)
+    c.restore()
+    return w
+
+
 def fort(cv, x, y, w, hgt, rgb=(196, 170, 128), tower=0.0, seed=3, door=True):
     """A stone post: wall from (x - w/2, y - hgt) to (x + w/2, y), with merlons; tower > 0 adds a taller block."""
     c = cv.c
