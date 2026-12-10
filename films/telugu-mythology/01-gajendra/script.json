@@ -74,7 +74,10 @@
        "gain": 0.8
       }
      ],
-     "picture": "The elephant drinking and playing in a lotus lake; dark shape rising under the water"
+     "picture": "The elephant drinking and playing in a lotus lake; dark shape rising under the water",
+     "in": {
+      "type": "push"
+     }
     },
     {
      "id": 4,
@@ -94,7 +97,10 @@
      "spoken": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
      "hit": "తగ్గుతూ",
      "move": "down",
-     "picture": "Close on the tired elephant's eye; the water darker"
+     "picture": "Close on the tired elephant's eye; the water darker",
+     "in": {
+      "type": "push"
+     }
     },
     {
      "id": 6,
@@ -142,7 +148,9 @@
        "gain": 0.6
       }
      ],
-     "picture": "The elephant raises its trunk to the sky; light breaks through clouds"
+     "picture": "The elephant raises its trunk to the sky; light breaks through clouds",
+     "punch": 0.07,
+     "shake": 0.5
     },
     {
      "id": 9,
@@ -172,7 +180,8 @@
       "type": "whip",
       "dir": "right"
      },
-     "picture": "Vishnu rising and rushing; conch, discus and Garuda left behind in surprise"
+     "picture": "Vishnu rising and rushing; conch, discus and Garuda left behind in surprise",
+     "punch": 0.05
     },
     {
      "id": 11,
@@ -180,14 +189,19 @@
      "spoken": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
      "hit": "వదలకుండా",
      "move": "right",
-     "picture": "Vishnu running through the sky, still holding the end of Lakshmi's garment; she follows"
+     "picture": "Vishnu's run out of Vaikuntha in slow motion (clip B, shot 5) (until clip C exists)",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "punch": 0.06
     },
     {
      "id": 12,
      "text": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
      "spoken": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
      "hit": "మెరిసింది",
-     "move": "in",
+     "move": "hold",
      "punch": 0.08,
      "shake": 1.0,
      "in": {
@@ -201,7 +215,7 @@
        "gain": 1.0
       }
      ],
-     "picture": "The elephant lifts a lotus to Vishnu in the sky; a blazing discus streaks down to the water (no gore)"
+     "picture": "Footage of the moonlit struggle (clip A, shot 1) with the Sudarshana discus drawn in code striking from the sky (until clip C exists)"
     },
     {
      "id": 13,
@@ -212,18 +226,19 @@
      "in": {
       "type": "flash"
      },
-     "picture": "Two figures of light rise from the lake: a celestial musician and a king, hands folded"
+     "picture": "The still moonlit lake (clip B, shot 2) with two golden lights rising from the water (until clip C exists)",
+     "punch": 0.06
     },
     {
      "id": 14,
      "text": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
      "spoken": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
      "hit": "పరుగు",
-     "move": "out",
+     "move": "in",
      "in": {
       "type": "dissolve"
      },
-     "picture": "Wide: the calm lotus lake at dawn, the mountain beyond; loops back to the struggle"
+     "picture": "The golden herd at peace (clip A, shot 2) (until clip C exists)"
     }
    ]
   }
@@ -238,20 +253,30 @@
      "D3",
      "F3"
     ],
-    "gain": 0.45
+    "gain": 0.5
    },
    {
-    "from": 7,
+    "from": 5,
     "chord": [
      "A1",
      "E2",
      "A2",
      "C3"
     ],
-    "gain": 0.35
+    "gain": 0.4
    },
    {
-    "from": 9,
+    "from": 7,
+    "chord": [
+     "F1",
+     "C2",
+     "F2",
+     "A2"
+    ],
+    "gain": 0.3
+   },
+   {
+    "from": 8,
     "chord": [
      "D2",
      "A2",
@@ -262,14 +287,35 @@
     "gain": 0.55
    },
    {
+    "from": 10,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3"
+    ],
+    "gain": 0.5
+   },
+   {
     "from": 13,
     "chord": [
      "G2",
      "D3",
      "G3",
-     "B3"
+     "B3",
+     "D4"
     ],
-    "gain": 0.5
+    "gain": 0.65
+   },
+   {
+    "from": 14,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.45
    }
   ],
   "pulse": [
@@ -286,6 +332,11 @@
     "line": 7,
     "word": "సరిపోదు",
     "dur": 0.6
+   },
+   {
+    "line": 12,
+    "word": "మెరిసింది",
+    "dur": 0.45
    }
   ],
   "ambience": [
@@ -294,6 +345,17 @@
     "from": 1,
     "to": "end",
     "gain": 0.25
+   }
+  ],
+  "drums": [
+   {
+    "from": 10,
+    "to": 12,
+    "beat": [
+     0.42,
+     0.2
+    ],
+    "gain": 0.65
    }
   ]
  },

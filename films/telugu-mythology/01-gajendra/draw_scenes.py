@@ -58,8 +58,70 @@ def picture(i):
     return _img[i]
 
 
+CLIPS = ART / "clips"
+_cap = {}
+
+# Which stretch of which animated clip each line plays: (file in art/clips/raw, start s, end s, flip).
+# Canva made three clips of 5-second shots (A: scenes 1-5, B: 6-10, C: 11-14). Until clip C exists, lines 11-14
+# re-use A and B footage in new ways: Vishnu's run slowed down (never mirrored: that swaps the hands holding
+# the conch and discus), the moonlit struggle with the discus drawn in code,
+# the still lake with two lights rising, the golden herd at peace.
+SOURCES = {
+    1: ("partA.mp4", 0, 5), 2: ("partA.mp4", 5, 10), 3: ("partA.mp4", 10, 15), 4: ("partA.mp4", 15, 20),
+    5: ("partA.mp4", 20, 25),
+    6: ("partB.mp4", 0, 5), 7: ("partB.mp4", 5, 10.3), 8: ("partB.mp4", 10.5, 15.2), 9: ("partB.mp4", 15.4, 20),
+    10: ("partB.mp4", 20, 23), 11: ("partB.mp4", 23, 25),
+    12: ("partA.mp4", 0.5, 5), 13: ("partB.mp4", 5, 10.3), 14: ("partA.mp4", 5, 10),
+}
+if (CLIPS / "raw" / "partC.mp4").exists():
+    SOURCES.update({11: ("partC.mp4", 0, 5), 12: ("partC.mp4", 5, 10), 13: ("partC.mp4", 10, 15),
+                    14: ("partC.mp4", 15, 20)})
+
+
+def clip_frame(i, A):
+    """Line i's stretch of animated footage at the moment matching A.t, as a 1440x2560 skia image, or None.
+
+    The stretch fills the shot: shorter than the line, it plays in slow motion (down to 0.4x); longer, faster
+    (up to 2x). Outside the shot (during transitions) it holds its first or last frame."""
+    src = SOURCES.get(i)
+    if src is None or not (CLIPS / "raw" / src[0]).exists():
+        return None
+    name, t0, t1 = src[:3]
+    flip = len(src) > 3 and src[3]
+    # Frames come from art/clips/frames/<clip>/NNNN.jpg (one file per frame, 24 fps), extracted once with
+    #   ffmpeg -i art/clips/raw/partA.mp4 -q:v 2 art/clips/frames/partA/%04d.jpg
+    # Reading files is safe in the renderer's forked worker processes; a video decoder there can hang.
+    fdir = CLIPS / "frames" / name.rsplit(".", 1)[0]
+    if name not in _cap:
+        if not fdir.exists():
+            fdir.mkdir(parents=True)
+            import subprocess
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(CLIPS / "raw" / name), "-q:v", "2",
+                            str(fdir / "%04d.jpg")], check=True)
+        _cap[name] = (24.0, len(list(fdir.glob("*.jpg"))), {})
+    fps, n, cache = _cap[name]
+    rate = max(0.4, min(2.0, (t1 - t0) / max(0.1, A.dur)))
+    tc = min(t1 - 1.0 / fps, t0 + max(0.0, A.t) * rate)
+    k = int(max(0, min(n - 1, tc * fps)))
+    key = (k, flip)
+    if key not in cache:
+        im = Image.open(fdir / f"{k + 1:04d}.jpg").convert("RGB")
+        if flip:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        s = max(W / im.width, H / im.height)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+        im = im.crop((x0, y0, x0 + W, y0 + H))
+        a = np.dstack([np.asarray(im), np.full((H, W, 1), 255, np.uint8)])
+        if len(cache) > 6:
+            cache.clear()
+        cache[key] = skia.Image.fromarray(a, colorType=skia.ColorType.kRGBA_8888_ColorType)
+    return cache[key]
+
+
 def animated(i):
-    return picture(i) is not None or i in code_scenes().SCENES
+    src = SOURCES.get(i)
+    return (src is not None and (CLIPS / "raw" / src[0]).exists()) or picture(i) is not None or i in code_scenes().SCENES
 
 
 # ------------------------------------------------------------------ effects (x, y as fractions of the frame)
@@ -245,36 +307,59 @@ def fx11(cv, A):        # running through the sky: clouds of light streaming pas
     fx10(cv, A)
 
 
-def fx12(cv, A):        # the lotus and the discus
-    rays(cv, A, 0.35, 0.15, [60, 75, 90, 105], a=0.12)
-    discus(cv, A, A.w("మెరిసింది"), 0.36, 0.26, 0.16, 0.76)
+def fx12(cv, A):        # the discus falls from the sky onto the struggle (footage: the moonlit lake)
+    rays(cv, A, 0.7, 0.0, [95, 105, 115, 125], a=0.14)
+    discus(cv, A, A.w("మెరిసింది"), 0.78, 0.02, 0.14, 0.64, r=90)
 
 
-def fx13(cv, A):        # release: two lights rise
+def soul(cv, A, x, t0, t1, seed):
+    """A golden light rising out of the water, leaving sparkles: a freed soul."""
+    u = A.ramp(t0, t1)
+    if u <= 0:
+        return
+    y = 0.74 - 0.6 * u
+    X, Y = x * W + 40 * math.sin(A.t * 1.3 + seed), y * H
+    cv.c.drawCircle(X, Y, 260, rad(X, Y, 260, [(255, 230, 160), (255, 230, 160)], alphas=[0.55, 0.0], blend="screen"))
+    cv.c.drawCircle(X, Y, 46, paint((255, 250, 225), 0.95, blur=10))
+    rnd = random.Random(seed)
+    for k in range(24):
+        v = rnd.uniform(0, 1)
+        ty = Y + v * 0.35 * H * u
+        tx = X + rnd.uniform(-60, 60) * v
+        cv.c.drawCircle(tx, ty, rnd.uniform(3, 7), paint((255, 236, 180), 0.8 * (1 - v), blur=2))
+
+
+def fx13(cv, A):        # release: two lights rise from the still lake (the Gandharva and the king)
+    soul(cv, A, 0.32, 0.2, A.dur, 3)
+    soul(cv, A, 0.68, 0.6, A.dur + 0.3, 7)
     motes(cv, A, n=70, rgb=(255, 240, 200), a=0.8, rise=90, y0=0.2, y1=0.9)
     glow(cv, 0.5, 0.45, 650, (255, 240, 210), 0.25 + 0.1 * math.sin(A.t * 2))
     hit = A.w("విముక్తి")
     flashwash(cv, 0.5 * math.exp(-max(0.0, A.t - hit) * 4) if A.t >= hit else 0.0)
 
 
-def fx14(cv, A):        # dawn: birds of light, mist, calm glints
+def fx14(cv, A):        # peace: golden light, pollen, calm glints
     mist(cv, A, 0.64, a=0.2, rgb=(255, 236, 210), speed=8)
     glints(cv, A, 0.62, 0.98, n=70, rgb=(255, 230, 190), a=0.45)
     motes(cv, A, n=25, rgb=(255, 224, 170), a=0.4, rise=15, y0=0.3, y1=0.7)
 
 
 FX = {i: globals()[f"fx{i:02d}"] for i in range(1, 15)}
-GRADE = {5: ((150, 160, 200), 0.1), 7: ((140, 150, 210), 0.12)}
+GRADE = {5: ((150, 160, 200), 0.1), 7: ((140, 150, 210), 0.12), 13: ((255, 210, 150), 0.16)}
 
 
 def draw(i, A=None, scale=1.0):
     A = A or Anim()
+    clip = clip_frame(i, A)
     img = picture(i)
-    if img is None:
+    if clip is None and img is None:
         return code_scenes().draw(i, A, scale)
     cv = Canvas(scale=scale)
     stickdraw.ANIM_T = A.t
-    breathe(cv, img, A)
+    if clip is not None:                       # real motion from the animated clip
+        cv.c.drawImageRect(clip, skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+    else:
+        breathe(cv, img, A)
     FX[i](cv, A)
     tint, amt = GRADE.get(i, (None, 0.0))
     return cv.finish(tint, amt, paper=0.0, seed=7)

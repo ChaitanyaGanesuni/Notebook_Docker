@@ -182,7 +182,7 @@ def tighten(path, maxp=0.26, thr=-42):
 
 def cmd_voice(p, a):
     print(run([sys.executable, SK / "split_takes.py", "--project", p.dir, "--gap", str(a.gap), "--take-gap", "0.5"]))
-    saved = sum(tighten(f) for f in sorted((p.dir / "audio" / "lines").glob("seg*.wav")))
+    saved = sum(tighten(f, maxp=a.max_pause) for f in sorted((p.dir / "audio" / "lines").glob("seg*.wav")))
     print(f"tightened pauses: -{saved:.2f}s")
     print(run([sys.executable, SK / "build_narration.py", "--project", p.dir, "--lead", "0.25", "--tail", str(a.tail),
                "--target", str(a.target)]))
@@ -794,6 +794,8 @@ def main():
     ap.add_argument("--draft", action="store_true", help="half size, fast encode")
     ap.add_argument("--out", help="output path inside the project (default out/short.mp4)")
     ap.add_argument("--gap", type=float, default=0.32, help="silence between lines (s)")
+    ap.add_argument("--max-pause", type=float, default=0.26,
+                    help="longest pause kept inside a line (s); raise it (about 0.5) for emotional reads with dramatic beats")
     ap.add_argument("--tail", type=float, default=0.8, help="hold after the last word (s): the loop point")
     ap.add_argument("--target", type=float, default=0.0, help="finished length (s): speeds the read up to 15%% to fit; 0 keeps it")
     ap.add_argument("--jobs", type=int, default=0, help="render processes (default: one per CPU)")
