@@ -29,6 +29,9 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / ".claude" / "skills" / "toon-short" / "scripts"))
 from stickdraw import *  # noqa: E402,F403
+import stickdraw  # noqa: E402
+
+stickdraw.STYLE = 2
 
 ART = HERE / "art"
 ANIMATED = True
@@ -90,19 +93,31 @@ def wall_scene(cv, A, dusk=False, hit="भागने"):
     """Ishar Singh on the parapet, the crowd on the hills (the loop shot, at sunset)."""
     t = A.t
     sky(cv, SKY_DUSK if dusk else SKY_DAY, [0, 0.45, 0.6])
-    sun(cv, 1150, 760 if dusk else 420, 80, (255, 220, 160) if dusk else (255, 246, 220), halo=5, a=0.5)
-    hills(cv, 1180, seed=2, near=(150, 110, 84) if dusk else (176, 140, 98), far=(170, 120, 100) if dusk else (196, 170, 136))
-    crowd(cv, -40, 760, 1090, 150, 46, rgb=(70, 46, 40) if dusk else (92, 66, 52), seed=11, t=t, slope=0.12)
-    crowd(cv, -40, 520, 1200, 90, 60, rgb=(60, 40, 36) if dusk else (84, 58, 46), seed=12, t=t + 1, slope=0.05)
+    sx, sy = (1150, 760) if dusk else (1150, 420)
+    sun(cv, sx, sy, 80, (255, 220, 160) if dusk else (255, 246, 220), halo=5, a=0.5)
+    with layer(cv, A, 0.0):
+        ridge(cv, 1060, 140, (178, 118, 104) if dusk else (204, 180, 146), seed=2, wl=900)
+    haze(cv, 950, 1150, (250, 170, 130) if dusk else (240, 226, 200), 0.3)
+    with layer(cv, A, 0.4):
+        ridge(cv, 1180, 110, (150, 104, 84) if dusk else (176, 140, 98), seed=3, wl=700)
+        crowd(cv, -40, 760, 1090, 150, 46, rgb=(70, 46, 40) if dusk else (92, 66, 52), seed=11, t=t, slope=0.12)
+        crowd(cv, -40, 520, 1200, 90, 60, rgb=(60, 40, 36) if dusk else (84, 58, 46), seed=12, t=t + 1, slope=0.05)
+    haze(cv, 1150, 1400, (250, 180, 140) if dusk else (236, 214, 176), 0.25)
     dust(cv, t, rgb=(246, 200, 150) if dusk else (230, 210, 170))
-    wall_top(cv, 1760, rgb=(170, 130, 100) if dusk else (190, 160, 118))
-    th = A.w(hit)
-    plant = A.ramp(th - 0.25, th)
-    shake = window(A, th + 0.1, th + 1.3, 0.15) * math.sin((t - th) * 16)
-    pose = blend("hold_upright", dict(POSES["hold_upright"], h2=(0.13, 0.06)), plant)
-    ishar(cv, A, 860, 1760 - 30 * (1 - plant) * (t < th) * A.ramp(th - 0.5, th - 0.25), 930, pose=pose, dir=-1,
-          rifle="upright", face=-0.55 + 0.35 * shake + 0.4 * A.ramp(th + 1.4, th + 2.0),
-          expr="stern", blink=A.blink(0.4))
+    with layer(cv, A, 1.0):
+        backlight(cv, 860, 1250, 560, (255, 190, 120) if dusk else (255, 236, 200), 0.55)
+        wall_top(cv, 1760, rgb=(150, 104, 80) if dusk else (190, 160, 118))
+        cast_shadow(cv, 860, 1760, 930, length=0.7)
+        th = A.w(hit)
+        plant = A.ramp(th - 0.25, th)
+        shake = window(A, th + 0.1, th + 1.3, 0.15) * math.sin((t - th) * 16)
+        pose = blend("hold_upright", dict(POSES["hold_upright"], h2=(0.13, 0.06)), plant)
+        ishar(cv, A, 860, 1760 - 30 * (1 - plant) * (t < th) * A.ramp(th - 0.5, th - 0.25), 930, pose=pose, dir=-1,
+              rifle="upright", face=-0.55 + 0.35 * shake + 0.4 * A.ramp(th + 1.4, th + 2.0),
+              expr="stern", blink=A.blink(0.4))
+    sunlight(cv, sx, sy, (255, 190, 130) if dusk else (255, 236, 190), a=0.4, t=t)
+    grade(cv, (255, 110, 70) if dusk else (255, 200, 140), 0.3)
+    vignette_dark(cv, 0.5)
     return th
 
 
@@ -392,13 +407,17 @@ def s12(cv, A):
 
 
 SCENES = {i: globals()[f"s{i:02d}"] for i in range(1, 13)}
+LIGHTS = {12: (0.6, -0.8), 1: (0.6, -0.8)}
 TINT = {1: ((240, 220, 180), 0.08), 10: ((120, 90, 140), 0.12), 12: ((255, 170, 120), 0.12)}
 
 
 def draw(i, A=None, scale=1.0):
     """Scene i at animation time A, as a uint8 RGB array (1440x2560 at scale 1)."""
     cv = Canvas(scale=scale)
-    SCENES[i](cv, A or Anim())
+    A = A or Anim()
+    stickdraw.ANIM_T = A.t
+    stickdraw.LIGHT = LIGHTS.get(i, (-0.6, -0.8))
+    SCENES[i](cv, A)
     tint, amt = TINT.get(i, (None, 0.0))
     return cv.finish(tint, amt, paper=5.0, seed=7)
 

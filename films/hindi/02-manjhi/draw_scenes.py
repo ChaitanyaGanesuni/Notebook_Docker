@@ -28,6 +28,9 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / ".claude" / "skills" / "toon-short" / "scripts"))
 from stickdraw import *  # noqa: E402,F403
+import stickdraw  # noqa: E402
+
+stickdraw.STYLE = 2
 
 ART = HERE / "art"
 ANIMATED = True
@@ -253,17 +256,31 @@ def s06(cv, A):
 
 
 # ------------------------------------------------------------------ 7, 8, 9. the work
-def work_scene(cv, A, cut, kind="manjhi", x=600, extra=(), period=0.62, t0=0.3, t1=1e9, sky_cols=SKY, h=900):
+def work_scene(cv, A, cut, kind="manjhi", x=600, extra=(), period=0.62, t0=0.3, t1=1e9, sky_cols=SKY, h=900, lit=True):
     sky(cv, sky_cols, [0, 0.5, 0.62])
-    rockface(cv, 820, 2100, 420, 1760, ROCK, seed=71, cut=(1010, 150, cut))
-    cv.c.drawRect(skia.Rect.MakeLTRB(0, 1700, 1440, 2560), lin(0, 1700, 0, 2560, [(196, 166, 120), (150, 120, 84)]))
-    rnd = random.Random(72)
-    for i in range(int(30 * cut) + 4):
-        cv.c.drawCircle(rnd.uniform(780, 1200), 1700 - rnd.uniform(0, 30), rnd.uniform(8, 22), paint((170, 150, 126)))
-    up, since = blows(A, period, t0, t1, extra)
-    f = manjhi(cv, A, x, 1720, h, up, kind=kind, blink=A.blink(0.6))
-    tip = f.pt["hand1"]
-    chips(cv, tip[0] + h * 0.1, tip[1] + h * 0.03, since, s=h / 900, seed=int(A.t / period))
+    with layer(cv, A, 0.0):
+        ridge(cv, 1250, 160, (190, 170, 150), seed=73, wl=900)
+    haze(cv, 1100, 1400, (244, 230, 206), 0.3)
+    with layer(cv, A, 0.7):
+        rockface(cv, 820, 2100, 420, 1760, ROCK, seed=71, cut=(1010, 150, cut))
+    with layer(cv, A, 1.0):
+        cv.c.drawRect(skia.Rect.MakeLTRB(-100, 1700, 1540, 2560), lin(0, 1700, 0, 2560, [(196, 166, 120), (150, 120, 84)]))
+        rnd = random.Random(72)
+        for i in range(int(30 * cut) + 4):
+            cv.c.drawCircle(rnd.uniform(780, 1200), 1700 - rnd.uniform(0, 30), rnd.uniform(8, 22), paint((170, 150, 126)))
+        up, since = blows(A, period, t0, t1, extra)
+        cast_shadow(cv, x, 1720, h, length=0.8)
+        f = manjhi(cv, A, x, 1720, h, up, kind=kind, blink=A.blink(0.6))
+        tip = f.pt["hand1"]
+        chips(cv, tip[0] + h * 0.1, tip[1] + h * 0.03, since, s=h / 900, seed=int(A.t / period))
+        if since < 0.25:
+            glow(cv, tip[0] + h * 0.1, tip[1] + h * 0.03, 160, (255, 210, 140), 0.5 * (1 - since / 0.25))
+    with layer(cv, A, 2.0):
+        fg_rocks(cv, 2250, (64, 46, 34), seed=74, side="left")
+    if lit:
+        sunlight(cv, 150, 250, (255, 226, 170), a=0.5, t=A.t)
+        grade(cv, (240, 160, 80), 0.28)
+        vignette_dark(cv, 0.4)
     return f
 
 
@@ -350,12 +367,16 @@ def s13(cv, A):
 
 
 SCENES = {i: globals()[f"s{i:02d}"] for i in range(1, 14)}
+LIGHTS = {}
 TINT = {5: ((140, 110, 160), 0.12), 13: ((255, 160, 110), 0.1)}
 
 
 def draw(i, A=None, scale=1.0):
     cv = Canvas(scale=scale)
-    SCENES[i](cv, A or Anim())
+    A = A or Anim()
+    stickdraw.ANIM_T = A.t
+    stickdraw.LIGHT = LIGHTS.get(i, (-0.6, -0.8))
+    SCENES[i](cv, A)
     tint, amt = TINT.get(i, (None, 0.0))
     return cv.finish(tint, amt, paper=5.0, seed=7)
 

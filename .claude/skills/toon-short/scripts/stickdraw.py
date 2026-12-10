@@ -25,6 +25,9 @@ from PIL import Image
 W, H = 1440, 2560
 INK = (26, 23, 21)
 SKIN = (250, 238, 214)
+STYLE = 1            # 2: the rounder, shaded look (bigger heads, eyes with whites, tapered limbs, light and shadow)
+LIGHT = (-0.6, -0.8)  # where the light comes from (unit vector, screen axes): top-left by default
+ANIM_T = 0.0         # the shot time, set by a scene's draw(): drives breathing and cloth sway in STYLE 2
 
 
 # ------------------------------------------------------------------ basics
@@ -45,6 +48,10 @@ def paint(rgb=INK, a=1.0, stroke=None, blur=None, cap="round", blend=None):
         p.setBlendMode(skia.BlendMode.kScreen)
     elif blend == "multiply":
         p.setBlendMode(skia.BlendMode.kMultiply)
+    elif blend == "overlay":
+        p.setBlendMode(skia.BlendMode.kOverlay)
+    elif blend == "soft":
+        p.setBlendMode(skia.BlendMode.kSoftLight)
     return p
 
 
@@ -675,7 +682,7 @@ KINDS = {
     "villager": dict(torso=(206, 120, 80), legs=(90, 80, 70), boots=(80, 60, 44), hair="dark"),
     # India: skin tones and dress for the Hindi history Shorts
     "sikh": dict(torso=(176, 150, 100), legs=(160, 136, 92), boots=(70, 50, 36), cap="turban", turban=(170, 150, 104),
-                 beard=(34, 30, 28), skin=(196, 140, 98), belt=True, pockets=True, sash=None),
+                 beard=(34, 30, 28), skin=(196, 140, 98), belt=True, pockets=True, sash=None, turra=True),
     "sikh_signal": dict(torso=(176, 150, 100), legs=(160, 136, 92), boots=(70, 50, 36), cap="turban", turban=(196, 70, 54),
                         beard=(40, 34, 30), skin=(186, 132, 92), belt=True, pockets=True),
     "manjhi": dict(torso=(232, 226, 210), legs=(240, 236, 224), boots=(110, 80, 56), cap="gamchha", cloth=(226, 214, 186),
@@ -687,9 +694,10 @@ KINDS = {
     "dehati": dict(torso=(120, 150, 170), legs=(236, 232, 220), boots=(110, 80, 56), hair="dark", skin=(158, 108, 72), long=True),
     "dehati2": dict(torso=(196, 150, 90), legs=(236, 232, 220), boots=(110, 80, 56), cap="gamchha", cloth=(210, 90, 70),
                     cloth_line=(240, 220, 200), skin=(140, 94, 62), moustache=True),
-    "ramanujan": dict(torso=(244, 242, 234), legs=(244, 240, 228), boots=(120, 84, 56), hair="dark", skin=(170, 116, 80), long=True),
+    "ramanujan": dict(torso=(244, 242, 234), legs=(244, 240, 228), boots=(120, 84, 56), hair="dark", skin=(170, 116, 80), long=True,
+                      part=True, tilak=True),
     "ramanujan_uk": dict(torso=(52, 56, 66), legs=(48, 50, 58), boots=(26, 24, 24), hair="dark", skin=(170, 116, 80), shirt=True,
-                         tie=(120, 40, 50)),
+                         tie=(120, 40, 50), part=True, tilak=True),
     "hardy": dict(torso=(112, 104, 92), legs=(96, 90, 80), boots=(36, 30, 28), hair="dark", hair_col=(120, 96, 70), shirt=True,
                   tie=(40, 60, 110)),
     "student": dict(torso=(246, 246, 244), legs=(60, 80, 130), boots=(40, 36, 34), hair="dark", skin=(176, 122, 86), scale=0.72),
@@ -752,7 +760,7 @@ class Figure:
     def _solve(self):
         h, d, P = self.h, self.dir, self.pose
         lean = math.radians(P.get("lean", 0) * d)
-        T, R = 0.30, 0.105
+        T, R = 0.30, (0.13 if STYLE == 2 else 0.105)
         neck = (math.sin(lean) * T, -math.cos(lean) * T)
 
         def rot(v):
@@ -792,7 +800,9 @@ class Figure:
             self.pt["e2"], self.pt["hand2"] = px(e), px(hand)
 
     # -------------------------------------------------------------- parts
-    def limb(self, a, b, c_, col, w):
+    def limb(self, a, b, c_, col, w, taper=(1.15, 0.95, 0.78)):
+        if STYLE == 2:
+            return self.limb2(a, b, c_, col, w, taper)
         o = self.h * 0.0105
         p = skia.Path()
         p.moveTo(*a)
@@ -801,8 +811,45 @@ class Figure:
         self.cv.c.drawPath(p, paint(INK, 1, stroke=w + 2 * o))
         self.cv.c.drawPath(p, paint(col, 1, stroke=w))
 
+    def limb2(self, a, b, c_, col, w, taper):
+        """A tapered, shaded limb: thick at the shoulder or hip, thin at the wrist or ankle."""
+        c, o = self.cv.c, self.h * 0.0095
+        ws = [w * t for t in taper]
+        parts = []
+        for (p, q, wa, wb) in ((a, b, ws[0], ws[1]), (b, c_, ws[1], ws[2])):
+            dx, dy = q[0] - p[0], q[1] - p[1]
+            n = math.hypot(dx, dy) or 1
+            nx, ny = -dy / n, dx / n
+            parts.append(skia.Path().addPoly([(p[0] + nx * wa / 2, p[1] + ny * wa / 2), (q[0] + nx * wb / 2, q[1] + ny * wb / 2),
+                                              (q[0] - nx * wb / 2, q[1] - ny * wb / 2), (p[0] - nx * wa / 2, p[1] - ny * wa / 2)], True))
+        for (p, r) in ((a, ws[0]), (b, ws[1]), (c_, ws[2])):
+            parts.append(skia.Path().addCircle(p[0], p[1], r / 2))
+        pth = parts[0]
+        for q_ in parts[1:]:   # one outline: union the pieces so no seams show inside
+            pth = skia.Op(pth, q_, skia.PathOp.kUnion_PathOp) or pth
+        c.drawPath(pth, paint(INK, 1, stroke=2 * o))
+        c.drawPath(pth, paint(dark(col, 0.24)))
+        c.save()
+        c.clipPath(pth, skia.ClipOp.kIntersect, True)
+        c.translate(LIGHT[0] * w * 0.3, LIGHT[1] * w * 0.3)
+        c.drawPath(pth, paint(col))
+        c.restore()
+
     def boot(self, knee, foot):
         h, c = self.h, self.cv.c
+        if STYLE == 2:
+            dx = self.dir if abs(self.face) > 0.15 or self.back else (1 if foot[0] >= self.pt["hip"][0] else -1)
+            L = h * 0.085
+            sh = skia.Path()
+            sh.moveTo(foot[0] - dx * L * 0.35, foot[1] + h * 0.006)
+            sh.lineTo(foot[0] - dx * L * 0.35, foot[1] - h * 0.03)
+            sh.quadTo(foot[0] + dx * L * 0.2, foot[1] - h * 0.04, foot[0] + dx * L * 0.62, foot[1] - h * 0.012)
+            sh.quadTo(foot[0] + dx * L * 0.72, foot[1] + h * 0.006, foot[0] + dx * L * 0.5, foot[1] + h * 0.006)
+            sh.close()
+            c.drawPath(sh, paint(self.k["boots"]))
+            c.drawLine(foot[0] - dx * L * 0.35, foot[1] + h * 0.002, foot[0] + dx * L * 0.55, foot[1] + h * 0.002, paint(dark(self.k["boots"], 0.4), 1, stroke=h * 0.008))
+            c.drawPath(sh, paint(INK, 1, stroke=h * 0.008))
+            return
         dx = self.dir if abs(self.face) > 0.15 or self.back else (1 if foot[0] >= self.pt["hip"][0] else -1)
         L = h * 0.07
         r = skia.Rect.MakeLTRB(foot[0] - L * 0.45 + dx * L * 0.25, foot[1] - h * 0.035, foot[0] + L * 0.45 + dx * L * 0.25, foot[1] + h * 0.005)
@@ -812,7 +859,7 @@ class Figure:
     def torso(self):
         h, c, k = self.h, self.cv.c, self.k
         hip = self.pt["hip"]
-        tw = h * 0.125
+        tw = h * (0.135 if STYLE == 2 else 0.125)
         top = -h * 0.315
         c.save()
         c.translate(*hip)
@@ -829,6 +876,11 @@ class Figure:
         c.drawRRect(rr, paint(k["torso"]))
         c.save()
         c.clipRRect(rr, skia.ClipOp.kIntersect, True)
+        if STYLE == 2:   # shadow on the side away from the light, a rim of light on the other
+            c.drawRect(skia.Rect.MakeLTRB(tw * 0.15 if LIGHT[0] < 0 else -tw, top - h, tw if LIGHT[0] < 0 else -tw * 0.15, h), paint(dark(k["torso"], 0.3), 0.55))
+            c.drawRect(skia.Rect.MakeLTRB(-tw / 2, top - h, -tw / 2 + h * 0.012, h) if LIGHT[0] < 0 else skia.Rect.MakeLTRB(tw / 2 - h * 0.012, top - h, tw / 2, h),
+                       paint(light(k["torso"], 0.35), 0.8))
+            c.drawRect(skia.Rect.MakeLTRB(-tw, top, tw, top + h * 0.03), paint(dark(k["torso"], 0.2), 0.5))
         if k.get("stripes"):
             for i in range(14):
                 y = top + i * h * 0.028
@@ -907,7 +959,18 @@ class Figure:
         if k.get("hair") == "bun":
             bx = (-0.95 if f >= 0 else 0.95) * R if abs(f) > 0.15 else 0
             c.drawCircle(bx, -R * (0.35 if abs(f) > 0.15 else 0.95), R * 0.42, paint(k.get("hair_col", (30, 26, 24))))
-        c.drawCircle(0, 0, R, paint(self.skin))
+        if STYLE == 2:
+            for sx in (-1, 1):   # ears
+                if f * sx < 0.4:
+                    c.drawCircle(sx * R * 0.97 - f * R * 0.3, R * 0.05, R * 0.17, paint(dark(self.skin, 0.1)))
+                    c.drawCircle(sx * R * 0.97 - f * R * 0.3, R * 0.05, R * 0.17, paint(INK, 1, stroke=h * 0.008))
+            c.drawCircle(0, 0, R, paint(dark(self.skin, 0.2)))
+            c.save()
+            c.clipPath(skia.Path().addCircle(0, 0, R), skia.ClipOp.kIntersect, True)
+            c.drawCircle(LIGHT[0] * R * 0.22, LIGHT[1] * R * 0.22, R * 0.98, paint(self.skin))
+            c.restore()
+        else:
+            c.drawCircle(0, 0, R, paint(self.skin))
         c.drawCircle(0, 0, R, paint(INK, 1, stroke=h * 0.0105))
         if not self.back:
             self.face_features(f)
@@ -993,6 +1056,23 @@ class Figure:
                 vis = skia.Rect.MakeLTRB(f * R * 0.5 - R * 0.75, -R * 0.5, f * R * 0.5 + R * 0.75, -R * 0.2)
                 c.drawOval(vis, paint((22, 20, 20)))
                 star(c, f * R * 0.45, -R * 0.83, R * 0.13, (236, 200, 70))
+        if k.get("turra") and cap == "turban" and not self.back:   # the starched fan on top of the pagri
+            tc = k.get("turban", (60, 60, 120))
+            cx, cy = -f * R * 0.15, -R * 1.5
+            sway = math.sin(ANIM_T * 2.2) * 4
+            fan = path([(cx, cy + R * 0.1)] + [(cx + R * 0.55 * math.cos(math.radians(a + sway)), cy - R * 0.55 * math.sin(math.radians(a + sway)) * 1.1)
+                                               for a in range(40, 141, 20)])
+            c.drawPath(fan, paint(light(tc, 0.15)))
+            for a in range(50, 140, 20):
+                c.drawLine(cx, cy + R * 0.1, cx + R * 0.5 * math.cos(math.radians(a + sway)), cy - R * 0.55 * math.sin(math.radians(a + sway)),
+                           paint(dark(tc, 0.3), 1, stroke=h * 0.004))
+            c.drawPath(fan, paint(INK, 1, stroke=h * 0.008))
+        if k.get("part") and not self.back:   # a side parting
+            c.drawLine(-f * R * 0.1 - R * 0.35, -R * 0.98, -f * R * 0.1 - R * 0.2, -R * 0.72, paint(light(k.get("hair_col", (30, 28, 26)), 0.35), 1, stroke=h * 0.006))
+        if k.get("tilak") and not self.back:
+            tx = f * R * 0.42
+            c.drawLine(tx, -R * 0.62, tx, -R * 0.36, paint((236, 232, 220), 1, stroke=h * 0.009))
+            c.drawLine(tx, -R * 0.58, tx, -R * 0.4, paint((200, 50, 40), 1, stroke=h * 0.004))
         c.restore()
         if self.shake:
             shake_marks(self.cv, hx, hy, R, h * 0.009)
@@ -1006,7 +1086,14 @@ class Figure:
         ey = -R * 0.02 - up * R * 0.25
         eyes = [(cx - sp, ey), (cx + sp, ey)]
         lw = h * 0.008
+        if STYLE == 2:
+            self.eyes2(eyes, f, up, lw)
+            eyes_done = True
+        else:
+            eyes_done = False
         for i, (x, y) in enumerate(eyes):
+            if eyes_done:
+                break
             if e == "squint" or self.blink:
                 c.drawLine(x - R * 0.11, y, x + R * 0.11, y, paint(INK, 1, stroke=lw * 1.3))
             else:
@@ -1025,8 +1112,12 @@ class Figure:
                 a, b = (x - R * 0.13, by - R * 0.02), (x + R * 0.13, by - R * 0.06)
             else:
                 a, b = (x - R * 0.13, by), (x + R * 0.13, by)
-            c.drawLine(*a, *b, paint(INK, 1, stroke=lw * 1.2))
+            c.drawLine(*a, *b, paint(k.get("hair_col", INK) if STYLE == 2 else INK, 1, stroke=lw * (2.4 if STYLE == 2 else 1.2)))
         mx, my = f * R * 0.42, R * 0.46 - up * R * 0.2
+        if STYLE == 2:   # a nose, and the mouth a touch lower
+            c.drawPath(path([(f * R * 0.5 + f * R * 0.08, R * 0.06), (f * R * 0.5 + f * R * 0.22 + R * 0.04 * (1 if f >= 0 else -1), R * 0.24),
+                             (f * R * 0.5, R * 0.27)], close=False), paint(dark(self.skin, 0.35), 1, stroke=lw * 0.9))
+            my += R * 0.06
         mw = R * 0.24
         if self.talk:
             c.drawOval(skia.Rect.MakeLTRB(mx - R * 0.1, my - R * 0.07, mx + R * 0.1, my + R * 0.13), paint(INK))
@@ -1076,14 +1167,58 @@ class Figure:
                 c.drawCircle(x, y, R * 0.22, paint(INK, 1, stroke=lw * 0.9))
             c.drawLine(eyes[0][0] + R * 0.22, ey, eyes[1][0] - R * 0.22, ey, paint(INK, 1, stroke=lw * 0.8))
 
+    def eyes2(self, eyes, f, up, lw):
+        """Eyes with whites, pupils that look where the face turns, and lids for the mood."""
+        c, R, e = self.cv.c, self.R, self.expr
+        for i, (x, y) in enumerate(eyes):
+            rx, ry = R * 0.15, R * 0.19
+            if self.blink or e == "squint":
+                c.drawLine(x - rx, y + ry * 0.2, x + rx, y + ry * 0.2, paint(INK, 1, stroke=lw * 1.4))
+                continue
+            if e == "happy":
+                p = skia.Path()
+                p.moveTo(x - rx, y + ry * 0.3)
+                p.quadTo(x, y - ry * 0.9, x + rx, y + ry * 0.3)
+                c.drawPath(p, paint(INK, 1, stroke=lw * 1.4))
+                continue
+            ov = skia.Rect.MakeLTRB(x - rx, y - ry, x + rx, y + ry)
+            c.drawOval(ov, paint((252, 250, 246)))
+            px_, py_ = x + f * rx * 0.45, y - up * ry * 0.4
+            c.save()
+            c.clipPath(skia.Path().addOval(ov), skia.ClipOp.kIntersect, True)
+            c.drawCircle(px_, py_ + ry * 0.1, rx * 0.72, paint((60, 40, 30)))
+            c.drawCircle(px_, py_ + ry * 0.1, rx * 0.4, paint((12, 10, 10)))
+            c.drawCircle(px_ - rx * 0.25, py_ - ry * 0.15, rx * 0.2, paint((255, 255, 255)))
+            lid = {"stern": 0.42, "angry": 0.5, "sad": 0.4, "worried": 0.3, "suspicious": 0.5}.get(e, 0.12)
+            if lid > 0:   # the upper lid, slanted for the mood
+                s_ = -1 if i == 0 else 1
+                tilt = {"stern": 1, "angry": 1, "sad": -1, "worried": -1}.get(e, 0) * ry * 0.35
+                c.drawPath(path([(x - rx * 1.2, y - ry * 1.3), (x + rx * 1.2, y - ry * 1.3),
+                                 (x + rx * 1.2, y - ry + 2 * ry * lid + s_ * tilt), (x - rx * 1.2, y - ry + 2 * ry * lid - s_ * tilt)]),
+                           paint(dark(self.skin, 0.12)))
+            c.restore()
+            c.drawOval(ov, paint(INK, 1, stroke=lw * 0.9))
+
     def hand(self, p):
+        if STYLE == 2:
+            c, r = self.cv.c, self.h * 0.027
+            c.drawCircle(p[0] + self.dir * r * 0.75, p[1] - r * 0.45, r * 0.42, paint(self.skin))
+            c.drawCircle(p[0] + self.dir * r * 0.75, p[1] - r * 0.45, r * 0.42, paint(INK, 1, stroke=self.h * 0.007))
+            c.drawCircle(*p, r, paint(dark(self.skin, 0.18)))
+            c.drawCircle(p[0] + LIGHT[0] * r * 0.25, p[1] + LIGHT[1] * r * 0.25, r * 0.8, paint(self.skin))
+            c.drawCircle(*p, r, paint(INK, 1, stroke=self.h * 0.008))
+            return
         self.cv.c.drawCircle(*p, self.h * 0.024, paint(self.skin))
         self.cv.c.drawCircle(*p, self.h * 0.024, paint(INK, 1, stroke=self.h * 0.0085))
 
     # -------------------------------------------------------------- draw
     def draw(self):
         h, P, k = self.h, self.pt, self.k
-        lw = h * 0.036
+        lw = h * (0.042 if STYLE == 2 else 0.036)
+        if STYLE == 2 and self.k.get("shadow", True):   # a soft shadow on the ground, cast away from the light
+            fx = (P["foot1"][0] + P["foot2"][0]) / 2 - LIGHT[0] * h * 0.12
+            self.cv.c.drawOval(skia.Rect.MakeLTRB(fx - h * 0.22, self.ground - h * 0.025, fx + h * 0.22, self.ground + h * 0.03),
+                               paint((30, 20, 10), 0.28, blur=h * 0.015))
         slung = self.rifle == "slung"
         if slung and not self.back:
             hip, neck = P["hip"], P["neck"]
@@ -1379,6 +1514,9 @@ def rockface(cv, x0, x1, ytop, ybot, rgb=(150, 128, 104), seed=5, cut=None):
     for i in range(10):
         x, y, r = rnd.uniform(x0, x1), rnd.uniform(ytop + 100, ybot), rnd.uniform(40, 110)
         c.drawCircle(x, y, r, paint(dark(rgb, 0.12), 0.35))
+    if STYLE == 2:   # lit on the side the light comes from, in shadow on the other
+        lx = x0 if LIGHT[0] < 0 else x1
+        c.drawRect(skia.Rect.MakeLTRB(x0, ytop - 50, x1, ybot), lin(lx, 0, x0 + x1 - lx, 0, [(255, 236, 190), (30, 16, 8)], alphas=[0.22, 0.45]))
     c.restore()
     c.drawPath(hill, paint(INK, 1, stroke=7))
     if cut:
@@ -1509,6 +1647,89 @@ def snow(cv, n=300, seed=8, t=0.0, a=0.8, y1=2560):
         y = (y0 + v * t) % y1
         x = x0 + 30 * math.sin(t * 0.8 + y0)
         cv.c.drawCircle(x, y, r, paint((250, 250, 255), a))
+
+
+# ------------------------------------------------------------------ depth, light and colour (STYLE 2 scenes)
+def drift(A, depth, amount=70):
+    """Sideways parallax offset for a layer: depth 0 = far (still), 1 = characters, 2 = foreground (fast)."""
+    u = (A.t / max(0.1, A.dur)) - 0.5
+    return (depth - 1.0) * amount * u
+
+
+class layer:
+    """with layer(cv, A, depth): ...  draws everything inside shifted by its parallax."""
+
+    def __init__(self, cv, A, depth, amount=70):
+        self.cv, self.dx = cv, drift(A, depth, amount)
+
+    def __enter__(self):
+        self.cv.c.save()
+        self.cv.c.translate(self.dx, 0)
+
+    def __exit__(self, *a):
+        self.cv.c.restore()
+
+
+def haze(cv, y0, y1, rgb=(240, 226, 200), a=0.45):
+    """Air between the layers: a band that fades from clear at y0 to `a` at y1."""
+    cv.c.drawRect(skia.Rect.MakeLTRB(-200, y0, 1640, y1), lin(0, y0, 0, y1, [rgb, rgb], alphas=[0.0, a]))
+
+
+def sunlight(cv, x, y, rgb=(255, 214, 150), a=0.5, r=1500, rays=True, t=0.0):
+    """A warm key light: a big soft glow, screen-blended, and faint rays."""
+    cv.c.drawRect(skia.Rect.MakeLTRB(-200, -200, 1640, 2760), rad(x, y, r, [rgb, rgb], alphas=[a, 0.0], blend="screen"))
+    if rays:
+        for k in range(7):
+            ang = math.radians(30 + k * 20 + 3 * math.sin(t * 0.5 + k))
+            cv.c.drawPath(path([(x, y), (x + 2600 * math.cos(ang - 0.04), y + 2600 * math.sin(ang - 0.04)),
+                                (x + 2600 * math.cos(ang + 0.04), y + 2600 * math.sin(ang + 0.04))]),
+                          paint(rgb, 0.06 * a / 0.5, blend="screen", blur=30))
+
+
+def grade(cv, rgb, a=0.35, mode="soft"):
+    """Colour grade the whole frame (soft light by default): the scene's mood colour."""
+    cv.c.drawRect(skia.Rect.MakeLTRB(-200, -200, 1640, 2760), paint(rgb, a, blend=mode))
+
+
+def fg_rocks(cv, y, rgb=(60, 44, 34), seed=3, side="both", blur=3):
+    """Dark boulders and grass tufts in the bottom corners, partly out of frame: a foreground for depth."""
+    rnd = random.Random(seed)
+    spots = ([(-60, 1.0), (170, 0.7), (330, 0.45)] if side in ("both", "left") else []) + \
+            ([(1500, 1.0), (1270, 0.7), (1110, 0.45)] if side in ("both", "right") else [])
+    for x, k in spots:
+        r = 230 * k
+        cy = y + r * 0.35
+        pts = []
+        for i in range(11):
+            ang = math.pi * 2 * i / 11
+            rr = r * rnd.uniform(0.82, 1.08)
+            pts.append((x + rr * math.cos(ang) * 1.2, cy + rr * math.sin(ang) * 0.8))
+        col = mix(rgb, (0, 0, 0), rnd.uniform(0, 0.2))
+        cv.c.drawPath(path(pts), paint(col, 1, blur=blur))
+        top = [q for q in pts if q[1] < cy]
+        cv.c.drawPath(path(sorted(top), close=False), paint(light(col, 0.3), 0.7, stroke=10, blur=blur))
+        for i in range(10):
+            gx = x + rnd.uniform(-r, r)
+            L = rnd.uniform(70, 150)
+            ang = math.radians(rnd.uniform(65, 115))
+            base = cy - r * 0.55
+            cv.c.drawLine(gx, base, gx + L * math.cos(ang), base - L * math.sin(ang), paint(mix(rgb, (120, 104, 44), 0.55), 1, stroke=8))
+
+
+def backlight(cv, x, y, r, rgb=(255, 200, 140), a=0.5):
+    """A warm glow behind a character, so the outline separates from the background."""
+    glow(cv, x, y, r, rgb, a)
+
+
+def cast_shadow(cv, x, ground, h, length=0.9, a=0.35):
+    """A long shadow on the ground, falling away from the light (stickdraw.LIGHT)."""
+    dx = -LIGHT[0]
+    pts = [(x - h * 0.08, ground), (x + h * 0.08, ground), (x + dx * h * length + h * 0.12, ground + h * 0.12), (x + dx * h * length - h * 0.05, ground + h * 0.14)]
+    cv.c.drawPath(path(pts), paint((30, 16, 10), a, blur=h * 0.02))
+
+
+def vignette_dark(cv, a=0.45, rgb=(20, 10, 20)):
+    cv.c.drawRect(skia.Rect.MakeLTRB(-200, -200, 1640, 2760), rad(720, 1250, 1500, [rgb, rgb], pos=[0.55, 1.0], alphas=[0.0, a]))
 
 
 def star(c, x, y, r, rgb):
