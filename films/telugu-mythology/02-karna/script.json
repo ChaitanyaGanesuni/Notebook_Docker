@@ -3,7 +3,7 @@
  "format": "Telugu, about 60-second vertical Short, 3D-look illustrations with motion, second person (నువ్వు)",
  "label": "చిత్రణ · ILLUSTRATION",
  "series": "కథా సాగరం #2",
- "top_until": 3.0,
+ "top_until": 4.0,
  "version": "Vyasa Mahabharata (Ganguli translation): Vana Parva 255, Udyoga Parva 140-146, Karna Parva, Stri Parva 27",
  "facts": [
   "Karna's vow to kill Arjuna: Vana Parva (Ganguli 3.255; 258 in some editions): 'So long as I do not slay Arjuna, I shall not allow any one to wash my feet, nor shall I taste meat.'",
@@ -32,6 +32,11 @@
  "comment_prompt": "నువ్వు కర్ణుడివైతే ఏ వైపు ఉండేవాడివి? 👇",
  "hooks_scored": [
   {
+   "te": "నీ సొంత తమ్ముడిని చంపడానికి... యుద్ధానికి వెళ్ళావు. ఒక్క \"సరే\" అంటే రాజువయ్యేవాడివి. బతికేవాడివి. అయినా \"వద్దు\" అన్నావు. ఎందుకు?",
+   "en": "You went to war to kill your own brother. One \"yes\" and you would have been king. You would have lived. Still you said \"no\". Why?",
+   "score": "v4 (user asked for a stronger hook): shock fact lands in the first 1.5 s (was ~4 s); stakes = throne + his life; hookscore.py rates it 49 because its STAKES list only knows money/career words, chosen on judgment"
+  },
+  {
    "te": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్న శత్రువు... నీ సొంత తమ్ముడు. యుద్ధానికి ముందే ఆ నిజం తెలిసింది. అయినా అతనితోనే యుద్ధం చేశావు. ఎందుకు?",
    "en": "The enemy you swore to kill is your own brother. You found out before the war. And you still fought him. Why?",
    "score": "64 (WORKABLE), hookscore.py on the English gloss; best of 12 candidates"
@@ -43,21 +48,21 @@
    "lines": [
     {
      "id": 1,
-     "text": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్న శత్రువు... నీ సొంత తమ్ముడు. యుద్ధానికి ముందే ఆ నిజం తెలిసింది. అయినా అతనితోనే యుద్ధం చేశావు. ఎందుకు?",
-     "spoken": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్న శత్రువు... నీ సొంత తమ్ముడు. యుద్ధానికి ముందే ఆ నిజం తెలిసింది. అయినా అతనితోనే యుద్ధం చేశావు. ఎందుకు?",
-     "hit": "తమ్ముడు",
-     "en": "The enemy you swore to kill... is your own younger brother. You learned it before the war. And still you fought him. Why?",
-     "picture": "Night war camp: Karna (golden armour, golden earrings) glaring across the plain at Arjuna's monkey-banner chariot",
-     "move": "out",
+     "text": "నీ సొంత తమ్ముడిని చంపడానికి... యుద్ధానికి వెళ్ళావు. ఒక్క \"సరే\" అంటే రాజువయ్యేవాడివి. బతికేవాడివి. అయినా \"వద్దు\" అన్నావు. ఎందుకు?",
+     "spoken": "నీ సొంత తమ్ముడిని చంపడానికి... యుద్ధానికి వెళ్ళావు. ఒక్క \"సరే\" అంటే రాజువయ్యేవాడివి. బతికేవాడివి. అయినా \"వద్దు\" అన్నావు. ఎందుకు?",
+     "hit": "తమ్ముడిని",
+     "en": "You went to war to kill your own brother. One \"yes\" and you would have been king. You would have lived. Still you said \"no\". Why?",
+     "picture": "Cold-open montage: Karna in the night camp (1), the throne he was offered (3), his face as he refuses (5), back to Karna (1)",
+     "move": "hold",
      "top": [
-      "కర్ణుడి రహస్యం",
-      "అర్జునుడు నీ తమ్ముడు"
+      "తమ్ముడిని చంపడానికి",
+      "యుద్ధానికి వెళ్ళాడు!"
      ],
-     "punch": 0.07,
+     "punch": 0.0,
      "shake": 0.5,
      "focus": [
       0,
-      -0.9
+      -1.0
      ]
     },
     {
@@ -83,7 +88,7 @@
      "hit": "గొడుగు",
      "en": "Come over and you are king. Yudhishthira will fan you. Bhima will hold your umbrella.",
      "picture": "Vision: Karna enthroned; Yudhishthira with a white chamara, Bhima with the white umbrella",
-     "move": "out",
+     "move": "hold",
      "in": {
       "type": "flash"
      },
@@ -116,7 +121,7 @@
      "hit": "వద్దు",
      "en": "The whole earth at your feet. You said one word... no.",
      "picture": "The vision shatters into light; close on Karna's calm face",
-     "move": "in",
+     "move": "hold",
      "in": {
       "type": "dissolve"
      },
@@ -133,7 +138,7 @@
      "hit": "తల్లి",
      "en": "They abandoned me the day I was born. That same day Radha nursed me. She is my mother.",
      "picture": "Flashback: a basket drifting on a river; Radha lifting a glowing baby with golden earrings",
-     "move": "left",
+     "move": "hold",
      "in": {
       "type": "dissolve"
      },
@@ -149,7 +154,7 @@
      "hit": "దుర్యోధనుడికి",
      "en": "You asked one thing: don't tell Yudhishthira. If he knew, he would give the kingdom to me. And I would give it to Duryodhana.",
      "picture": "Karna's hand on Krishna's arm; Krishna's knowing look",
-     "move": "in",
+     "move": "hold",
      "in": {
       "type": "push"
      }
@@ -161,7 +166,7 @@
      "hit": "నీడలో",
      "en": "Then Kunti came. Until the sun heated your back... she waited in the shade of your upper cloth.",
      "picture": "Dawn, Ganga bank: Karna praying facing east, arms raised; Kunti standing in the small shadow of his upper cloth",
-     "move": "up",
+     "move": "hold",
      "in": {
       "type": "dissolve"
      }
@@ -173,7 +178,7 @@
      "hit": "నిజం",
      "en": "You are my son. A voice came from the Sun: her words are true.",
      "picture": "Kunti speaking; the sun disc blazing as Surya's voice confirms",
-     "move": "in",
+     "move": "hold",
      "in": {
       "type": "flash"
      },
@@ -190,7 +195,7 @@
      "hit": "ఐదుగురు",
      "en": "You will always have five sons. If Arjuna falls, me. If I fall, Arjuna.",
      "picture": "Kunti, trembling, embraces Karna; five lamps floating on the river, one flickering",
-     "move": "in",
+     "move": "hold",
      "in": {
       "type": "push"
      },
@@ -206,7 +211,7 @@
      "hit": "కూల్చింది",
      "en": "On the seventeenth day, your chariot wheel sank into the earth. Arjuna's arrow brought you down.",
      "picture": "Kurukshetra: Karna straining at a sunken chariot wheel; a blazing arrow of light; he falls (no gore)",
-     "move": "down",
+     "move": "hold",
      "in": {
       "type": "tilt"
      },
@@ -224,7 +229,7 @@
      "hit": "అన్ననా",
      "en": "Only after the war did Kunti tell the truth. Yudhishthira collapsed: the one we killed... was our elder brother?",
      "picture": "Riverbank water rites: Yudhishthira on his knees, offering water for Karna; Kunti weeping",
-     "move": "in",
+     "move": "hold",
      "in": {
       "type": "flash"
      },
@@ -237,7 +242,7 @@
      "hit": "మాట",
      "en": "Some are born to win. Some, to keep their word. Next story: who took your armour?",
      "picture": "Karna alone at sunrise by the river, golden armour gleaming; slow pull back, the armour glints",
-     "move": "out",
+     "move": "hold",
      "in": {
       "type": "dissolve"
      },

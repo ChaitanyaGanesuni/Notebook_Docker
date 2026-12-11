@@ -152,7 +152,10 @@ def main():
     fx = np.zeros((N, 2), np.float32)
     place(fx, sfx["boom"], 0.0, 0)                                          # cold open: boom and a war conch
     place(fx, sfx["conch"], 0.05, -3, fade_out=0.8, max_len=2.2)
-    place(fx, sfx["boom"], W(1, "తమ్ముడు") - 0.05, -5)                       # "...your own brother"
+    place(fx, sfx["boom"], W(1, "తమ్ముడిని") - 0.05, -5)                     # "...your own brother"
+    for c in (4.20, 7.27, 8.42):                                            # the cold-open montage cuts
+        place(fx, sfx["whoosh"], c - 0.3, -9)                               # (draw_scenes.HOOK_CUTS)
+    place(fx, sfx["boom"], 8.42, -4)                                        # "why?"
     for i in range(2, 14):                                                  # a whoosh on every cut but the quiet ones
         if i not in (6, 12):
             place(fx, sfx["whoosh"], p.L(i) - 0.32, -10)
