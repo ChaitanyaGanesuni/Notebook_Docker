@@ -17,10 +17,10 @@
   "Abandoned in a basket on a river: Vana Parva (Kundala-harana), the river Ashva. The script only says 'abandoned'; the picture shows the river.",
   "Karna's death: day 17 of the 18-day war, at the end of Karna Parva; his chariot wheel sank into the earth and Arjuna killed him. Shown through light, nothing graphic.",
   "After the war, at the water rites by the Ganga, Kunti told her sons to offer water for Karna, their elder brother (Stri Parva 27). Yudhishthira said his grief for Karna was a hundred times greater than for Abhimanyu.",
-  "Line 11 paraphrases 5.146: 'either with me, or with Arjuna, and myself slain'.",
-  "Line 14's question is a reflection, not a claim from the text.",
-  "Line 8: in 5.141 Karna says that if Yudhishthira knew, 'he will never accept the kingdom', and that if the kingdom came to Karna he would 'make it over to Duryodhana'.",
-  "Line 13: at the water rites (Stri Parva 27) Yudhishthira asks, in grief, whether that foremost of warriors was their eldest brother; the spoken line is a close paraphrase of that question."
+  "Line 10 paraphrases 5.146: 'either with me, or with Arjuna, and myself slain'.",
+  "Line 7: in 5.141 Karna says that if Yudhishthira knew, 'he will never accept the kingdom', and that if the kingdom came to Karna he would 'make it over to Duryodhana'.",
+  "Line 12: at the water rites (Stri Parva 27) Yudhishthira asks, in grief, whether that foremost of warriors was their eldest brother; the spoken line is a close paraphrase of that question.",
+  "Line 13: Karna kept both words: loyalty to Duryodhana, and his promise to Kunti (in the war he spared Yudhishthira, Bhima, Nakula and Sahadeva). The tease points to Short #3: Indra takes Karna's natural armour and earrings (Vana Parva, Kundala-harana)."
  ],
  "sources": [
   "K. M. Ganguli, The Mahabharata, Udyoga Parva sections CXL-CXLVI: https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc375077.html (CXL) to doc375083.html (CXLVI)",
@@ -58,18 +58,6 @@
     },
     {
      "id": 2,
-     "text": "అర్జునుణ్ణి చంపే వరకూ, నీ కాళ్లు కూడా ఎవరినీ కడగనివ్వనని ప్రమాణం చేశావు.",
-     "spoken": "అర్జునుణ్ణి చంపే వరకూ, నీ కాళ్లు కూడా ఎవరినీ కడగనివ్వనని ప్రమాణం చేశావు.",
-     "hit": "ప్రమాణం",
-     "en": "Until you killed Arjuna, you vowed you would not let anyone even wash your feet.",
-     "picture": "Karna's clenched fist, the vow in his eyes; torchlight",
-     "move": "in",
-     "in": {
-      "type": "push"
-     }
-    },
-    {
-     "id": 3,
      "text": "కృష్ణుడు నిన్ను తన రథం ఎక్కించుకుని చెప్పాడు: నువ్వు కుంతీ కొడుకువి.",
      "spoken": "కృష్ణుడు నిన్ను తన రథం ఎక్కించుకుని చెప్పాడు: నువ్వు కుంతీ కొడుకువి.",
      "hit": "కొడుకువి",
@@ -81,7 +69,7 @@
      }
     },
     {
-     "id": 4,
+     "id": 3,
      "text": "ఇటు వస్తే నువ్వే రాజువి. ధర్మరాజు నీకు చామరం వీస్తాడు. భీముడు గొడుగు పడతాడు.",
      "spoken": "ఇటు వస్తే నువ్వే రాజువి. ధర్మరాజు నీకు చామరం వీస్తాడు. భీముడు గొడుగు పడతాడు.",
      "hit": "గొడుగు",
@@ -93,7 +81,7 @@
      }
     },
     {
-     "id": 5,
+     "id": 4,
      "text": "నువ్వు చంపాలనుకున్న అర్జునుడే... నీ రథం నడుపుతాడు.",
      "spoken": "నువ్వు చంపాలనుకున్న అర్జునుడే... నీ రథం నడుపుతాడు.",
      "hit": "నడుపుతాడు",
@@ -106,7 +94,7 @@
      "punch": 0.07
     },
     {
-     "id": 6,
+     "id": 5,
      "text": "భూమండలమంతా నీ కాళ్ల దగ్గర. నువ్వు ఒక్క మాట అన్నావు... వద్దు.",
      "spoken": "భూమండలమంతా నీ కాళ్ల దగ్గర. నువ్వు ఒక్క మాట అన్నావు... వద్దు.",
      "hit": "వద్దు",
@@ -119,7 +107,7 @@
      "punch": 0.08
     },
     {
-     "id": 7,
+     "id": 6,
      "text": "కన్న రోజే నన్ను వదిలేశారు. అదే రోజు రాధ నాకు పాలిచ్చింది. ఆమే నా తల్లి.",
      "spoken": "కన్న రోజే నన్ను వదిలేశారు. అదే రోజు రాధ నాకు పాలిచ్చింది. ఆమే నా తల్లి.",
      "hit": "తల్లి",
@@ -131,7 +119,7 @@
      }
     },
     {
-     "id": 8,
+     "id": 7,
      "text": "ఒక్కటే అడిగావు: ధర్మరాజుకు చెప్పకు. తెలిస్తే రాజ్యం నాకే ఇచ్చేస్తాడు. నేను దాన్ని దుర్యోధనుడికి ఇచ్చేస్తాను.",
      "spoken": "ఒక్కటే అడిగావు: ధర్మరాజుకు చెప్పకు. తెలిస్తే రాజ్యం నాకే ఇచ్చేస్తాడు. నేను దాన్ని దుర్యోధనుడికి ఇచ్చేస్తాను.",
      "hit": "దుర్యోధనుడికి",
@@ -143,7 +131,7 @@
      }
     },
     {
-     "id": 9,
+     "id": 8,
      "text": "తర్వాత కుంతి వచ్చింది. ఎండకు నీ వీపు వేడెక్కే వరకూ... నీ ఉత్తరీయం నీడలో వేచి ఉంది.",
      "spoken": "తర్వాత కుంతి వచ్చింది. ఎండకు నీ వీపు వేడెక్కే వరకూ... నీ ఉత్తరీయం నీడలో వేచి ఉంది.",
      "hit": "నీడలో",
@@ -155,7 +143,7 @@
      }
     },
     {
-     "id": 10,
+     "id": 9,
      "text": "నువ్వు నా కొడుకువి. సూర్యుడి నుంచి ఒక స్వరం వినిపించింది: ఆమె మాట నిజం.",
      "spoken": "నువ్వు నా కొడుకువి. సూర్యుడి నుంచి ఒక స్వరం వినిపించింది: ఆమె మాట నిజం.",
      "hit": "నిజం",
@@ -168,7 +156,7 @@
      "punch": 0.06
     },
     {
-     "id": 11,
+     "id": 10,
      "text": "నీకు ఎప్పుడూ ఐదుగురు కొడుకులే. అర్జునుడు పోతే నేను. నేను పోతే అర్జునుడు.",
      "spoken": "నీకు ఎప్పుడూ ఐదుగురు కొడుకులే. అర్జునుడు పోతే నేను. నేను పోతే అర్జునుడు.",
      "hit": "ఐదుగురు",
@@ -180,7 +168,7 @@
      }
     },
     {
-     "id": 12,
+     "id": 11,
      "text": "పదిహేడో రోజు, నీ రథ చక్రం భూమిలో కూరుకుపోయింది. అర్జునుడి బాణం నిన్ను నేల కూల్చింది.",
      "spoken": "పదిహేడో రోజు, నీ రథ చక్రం భూమిలో కూరుకుపోయింది. అర్జునుడి బాణం నిన్ను నేల కూల్చింది.",
      "hit": "కూల్చింది",
@@ -194,7 +182,7 @@
      "shake": 0.8
     },
     {
-     "id": 13,
+     "id": 12,
      "text": "యుద్ధం తర్వాతే కుంతి నిజం చెప్పింది. ధర్మరాజు కుప్పకూలాడు: మనం చంపింది... మన అన్ననా?",
      "spoken": "యుద్ధం తర్వాతే కుంతి నిజం చెప్పింది. ధర్మరాజు కుప్పకూలాడు: మనం చంపింది... మన అన్ననా?",
      "hit": "అన్ననా",
@@ -207,12 +195,12 @@
      "punch": 0.06
     },
     {
-     "id": 14,
-     "text": "నువ్వే కర్ణుడివైతే... ఏ వైపు నిలబడేవాడివి?",
-     "spoken": "నువ్వే కర్ణుడివైతే... ఏ వైపు నిలబడేవాడివి?",
-     "hit": "వైపు",
-     "en": "If you were Karna... which side would you have stood on?",
-     "picture": "Karna alone at sunrise by the river, armour gleaming; slow pull back",
+     "id": 13,
+     "text": "కొందరు గెలవడానికి పుడతారు. కొందరు మాట నిలబెట్టడానికి. తర్వాతి కథ: నీ కవచాన్ని ఎవరు తీసుకున్నారు?",
+     "spoken": "కొందరు గెలవడానికి పుడతారు. కొందరు మాట నిలబెట్టడానికి. తర్వాతి కథ: నీ కవచాన్ని ఎవరు తీసుకున్నారు?",
+     "hit": "మాట",
+     "en": "Some are born to win. Some, to keep their word. Next story: who took your armour?",
+     "picture": "Karna alone at sunrise by the river, golden armour gleaming; slow pull back, the armour glints",
      "move": "up",
      "in": {
       "type": "dissolve"
