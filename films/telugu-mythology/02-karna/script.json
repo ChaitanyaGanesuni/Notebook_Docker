@@ -48,13 +48,17 @@
      "hit": "తమ్ముడు",
      "en": "The enemy you swore to kill... is your own younger brother. You learned it before the war. And still you fought him. Why?",
      "picture": "Night war camp: Karna (golden armour, golden earrings) glaring across the plain at Arjuna's monkey-banner chariot",
-     "move": "in",
+     "move": "out",
      "top": [
       "కర్ణుడి రహస్యం",
       "అర్జునుడు నీ తమ్ముడు"
      ],
      "punch": 0.07,
-     "shake": 0.5
+     "shake": 0.5,
+     "focus": [
+      0,
+      -0.9
+     ]
     },
     {
      "id": 2,
@@ -63,10 +67,14 @@
      "hit": "కొడుకువి",
      "en": "Krishna took you onto his chariot and told you: you are Kunti's son.",
      "picture": "Krishna and Karna side by side on Krishna's chariot outside Hastinapura",
-     "move": "right",
+     "move": "hold",
      "in": {
       "type": "whip"
-     }
+     },
+     "focus": [
+      0,
+      -0.7
+     ]
     },
     {
      "id": 3,
@@ -75,10 +83,14 @@
      "hit": "గొడుగు",
      "en": "Come over and you are king. Yudhishthira will fan you. Bhima will hold your umbrella.",
      "picture": "Vision: Karna enthroned; Yudhishthira with a white chamara, Bhima with the white umbrella",
-     "move": "up",
+     "move": "out",
      "in": {
       "type": "flash"
-     }
+     },
+     "focus": [
+      0,
+      -0.4
+     ]
     },
     {
      "id": 4,
@@ -87,11 +99,15 @@
      "hit": "నడుపుతాడు",
      "en": "The very Arjuna you want to kill... will drive your chariot.",
      "picture": "Arjuna at the reins of Karna's chariot, looking back at him",
-     "move": "in",
+     "move": "hold",
      "in": {
       "type": "push"
      },
-     "punch": 0.07
+     "punch": 0.07,
+     "focus": [
+      0,
+      -1.0
+     ]
     },
     {
      "id": 5,
@@ -104,7 +120,11 @@
      "in": {
       "type": "dissolve"
      },
-     "punch": 0.08
+     "punch": 0.08,
+     "focus": [
+      0,
+      -0.9
+     ]
     },
     {
      "id": 6,
@@ -116,7 +136,11 @@
      "move": "left",
      "in": {
       "type": "dissolve"
-     }
+     },
+     "focus": [
+      0,
+      -0.5
+     ]
     },
     {
      "id": 7,
@@ -153,7 +177,11 @@
      "in": {
       "type": "flash"
      },
-     "punch": 0.06
+     "punch": 0.06,
+     "focus": [
+      0,
+      -0.9
+     ]
     },
     {
      "id": 10,
@@ -162,10 +190,14 @@
      "hit": "ఐదుగురు",
      "en": "You will always have five sons. If Arjuna falls, me. If I fall, Arjuna.",
      "picture": "Kunti, trembling, embraces Karna; five lamps floating on the river, one flickering",
-     "move": "hold",
+     "move": "in",
      "in": {
       "type": "push"
-     }
+     },
+     "focus": [
+      0,
+      -0.9
+     ]
     },
     {
      "id": 11,
@@ -179,7 +211,11 @@
       "type": "tilt"
      },
      "punch": 0.08,
-     "shake": 0.8
+     "shake": 0.8,
+     "focus": [
+      0,
+      -0.5
+     ]
     },
     {
      "id": 12,
@@ -201,10 +237,14 @@
      "hit": "మాట",
      "en": "Some are born to win. Some, to keep their word. Next story: who took your armour?",
      "picture": "Karna alone at sunrise by the river, golden armour gleaming; slow pull back, the armour glints",
-     "move": "up",
+     "move": "out",
      "in": {
       "type": "dissolve"
-     }
+     },
+     "focus": [
+      0,
+      -0.9
+     ]
     }
    ]
   }
