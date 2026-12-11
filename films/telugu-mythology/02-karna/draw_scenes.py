@@ -43,13 +43,14 @@ def _fit(im):
 def layers(i):
     """(rgb uint8 HxWx3, depth float32 HxW in 0..1, near = 1) for picture i, or None."""
     if i not in _img:
-        f = PICS.with_name("canva_hd") / f"{i:02d}.png"      # Real-ESRGAN upscale (make_hd.py) if present
-        f = f if f.exists() else PICS / f"{i:02d}.png"
+        n = i if isinstance(i, str) else f"{i:02d}"
+        f = PICS.with_name("canva_hd") / f"{n}.png"          # Real-ESRGAN upscale (make_hd.py) if present
+        f = f if f.exists() else PICS / f"{n}.png"
         if not f.exists():
             _img[i] = None
         else:
             rgb = np.asarray(_fit(Image.open(f).convert("RGB")))
-            d = DEPTH / f"{i:02d}.png"
+            d = DEPTH / f"{n}.png"
             dep = (np.asarray(_fit(Image.open(d).convert("L")), np.float32) / 255) if d.exists() \
                 else np.full(rgb.shape[:2], 0.5, np.float32)
             # grow the near layers a little so they slide over the background instead of tearing at their edges
@@ -123,7 +124,52 @@ CAM = {
 }
 
 
+# Cut-ins: on a word, the long lines cut (with a flash) to a close-up of a face in the same picture.
+# (word, face x, face y in the source picture's fractions, zoom). More cuts, more faces, more feeling.
+INSERT = {
+    7: ("తెలిస్తే", 0.37, 0.12, 2.0),       # Karna: "if he knows, he'll give the kingdom to me"
+    8: ("ఉత్తరీయం", 0.17, 0.30, 2.2),       # Kunti waiting in the shade of his cloth
+    10: ("అర్జునుడు", 0.52, 0.17, 2.2),     # Kunti's tears at "if Arjuna falls, I"
+    12: ("ధర్మరాజు", 0.33, 0.43, 1.9),      # Yudhishthira breaks
+}
+
+
+def frame_xy(x, y):
+    """Source-picture fractions -> design-frame fractions (cover crop with overscan, see _fit)."""
+    return x * OVERSCAN - (OVERSCAN - 1) / 2, y * OVERSCAN - (OVERSCAN - 1) / 4
+
+
+def closeup(cv, i, A, scale, x, y, k, t_in, drift=0.08):
+    """A close-up of (x, y) at zoom k, clamped so the picture never runs out, slowly pushing in."""
+    cx, cy = frame_xy(x, y)
+    k = k * (1 + drift * ease((A.t - t_in) / 3.0))
+    sx = min(cx * k, max(1 - (1 - cx) * k, 0.5))
+    sy = min(cy * k, max(1 - (1 - cy) * k, 0.40))
+    parallax(cv, i, A, scale, dx=0.01, zoom=0.05, base=k, cx=cx, cy=cy, sx=sx, sy=sy)
+    if A.t >= t_in:
+        flashwash(cv, 0.45 * math.exp(-(A.t - t_in) * 9), (255, 245, 225))
+
+
+def teaser(cv, A, scale, t_in):
+    """Line 13's last words, "next story: who took your armour?": cut to Indra, disguised, asking for it."""
+    u = ease((A.t - t_in) / max(1.0, A.dur - t_in))
+    parallax(cv, "13b", A, scale, dx=0.03 - 0.05 * u, zoom=0.04 + 0.10 * u, base=1.0 + 0.25 * u, cx=0.70, cy=0.52)
+    glow(cv, 0.3, 0.68, 300, (255, 210, 120), 0.22 + 0.1 * math.sin(A.t * 3))     # the armour's glow
+    glow(cv, 0.71, 0.48, 70, (190, 215, 255), 0.25 + 0.2 * max(0.0, math.sin(A.t * 7)))  # Indra's eyes
+    motes(cv, A, n=30, rgb=(255, 224, 170), a=0.4, rise=15, y0=0.3, y1=0.8)
+    flashwash(cv, 0.6 * math.exp(-(A.t - t_in) * 8), (255, 245, 225))
+
+
 def camera(cv, i, A, scale):
+    if i == 13 and layers("13b") is not None and A.t >= A.w("తర్వాతి"):
+        teaser(cv, A, scale, A.w("తర్వాతి"))
+        return
+    if i in INSERT:
+        word, x, y, k = INSERT[i]
+        t_in = A.w(word)
+        if A.t >= t_in:
+            closeup(cv, i, A, scale, x, y, k, t_in)
+            return
     dx0, dx1, dy0, dy1, z0, z1, cx, cy = CAM[i]
     u = ease(A.t / max(1.0, A.dur))
     parallax(cv, i, A, scale, dx0 + (dx1 - dx0) * u, dy0 + (dy1 - dy0) * u, z0 + (z1 - z0) * u, cx=cx, cy=cy)
@@ -273,7 +319,9 @@ def fx12(cv, A):        # the water rites
     glints(cv, A, 0.7, 0.95, n=40, rgb=(255, 210, 160), a=0.35)
 
 
-def fx13(cv, A):        # Karna alone at sunrise
+def fx13(cv, A):        # Karna alone at sunrise (the teaser after "తర్వాతి" has its own effects)
+    if layers("13b") is not None and A.t >= A.w("తర్వాతి"):
+        return
     rays(cv, A, 0.83, 0.54, [170, 185, 200, 215, 230], a=0.1)
     glints(cv, A, 0.62, 0.9, n=70, rgb=(255, 230, 170), a=0.5)
     motes(cv, A, n=20, rgb=(255, 224, 170), a=0.35, rise=15, y0=0.3, y1=0.7)

@@ -175,6 +175,10 @@ def main():
     place(fx, sfx["bell"], W(12, "అన్ననా") - 0.05, -8)
     place(fx, sfx["lake"], p.L(12), -22)
     place(fx, sfx["shimmer"], p.L(13), -10)
+    for i, w in ((7, "తెలిస్తే"), (8, "ఉత్తరీయం"), (10, "అర్జునుడు")):       # face cut-ins (draw_scenes.INSERT)
+        place(fx, sfx["whoosh"], W(i, w) - 0.28, -14)
+    place(fx, sfx["riser"], W(13, "తర్వాతి") - 1.6, -10)                    # the next-story teaser
+    place(fx, sfx["boom"], W(13, "తర్వాతి"), -5)
     place(fx, sfx["boom"], total - 0.45, -10)                               # the loop point hands back to the boom
     fx *= np.where(talking > 0, db(-11), db(0)).astype(np.float32)[:, None]
 
