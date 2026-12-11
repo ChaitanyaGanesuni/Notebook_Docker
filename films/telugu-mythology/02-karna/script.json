@@ -4,7 +4,7 @@
  "label": "చిత్రణ · ILLUSTRATION",
  "series": "కథా సాగరం #2",
  "top_until": 3.0,
- "version": "Vyasa Mahabharata (Ganguli translation), Udyoga Parva 140-146",
+ "version": "Vyasa Mahabharata (Ganguli translation): Vana Parva 255, Udyoga Parva 140-146, Karna Parva, Stri Parva 27",
  "facts": [
   "Karna's vow to kill Arjuna: Vana Parva (Ganguli 3.255; 258 in some editions): 'So long as I do not slay Arjuna, I shall not allow any one to wash my feet, nor shall I taste meat.'",
   "Krishna takes Karna on his chariot out of the city (Udyoga Parva, Ganguli 5.140) and tells him he is Kunti's son, 'morally the son of Pandu', to be known as 'a son of Kunti born before Yudhishthira'.",
@@ -15,19 +15,26 @@
   "5.145: 'You are Kunti's son, and not Radha's. Nor is Adhiratha your father.' Surya is the father; born with earrings and armour.",
   "5.146: Surya speaks from the solar disc: the words 'said by Pritha are true'. Karna: 'I was abandoned by you as soon as I was born'; 'Hitherto, nobody knew me to be their brother'. Promise: 'Except Arjuna, your other sons, Yudhishthira, Bhima, and the twins... shall not yet be slain by me.' 'The number of your sons will never be less than five... either with me, or with Arjuna, and myself slain.' Kunti, 'trembling with grief', embraced him.",
   "Abandoned in a basket on a river: Vana Parva (Kundala-harana), the river Ashva. The script only says 'abandoned'; the picture shows the river.",
-  "Line 15's question is a reflection, not a claim from the text."
+  "Karna's death: day 17 of the 18-day war, at the end of Karna Parva; his chariot wheel sank into the earth and Arjuna killed him. Shown through light, nothing graphic.",
+  "After the war, at the water rites by the Ganga, Kunti told her sons to offer water for Karna, their elder brother (Stri Parva 27). Yudhishthira said his grief for Karna was a hundred times greater than for Abhimanyu.",
+  "Line 11 paraphrases 5.146: 'either with me, or with Arjuna, and myself slain'.",
+  "Line 14's question is a reflection, not a claim from the text.",
+  "Line 8: in 5.141 Karna says that if Yudhishthira knew, 'he will never accept the kingdom', and that if the kingdom came to Karna he would 'make it over to Duryodhana'.",
+  "Line 13: at the water rites (Stri Parva 27) Yudhishthira asks, in grief, whether that foremost of warriors was their eldest brother; the spoken line is a close paraphrase of that question."
  ],
  "sources": [
   "K. M. Ganguli, The Mahabharata, Udyoga Parva sections CXL-CXLVI: https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc375077.html (CXL) to doc375083.html (CXLVI)",
   "Vana Parva 255 (Karna's vow): https://mahabharata-online.github.io/3/255.html",
-  "https://en.wikipedia.org/wiki/Karna"
+  "https://en.wikipedia.org/wiki/Karna",
+  "Stri Parva 27 (Kunti's disclosure): https://www.ibiblio.org/sripedia/ebooks/mb/m11/m11026.htm",
+  "https://en.wikipedia.org/wiki/Karna_Parva"
  ],
  "comment_prompt": "నువ్వు కర్ణుడివైతే ఏ వైపు ఉండేవాడివి? 👇",
  "hooks_scored": [
   {
-   "te": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్నవాడు... నీ సొంత తమ్ముడు. ఈ నిజం ఇన్నేళ్లూ నీకు ఎవరూ చెప్పలేదు.",
-   "en": "The man you swore to kill is your own brother. Nobody told you for 30 years. Why?",
-   "score": "60 (WORKABLE), hookscore.py on the English gloss; best of 8 candidates"
+   "te": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్న శత్రువు... నీ సొంత తమ్ముడు. యుద్ధానికి ముందే ఆ నిజం తెలిసింది. అయినా అతనితోనే యుద్ధం చేశావు. ఎందుకు?",
+   "en": "The enemy you swore to kill is your own brother. You found out before the war. And you still fought him. Why?",
+   "score": "64 (WORKABLE), hookscore.py on the English gloss; best of 12 candidates"
   }
  ],
  "takes": [
@@ -36,11 +43,11 @@
    "lines": [
     {
      "id": 1,
-     "text": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్నవాడు... నీ సొంత తమ్ముడు.",
-     "spoken": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్నవాడు... నీ సొంత తమ్ముడు.",
+     "text": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్న శత్రువు... నీ సొంత తమ్ముడు. యుద్ధానికి ముందే ఆ నిజం తెలిసింది. అయినా అతనితోనే యుద్ధం చేశావు. ఎందుకు?",
+     "spoken": "నువ్వు చంపుతానని ఒట్టు పెట్టుకున్న శత్రువు... నీ సొంత తమ్ముడు. యుద్ధానికి ముందే ఆ నిజం తెలిసింది. అయినా అతనితోనే యుద్ధం చేశావు. ఎందుకు?",
      "hit": "తమ్ముడు",
-     "en": "The man you swore to kill... is your own younger brother.",
-     "picture": "Night war camp: Karna (golden armour and earrings) staring across the plain at Arjuna's monkey-banner chariot",
+     "en": "The enemy you swore to kill... is your own younger brother. You learned it before the war. And still you fought him. Why?",
+     "picture": "Night war camp: Karna (golden armour, golden earrings) glaring across the plain at Arjuna's monkey-banner chariot",
      "move": "in",
      "top": [
       "కర్ణుడి రహస్యం",
@@ -51,10 +58,22 @@
     },
     {
      "id": 2,
-     "text": "నువ్వు కర్ణుడివి. యుద్ధానికి కొన్ని రోజుల ముందు, కృష్ణుడు నిజం చెప్పాడు: నువ్వు కుంతీ పుత్రుడివి.",
-     "spoken": "నువ్వు కర్ణుడివి. యుద్ధానికి కొన్ని రోజుల ముందు, కృష్ణుడు నిజం చెప్పాడు: నువ్వు కుంతీ పుత్రుడివి.",
-     "hit": "కుంతీ",
-     "en": "You are Karna. Days before the war, Krishna told you the truth: you are Kunti's son.",
+     "text": "అర్జునుణ్ణి చంపే వరకూ, నీ కాళ్లు కూడా ఎవరినీ కడగనివ్వనని ప్రమాణం చేశావు.",
+     "spoken": "అర్జునుణ్ణి చంపే వరకూ, నీ కాళ్లు కూడా ఎవరినీ కడగనివ్వనని ప్రమాణం చేశావు.",
+     "hit": "ప్రమాణం",
+     "en": "Until you killed Arjuna, you vowed you would not let anyone even wash your feet.",
+     "picture": "Karna's clenched fist, the vow in his eyes; torchlight",
+     "move": "in",
+     "in": {
+      "type": "push"
+     }
+    },
+    {
+     "id": 3,
+     "text": "కృష్ణుడు నిన్ను తన రథం ఎక్కించుకుని చెప్పాడు: నువ్వు కుంతీ కొడుకువి.",
+     "spoken": "కృష్ణుడు నిన్ను తన రథం ఎక్కించుకుని చెప్పాడు: నువ్వు కుంతీ కొడుకువి.",
+     "hit": "కొడుకువి",
+     "en": "Krishna took you onto his chariot and told you: you are Kunti's son.",
      "picture": "Krishna and Karna side by side on Krishna's chariot outside Hastinapura",
      "move": "right",
      "in": {
@@ -62,48 +81,61 @@
      }
     },
     {
-     "id": 3,
-     "text": "రా, రాజువి అవ్వు. ధర్మరాజు నీకు చామరం వీస్తాడు. భీముడు గొడుగు పడతాడు. అర్జునుడు నీ రథం నడుపుతాడు.",
-     "spoken": "రా, రాజువి అవ్వు. ధర్మరాజు నీకు చామరం వీస్తాడు. భీముడు గొడుగు పడతాడు. అర్జునుడు నీ రథం నడుపుతాడు.",
-     "hit": "నడుపుతాడు",
-     "en": "Come, be king. Yudhishthira will fan you. Bhima will hold your umbrella. Arjuna will drive your chariot.",
-     "picture": "Vision: Karna enthroned; Yudhishthira with a white chamara, Bhima with the white umbrella, Arjuna at the reins",
+     "id": 4,
+     "text": "ఇటు వస్తే నువ్వే రాజువి. ధర్మరాజు నీకు చామరం వీస్తాడు. భీముడు గొడుగు పడతాడు.",
+     "spoken": "ఇటు వస్తే నువ్వే రాజువి. ధర్మరాజు నీకు చామరం వీస్తాడు. భీముడు గొడుగు పడతాడు.",
+     "hit": "గొడుగు",
+     "en": "Come over and you are king. Yudhishthira will fan you. Bhima will hold your umbrella.",
+     "picture": "Vision: Karna enthroned; Yudhishthira with a white chamara, Bhima with the white umbrella",
      "move": "up",
      "in": {
-      "type": "push"
+      "type": "flash"
      }
     },
     {
-     "id": 4,
-     "text": "భూమండలమంతా నీదే. నువ్వు ఒక్క మాట అన్నావు: వద్దు.",
-     "spoken": "భూమండలమంతా నీదే. నువ్వు ఒక్క మాట అన్నావు: వద్దు.",
-     "hit": "వద్దు",
-     "en": "The whole earth would be yours. You said one word: no.",
-     "picture": "The vision dissolves; close on Karna's calm face",
+     "id": 5,
+     "text": "నువ్వు చంపాలనుకున్న అర్జునుడే... నీ రథం నడుపుతాడు.",
+     "spoken": "నువ్వు చంపాలనుకున్న అర్జునుడే... నీ రథం నడుపుతాడు.",
+     "hit": "నడుపుతాడు",
+     "en": "The very Arjuna you want to kill... will drive your chariot.",
+     "picture": "Arjuna at the reins of Karna's chariot, looking back at him",
      "move": "in",
      "in": {
-      "type": "flash"
+      "type": "push"
      },
      "punch": 0.07
     },
     {
-     "id": 5,
-     "text": "పుట్టిన రోజే నన్ను వదిలేశారు. రాధ పాలిచ్చి పెంచింది. దుర్యోధనుడు నన్ను నమ్మాడు.",
-     "spoken": "పుట్టిన రోజే నన్ను వదిలేశారు. రాధ పాలిచ్చి పెంచింది. దుర్యోధనుడు నన్ను నమ్మాడు.",
-     "hit": "నమ్మాడు",
-     "en": "They abandoned me the day I was born. Radha nursed and raised me. Duryodhana trusted me.",
-     "picture": "Flashback montage: basket on a river; Radha lifting a glowing baby; Duryodhana clasping Karna's arm",
+     "id": 6,
+     "text": "భూమండలమంతా నీ కాళ్ల దగ్గర. నువ్వు ఒక్క మాట అన్నావు... వద్దు.",
+     "spoken": "భూమండలమంతా నీ కాళ్ల దగ్గర. నువ్వు ఒక్క మాట అన్నావు... వద్దు.",
+     "hit": "వద్దు",
+     "en": "The whole earth at your feet. You said one word... no.",
+     "picture": "The vision shatters into light; close on Karna's calm face",
+     "move": "in",
+     "in": {
+      "type": "dissolve"
+     },
+     "punch": 0.08
+    },
+    {
+     "id": 7,
+     "text": "కన్న రోజే నన్ను వదిలేశారు. అదే రోజు రాధ నాకు పాలిచ్చింది. ఆమే నా తల్లి.",
+     "spoken": "కన్న రోజే నన్ను వదిలేశారు. అదే రోజు రాధ నాకు పాలిచ్చింది. ఆమే నా తల్లి.",
+     "hit": "తల్లి",
+     "en": "They abandoned me the day I was born. That same day Radha nursed me. She is my mother.",
+     "picture": "Flashback: a basket drifting on a river; Radha lifting a glowing baby with golden earrings",
      "move": "left",
      "in": {
       "type": "dissolve"
      }
     },
     {
-     "id": 6,
-     "text": "ఒక్కటే అడిగావు: ఈ నిజం ధర్మరాజుకు చెప్పకు. తెలిస్తే ఆయన రాజ్యం తీసుకోడు.",
-     "spoken": "ఒక్కటే అడిగావు: ఈ నిజం ధర్మరాజుకు చెప్పకు. తెలిస్తే ఆయన రాజ్యం తీసుకోడు.",
-     "hit": "తీసుకోడు",
-     "en": "You asked one thing: don't tell Yudhishthira. If he knew, he would never take the kingdom.",
+     "id": 8,
+     "text": "ఒక్కటే అడిగావు: ధర్మరాజుకు చెప్పకు. తెలిస్తే రాజ్యం నాకే ఇచ్చేస్తాడు. నేను దాన్ని దుర్యోధనుడికి ఇచ్చేస్తాను.",
+     "spoken": "ఒక్కటే అడిగావు: ధర్మరాజుకు చెప్పకు. తెలిస్తే రాజ్యం నాకే ఇచ్చేస్తాడు. నేను దాన్ని దుర్యోధనుడికి ఇచ్చేస్తాను.",
+     "hit": "దుర్యోధనుడికి",
+     "en": "You asked one thing: don't tell Yudhishthira. If he knew, he would give the kingdom to me. And I would give it to Duryodhana.",
      "picture": "Karna's hand on Krishna's arm; Krishna's knowing look",
      "move": "in",
      "in": {
@@ -111,77 +143,79 @@
      }
     },
     {
-     "id": 7,
-     "text": "తర్వాత కుంతి వచ్చింది. గంగ ఒడ్డున నువ్వు సూర్యుడికి ప్రార్థన చేస్తుంటే... నీ ఉత్తరీయం నీడలో వేచి ఉంది.",
-     "spoken": "తర్వాత కుంతి వచ్చింది. గంగ ఒడ్డున నువ్వు సూర్యుడికి ప్రార్థన చేస్తుంటే... నీ ఉత్తరీయం నీడలో వేచి ఉంది.",
+     "id": 9,
+     "text": "తర్వాత కుంతి వచ్చింది. ఎండకు నీ వీపు వేడెక్కే వరకూ... నీ ఉత్తరీయం నీడలో వేచి ఉంది.",
+     "spoken": "తర్వాత కుంతి వచ్చింది. ఎండకు నీ వీపు వేడెక్కే వరకూ... నీ ఉత్తరీయం నీడలో వేచి ఉంది.",
      "hit": "నీడలో",
-     "en": "Then Kunti came. While you prayed to the Sun on the Ganga's bank... she waited in the shade of your upper cloth.",
-     "picture": "Dawn, Ganga bank: Karna facing east, arms raised; Kunti standing in the small shadow of his upper cloth",
+     "en": "Then Kunti came. Until the sun heated your back... she waited in the shade of your upper cloth.",
+     "picture": "Dawn, Ganga bank: Karna praying facing east, arms raised; Kunti standing in the small shadow of his upper cloth",
      "move": "up",
      "in": {
       "type": "dissolve"
      }
     },
     {
-     "id": 8,
-     "text": "నువ్వు రాధ కొడుకువి కాదు. నా కొడుకువి. సూర్యమండలం నుంచి స్వరం వినిపించింది: ఇది నిజం.",
-     "spoken": "నువ్వు రాధ కొడుకువి కాదు. నా కొడుకువి. సూర్యమండలం నుంచి స్వరం వినిపించింది: ఇది నిజం.",
+     "id": 10,
+     "text": "నువ్వు నా కొడుకువి. సూర్యుడి నుంచి ఒక స్వరం వినిపించింది: ఆమె మాట నిజం.",
+     "spoken": "నువ్వు నా కొడుకువి. సూర్యుడి నుంచి ఒక స్వరం వినిపించింది: ఆమె మాట నిజం.",
      "hit": "నిజం",
-     "en": "You are not Radha's son. You are mine. A voice came from the Sun: this is true.",
+     "en": "You are my son. A voice came from the Sun: her words are true.",
      "picture": "Kunti speaking; the sun disc blazing as Surya's voice confirms",
      "move": "in",
      "in": {
-      "type": "push"
+      "type": "flash"
      },
      "punch": 0.06
     },
     {
-     "id": 9,
-     "text": "నువ్వు అన్నావు: పుట్టగానే నన్ను వదిలేశావు. ఇన్నాళ్లూ నేను వాళ్ల అన్ననని ఎవరికీ తెలియదు.",
-     "spoken": "నువ్వు అన్నావు: పుట్టగానే నన్ను వదిలేశావు. ఇన్నాళ్లూ నేను వాళ్ల అన్ననని ఎవరికీ తెలియదు.",
-     "hit": "వదిలేశావు",
-     "en": "You said: you abandoned me as soon as I was born. All these years, no one knew I was their brother.",
-     "picture": "Close on Karna, eyes wet but steady",
-     "move": "in",
-     "in": {
-      "type": "flash"
-     }
-    },
-    {
-     "id": 10,
-     "text": "అయినా మాట ఇచ్చావు: అర్జునుడు తప్ప... నీ నలుగురు కొడుకుల్నీ నేను చంపను.",
-     "spoken": "అయినా మాట ఇచ్చావు: అర్జునుడు తప్ప... నీ నలుగురు కొడుకుల్నీ నేను చంపను.",
-     "hit": "చంపను",
-     "en": "Still you gave your word: except Arjuna... I will not kill your four sons.",
-     "picture": "Karna's hand on his heart; four faint silhouettes behind Kunti",
+     "id": 11,
+     "text": "నీకు ఎప్పుడూ ఐదుగురు కొడుకులే. అర్జునుడు పోతే నేను. నేను పోతే అర్జునుడు.",
+     "spoken": "నీకు ఎప్పుడూ ఐదుగురు కొడుకులే. అర్జునుడు పోతే నేను. నేను పోతే అర్జునుడు.",
+     "hit": "ఐదుగురు",
+     "en": "You will always have five sons. If Arjuna falls, me. If I fall, Arjuna.",
+     "picture": "Kunti, trembling, embraces Karna; five lamps floating on the river, one flickering",
      "move": "hold",
      "in": {
       "type": "push"
      }
     },
     {
-     "id": 11,
-     "text": "నీకు ఎప్పుడూ ఐదుగురు కొడుకులే. నాతోనో... లేక అర్జునుడితోనో.",
-     "spoken": "నీకు ఎప్పుడూ ఐదుగురు కొడుకులే. నాతోనో... లేక అర్జునుడితోనో.",
-     "hit": "ఐదుగురు",
-     "en": "You will always have five sons. With me... or with Arjuna.",
-     "picture": "Kunti, trembling, embraces Karna; five lamps floating on the river, one flickering",
-     "move": "in",
+     "id": 12,
+     "text": "పదిహేడో రోజు, నీ రథ చక్రం భూమిలో కూరుకుపోయింది. అర్జునుడి బాణం నిన్ను నేల కూల్చింది.",
+     "spoken": "పదిహేడో రోజు, నీ రథ చక్రం భూమిలో కూరుకుపోయింది. అర్జునుడి బాణం నిన్ను నేల కూల్చింది.",
+     "hit": "కూల్చింది",
+     "en": "On the seventeenth day, your chariot wheel sank into the earth. Arjuna's arrow brought you down.",
+     "picture": "Kurukshetra: Karna straining at a sunken chariot wheel; a blazing arrow of light; he falls (no gore)",
+     "move": "down",
      "in": {
       "type": "tilt"
+     },
+     "punch": 0.08,
+     "shake": 0.8
+    },
+    {
+     "id": 13,
+     "text": "యుద్ధం తర్వాతే కుంతి నిజం చెప్పింది. ధర్మరాజు కుప్పకూలాడు: మనం చంపింది... మన అన్ననా?",
+     "spoken": "యుద్ధం తర్వాతే కుంతి నిజం చెప్పింది. ధర్మరాజు కుప్పకూలాడు: మనం చంపింది... మన అన్ననా?",
+     "hit": "అన్ననా",
+     "en": "Only after the war did Kunti tell the truth. Yudhishthira collapsed: the one we killed... was our elder brother?",
+     "picture": "Riverbank water rites: Yudhishthira on his knees, offering water for Karna; Kunti weeping",
+     "move": "in",
+     "in": {
+      "type": "flash"
      },
      "punch": 0.06
     },
     {
-     "id": 12,
-     "text": "గెలిచే దారి తెలిసీ... మాట కోసం నిలబడ్డావు. మరి నువ్వు అయితే... ఏ వైపు ఉండేవాడివి?",
-     "spoken": "గెలిచే దారి తెలిసీ... మాట కోసం నిలబడ్డావు. మరి నువ్వు అయితే... ఏ వైపు ఉండేవాడివి?",
-     "hit": "మాట",
-     "en": "You knew the way to win... and stood by your word. And you... which side would you have chosen?",
-     "picture": "Karna alone at sunrise by the river, armour gleaming; pull back",
+     "id": 14,
+     "text": "నువ్వే కర్ణుడివైతే... ఏ వైపు నిలబడేవాడివి?",
+     "spoken": "నువ్వే కర్ణుడివైతే... ఏ వైపు నిలబడేవాడివి?",
+     "hit": "వైపు",
+     "en": "If you were Karna... which side would you have stood on?",
+     "picture": "Karna alone at sunrise by the river, armour gleaming; slow pull back",
      "move": "up",
      "in": {
-      "type": "push"
+      "type": "dissolve"
      }
     }
    ]
