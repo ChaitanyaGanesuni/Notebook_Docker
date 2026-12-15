@@ -311,15 +311,17 @@ def _wave(t):
 
 
 def _hand_spec(a, side, t):
-    """An arm entry: a pose name, 'wave', or (hx, hy[, front[, grip]]) offsets. Returns (hx, hy, front, grip)."""
+    """An arm entry: a pose name, 'wave', or (hx, hy[, front[, grip[, sx, sy]]]) offsets; (sx, sy) overrides the
+    shoulder. Returns (hx, hy, front, grip, shoulder or None)."""
     if isinstance(a, str):
         if a == "wave":
             hx, hy = _wave(t) if side else (-500, -330 - 40 * math.sin(t * 12))
-            return hx, hy, False, False
+            return hx, hy, False, False, None
         hx, hy = ARM_POSES[a][side]
-        return hx, hy, a in FRONT_POSES, a in ("hold",)
-    a = tuple(a) + (False, False)
-    return a[0], a[1], bool(a[2]), bool(a[3])
+        return hx, hy, a in FRONT_POSES, a in ("hold",), None
+    sh = (a[4], a[5]) if len(a) >= 6 else None
+    a = tuple(a[:4]) + (False, False)
+    return a[0], a[1], bool(a[2]), bool(a[3]), sh
 
 
 def lerp_arms(a, b, k, t=0.0):
@@ -327,7 +329,13 @@ def lerp_arms(a, b, k, t=0.0):
     out = []
     for side in (0, 1):
         p, q = _hand_spec(a[side], side, t), _hand_spec(b[side], side, t)
-        out.append((p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, (p if k < 0.5 else q)[2], (p if k < 0.5 else q)[3]))
+        o_ = (p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, (p if k < 0.5 else q)[2], (p if k < 0.5 else q)[3])
+        sp, sq_ = p[4], q[4]
+        if sp or sq_:
+            sp = sp or sq_
+            sq_ = sq_ or sp
+            o_ = o_ + (sp[0] + (sq_[0] - sp[0]) * k, sp[1] + (sq_[1] - sp[1]) * k)
+        out.append(o_)
     return tuple(out)
 
 
@@ -357,9 +365,10 @@ def toon(cv, spec, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, 
     specs = [_hand_spec(hs[i], i, t) for i in (0, 1)]
     sh, fsh = spec["shoulders"], spec["front_shoulders"]
     arm_rgb = spec.get("arm_rgb", dark(base, 0.05))
-    for i, (hxo, hyo, front, grip) in enumerate(specs):
+    for i, (hxo, hyo, front, grip, so) in enumerate(specs):
         if not front:
-            arm(cv, x + sh[i][0] * s, by + sh[i][1] * s, x + hxo * s, by + hyo * s, s, arm_rgb, (-0.3, 0.3)[i], grip=grip)
+            so = so or sh[i]
+            arm(cv, x + so[0] * s, by + so[1] * s, x + hxo * s, by + hyo * s, s, arm_rgb, (-0.3, 0.3)[i], grip=grip)
     if spec.get("under"):
         spec["under"](cv, x, by, s, t)
     pth = spec["path"](x, by, s, t)
@@ -373,10 +382,11 @@ def toon(cv, spec, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, 
         extra(cv, x, by, s, t)
     fx, fy, fs = spec["face"]
     face(cv, x + fx * s, by + fy * s, s * fs, expr, talk, blink, look, lidc=base, t=t, iris=spec.get("iris", (70, 150, 230)),
-         gap=spec.get("gap", 118))
-    for i, (hxo, hyo, front, grip) in enumerate(specs):
+         gap=spec.get("gap", 118), mouth_dy=spec.get("mouth_dy", 150), mouth_w=spec.get("mouth_w", 165))
+    for i, (hxo, hyo, front, grip, so) in enumerate(specs):
         if front:
-            arm(cv, x + fsh[i][0] * s, by + fsh[i][1] * s, x + hxo * s, by + hyo * s, s, light(base, 0.06),
+            so = so or fsh[i]
+            arm(cv, x + so[0] * s, by + so[1] * s, x + hxo * s, by + hyo * s, s, light(base, 0.06),
                 (-0.18, 0.18)[i], grip=grip, socket=True)
     if sweat > 0:
         for k, (dx, dy) in enumerate(spec["sweat"]):
@@ -447,12 +457,12 @@ BONE = (238, 222, 192)
 
 
 def knuckle_path(x, y, s, t=0.0):
-    """A finger segment standing up: a rounded tip on top (with the nail), a soft bulge at the knuckle
-    in the middle, slightly tapered toward the top."""
+    """A bent finger seen from the side (an upside-down V): the knuckle is the peak, the hand side runs
+    down-left, the fingertip down-right."""
     wob = 1 + 0.01 * math.sin(t * 2.4)
-    pts = [(-205, -200), (-180, -285), (-100, -330), (0, -340), (100, -330), (180, -285), (205, -200), (215, -80),
-           (250, 40), (255, 120), (232, 200), (225, 290), (150, 318), (0, 324), (-150, 318), (-225, 290), (-232, 200),
-           (-255, 120), (-250, 40), (-215, -80)]
+    pts = [(-430, 250), (-400, 90), (-300, -90), (-170, -235), (-20, -300), (130, -260), (265, -130), (370, 40),
+           (430, 200), (420, 285), (340, 318), (250, 280), (180, 150), (90, 40), (0, 10), (-100, 50), (-200, 160),
+           (-270, 300), (-350, 318)]
     return smooth_path([(x + px * s * wob, y + py * s) for px, py in pts])
 
 
@@ -460,40 +470,62 @@ def _knuckle_detail(cv, x, y, s, t, pth):
     c = cv.c
     c.save()
     c.clipPath(pth, doAntiAlias=True)
-    # the fingernail on top: glossy, with a pale moon
-    nail = smooth_path([(x - 120 * s, y - 250 * s), (x - 95 * s, y - 318 * s), (x, y - 335 * s), (x + 95 * s, y - 318 * s),
-                        (x + 120 * s, y - 250 * s), (x, y - 232 * s)])
-    c.drawPath(nail, lin(0, y - 335 * s, 0, y - 232 * s, [(255, 240, 236), (246, 196, 190), (230, 160, 150)]))
-    c.drawOval(skia.Rect.MakeXYWH(x - 60 * s, y - 262 * s, 120 * s, 34 * s), paint((255, 246, 240), 0.8))
-    c.drawPath(nail, paint(dark(FINGER, 0.35), 0.8, stroke=5 * s))
-    c.drawOval(skia.Rect.MakeXYWH(x - 80 * s, y - 318 * s, 70 * s, 22 * s), blurred((255, 255, 255), 0.9, 4 * s))
-    # knuckle creases across the bulge (the joint)
-    for k, (yy, w) in enumerate(((150, 150), (182, 190), (214, 140))):
+    # the fingernail on the fingertip (down-right end)
+    c.save()
+    c.translate(x + 395 * s, y + 175 * s)
+    c.rotate(70)
+    nail = skia.Rect.MakeXYWH(-90 * s, -48 * s, 180 * s, 70 * s)
+    c.drawRRect(skia.RRect.MakeRectXY(nail, 34 * s, 34 * s), lin(0, -48 * s, 0, 22 * s, [(255, 240, 236), (240, 190, 184)]))
+    c.drawRRect(skia.RRect.MakeRectXY(nail, 34 * s, 34 * s), paint(dark(FINGER, 0.35), 0.8, stroke=5 * s))
+    c.drawOval(skia.Rect.MakeXYWH(-60 * s, -40 * s, 70 * s, 18 * s), blurred((255, 255, 255), 0.9, 4 * s))
+    c.restore()
+    # knuckle creases over the top of the bend (its forehead wrinkles)
+    for k, (dy, w) in enumerate(((-282, 70), (-262, 105), (-240, 80))):
         p = skia.Path()
-        p.moveTo(x - w * s, y + yy * s)
-        p.quadTo(x, y + (yy - 26) * s, x + w * s, y + yy * s)
-        c.drawPath(p, blurred(dark(FINGER, 0.42), 0.75, 2.5 * s, stroke=8 * s))
-        c.save()
-        c.translate(0, 7 * s)
-        c.drawPath(p, blurred(light(FINGER, 0.5), 0.5, 3 * s, stroke=5 * s, blend="screen"))
-        c.restore()
+        p.moveTo(x - w * s, y + (dy + 10) * s)
+        p.quadTo(x, y + (dy - 12) * s, x + w * s, y + (dy + 10) * s)
+        c.drawPath(p, blurred(dark(FINGER, 0.42), 0.7, 2.5 * s, stroke=7 * s))
     c.restore()
 
 
-KNUCKLE_SPEC = dict(rgb=FINGER, path=knuckle_path, foot=324, width=560, cx=0, light=(-50, -40, 460), spec=(-130, -170, 60),
-                    face=(0, -70, 1.05), gap=106, iris=(80, 170, 120), shoulders=((-200, 0), (200, 0)),
-                    front_shoulders=((-170, 60), (170, 60)), sweat=((-230, -220), (220, -240), (240, 60)),
-                    arm_rgb=dark(FINGER, 0.08), detail=_knuckle_detail, sss=((230, 70, 70), 0.6))
+def joint_window(cv, x, y, r, bubble=0.0, pop=0.0):
+    """A round cutaway into the joint: two ivory bone ends meeting, with the fluid gap where the gas pocket forms."""
+    c = cv.c
+    p = skia.Path().addCircle(x, y, r)
+    c.drawCircle(x + r * 0.06, y + r * 0.1, r * 1.04, blurred((60, 10, 20), 0.5, r * 0.08))
+    c.drawPath(p, rad(x, y, r, [(250, 200, 200), (200, 110, 120)]))
+    c.save()
+    c.clipPath(p, doAntiAlias=True)
+    gap = r * (0.12 + 0.1 * bubble)
+    for side in (-1, 1):
+        bx = x + side * (gap / 2 + r * 0.55)
+        c.drawOval(skia.Rect.MakeXYWH(bx - r * 0.55, y - r * 0.5, r * 1.1, r * 1.0),
+                   rad(bx - r * 0.2, y - r * 0.25, r * 0.8, [(255, 250, 236), BONE, dark(BONE, 0.3)], [0, 0.5, 1]))
+        c.drawRect(skia.Rect.MakeXYWH(bx - r * 0.55 if side > 0 else bx, y - r * 0.32, r * 0.6, r * 0.64),
+                   paint(BONE))
+    c.drawRect(skia.Rect.MakeXYWH(x - gap / 2, y - r, gap, r * 2), paint((170, 215, 250), 0.55))
+    c.restore()
+    c.drawPath(p, paint((90, 30, 40), 0.9, stroke=max(2, r * 0.06)))
+    if bubble > 0 or pop > 0:
+        joint_bubble(cv, x, y, r * 0.3 * max(bubble, 0.3), pop)
+
+
+KNUCKLE_SPEC = dict(rgb=FINGER, path=knuckle_path, foot=318, width=860, cx=0, light=(-80, -120, 470), spec=(-150, -230, 60),
+                    face=(-20, -165, 0.92), gap=100, mouth_dy=128, mouth_w=140, iris=(80, 170, 120),
+                    shoulders=((-370, 120), (370, 120)), front_shoulders=((-280, 150), (280, 150)),
+                    sweat=((-260, -250), (220, -270), (360, -40)), arm_rgb=dark(FINGER, 0.08), detail=_knuckle_detail,
+                    sss=((230, 70, 70), 0.6))
 
 
 def knuckle(cv, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, look=(0, 0), sq=None,
-            arms=("down", "down"), sweat=0.0, tilt=0.0, hands=None, shadow=True, bob=True, bubble=0.0, pop=0.0):
-    """A finger-joint character (Short #2, knuckle cracking): a finger segment with its nail on top and the
-    knuckle creases at the joint. Same parameters as liver(); bubble 0..1 grows a gas bubble in the joint
-    (seen through the skin, at the creases), pop 0..1 bursts it: the 'crack'."""
+            arms=("down", "down"), sweat=0.0, tilt=0.0, hands=None, shadow=True, bob=True, bubble=0.0, pop=0.0,
+            window=True):
+    """A finger-joint character (Short #2, knuckle cracking): a bent finger seen from the side, the face on the
+    knuckle, the nail on the fingertip. Same parameters as liver(); window shows a cutaway of the joint (two bone
+    ends and the fluid gap), bubble 0..1 grows the gas pocket in that gap, pop 0..1 bursts it."""
     def extra(cv_, x_, y_, s_, t_):
-        if bubble > 0 or pop > 0:
-            joint_bubble(cv_, x_ + 150 * s_, y_ + 180 * s_, 62 * s_ * max(bubble, 0.3), pop)
+        if window or bubble > 0 or pop > 0:
+            joint_window(cv_, x_ + 250 * s_, y_ - 60 * s_, 95 * s_, bubble, pop)
     toon(cv, KNUCKLE_SPEC, x, y, s, t, expr, talk, blink, look, sq, arms, sweat, tilt, hands, shadow, bob, extra)
 
 
@@ -527,14 +559,8 @@ def brain_path(x, y, s, t=0.0):
 
 def _brain_under(cv, x, y, s, t):
     c = cv.c
-    # brain stem and cerebellum, behind the main body
-    st = skia.Path()
-    st.moveTo(x + 110 * s, y + 120 * s)
-    st.cubicTo(x + 115 * s, y + 200 * s, x + 135 * s, y + 240 * s, x + 130 * s, y + 280 * s)
-    c.drawPath(st, paint(dark(BRAIN, 0.6), 1, stroke=76 * s))
-    c.drawPath(st, paint(dark(BRAIN, 0.35), 1, stroke=62 * s))
-    c.drawPath(st, blurred(light(BRAIN, 0.3), 0.6, 6 * s, stroke=16 * s))
-    cb = skia.Rect.MakeXYWH(x + 120 * s, y + 90 * s, 210 * s, 140 * s)
+    # the cerebellum, tucked behind the lower back (no brain stem: it read as a tongue)
+    cb = skia.Rect.MakeXYWH(x + 120 * s, y + 70 * s, 200 * s, 125 * s)
     c.drawOval(cb, rad(x + 190 * s, y + 130 * s, 140 * s, [light(BRAIN, 0.1), dark(BRAIN, 0.2), dark(BRAIN, 0.5)], [0, 0.6, 1]))
     c.save()
     c.clipPath(skia.Path().addOval(cb), doAntiAlias=True)
@@ -636,39 +662,90 @@ def orb(cv, x, y, r, rgb=(150, 255, 70), a=1.0, bolt=True):
     c.drawOval(skia.Rect.MakeXYWH(x - r * 0.62, y - r * 0.7, r * 0.6, r * 0.34), blurred((255, 255, 255), 0.8 * a, r * 0.06))
 
 
-def can(cv, x, y, s=1.0, ang=0.0, rgb=(120, 230, 60), accent=(30, 34, 44), open_=False):
-    """A generic energy drink can (no brand): dark body, lime lightning bolt, aluminium top."""
+def can(cv, x, y, s=1.0, ang=0.0, rgb=(120, 230, 60), accent=(26, 30, 40), open_=False, fizz=0.0, t=0.0, tab=None):
+    """A generic energy-drink can (no brand), drawn as a drink, not a battery: tall (0.42 w/h), a tapered neck
+    and lip on top only, a dark rolled rim at the bottom, a wave-striped label, condensation, a pull tab.
+    tab 0..1 lifts the tab (open_ = 1); fizz 0..1 sprays foam and droplets from the opening."""
     c = cv.c
-    w, h = 250 * s, 430 * s
+    w, h = 200 * s, 470 * s
+    top, bot = y - h / 2, y + h / 2
+    neck = 34 * s
+    tab = (1.0 if open_ else 0.0) if tab is None else tab
     c.save()
     c.rotate(ang, x, y)
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2, y - h / 2, w, h), 26 * s, 26 * s),
-                lin(x - w / 2, 0, x + w / 2, 0, [dark(rgb, 0.5), light(rgb, 0.35), rgb, dark(rgb, 0.6)], [0, 0.28, 0.6, 1]))
-    # bolt
-    b = [(0.18, -0.34), (-0.26, 0.04), (-0.02, 0.04), (-0.16, 0.36), (0.28, -0.04), (0.04, -0.04)]
-    p = skia.Path()
-    p.moveTo(x + b[0][0] * w * 1.6, y + b[0][1] * h * 0.9)
-    for bx, by_ in b[1:]:
-        p.lineTo(x + bx * w * 1.6, y + by_ * h * 0.9)
-    p.close()
-    c.drawPath(p, paint((255, 255, 255), 1, stroke=16 * s))
-    c.drawPath(p, lin(x, y - h * 0.3, x, y + h * 0.3, [light(accent, 0.2), accent]))
-    # metal rims
-    for yy, hh in ((y - h / 2, 34 * s), (y + h / 2 - 30 * s, 30 * s)):
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2 + 4 * s, yy, w - 8 * s, hh), 12 * s, 12 * s),
-                    lin(x - w / 2, 0, x + w / 2, 0, [(120, 124, 132), (240, 242, 246), (170, 174, 182), (90, 94, 102)], [0, 0.3, 0.6, 1]))
-    c.drawOval(skia.Rect.MakeXYWH(x - w / 2 + 6 * s, y - h / 2 - 16 * s, w - 12 * s, 34 * s), paint((210, 214, 222)))
-    c.drawOval(skia.Rect.MakeXYWH(x - w / 2 + 22 * s, y - h / 2 - 10 * s, w - 44 * s, 22 * s), paint((150, 154, 162)))
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 26 * s, y - h / 2 - 14 * s, 52 * s, 16 * s), 8 * s, 8 * s),
-                paint((230, 232, 238)))
-    if open_:
-        c.drawOval(skia.Rect.MakeXYWH(x + 12 * s, y - h / 2 - 10 * s, 40 * s, 14 * s), paint((20, 20, 24)))
-    # spec streak
-    c.drawRect(skia.Rect.MakeXYWH(x - w * 0.3, y - h * 0.42, w * 0.08, h * 0.84), blurred((255, 255, 255), 0.35, 6 * s))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - w / 2 + 12 * s, top + 20 * s, w, h), 30 * s, 30 * s),
+                blurred((0, 0, 10), 0.4, 18 * s))
+    body = skia.Path()
+    body.moveTo(x - w / 2 + 14 * s, top + 4 * s)
+    body.lineTo(x + w / 2 - 14 * s, top + 4 * s)
+    body.quadTo(x + w / 2, top + neck * 0.6, x + w / 2, top + neck * 1.4)
+    body.lineTo(x + w / 2, bot - 22 * s)
+    body.quadTo(x + w / 2, bot, x + w / 2 - 22 * s, bot)
+    body.lineTo(x - w / 2 + 22 * s, bot)
+    body.quadTo(x - w / 2, bot, x - w / 2, bot - 22 * s)
+    body.lineTo(x - w / 2, top + neck * 1.4)
+    body.quadTo(x - w / 2, top + neck * 0.6, x - w / 2 + 14 * s, top + 4 * s)
+    body.close()
+    shade = [dark(rgb, 0.4), light(rgb, 0.45), rgb, dark(rgb, 0.55)]
+    c.drawPath(body, lin(x - w / 2, 0, x + w / 2, 0, shade, [0, 0.28, 0.6, 1]))
+    c.save()
+    c.clipPath(body, doAntiAlias=True)
+    # the label: a dark wave band across the bright can, with a white splash inside it (no battery bolt)
+    band = skia.Path()
+    y0, y1 = y - h * 0.16, y + h * 0.2
+    band.moveTo(x - w, y0 + 30 * s)
+    band.cubicTo(x - w * 0.3, y0 - 50 * s, x + w * 0.2, y0 + 60 * s, x + w, y0 - 20 * s)
+    band.lineTo(x + w, y1 - 30 * s)
+    band.cubicTo(x + w * 0.2, y1 + 30 * s, x - w * 0.3, y1 - 70 * s, x - w, y1 + 10 * s)
+    band.close()
+    c.drawPath(band, lin(x - w / 2, 0, x + w / 2, 0, [dark(accent, 0.3), light(accent, 0.3), accent, dark(accent, 0.6)], [0, 0.3, 0.6, 1]))
+    for k, (bx, by_, br) in enumerate(((-0.12, -0.02, 34), (0.14, 0.06, 22), (0.02, 0.12, 14), (0.2, -0.08, 12))):
+        c.drawCircle(x + bx * w, y + by_ * h, br * s, paint((255, 255, 255), 0.95))
+        c.drawCircle(x + bx * w + br * 0.3 * s, y + by_ * h + br * 0.3 * s, br * 0.55 * s, paint(light(rgb, 0.3), 0.9))
+    # thin dark pinstripes above and below
+    for yy in (y - h * 0.3, y + h * 0.33):
+        c.drawLine(x - w, yy, x + w, yy - 10 * s, paint(accent, 0.85, stroke=8 * s))
+    # the bottom: a dark rolled rim (not a metal band)
+    c.drawRect(skia.Rect.MakeLTRB(x - w, bot - 26 * s, x + w, bot), lin(0, bot - 26 * s, 0, bot, [dark(rgb, 0.5), dark(rgb, 0.8)]))
+    # the neck: brushed aluminium, only on top
+    c.drawRect(skia.Rect.MakeLTRB(x - w, top, x + w, top + neck * 1.25),
+               lin(x - w / 2, 0, x + w / 2, 0, [(120, 124, 132), (236, 238, 244), (168, 172, 180), (88, 92, 100)], [0, 0.3, 0.6, 1]))
+    # condensation
+    rnd = np.random.default_rng(5)
+    for _ in range(22):
+        dx, dy = rnd.uniform(-0.42, 0.42) * w, rnd.uniform(-0.3, 0.45) * h
+        r = rnd.uniform(3, 8) * s
+        c.drawCircle(x + dx, y + dy, r, paint((255, 255, 255), 0.55))
+        c.drawCircle(x + dx + r * 0.3, y + dy + r * 0.35, r * 0.7, paint(dark(rgb, 0.4), 0.35))
+    c.drawRect(skia.Rect.MakeXYWH(x - w * 0.3, top + neck, w * 0.09, h - neck - 30 * s), blurred((255, 255, 255), 0.45, 5 * s))
+    c.restore()
+    c.drawPath(body, paint(dark(rgb, 0.7), 0.9, stroke=4 * s))
+    # the lid: lip ellipse, recess, and the pull tab
+    lid = skia.Rect.MakeXYWH(x - w / 2 + 12 * s, top - 14 * s, w - 24 * s, 32 * s)
+    c.drawOval(lid, paint((214, 218, 226)))
+    c.drawOval(lid.makeInset(10 * s, 6 * s), paint((160, 164, 172)))
+    if tab > 0.3:
+        c.drawOval(skia.Rect.MakeXYWH(x + 6 * s, top - 6 * s, 44 * s, 14 * s), paint((18, 18, 22)))
+    c.save()
+    c.rotate(-50 * tab, x - 10 * s, top + 1 * s)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 30 * s, top - 6 * s, 64 * s, 16 * s), 8 * s, 8 * s),
+                paint((236, 238, 244)))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - 30 * s, top - 6 * s, 64 * s, 16 * s), 8 * s, 8 * s),
+                paint((120, 124, 132), 1, stroke=2.5 * s))
+    c.restore()
+    if fizz > 0:     # foam and droplets spraying from the opening
+        ox, oy = x + 28 * s, top - 8 * s
+        for k in range(16):
+            a = math.radians(-215 + k * 3.5 + 5 * math.sin(k * 3.1))    # sprays sideways, toward the drinker
+            d = (40 + 200 * ((k * 0.37) % 1.0)) * s * (0.4 + 0.8 * fizz)
+            r = (8 + 10 * ((k * 0.61) % 1.0)) * s
+            c.drawCircle(ox + math.cos(a) * d, oy + math.sin(a) * d * 0.9 + 60 * s * (1 - fizz) * 0, r,
+                         paint((240, 255, 220), min(1.0, 1.3 * fizz)))
+        c.drawCircle(ox, oy - 10 * s, 34 * s * fizz, blurred((235, 255, 210), 0.8 * fizz, 8 * s))
     c.restore()
 
 
-def clock_prop(cv, x, y, r, hour, minute, ring=0.0, t=0.0):
+def clock_prop(cv, x, y, r, hour, minute, ring=0.0, t=0.0, wedge=0.0):
     """A cartoon alarm clock showing hour:minute. ring > 0 shakes it."""
     c = cv.c
     jig = ring * 10 * math.sin(t * 60)
@@ -687,6 +764,19 @@ def clock_prop(cv, x, y, r, hour, minute, ring=0.0, t=0.0):
     c.drawLine(x, y, x + math.sin(ha) * r * 0.45, y - math.cos(ha) * r * 0.45, paint((30, 24, 30), 1, stroke=r * 0.09))
     c.drawLine(x, y, x + math.sin(ma) * r * 0.68, y - math.cos(ma) * r * 0.68, paint((30, 24, 30), 1, stroke=r * 0.06))
     c.drawCircle(x, y, r * 0.07, paint((220, 40, 50)))
+    if wedge > 0:      # one hour (30 degrees) of the face breaks off and flies away
+        oval = skia.Rect.MakeXYWH(x - r * 0.88, y - r * 0.88, r * 1.76, r * 1.76)
+        hole = skia.Path()
+        hole.moveTo(x, y)
+        hole.arcTo(oval, -90 + 60, 30, False)
+        hole.close()
+        c.drawPath(hole, paint((30, 12, 30)))
+        c.save()
+        c.translate(r * 1.6 * wedge, -r * 0.4 * wedge + r * 1.2 * wedge * wedge)
+        c.rotate(80 * wedge, x, y)
+        c.drawPath(hole, paint((250, 250, 252), max(0.0, 1 - wedge * 0.6)))
+        c.drawPath(hole, paint((220, 40, 50), max(0.0, 1 - wedge * 0.6), stroke=r * 0.05))
+        c.restore()
     if ring:
         for side in (-1, 1):
             for k in range(3):
@@ -863,6 +953,47 @@ def stamp(cv, x, y, s, label, sub=None, rgb=(255, 222, 60), ink=(26, 23, 21), an
         w2 = f2.measureText(sub)
         c.drawString(sub, x - w2 / 2, y + size * s * 0.5, f2, paint((255, 255, 255), a))
     c.restore()
+
+
+def you_inset(cv, x, y, r, t=0.0, awake=True, a=1.0):
+    """'You': a round inset with a faceless silhouette in bed (duvet, pillow, hands). awake: the phone is
+    lit and held up; asleep: the phone is down and Z's float up."""
+    c = cv.c
+    c.save()
+    p = skia.Path().addCircle(x, y, r)
+    c.drawCircle(x + 8, y + 14, r * 1.04, blurred((0, 0, 10), 0.5 * a, 16))
+    c.drawPath(p, rad(x, y - r * 0.3, r * 1.3, [(46, 52, 96), (16, 18, 40)], alphas=[a, a]))
+    c.clipPath(p, doAntiAlias=True)
+    hx, hy = x - r * 0.38, y - r * 0.02
+    c.drawOval(skia.Rect.MakeXYWH(x - r * 0.95, y - r * 0.2, r * 0.9, r * 0.42), paint((210, 214, 236), a))      # pillow
+    c.drawCircle(hx, hy, r * 0.22, paint((14, 14, 26), a))                                                         # head
+    duvet = skia.Path()
+    duvet.moveTo(x - r * 1.1, y + r * 0.2)
+    duvet.cubicTo(x - r * 0.3, y + r * 0.02, x + r * 0.4, y + r * 0.0, x + r * 1.1, y + r * 0.25)
+    duvet.lineTo(x + r * 1.1, y + r * 1.1)
+    duvet.lineTo(x - r * 1.1, y + r * 1.1)
+    duvet.close()
+    c.drawPath(duvet, lin(0, y, 0, y + r, [(120, 140, 220), (60, 70, 150)], alphas=[a, a]))
+    if awake:
+        px, py = x + r * 0.05, y - r * 0.32
+        c.drawCircle(px, py, r * 0.75, blurred((170, 210, 255), 0.35 * a, r * 0.3, blend="screen"))
+        c.drawCircle(hx + r * 0.1, hy - r * 0.05, r * 0.24, blurred((150, 200, 255), 0.4 * a, r * 0.06, blend="screen"))
+        c.save()
+        c.rotate(-20, px, py)
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px - r * 0.12, py - r * 0.2, r * 0.24, r * 0.4), r * 0.05, r * 0.05),
+                    paint((20, 22, 30), a))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px - r * 0.1, py - r * 0.18, r * 0.2, r * 0.36), r * 0.04, r * 0.04),
+                    paint((200, 230, 255), a))
+        c.restore()
+        for side in (-1, 1):
+            c.drawCircle(px + side * r * 0.14, py + r * 0.18, r * 0.07, paint((14, 14, 26), a))               # hands
+    else:
+        for k in range(3):
+            ph = (t * 0.6 + k / 3) % 1.0
+            text(cv, hx + r * 0.3 + k * r * 0.16, hy - r * 0.3 - k * r * 0.18 - ph * r * 0.1, "Z", int(r * (0.22 + 0.06 * k)),
+                 rgb=(255, 255, 255), font=FONT, a=a * min(1, 3 * (1 - ph)))
+    c.restore()
+    c.drawCircle(x, y, r, paint((255, 255, 255), 0.9 * a, stroke=10))
 
 
 def source_line(cv, s, a=1.0, y=1560):

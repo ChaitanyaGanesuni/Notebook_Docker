@@ -47,3 +47,37 @@ No credits spent. Nothing committed.
 5. **The front-arm shoulder ball** reads slightly as a lump at full size. It is fine at feed size.
 6. **Knuckle**: it reads as a finger, which is right for "cracking your knuckles". From the outside, the joint bubble is a stylisation, and the pop is subtle. Make it bigger in #2's crack beat. The brain stem can read as a tongue in some poses.
 7. **Scene 3's brain** is small (0.56) next to the liver, by design. If the writer cuts the "I'm tired" signal, drop it.
+
+## Build for v3 (frozen script, real timing): `vd_v3_01.jpg` = `toon_short.py stills` with the real captions and badges
+
+| Line (v3) | Scene | What lands on which word |
+| --- | --- | --- |
+| 1 Midnight energy drink? ...half... blood. | s01: a close-up at 1.3 (the face is about 44% of the width: the cover), holding the can | Frame 0: the tab cracks and the fizz sprays toward the face (the pop cue at 0.0). "~50%" slams onto the can on "half" with a flinch. The "YOUR LIVER" tag waits until the hook text ends (`TOP_UNTIL` 2.0 s): at 0.2 s they collided. |
+| 2 I'm your liver. But what did it cost you? | s02: a mid shot, midnight | It waves, then a receipt ("???", no number) unrolls on "cost" and the liver squints. |
+| 3 It blocks the signal that says "I'm tired." | s03: 12:20 blue | The "I'M TIRED" bubble flies at the sleepy brain. On "blocks", two orbs land on its ears with a band (earmuffs). The bubble bounces off and greys out, and stays readable. No red cross. |
+| 4 ...night shift, breaking it down. | s04: 1 AM indigo | A hard hat pops on at "shift". The pluck/toss/crush cycle continues. The "you" inset (awake, phone glow) sits under the badge. |
+| 5 One sleep study ... cut over an hour of sleep. | s05: the turn, grey-blue spotlight | It reads a "SLEEP STUDY" clipboard. On "cut" the jaw drops, the clipboard dips and an hour-wedge breaks off a bedside clock. "-1 HOUR" lands on "hour" (exact-word match, not "hours"). The source line starts here. |
+| 6 And people didn't even notice. | s06: spotlight | It points at the "you" inset (asleep, Z's). "DIDN'T NOTICE" lands on "notice", and it gives a flat stare. The source line sits at 59-62% after the camera zoom (baseline y 1518). |
+| 7 5 AM. Alarm in 2 hours. I'm still on it. | s07: sunrise | The phone (7:00, snooze) buzzes on "alarm" and the liver taps it. "2 HRS" lands on "hours". On "still" it squeezes an orb in a raised fist. |
+| 8 Tonight you're wiped. Didn't notice? So you reach for another... | s08: midnight | A yawn on "wiped", a shrug on "notice", an arm out on "reach". The can slides in from off-frame and is in the hand on the last frame. **Scene 8's last frame = scene 1's frame 0, pixel diff 0.** Line 8 `"move": "out"` ends at zoom 1.03 against line 1's 1.02. |
+
+- **Can**: no longer a battery. It is a tall 0.42 w/h lime can with a tapered aluminium neck on top only, a dark rolled bottom rim, a dark wave band with white bubbles (no bolt), condensation, a pull tab (`tab=`) and fizz (`fizz=`).
+- **New pieces in organs.py**: `you_inset()`, a clock `wedge=`, the knuckle redesign, and the arm entry `(hx, hy, front, grip, sx, sy)` (a shoulder override, used for the hand that holds the can).
+  - **`you_inset()`**: a faceless silhouette in bed, awake (with phone glow) or asleep (with Z's).
+  - **Knuckle redesign**: a bent finger seen from the side, with the face on the knuckle, creases on top, the nail on the fingertip, and a cutaway `joint_window()` showing the bone ends, the fluid gap and the bubble.
+  - **Brain**: no stem. See `vd_new_characters.jpg`.
+- **Checks**: `stills` with the real overlay, 3 `--draft` renders (about 36 s each) looked at frame by frame, including every transition and the loop seam. 576 robustness frames rendered without errors (A.t from -0.6 to dur+0.6, with and without word timings).
+- **Fixed after looking at the frames with captions and badges**:
+  - the tag colliding with the hook text;
+  - fizz flying into the hook text;
+  - the "you" inset under the series badge;
+  - the brain cropped by line 3's pan;
+  - the scene 3 hand dropping into the caption band;
+  - the scene 2 can off the frame edge (removed);
+  - a front arm crossing the face in scene 3;
+  - the source line pushed below 62% by the zoom.
+- **Still open**:
+  - The camera zoom differs by 1% at the loop (a renderer change would fix it).
+  - The knuckle can read as an arch or horseshoe at thumbnail size, so judge it in #2's own frames.
+  - The "you" inset is small (r 118 in scene 4). It reads as "a person in bed" but not much more.
+  - The first 0.2 s of the hook text overlaps the can's neck very slightly at the right of "SLEEP: 0".
