@@ -439,50 +439,58 @@ def liver(cv, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, look=
 
 
 # ------------------------------------------------------------------ the knuckle (Short #2)
+FINGER = (240, 178, 150)
 BONE = (238, 222, 192)
 
 
 def knuckle_path(x, y, s, t=0.0):
-    """A finger joint: the rounded head of a finger bone (two knuckle bumps on top), a waist, and the
-    flared end of the next bone below it."""
+    """A finger segment standing up: a rounded tip on top (with the nail), a soft bulge at the knuckle
+    in the middle, slightly tapered toward the top."""
     wob = 1 + 0.01 * math.sin(t * 2.4)
-    pts = [(-250, -110), (-262, -215), (-190, -292), (-80, -292), (0, -250), (80, -292), (190, -292), (262, -215),
-           (250, -110), (205, -10), (150, 70), (138, 150), (172, 215), (205, 262), (150, 300), (0, 312), (-150, 300),
-           (-205, 262), (-172, 215), (-138, 150), (-150, 70), (-205, -10)]
+    pts = [(-205, -200), (-180, -285), (-100, -330), (0, -340), (100, -330), (180, -285), (205, -200), (215, -80),
+           (250, 40), (255, 120), (232, 200), (225, 290), (150, 318), (0, 324), (-150, 318), (-225, 290), (-232, 200),
+           (-255, 120), (-250, 40), (-215, -80)]
     return smooth_path([(x + px * s * wob, y + py * s) for px, py in pts])
 
 
-def _knuckle_detail(cv, x, y, s, t, pth, bubble=0.0):
+def _knuckle_detail(cv, x, y, s, t, pth):
     c = cv.c
     c.save()
     c.clipPath(pth, doAntiAlias=True)
-    # the joint line: cartilage (glossy blue-white) where the two bones meet
-    c.drawRect(skia.Rect.MakeLTRB(x - 300 * s, y + 160 * s, x + 300 * s, y + 205 * s), lin(0, y + 160 * s, 0, y + 205 * s,
-               [(200, 225, 245), (150, 190, 230), (90, 120, 170)]))
-    c.drawRect(skia.Rect.MakeLTRB(x - 300 * s, y + 166 * s, x + 300 * s, y + 172 * s), blurred((255, 255, 255), 0.7, 2 * s))
-    # bone pores and the crease between the two knuckle bumps
-    c.drawPath(smooth_path([(x, y - 250 * s), (x + 6 * s, y - 200 * s), (x, y - 160 * s)], close=False),
-               blurred(dark(BONE, 0.45), 0.5, 6 * s, stroke=12 * s))
-    rnd = np.random.default_rng(31)
-    for _ in range(16):
-        px, py = rnd.uniform(-220, 220), rnd.uniform(-260, 290)
-        c.drawCircle(x + px * s, y + py * s, rnd.uniform(4, 9) * s, paint(dark(BONE, 0.3), 0.35))
+    # the fingernail on top: glossy, with a pale moon
+    nail = smooth_path([(x - 120 * s, y - 250 * s), (x - 95 * s, y - 318 * s), (x, y - 335 * s), (x + 95 * s, y - 318 * s),
+                        (x + 120 * s, y - 250 * s), (x, y - 232 * s)])
+    c.drawPath(nail, lin(0, y - 335 * s, 0, y - 232 * s, [(255, 240, 236), (246, 196, 190), (230, 160, 150)]))
+    c.drawOval(skia.Rect.MakeXYWH(x - 60 * s, y - 262 * s, 120 * s, 34 * s), paint((255, 246, 240), 0.8))
+    c.drawPath(nail, paint(dark(FINGER, 0.35), 0.8, stroke=5 * s))
+    c.drawOval(skia.Rect.MakeXYWH(x - 80 * s, y - 318 * s, 70 * s, 22 * s), blurred((255, 255, 255), 0.9, 4 * s))
+    # knuckle creases across the bulge (the joint)
+    for k, (yy, w) in enumerate(((150, 150), (182, 190), (214, 140))):
+        p = skia.Path()
+        p.moveTo(x - w * s, y + yy * s)
+        p.quadTo(x, y + (yy - 26) * s, x + w * s, y + yy * s)
+        c.drawPath(p, blurred(dark(FINGER, 0.42), 0.75, 2.5 * s, stroke=8 * s))
+        c.save()
+        c.translate(0, 7 * s)
+        c.drawPath(p, blurred(light(FINGER, 0.5), 0.5, 3 * s, stroke=5 * s, blend="screen"))
+        c.restore()
     c.restore()
 
 
-KNUCKLE_SPEC = dict(rgb=BONE, path=knuckle_path, foot=312, width=560, cx=0, light=(-40, -120, 330), spec=(-150, -220, 70),
-                    face=(0, -110, 1.12), gap=112, iris=(80, 170, 120), shoulders=((-220, 20), (220, 20)),
-                    front_shoulders=((-170, 60), (170, 60)), sweat=((-250, -250), (240, -260), (180, 40)),
-                    arm_rgb=(226, 196, 170), detail=_knuckle_detail)
+KNUCKLE_SPEC = dict(rgb=FINGER, path=knuckle_path, foot=324, width=560, cx=0, light=(-60, -80, 330), spec=(-130, -170, 60),
+                    face=(0, -70, 1.05), gap=106, iris=(80, 170, 120), shoulders=((-200, 0), (200, 0)),
+                    front_shoulders=((-170, 60), (170, 60)), sweat=((-230, -220), (220, -240), (240, 60)),
+                    arm_rgb=dark(FINGER, 0.08), detail=_knuckle_detail)
 
 
 def knuckle(cv, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, look=(0, 0), sq=None,
             arms=("down", "down"), sweat=0.0, tilt=0.0, hands=None, shadow=True, bob=True, bubble=0.0, pop=0.0):
-    """A finger-joint character (Short #2, knuckle cracking). Same parameters as liver(); bubble 0..1 grows
-    a gas bubble in the joint fluid at the joint line, pop 0..1 bursts it (the 'crack')."""
+    """A finger-joint character (Short #2, knuckle cracking): a finger segment with its nail on top and the
+    knuckle creases at the joint. Same parameters as liver(); bubble 0..1 grows a gas bubble in the joint
+    (seen through the skin, at the creases), pop 0..1 bursts it: the 'crack'."""
     def extra(cv_, x_, y_, s_, t_):
         if bubble > 0 or pop > 0:
-            joint_bubble(cv_, x_ + 120 * s_, y_ + 185 * s_, 60 * s_ * max(bubble, 0.01), pop)
+            joint_bubble(cv_, x_ + 150 * s_, y_ + 180 * s_, 62 * s_ * max(bubble, 0.3), pop)
     toon(cv, KNUCKLE_SPEC, x, y, s, t, expr, talk, blink, look, sq, arms, sweat, tilt, hands, shadow, bob, extra)
 
 
@@ -518,10 +526,10 @@ def _brain_under(cv, x, y, s, t):
     c = cv.c
     # brain stem and cerebellum, behind the main body
     st = skia.Path()
-    st.moveTo(x + 40 * s, y + 120 * s)
-    st.cubicTo(x + 50 * s, y + 220 * s, x + 80 * s, y + 260 * s, x + 70 * s, y + 300 * s)
-    c.drawPath(st, paint(dark(BRAIN, 0.45), 1, stroke=96 * s))
-    c.drawPath(st, paint(dark(BRAIN, 0.15), 1, stroke=80 * s))
+    st.moveTo(x + 110 * s, y + 120 * s)
+    st.cubicTo(x + 115 * s, y + 200 * s, x + 135 * s, y + 240 * s, x + 130 * s, y + 280 * s)
+    c.drawPath(st, paint(dark(BRAIN, 0.6), 1, stroke=76 * s))
+    c.drawPath(st, paint(dark(BRAIN, 0.35), 1, stroke=62 * s))
     c.drawPath(st, blurred(light(BRAIN, 0.3), 0.6, 6 * s, stroke=16 * s))
     cb = skia.Rect.MakeXYWH(x + 120 * s, y + 90 * s, 210 * s, 140 * s)
     c.drawOval(cb, rad(x + 190 * s, y + 130 * s, 140 * s, [light(BRAIN, 0.1), dark(BRAIN, 0.2), dark(BRAIN, 0.5)], [0, 0.6, 1]))

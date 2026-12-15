@@ -269,13 +269,15 @@
     "gain": 0.32
    }
   ],
-  "pulse": {
-   "from": 3,
-   "to": 7,
-   "period": 0.5,
-   "note": "E1",
-   "gain": 0.35
-  },
+  "pulse": [
+   {
+    "from": 3,
+    "to": 7,
+    "period": 0.5,
+    "note": "E1",
+    "gain": 0.35
+   }
+  ],
   "hush": [
    {
     "line": 5,
