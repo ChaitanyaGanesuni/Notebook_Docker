@@ -1,17 +1,19 @@
 {
  "title": "Cracking Your Knuckles 36,500 Times: Your Joint",
- "format": "English, 30-38 s vertical Short, soft-3D code-drawn cartoon, first-person joint narrator (Inside You, Minute by Minute #2). Counter structure: the badge counts cracks instead of clock time.",
+ "format": "English, about 31 s vertical Short (v2: about 89 spoken words), soft-3D code-drawn cartoon, first-person joint narrator (Inside You #2). Counter structure: the badge counts cracks instead of clock time.",
  "label": " ",
  "series": "INSIDE YOU · #2",
  "top_until": 2.0,
  "fade_out": 0.04,
  "facts": [
-  "36,500 cracks is a story counter for 'you', not a measured average (about 10 cracks a day for 10 years). The script never claims it is typical. FOR THE FACT RESEARCHER: Unger's own 1998 letter reportedly estimates his left hand was cracked 'at least 36,500 times' (twice a day for 50 years). If that is confirmed in the paper, the description can say the number is his; if not, keep it as a story counter only.",
+  "VERIFY (36,500 source): 36,500 cracks is a story counter for 'you', not a measured average (about 10 cracks a day for 10 years). The script never claims it is typical. FOR THE FACT RESEARCHER: Unger's own 1998 letter reportedly estimates his left hand was cracked 'at least 36,500 times' (twice a day for 50 years). If that is confirmed in the paper, the description can say the number is his; if not, keep it as a story counter only.",
   "The pop: real-time MRI showed the sound comes with a gas cavity FORMING in the joint fluid as the joint surfaces separate (tribonucleation), not a bubble collapsing (Kawchuk et al., PLOS ONE 2015). Script: 'scientists filmed it in an MRI ... the bubble is being born'. Note: the forming-vs-collapsing debate is not fully closed (a 2018 Scientific Reports model argued for partial collapse); the script attributes the claim to the 2015 MRI and does not say 'case closed'.",
   "'My bones pull apart' is a simplification of the joint surfaces separating under traction in Kawchuk 2015.",
   "Unger (Arthritis & Rheumatism 41(5):949-950, 1998; Ig Nobel Medicine 2009) cracked only his left hand and used his right as a control; he found no arthritis in either hand and no difference between them. Duration is quoted as 50 years in some sources and 60+ in others, so the script says 'for over 50 years', which is safe either way. It is one man, and the script says 'one doctor' out loud so nobody hears it as a trial.",
   "deWeber et al., JABFM 2011 (n = 215): no association between habitual knuckle cracking and hand osteoarthritis. Script: 'A 2011 study found no link either.' Line 7 'No arthritis in either hand' is Unger's own finding (he examined his own hands), placed right after the doctor line so it reads as his result. The script only says 'no link to arthritis'; it does NOT say cracking is harmless (an older 1990 study, Castellanos, reported hand swelling and lower grip strength in habitual crackers, so 'harmless' would overclaim). No advice to crack or not to crack.",
-  "Line 4 badge '1971': the bubble-collapse explanation is usually traced to Unsworth et al., Ann Rheum Dis 1971 (PubMed). FOR THE FACT RESEARCHER: confirm on PubMed; if it cannot be confirmed, change the badge to 'CRACK #1' (no flash). Badge years (2015, 2011) and counts are story beats; the source line on the turn reads 'PLOS ONE, 2015'."
+  "VERIFY (1971 badge): Line 4 badge '1971': the bubble-collapse explanation is usually traced to Unsworth et al., Ann Rheum Dis 1971 (PubMed). FOR THE FACT RESEARCHER: confirm on PubMed; if it cannot be confirmed, change the badge to 'CRACK #1' (no flash). Badge years (2015, 2011) and counts are story beats; the source line on the turn reads 'PLOS ONE, 2015'.",
+  "v2 wording map: line 1 'They swore you'd lose your hands to arthritis' is the myth's voice, not a claim (as in v1). Line 5 'Then scientists filmed it in an MRI' drops the spoken year; the 2015 badge and the 'PLOS ONE, 2015' source line carry it. Lines 6-7 (Unger, deWeber 2011) unchanged from v1.",
+  "v2 line 8 badge 'CRACK #36,499' is a story gag: the next crack (the replay's line 1) is #36,500. No claim."
  ],
  "sources": [
   "Kawchuk GN et al. Real-Time Visualization of Joint Cavitation. PLOS ONE 2015: https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549",
@@ -24,9 +26,9 @@
    "lines": [
     {
      "id": 1,
-     "text": "You cracked your knuckles 36,500 times. I'm your knuckle.",
-     "spoken": "You cracked your knuckles thirty-six thousand five hundred times. I'm your knuckle.",
-     "hit": "knuckle",
+     "text": "36,500 cracks. They swore you'd lose your hands to arthritis.",
+     "spoken": "Thirty-six thousand five hundred cracks. They swore you'd lose your hands to arthritis.",
+     "hit": "arthritis",
      "year": "CRACK #36,500",
      "move": "in",
      "punch": 0.06,
@@ -45,14 +47,19 @@
        "type": "impact",
        "t": 0.05,
        "gain": 0.6
+      },
+      {
+       "type": "stamp",
+       "word": "arthritis",
+       "gain": 0.7
       }
      ]
     },
     {
      "id": 2,
-     "text": "They said you'd lose your hands to arthritis. But what is that pop?",
-     "spoken": "They said you'd lose your hands to arthritis. But what is that pop?",
-     "hit": "arthritis",
+     "text": "I'm your knuckle. But what's that pop?",
+     "spoken": "I'm your knuckle. But what's that pop?",
+     "hit": "pop",
      "year": "CRACK #36,500",
      "move": "in",
      "punch": 0.08,
@@ -62,11 +69,6 @@
      },
      "cues": [
       {
-       "type": "stamp",
-       "word": "arthritis",
-       "gain": 0.7
-      },
-      {
        "type": "pop",
        "word": "pop",
        "gain": 0.6
@@ -75,8 +77,8 @@
     },
     {
      "id": 3,
-     "text": "Rewind. Crack number 1. You bend me, and my bones pull apart.",
-     "spoken": "Rewind. Crack number one. You bend me, and my bones pull apart.",
+     "text": "Crack number 1. You bend me, and my bones pull apart.",
+     "spoken": "Crack number one. You bend me, and my bones pull apart.",
      "hit": "apart",
      "year": "CRACK #1",
      "flash": true,
@@ -88,7 +90,7 @@
      "cues": [
       {
        "type": "riser",
-       "word": "Rewind",
+       "word": "Crack",
        "gain": 0.5
       },
       {
@@ -125,8 +127,8 @@
     },
     {
      "id": 5,
-     "text": "In 2015, scientists filmed it in an MRI. It's not bursting. It's being born.",
-     "spoken": "In twenty fifteen, scientists filmed it in an M R I. It's not bursting. It's being born.",
+     "text": "Then scientists filmed it in an MRI. It's not bursting. It's being born.",
+     "spoken": "Then scientists filmed it in an M R I. It's not bursting. It's being born.",
      "hit": "born",
      "year": "2015",
      "flash": true,
@@ -201,10 +203,10 @@
     },
     {
      "id": 8,
-     "text": "So it's just gas. And look... you're bending me again...",
-     "spoken": "So it's just gas. And look... you're bending me again...",
+     "text": "Just gas. Oh, you're bending me again. That makes...",
+     "spoken": "Just gas. Oh... you're bending me again. That makes...",
      "hit": "again",
-     "year": "CRACK #36,500",
+     "year": "CRACK #36,499",
      "flash": true,
      "move": "in",
      "in": {
