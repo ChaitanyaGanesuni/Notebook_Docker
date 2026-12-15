@@ -1,0 +1,80 @@
+{
+  "total_duration": 29.193,
+  "lead_in": 0.25,
+  "tail_out": 0.45,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "Midnight energy drink? By 5 AM, about half of it can still be in your blood.",
+      "vo": "Midnight energy drink? By five A M, about half of it can still be in your blood.",
+      "start": 0.25,
+      "end": 4.985,
+      "duration": 4.735
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "I'm your liver. But what did it cost you?",
+      "vo": "I'm your liver. But what did it cost you?",
+      "start": 5.235,
+      "end": 7.124,
+      "duration": 1.889
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "12:20. It blocks the signal that says \"I'm tired.\"",
+      "vo": "Twelve twenty. It blocks the signal that says, I'm tired.",
+      "start": 7.374,
+      "end": 10.439,
+      "duration": 3.066
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "1 AM. Wide awake. I'm on the night shift, breaking it down.",
+      "vo": "One A M. Wide awake. I'm on the night shift, breaking it down.",
+      "start": 10.689,
+      "end": 14.764,
+      "duration": 4.074
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "One sleep study: a big dose 6 hours before bed still cut over an hour of sleep.",
+      "vo": "One sleep study: a big dose six hours before bed still cut over an hour of sleep.",
+      "start": 15.014,
+      "end": 19.753,
+      "duration": 4.74
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "And people didn't even notice.",
+      "vo": "And people didn't even notice.",
+      "start": 20.003,
+      "end": 21.491,
+      "duration": 1.488
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "5 AM. Alarm in 2 hours. I'm still on it.",
+      "vo": "Five A M. Alarm in two hours. I'm still on it.",
+      "start": 21.741,
+      "end": 25.196,
+      "duration": 3.455
+    },
+    {
+      "id": 8,
+      "scene": "T01",
+      "caption": "Tonight you're wiped. Didn't notice? So you reach for another...",
+      "vo": "Tonight you're wiped. Didn't notice? So you reach for another...",
+      "start": 25.446,
+      "end": 28.743,
+      "duration": 3.297
+    }
+  ]
+}

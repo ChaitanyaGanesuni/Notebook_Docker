@@ -1,0 +1,90 @@
+[
+ {
+  "id": 1,
+  "take": "T01",
+  "start": 0.0,
+  "end": 5.251,
+  "speech_s": 4.52,
+  "letters": 61,
+  "lps": 13.49,
+  "text": "Midnight energy drink? By 5 AM, about half of it can still be in your blood.",
+  "flag": false
+ },
+ {
+  "id": 2,
+  "take": "T01",
+  "start": 5.251,
+  "end": 7.971,
+  "speech_s": 1.95,
+  "letters": 30,
+  "lps": 15.35,
+  "text": "I'm your liver. But what did it cost you?",
+  "flag": false
+ },
+ {
+  "id": 3,
+  "take": "T01",
+  "start": 7.971,
+  "end": 12.35,
+  "speech_s": 3.81,
+  "letters": 44,
+  "lps": 11.56,
+  "text": "12:20. It blocks the signal that says \"I'm tired.\"",
+  "flag": false
+ },
+ {
+  "id": 4,
+  "take": "T01",
+  "start": 12.35,
+  "end": 16.941,
+  "speech_s": 3.92,
+  "letters": 45,
+  "lps": 11.47,
+  "text": "1 AM. Wide awake. I'm on the night shift, breaking it down.",
+  "flag": false
+ },
+ {
+  "id": 5,
+  "take": "T01",
+  "start": 16.941,
+  "end": 20.772,
+  "speech_s": 3.61,
+  "letters": 63,
+  "lps": 17.44,
+  "text": "One sleep study: a big dose 6 hours before bed still cut over an hour of sleep.",
+  "flag": false
+ },
+ {
+  "id": 6,
+  "take": "T01",
+  "start": 20.772,
+  "end": 22.584,
+  "speech_s": 1.63,
+  "letters": 24,
+  "lps": 14.75,
+  "text": "And people didn't even notice.",
+  "flag": false
+ },
+ {
+  "id": 7,
+  "take": "T01",
+  "start": 22.584,
+  "end": 27.904,
+  "speech_s": 4.85,
+  "letters": 32,
+  "lps": 6.59,
+  "text": "5 AM. Alarm in 2 hours. I'm still on it.",
+  "flag": true
+ },
+ {
+  "id": 8,
+  "take": "T01",
+  "start": 27.904,
+  "end": 30.186,
+  "speech_s": 2.12,
+  "letters": 48,
+  "lps": 22.64,
+  "text": "Tonight you're wiped. Didn't notice? So you reach for another...",
+  "flag": true
+ }
+]
