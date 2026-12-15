@@ -88,9 +88,12 @@ most often (18%) and 50-61 s Shorts least often (9%). At 98 words, both are abou
 1. **We are choosing hooks by 1-5 point score gaps.** The scorer's own docstring says it "barely" separates a creator's
    hits from their misses. A gap under about 5 points is noise.
    **Change:** add one measured tie-breaker to scripts_notes, **seconds until the stake word is spoken**.
-   v2 values: #1 "half" at about 1.9 s, #2 "lose your hands" at about 3.3 s, #3 "limit" at about 3.4 s.
-   Target 2.5 s or less. Below 5 points of score difference, the faster stake wins.
-2. **#2 and #3 put the stake after 3 s,** because their numbers are long to say: "thirty-six thousand five hundred" takes about 1.8 s.
+   v2 values, counting spoken words at 2.83 words/s (170 wpm): #1 "half" at about 3.2 s (word 9),
+   #2 "lose your hands" at about 4.2 s (words 10-12), #3 "limit" at about 5.6 s (word 16).
+   Target 3 s or less. Below 5 points of score difference, the faster stake wins.
+2. **#2 and #3 put the stake after 4 s,** and #3 is the worst. Their numbers are long to say: "thirty-six thousand five hundred" takes about 1.8 s,
+   and #3's line 1 runs 16 words before "limit". Until the voice gets there, the `OVER THE LIMIT` stamp in visual scene 1 carries the stake.
+   **Change for #3:** land that stamp at 0.5 s, not on the spoken word.
    Make the number visual. At frame 0, the badge `CRACK #36,500` and the `HOUR 24` blink are already on screen, so the voice
    can start on the stake. For example, #3: "Awake 24 hours? I'm about as impaired as someone over the drink-drive limit."
    That is the same words as v2, re-ordered, and needs the fact editor's OK. Get it scored before voicing.
