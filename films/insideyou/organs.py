@@ -78,20 +78,23 @@ def grade_of(cv):
     return getattr(cv, "_grade", DEFAULT_GRADE)
 
 
-def glossy(cv, pth, base, x, y, size, rim=None, gloss=0.85, spec=None, outline=True):
+def glossy(cv, pth, base, x, y, size, rim=None, gloss=0.85, spec=None, outline=True, sss=None):
     """Fill pth like a lit 3D surface. (x, y, size): the body's centre and radius, for the gradients.
     Key light top-left, a strong core (form) shadow bottom-right, a rim light in the grade's colour,
     bounce light from below, ambient occlusion on the edge, a broad sheen and a sharp specular."""
     c = cv.c
     g = grade_of(cv)
     rim = rim or g["rim"]
+    dk = dark
+    if sss:       # subsurface: shadows on skin go warm red instead of grey (tint, amount)
+        dk = lambda c_, k: mix(dark(c_, k), dark(sss[0], k * 0.5), sss[1])  # noqa: E731
     c.drawPath(pth, rad(x - size * 0.4, y - size * 0.5, size * 1.75,
-                         [light(base, 0.34), light(base, 0.08), dark(base, 0.38), dark(base, 0.62)], [0.0, 0.38, 0.78, 1.0]))
+                         [light(base, 0.34), light(base, 0.08), dk(base, 0.38), dk(base, 0.62)], [0.0, 0.38, 0.78, 1.0]))
     c.save()
     c.clipPath(pth, doAntiAlias=True)
     # core shadow: the terminator band that makes the form turn away from the light
-    c.drawCircle(x + size * 0.75, y + size * 0.95, size * 1.05, blurred(dark(base, 0.72), 0.55, size * 0.3))
-    c.drawCircle(x + size * 0.9, y + size * 1.15, size * 0.8, blurred(dark(base, 0.85), 0.4, size * 0.2))
+    c.drawCircle(x + size * 0.75, y + size * 0.95, size * 1.05, blurred(dk(base, 0.72), 0.55, size * 0.3))
+    c.drawCircle(x + size * 0.9, y + size * 1.15, size * 0.8, blurred(dk(base, 0.85), 0.4, size * 0.2))
     # bounce light from below, in the grade's colour
     c.drawCircle(x - size * 0.15, y + size * 1.3, size * 0.75, blurred(g["bounce"], 0.32, size * 0.25, blend="screen"))
     # rim light: the edge outline, blurred, pushed down-right (back light) and up-left (key)
@@ -104,7 +107,7 @@ def glossy(cv, pth, base, x, y, size, rim=None, gloss=0.85, spec=None, outline=T
     c.drawPath(pth, blurred(light(base, 0.6), 0.35, size * 0.04, blend="screen", stroke=size * 0.05))
     c.restore()
     # inner edge darkening (ambient occlusion on the silhouette)
-    c.drawPath(pth, blurred(dark(base, 0.75), 0.4, size * 0.05, stroke=size * 0.045))
+    c.drawPath(pth, blurred(dk(base, 0.75), 0.4, size * 0.05, stroke=size * 0.045))
     c.restore()
     # specular: a broad soft sheen and a sharp hot spot, plus a small second catch
     sx, sy, sr = spec or (x - size * 0.42, y - size * 0.42, size * 0.2)
@@ -115,7 +118,7 @@ def glossy(cv, pth, base, x, y, size, rim=None, gloss=0.85, spec=None, outline=T
     c.drawCircle(sx + sr * 0.95, sy + sr * 0.05, sr * 0.14, blurred((255, 255, 255), 0.8 * gloss, sr * 0.04))
     c.restore()
     if outline:     # a thin dark contour: keeps the silhouette at phone size
-        c.drawPath(pth, paint(dark(base, 0.72), 0.85, stroke=max(2.0, size * 0.014)))
+        c.drawPath(pth, paint(dk(base, 0.72), 0.85, stroke=max(2.0, size * 0.014)))
 
 
 def floor_shadow(cv, x, y, w, a=0.45):
@@ -222,7 +225,7 @@ def face(cv, x, y, s, expr="neutral", talk=False, blink=False, look=(0, 0), lidc
     r = 80 * s
     # eye sockets: a soft dark pool the eyes sit in (depth)
     cv.c.drawOval(skia.Rect.MakeXYWH(x - (gap + 105) * s, y - 115 * s, (gap + 105) * 2 * s, 225 * s),
-                  blurred(dark(lidc, 0.45), 0.35, 30 * s))
+                  blurred(dark(lidc, 0.45), 0.35 if sum(lidc) < 450 else 0.18, 30 * s))
     for side in (-1, 1):
         ex = x + side * gap * s
         eye(cv, ex, y, r, look, lid, la * side, low=low, iris=iris, pupil=1.2 if expr == "shock" else 1.0)
@@ -277,7 +280,7 @@ def arm(cv, sx, sy, hx, hy, s, rgb, bend=0.25, glove=(250, 246, 240), grip=False
         py = (1 - u) ** 2 * sy + 2 * (1 - u) * u * ey + u * u * hy
         pts.append((px, py, (34 - 12 * u) * s))
     if socket:
-        c.drawCircle(sx + 6 * s, sy + 12 * s, 52 * s, blurred((20, 0, 10), 0.45, 16 * s))
+        c.drawCircle(sx + 6 * s, sy + 12 * s, 44 * s, blurred((20, 0, 10), 0.3, 14 * s))
     for px, py, r in pts:
         c.drawCircle(px, py, r + 4.5 * s, paint(dark(rgb, 0.55)))
     for px, py, r in pts:
@@ -290,7 +293,7 @@ def arm(cv, sx, sy, hx, hy, s, rgb, bend=0.25, glove=(250, 246, 240), grip=False
         p.lineTo(px - r * 0.35, py - r * 0.4)
     c.drawPath(p, blurred(light(rgb, 0.55), 0.8, 4 * s, stroke=9 * s))
     if socket:
-        c.drawCircle(sx, sy, 40 * s, rad(sx - 12 * s, sy - 14 * s, 52 * s, [light(rgb, 0.3), rgb, dark(rgb, 0.35)], [0, 0.55, 1]))
+        c.drawCircle(sx, sy, 36 * s, rad(sx - 12 * s, sy - 14 * s, 50 * s, [light(rgb, 0.3), rgb, dark(rgb, 0.2)], [0, 0.6, 1]))
     ang = math.degrees(math.atan2(hy - pts[-3][1], hx - pts[-3][0]))
     hand(cv, hx, hy, s, ang, grip, glove)
 
@@ -363,7 +366,7 @@ def toon(cv, spec, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, 
     c.drawPath(pth, blurred((10, 0, 10), 0.4, 30 * s))
     cx, cy, cr = spec["light"]
     sx, sy, sr = spec["spec"]
-    glossy(cv, pth, base, x + cx * s, by + cy * s, cr * s, spec=(x + sx * s, by + sy * s, sr * s))
+    glossy(cv, pth, base, x + cx * s, by + cy * s, cr * s, spec=(x + sx * s, by + sy * s, sr * s), sss=spec.get("sss"))
     if spec.get("detail"):
         spec["detail"](cv, x, by, s, t, pth)
     if extra:
@@ -426,7 +429,7 @@ def _liver_detail(cv, x, y, s, t, pth):
 
 LIVER_SPEC = dict(rgb=LIVER, path=lambda x, y, s, t: liver_path(x, y, s, 1.0, t), foot=230, width=820, cx=40,
                   light=(-60, -40, 360), spec=(-215, -175, 80), face=(-115, -55, 1.22), gap=118,
-                  shoulders=((-330, 70), (330, -60)), front_shoulders=((-250, 120), (250, 40)),
+                  shoulders=((-330, 70), (330, -60)), front_shoulders=((-230, 140), (170, 120)),
                   sweat=((-360, -190), (250, -235), (400, -170)), under=_gallbladder, detail=_liver_detail)
 
 
@@ -439,7 +442,7 @@ def liver(cv, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, look=
 
 
 # ------------------------------------------------------------------ the knuckle (Short #2)
-FINGER = (240, 178, 150)
+FINGER = (252, 198, 168)
 BONE = (238, 222, 192)
 
 
@@ -477,10 +480,10 @@ def _knuckle_detail(cv, x, y, s, t, pth):
     c.restore()
 
 
-KNUCKLE_SPEC = dict(rgb=FINGER, path=knuckle_path, foot=324, width=560, cx=0, light=(-60, -80, 330), spec=(-130, -170, 60),
+KNUCKLE_SPEC = dict(rgb=FINGER, path=knuckle_path, foot=324, width=560, cx=0, light=(-50, -40, 460), spec=(-130, -170, 60),
                     face=(0, -70, 1.05), gap=106, iris=(80, 170, 120), shoulders=((-200, 0), (200, 0)),
                     front_shoulders=((-170, 60), (170, 60)), sweat=((-230, -220), (220, -240), (240, 60)),
-                    arm_rgb=dark(FINGER, 0.08), detail=_knuckle_detail)
+                    arm_rgb=dark(FINGER, 0.08), detail=_knuckle_detail, sss=((230, 70, 70), 0.6))
 
 
 def knuckle(cv, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, look=(0, 0), sq=None,
@@ -584,7 +587,7 @@ def _brain_detail(cv, x, y, s, t, pth):
 BRAIN_SPEC = dict(rgb=BRAIN, path=brain_path, foot=185, width=700, cx=0, light=(-60, -80, 340), spec=(-190, -200, 70),
                   face=(-20, 10, 1.05), gap=112, iris=(110, 110, 220), shoulders=((-290, 60), (290, 60)),
                   front_shoulders=((-220, 120), (220, 120)), sweat=((-330, -150), (250, -230), (330, -60)),
-                  under=_brain_under, detail=_brain_detail)
+                  under=_brain_under, detail=_brain_detail, sss=((220, 60, 110), 0.4))
 
 
 def brain(cv, x, y, s=1.0, t=0.0, expr="neutral", talk=False, blink=False, look=(0, 0), sq=None,
