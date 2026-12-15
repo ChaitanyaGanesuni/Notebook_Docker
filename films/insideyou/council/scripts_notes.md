@@ -324,3 +324,101 @@ Badge: HOUR 24 → HOUR 24 → HOUR 17 → HOUR 20 → HOUR 24 → 12:00 AM → 
 - **#3:** "as impaired as a drunk driver" became "about as impaired as someone over the drink-drive limit". The loop spiral is a warning picture, not a challenge. There's no "don't drive" line; the description may carry "Drowsy driving is a real risk: see CDC."
 - **All three:** no dose numbers and no "it's safe". The hook scores held: 73 / 74 / 70.
 - **Engine fix (showrunner):** in all three files, `score.pulse` is now a list (`[{...}]`), because `make_bed` loops over it. The sound designer's proposed score and cues (`sound_plan.md`, section 3) are not adopted yet; the debate round decides.
+
+---
+
+# v3 (frozen)
+
+Applies `decisions.md` D1, D2, D3, D7 (line 8 `move: out`, `punch: 0`), D8 (one hit per moment, no spoken "Rewind", the sting on frame 0) and D9 (titles, #3 top text), plus addendum A1-A3.
+Facts are worded exactly as the fact editor approved them (`facts_research.md`, `debate_facts.md`), and each `facts` list records the v3 wording.
+
+**Counting rules:**
+- **Words** = every whitespace token in `spoken`, so "A M" is 2 tokens and "thirty-six" is 1.
+- **Characters** = the `spoken` lines joined by newlines (what the TTS bills).
+- **Runtime** = words / 170 wpm + 0.3 s x 7 cuts.
+
+**Check:** `/tmp/claude-0/s/363911642875/scratchpad/check.py` confirms four things, and it passes on all three files:
+- every `hit`, cue `word` and `hush` word prefix-matches a caption word in its own line;
+- no cue shares the hush word (the hush already fires the engine's drum);
+- `pulse` is a list;
+- it prints the counts. Run it again after any edit:
+  `python3 <scratchpad>/check.py films/insideyou/*/script.json`
+
+**Sting:** `tick` + `heartbeat` (lub-dub) at about 0.35-0.45 s in #1 and #2, after the opening can or crack `pop` at 0.0. In #3 it plays at 0.0 and 0.12 s.
+The engine has no can-fizz sound, so `pop` stands in for it. The sound designer can swap in a fizz.
+
+| Short | Title | Top text | Hook (lines 1-2) score | Words | Characters | Runtime |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1 Energy drink at midnight | Midnight Energy Drink: Half Left at 5 AM? | `CAN: 1` / `SLEEP: 0` | 72 | 92 | 468 | about 34.6 s |
+| #2 Cracking your knuckles | Knuckle Cracking 50 Years: Arthritis? | `THE POP?` / `AN MRI CAUGHT IT` | 74 | 91 | 502 | about 34.2 s |
+| #3 24 hours awake | Awake 24 Hours: Impaired With 0 Drinks? | `0 DRINKS` / `LIKE 0.10%` | 70 | 91 | 509 | about 34.2 s |
+
+## #1 Energy drink at midnight: full spoken text (v3)
+
+1. [12:00 AM] Midnight energy drink? By five A M, about half of it can still be in your blood.
+2. [12:00 AM] I'm your liver. But what did it cost you?
+3. [12:20 AM] Twelve twenty. It blocks the signal that says, I'm tired.
+4. [1:00 AM] One A M. Wide awake. I'm on the night shift, breaking it down.
+5. [(no badge)] One sleep study: a big dose six hours before bed still cut over an hour of sleep.
+6. [(no badge)] And people didn't even notice.
+7. [5:00 AM] Five A M. Alarm in two hours. I'm still on it.
+8. [12:00 AM] Tonight you're wiped. Didn't notice? So you reach for another...
+
+## #2 Cracking your knuckles: full spoken text (v3)
+
+1. [CRACK #36,500] Crack your knuckles twice a day for fifty years: that's thirty-six thousand five hundred cracks.
+2. [CRACK #36,500] They swore you'd lose your hands to arthritis. I'm your knuckle. But what's that pop?
+3. [CRACK #1] Crack number one. My joint pulls apart.
+4. [1971] Pop! They called it a bubble bursting.
+5. [2015] Then an M R I filmed it. The pop came as a gas pocket was born.
+6. [50 YEARS] One doctor did exactly that. Left hand only. His right? Almost never.
+7. [2011] No arthritis in either hand. A twenty eleven study: no link.
+8. [CRACK #2] The pop? Gas. Bending me again? Picture this:
+
+## #3 24 hours awake: full spoken text (v3)
+
+1. [HOUR 24] Twenty four hours awake, and I'm about as impaired as someone over the drink-driving limit.
+2. [HOUR 24] I'm your brain. But you never drank. How?
+3. [HOUR 17] Hour seventeen. The C D C says I already test like some countries' legal limit.
+4. [HOUR 20] Hour twenty. My reactions slow down. Paying attention gets harder.
+5. [HOUR 24] Hour twenty four: like zero point one percent. Over the U S legal limit.
+6. [12:00 AM] But hour seventeen? Wake up at seven A M, and that's just midnight.
+7. [12:00 AM] Not an all nighter. Just a late night.
+8. [HOUR 17] So it's midnight. One more video... until you're
+
+## Loop checks (read aloud: last line, then line 1)
+
+- **#1:** "Tonight you're wiped. Didn't notice? So you reach for another... midnight energy drink? By 5 AM, about half of it can still be in your blood." The tag "So you reach for another..." is 5 words, about 1.7 s.
+- **#2:** "The pop? Gas. Bending me again? Picture this: crack your knuckles twice a day for 50 years: that's 36,500 cracks." Line 1 is now a hypothetical (A1), so the tag invites it in; it never says the viewer reached 36,500.
+- **#3:** "So it's midnight. One more video... until you're 24 hours awake, and I'm about as impaired as someone over the drink-driving limit." It is a picture of a spiral, not a dare.
+
+## What changed from v2 (for the visual director and the sound designer)
+
+- **#1:**
+  - Line 1 now ends on "blood", and the top text is `CAN: 1` / `SLEEP: 0`.
+  - Line 3 is "12:20. It blocks the signal that says 'I'm tired.'" (D7's "blocks the signal"). "It's in your blood" moved to line 1.
+  - Line 4 is "Wide awake" and line 7 is "5 AM. Alarm in 2 hours."
+  - Line 8 is D2's line.
+  - The turn's only hit is the hush drum on "cut". The boom is removed.
+- **#2, restructured per A1:**
+  - Line 1 is the arithmetic hypothetical. Line 2 carries the myth plus "I'm your knuckle" (the hook still scores 74, so it stays per D3).
+  - Line 3 is "Crack number 1. My joint pulls apart."
+  - The MRI line 5 is now the pop's answer, with a stamp on "born" and no hush.
+  - **The turn is line 6**, "One doctor did exactly that. Left hand only. His right? Almost never.", with the hush drum on "never".
+  - The line 8 badge is `CRACK #2`. Top text is `THE POP?` / `AN MRI CAUGHT IT` (A3).
+  - 36,500 is spoken once.
+- **#3:**
+  - The voice says only one decimal (0.10%). Line 3 is "Hour 17. The CDC says I already test like some countries' legal limit."
+  - Line 5 is "Over the US legal limit." Line 1 says "drink-driving limit".
+  - No spoken "Rewind". Top text is `0 DRINKS` / `LIKE 0.10%`.
+  - **No line describes driving.** Scene 1 is no longer the steering wheel: per A2, use the gauge labelled "LIKE 0.10%" next to a pint glass with a big "0", with the brain swaying beside it.
+  - Scene 2's "empty glass" stays.
+- **All three:** line 8 has `move: out` and `punch: 0`. There's one hit per moment: the hush word carries no other cue, and no impact is stacked under the opening pop.
+
+Hook timing, honestly:
+- #1's stake ("about half") lands at about 2.3 s.
+- #3's "impaired" lands at about 2.5 s, and "drink-driving limit" at about 4.5 s.
+- #2's number comes at the end of a 15-token line (about 5 s), and "lose your hands" at about 6 s. That is A1's price for not misattributing the count.
+- If #2 swipes early, the first fix is to reorder line 1 so the stakes come first: "They swore it would cost you your hands. Crack your knuckles twice a day for 50 years: that's 36,500 cracks." That breaks the loop join, so it should be an A/B variant, not v3.
+
+FROZEN. No further script changes without a showrunner decision.
