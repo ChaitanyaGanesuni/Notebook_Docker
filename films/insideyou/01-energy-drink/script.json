@@ -11,9 +11,9 @@
   "Drake et al., J Clin Sleep Med 2013: 400 mg of caffeine taken 6 hours before bed still cut objectively measured sleep by more than 1 hour, and people did not notice. 12 healthy sleepers: script says 'in one sleep study' and 'a big dose'.",
   "FDA: 400 mg a day is an amount not generally linked to negative effects for most healthy adults. Not stated in the script (no dose talk); goes in the description.",
   "Times on screen (12:20, 1 AM, 3 AM) are story beats, not measured absorption times: the script only says caffeine is in your blood after midnight and is about half gone by about 5 hours.",
-  "v2 wording map: line 1 'By 5 AM, half is still in you' = the about-5-hour half-life (fact 1; '5 AM' is 5 hours after the midnight can, hedged by 'about' in the facts, said without it on air as before). Line 4 'I'm on the night shift, breaking it down' = the liver breaks caffeine down (fact 1). Line 3 'Your brain stops hearing I'm tired' = adenosine simplification (fact 2).",
-  "v2 turn (lines 5-6) = Drake 2013 exactly as recorded in fact 3: 'one sleep study', 'a big dose', '6 hours before bed', 'cut over an hour of sleep', 'people didn't even notice'. VERIFY (fact editor): that 'didn't notice' is a fair plain-English reading of the study's finding that self-reported sleep did not change significantly at the 6-hour dose; if not, line 6 becomes 'And it didn't feel like it.' or is cut.",
-  "v2 line 7 says 'Dawn' instead of a second spoken '5 AM'; the badge still reads 5:00 AM. Story beat, no claim. Line 8 'Tonight you're wiped' is the story's 'you', not a claim about everyone."
+  "v2 (after facts_research.md): line 1 'By 5 AM, about half of it can still be in you' uses the editor's hedge ('about' + 'can'): average adult half-life about 5 h, StatPearls range 3-10 h, smoking shortens it, late pregnancy lengthens it, and absorption delays the peak. Line 4 'I'm on the night shift, breaking it down' = the liver breaks caffeine down (fact 1). Line 3 'It's in your blood' at 12:20 is CONFIRMED (blood levels peak 15-120 min after drinking); the script never says it PEAKS at 12:20. 'Your brain stops hearing I'm tired' = the adenosine simplification (fact 2).",
+  "v2 turn (lines 5-6) = Drake 2013, CONFIRMED by the editor: n = 12 healthy sleepers, 400 mg in a PILL, 6 h before bed, more than 1 h less sleep on the home monitor, while the sleep diaries showed only 41 min (not significant), so 'people didn't even notice'. Spoken as 'a big dose'. Never 'one can' or 'one energy drink' (a 16 oz drink has 54-328 mg). No dose number on screen or in the voice.",
+  "v2 line 7 says 'Dawn' instead of a second spoken '5 AM'; the badge still reads 5:00 AM. Story beat, no claim. Line 8 'Tonight you're wiped' is the story's 'you', not a claim about everyone. No 'it's safe' anywhere."
  ],
  "sources": [
   "StatPearls, Caffeine (NCBI Bookshelf): https://www.ncbi.nlm.nih.gov/books/NBK519490/",
@@ -26,8 +26,8 @@
    "lines": [
     {
      "id": 1,
-     "text": "Midnight energy drink? By 5 AM, half is still in you.",
-     "spoken": "Midnight energy drink? By five A M, half is still in you.",
+     "text": "Midnight energy drink? By 5 AM, about half of it can still be in you.",
+     "spoken": "Midnight energy drink? By five A M, about half of it can still be in you.",
      "hit": "half",
      "year": "12:00 AM",
      "move": "in",

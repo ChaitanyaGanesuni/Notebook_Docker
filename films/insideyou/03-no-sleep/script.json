@@ -7,19 +7,20 @@
  "fade_out": 0.04,
  "facts": [
   "CDC/NIOSH: being awake for about 17 hours gives impairment similar to a blood alcohol concentration (BAC) of about 0.05%, and about 24 hours awake similar to about 0.10% (CDC/NIOSH long work hours training, 'impaired'; NIOSH driver fatigue page). Script: 'CDC researchers say' (the comparison is from the studies NIOSH cites, Dawson & Reid, Nature 1997, and Williamson & Feyer 2000, which can go in the description as primary sources). Hedged as 'like', 'about'.",
-  "VERIFY ('drunk driver', now line 1, the hook): 'As impaired as a drunk driver' (v1 line 2, v2 line 1) is shorthand for 'impairment comparable to a BAC above the US legal limit'; line 5 gives the exact numbers. It is a comparison of test performance, not a claim that the person is legally drunk. FOR THE AUDIENCE AUDITOR/RESEARCHER: if 'drunk driver' is judged an overclaim, v2 fallback line 1: '24 hours awake, and I work like I'm over the drink-drive limit.' (keeps the loop join).",
-  "VERIFY (NHTSA wording): US per-se drink-drive limit is 0.08% BAC for drivers 21+ in every state except Utah (0.05% since 2018). Script says 'Over the US limit of 0.08', which is true for 49 states plus DC; the description can say 'in most of the US'. FOR THE FACT RESEARCHER: check NHTSA wording.",
-  "VERIFY (drowsy-driving URL): 'My reactions slow down. Paying attention gets harder.' follows CDC's drowsy-driving page: drowsiness makes drivers less able to pay attention and slows reaction time. Assigned to hour 20 as a story beat, not a measured threshold.",
+  "v2 line 1 follows the fact editor's hedge: 'I'm about as impaired as someone over the drink-drive limit' (v1 said 'as impaired as a drunk driver', which the editor rejected because 'a drunk driver' has no fixed level). CDC: 24 h awake is 'similar to having a BAC of 0.10% (above the U.S. drunk driving level of 0.08)', measured on performance tests (tracking and reaction tasks), not real driving. It is a comparison, not a claim that the person is legally drunk. Line 5 gives the numbers.",
+  "US limit 0.08 is CONFIRMED with a minor hedge: NHTSA says it is illegal at 0.08 or higher in all states, DC and Puerto Rico, except Utah (0.05 since 30 Dec 2018), and under-21 drivers face zero-tolerance limits. So the description says 'in most of the US'. v2 line 5: 'The US limit: 0.08.'",
+  "'My reactions slow down. Paying attention gets harder.' follows CDC's drowsy-driving page: drowsiness makes drivers less able to pay attention and slows reaction time. Assigned to hour 20 as a story beat, not a measured threshold. CONFIRMED by the editor; CDC drowsy-driving brochure: https://stacks.cdc.gov/view/cdc/35742/cdc_35742_DS1.pdf",
   "'If you woke up at 7 AM, that's just midnight' is arithmetic (7 AM + 17 h = 12 AM), the turn of the Short: the 0.05% level is reached on an ordinary late night, not only an all-nighter.",
-  "No medical or driving advice is given. The brain does not tell the viewer to sleep or not to drive; the description carries 'Entertainment and general education only, not medical advice.'",
-  "v2 wording map: line 1 opens on hour 24 (the flash-forward that was v1 line 2) so the stakes land in the first sentence; line 3 'Rewind. Hour 17' then runs the clock forward as in v1. Line 5 drops 'Now'; the numbers (0.10%, 0.08) are unchanged. Line 6 'But hour 17?' (was 'And').",
-  "v2 line 8 '...until you're' joins line 1 on replay ('until you're 24 hours awake'): a story spiral for 'you', not a claim that people stay up 24 hours. Badge HOUR 17 (midnight) on line 8, HOUR 24 on line 1."
+  "No medical or driving advice is given. The brain does not tell the viewer to sleep or not to drive; the description carries 'Entertainment and general education only, not medical advice.' Never framed as a challenge (no 'try staying up 24 hours'); YouTube lists abstaining from normal health practices among dangerous challenges. The script never says 'so don't drive'. An optional neutral line for the description: 'Drowsy driving is a real risk: see CDC.'",
+  "v2 wording map: line 1 opens on hour 24 (the flash-forward that was v1 line 2) so the stakes land in the first sentence; line 3 'Rewind. Hour 17' then runs the clock forward as in v1. Line 6 'But hour 17?' (was 'And').",
+  "v2 line 8 '...until you're' joins line 1 on replay ('until you're 24 hours awake'): a story spiral for 'you' (one more video), shown as a warning picture, not a dare or a claim that people stay up 24 hours. Badge HOUR 17 (midnight) on line 8, HOUR 24 on line 1."
  ],
  "sources": [
   "CDC/NIOSH training, Long work hours: impairment: https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html",
   "CDC/NIOSH, Driver fatigue on the job: https://www.cdc.gov/niosh/motor-vehicle/driver-fatigue",
-  "CDC, Drowsy driving (to fetch and confirm the current URL): https://www.cdc.gov/sleep/features/drowsy-driving.html",
-  "Dawson D, Reid K. Fatigue, alcohol and performance impairment. Nature 1997 (primary study, via PubMed): https://pubmed.ncbi.nlm.nih.gov/9230429/"
+  "Dawson D, Reid K. Fatigue, alcohol and performance impairment. Nature 1997 (primary study, via PubMed): https://pubmed.ncbi.nlm.nih.gov/9230429/",
+  "CDC, Drowsy driving brochure: https://stacks.cdc.gov/view/cdc/35742/cdc_35742_DS1.pdf",
+  "NHTSA, Drunk driving: https://www.nhtsa.gov/risky-driving/drunk-driving"
  ],
  "takes": [
   {
@@ -27,9 +28,9 @@
    "lines": [
     {
      "id": 1,
-     "text": "24 hours awake, and I'm as impaired as a drunk driver.",
-     "spoken": "Twenty four hours awake, and I'm as impaired as a drunk driver.",
-     "hit": "drunk",
+     "text": "24 hours awake, and I'm about as impaired as someone over the drink-drive limit.",
+     "spoken": "Twenty four hours awake, and I'm about as impaired as someone over the drink drive limit.",
+     "hit": "limit",
      "year": "HOUR 24",
      "move": "in",
      "punch": 0.08,
@@ -46,7 +47,7 @@
       },
       {
        "type": "stamp",
-       "word": "drunk",
+       "word": "limit",
        "gain": 0.8
       }
      ]
@@ -128,9 +129,9 @@
     },
     {
      "id": 5,
-     "text": "Hour 24. Like 0.10%. Over the US limit of 0.08.",
-     "spoken": "Hour twenty four. Like zero point one percent. Over the U S limit of zero point zero eight.",
-     "hit": "Over",
+     "text": "Hour 24: like 0.10%. The US limit: 0.08.",
+     "spoken": "Hour twenty four: like zero point one percent. The U S limit: zero point zero eight.",
+     "hit": "limit",
      "year": "HOUR 24",
      "flash": true,
      "move": "up",
@@ -146,7 +147,7 @@
       },
       {
        "type": "boom",
-       "word": "Over",
+       "word": "limit",
        "gain": 0.8
       }
      ]

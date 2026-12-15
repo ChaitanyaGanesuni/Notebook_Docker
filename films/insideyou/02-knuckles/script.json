@@ -6,14 +6,14 @@
  "top_until": 2.0,
  "fade_out": 0.04,
  "facts": [
-  "VERIFY (36,500 source): 36,500 cracks is a story counter for 'you', not a measured average (about 10 cracks a day for 10 years). The script never claims it is typical. FOR THE FACT RESEARCHER: Unger's own 1998 letter reportedly estimates his left hand was cracked 'at least 36,500 times' (twice a day for 50 years). If that is confirmed in the paper, the description can say the number is his; if not, keep it as a story counter only.",
+  "36,500 is CONFIRMED by the fact editor as Dr Unger's own count: the 1998 letter says his left-hand knuckles 'were cracked at least 36,500 times' (at least twice a day for 50 years). v2 says this out loud on line 6 ('One doctor cracked his left hand at least 36,500 times'), so line 1's '36,500 cracks' is the story's 'you' matching his number, not an average person's count. Description: '36,500 is Dr Unger's own count: at least twice a day for 50 years.'",
   "The pop: real-time MRI showed the sound comes with a gas cavity FORMING in the joint fluid as the joint surfaces separate (tribonucleation), not a bubble collapsing (Kawchuk et al., PLOS ONE 2015). Script: 'scientists filmed it in an MRI ... the bubble is being born'. Note: the forming-vs-collapsing debate is not fully closed (a 2018 Scientific Reports model argued for partial collapse); the script attributes the claim to the 2015 MRI and does not say 'case closed'.",
-  "'My bones pull apart' is a simplification of the joint surfaces separating under traction in Kawchuk 2015.",
-  "Unger (Arthritis & Rheumatism 41(5):949-950, 1998; Ig Nobel Medicine 2009) cracked only his left hand and used his right as a control; he found no arthritis in either hand and no difference between them. Duration is quoted as 50 years in some sources and 60+ in others, so the script says 'for over 50 years', which is safe either way. It is one man, and the script says 'one doctor' out loud so nobody hears it as a trial.",
+  "'My joint pulls apart' (v2, per the fact editor; v1 said 'my bones') simplifies the joint surfaces separating under traction in Kawchuk 2015.",
+  "Unger (Arthritis & Rheumatism 41(5):949-950, 1998; Ig Nobel Medicine 2009) cracked only his left hand and used his right as a control; he found no arthritis in either hand and no difference between them. Duration is quoted as 50 years in some sources and 60+ in others, v2 follows the paper: '50 years' (badge '50 YEARS'). The right hand was NOT 'never' cracked: the letter says the right-hand knuckles 'cracked rarely and spontaneously', so v2 says 'His right? Almost never.' (the Ig Nobel citation's 'never' is overruled by the primary paper). It is one man, and the script says 'one doctor' out loud so nobody hears it as a trial.",
   "deWeber et al., JABFM 2011 (n = 215): no association between habitual knuckle cracking and hand osteoarthritis. Script: 'A 2011 study found no link either.' Line 7 'No arthritis in either hand' is Unger's own finding (he examined his own hands), placed right after the doctor line so it reads as his result. The script only says 'no link to arthritis'; it does NOT say cracking is harmless (an older 1990 study, Castellanos, reported hand swelling and lower grip strength in habitual crackers, so 'harmless' would overclaim). No advice to crack or not to crack.",
-  "VERIFY (1971 badge): Line 4 badge '1971': the bubble-collapse explanation is usually traced to Unsworth et al., Ann Rheum Dis 1971 (PubMed). FOR THE FACT RESEARCHER: confirm on PubMed; if it cannot be confirmed, change the badge to 'CRACK #1' (no flash). Badge years (2015, 2011) and counts are story beats; the source line on the turn reads 'PLOS ONE, 2015'.",
-  "v2 wording map: line 1 'They swore you'd lose your hands to arthritis' is the myth's voice, not a claim (as in v1). Line 5 'Then scientists filmed it in an MRI' drops the spoken year; the 2015 badge and the 'PLOS ONE, 2015' source line carry it. Lines 6-7 (Unger, deWeber 2011) unchanged from v1.",
-  "v2 line 8 badge 'CRACK #36,499' is a story gag: the next crack (the replay's line 1) is #36,500. No claim."
+  "Line 4 badge '1971' is CONFIRMED: Unsworth, Dowson & Wright, Ann Rheum Dis 1971;30(4):348-358 proposed bubble collapse (Kawchuk notes they gave no direct evidence for it). The badge years (2015, 2011) and counts are story beats; the source line on the turn reads 'PLOS ONE, 2015'.",
+  "v2 turn (line 5) is worded as the MRI study's finding, not settled fact: 'Then an MRI filmed it. The pop came as a gas pocket was born.' Kawchuk 2015 imaged 10 MCP joints of ONE man; the cavity formed at the sound and persisted afterwards. A 2018 Sci Rep model argues for partial collapse, and Harvard Health still describes bursting bubbles, so the script, description and comments never say 'case closed' or 'finally solved'.",
+  "v2 line 8 'The pop? Gas.' describes the sound only. Nothing in the script, title, description or pinned comment says or implies cracking is harmless or safe (Castellanos 1990 reported swelling and lower grip strength). Line 8 badge 'CRACK #36,499' is a story gag: the next crack (the replay's line 1) is #36,500."
  ],
  "sources": [
   "Kawchuk GN et al. Real-Time Visualization of Joint Cavitation. PLOS ONE 2015: https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549",
@@ -77,8 +77,8 @@
     },
     {
      "id": 3,
-     "text": "Crack number 1. You bend me, and my bones pull apart.",
-     "spoken": "Crack number one. You bend me, and my bones pull apart.",
+     "text": "Crack number 1. You bend me, and my joint pulls apart.",
+     "spoken": "Crack number one. You bend me, and my joint pulls apart.",
      "hit": "apart",
      "year": "CRACK #1",
      "flash": true,
@@ -102,8 +102,8 @@
     },
     {
      "id": 4,
-     "text": "Pop. For years, people said that was a bubble bursting.",
-     "spoken": "Pop! For years, people said that was a bubble bursting.",
+     "text": "Pop. For years, they called it a bubble bursting.",
+     "spoken": "Pop! For years, they called it a bubble bursting.",
      "hit": "bursting",
      "year": "1971",
      "flash": true,
@@ -127,8 +127,8 @@
     },
     {
      "id": 5,
-     "text": "Then scientists filmed it in an MRI. It's not bursting. It's being born.",
-     "spoken": "Then scientists filmed it in an M R I. It's not bursting. It's being born.",
+     "text": "Then an MRI filmed it. The pop came as a gas pocket was born.",
+     "spoken": "Then an M R I filmed it. The pop came as a gas pocket was born.",
      "hit": "born",
      "year": "2015",
      "flash": true,
@@ -153,10 +153,10 @@
     },
     {
      "id": 6,
-     "text": "One doctor cracked only his left hand for over 50 years. Right hand? Never.",
-     "spoken": "One doctor cracked only his left hand for over fifty years. Right hand? Never.",
-     "hit": "Never",
-     "year": "50+ YEARS",
+     "text": "One doctor cracked his left hand at least 36,500 times. His right? Almost never.",
+     "spoken": "One doctor cracked his left hand at least thirty-six thousand five hundred times. His right? Almost never.",
+     "hit": "never",
+     "year": "50 YEARS",
      "flash": true,
      "move": "up",
      "in": {
@@ -171,7 +171,7 @@
       },
       {
        "type": "stamp",
-       "word": "Never",
+       "word": "Almost",
        "gain": 0.7
       }
      ]
@@ -203,8 +203,8 @@
     },
     {
      "id": 8,
-     "text": "Just gas. Oh, you're bending me again. That makes...",
-     "spoken": "Just gas. Oh... you're bending me again. That makes...",
+     "text": "The pop? Gas. Oh, you're bending me again. That makes...",
+     "spoken": "The pop? Gas. Oh... you're bending me again. That makes...",
      "hit": "again",
      "year": "CRACK #36,499",
      "flash": true,

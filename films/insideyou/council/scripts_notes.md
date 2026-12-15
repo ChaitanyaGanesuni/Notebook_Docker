@@ -187,3 +187,131 @@ Up to 3 concrete rewrites:
 | 2 | "At 5 AM, about half of it is still in you." | "At 5 AM, about half is still in you. You never fell asleep. Why?" | The hook goes from 50 to **71** (stakes 62). "You never fell asleep" is the story's "you", not a claim about everyone; the study is still quoted with "in one sleep study". |
 | 1 (top text) | `["ENERGY DRINK", "AT MIDNIGHT"]` | `["5 AM.", "STILL IN YOU"]` | Different words from the voice (rule 1), and it plants the 5 AM payoff from frame 1. |
 | 6 | "And in one sleep study, a big dose 6 hours before bed still cut sleep by over an hour." | "In one sleep study, a big dose 6 hours before bed still cut over an hour of sleep. You had yours at midnight." | It ties the turn back to the viewer, which makes it land. (+5 words; to pay for it, line 4 can drop to "1 AM. Wide awake. I'm on the night shift." without losing anything.) |
+
+---
+
+# v2 (head writer, after `audit.md`)
+
+What changed in all three, per the audit:
+- **Stakes in the first sentence.** Line 1 is now action + number + stakes only; "I'm your ___" moves to line 2 with a question that the turn answers. The stakes word lands at about 2-3.5 s instead of 4-7 s.
+- **Top text never repeats the voice** (checked word by word against lines 1-2).
+- **Shorter:** 85-92 spoken words (v1: 99-110), 8 lines each, about 30-32.5 s of speech.
+- **One repeat cut per Short:** "half" is said once in #1 (v1: 3-4 times), "5 AM" is spoken once (line 7 says "Dawn"; the badge still says 5:00 AM).
+- **The loop is grammatical.** Each last line ends mid-sentence, in the present tense, and line 1 finishes it.
+- **No "Rewind" in #1 or #2.** #1 now runs forward from midnight; #2 jumps to "Crack number 1" with the badge flash. #3 keeps one "Rewind", because its hook is the hour-24 flash-forward.
+- Facts: no new claims. Every line maps to an existing `facts` entry; the open questions are tagged `VERIFY` in each `facts` list for the fact editor.
+
+Method: the hook scored is lines 1-2 (the first about 5-6 s, as in v1), with digits as in `text`, using
+`python3 .claude/skills/yt-script/hookscore.py`. Words are counted from `spoken` ("A M", "M R I", "C D C" and "U S" count as one word each; "thirty-six" is one word).
+Runtime = words / 170 wpm, plus about 0.3 s per cut (7 cuts, about 2.1 s).
+
+## #1 Energy drink at midnight (v2)
+
+### Hook options (lines 1-2)
+
+| # | Hook | Score | Note |
+| --- | --- | --- | --- |
+| **A (chosen)** | **Midnight energy drink? By 5 AM, half is still in you. I'm your liver. But what did it cost you?** | **73 STRONG** | spec 74, address 86, stakes 62, curiosity 76, brevity 100; "The Question". The turn pays off "cost": over an hour of sleep, and you didn't notice. |
+| B | Midnight energy drink? By 5 AM, half is still in you. I'm your liver. And you never fell asleep. Why? | 69 WORKABLE | "never fell asleep" is false: the study says sleep was cut, not lost. Rejected. |
+| C | Midnight energy drink? By 5 AM, half is still in you, and it costs you sleep you never notice. Why? | 69 WORKABLE | Gives the turn away in second 3. |
+| D | Midnight energy drink? At 5 AM, half of it's still in you. I'm your liver. Want to know why? | 55 WORKABLE | "Want to know why?" is filler, and there are no stakes. |
+| E | Midnight energy drink? By 5 AM, half is still in you. I'm your liver. (audit draft + v1 intro) | 46 WEAK | It closes itself (curiosity 24). |
+
+Line 1 alone ("Midnight energy drink? By 5 AM, half is still in you.") scores 42. The question on line 2 carries the hook.
+Top text: `THE CAN WINS.` / `YOUR SLEEP LOSES` (yellow box). None of these words are in lines 1-2, and it previews the turn without stating it.
+
+### Words and runtime
+
+85 spoken words, 8 lines (11, 9, 12, 13, 17, 5, 10, 8). At 170 wpm that is **30.0 s**, plus about 2.1 s of cuts, so **about 32 s**.
+The turn (lines 5-6) is 22 words split over two beats with two stamps (`-1 HOUR` on "cut", `DIDN'T NOTICE` on "notice"). The longest single line is 17 words (about 6 s).
+
+### Loop check (read aloud: line 8, then line 1)
+
+> "Tonight you're wiped. So you reach for another... **midnight energy drink? By 5 AM, half is still in you.**"
+
+"another" + "midnight energy drink" is one noun phrase. Both sides are present tense. Badge: 12:00 AM on line 8 and on line 1, so there is no visible jump.
+
+### Scene by scene (the liver moves in every scene)
+
+1. **12:00 AM, "Midnight energy drink? By 5 AM, half is still in you."** Navy night. The liver is already mid-gulp: it snaps the can open, fizz sprays its face, and its eyes go wide. A "YOUR LIVER" tag is pinned to it. On "half", a 50% stamp slams on the can and the liver flinches. Push in.
+2. **12:00 AM, "I'm your liver. But what did it cost you?"** The liver wipes the fizz off, waves at camera with the can, then holds up a tiny receipt that unrolls to the floor. It squints at it on "cost". Push.
+3. **12:20 AM, "It's in your blood. Your brain stops hearing 'I'm tired.'"** Violet. Green orbs stream past in a vessel. The liver flicks one away, and it hits a small brain icon with "Zzz", which gets a red X. The liver plugs its ears in mock solidarity on "stops hearing". Drift left.
+4. **1:00 AM, "You're wide awake. I'm on the night shift, breaking it down."** It pulls on a hard hat, plucks an orb from the vessel with one hand, and crushes it into sparkles at chest height with the other (mouth stays clear, per the audit). The "you" inset (top right): a person in bed, eyes open, phone glow. Whip right.
+5. **TURN, "One sleep study: a big dose 6 hours before bed still cut over an hour of sleep."** Hard colour change to grey-blue spotlight. Music hush before "cut". The liver holds a clipboard and reads, then its jaw drops on "cut", as `-1 HOUR` stamps and a bedside clock loses a chunk. Source line at about 60% height: "J Clin Sleep Med, 2013". Push in.
+6. **"And people didn't even notice."** Still in the spotlight. The inset person sleeps peacefully, smiling. The liver looks from them to camera and slowly points at them. `DIDN'T NOTICE` stamps. Pull out.
+7. **5:00 AM, "Dawn. Your alarm's in 2 hours. I'm still on it."** Dawn orange-pink, brighter than any scene so far. A phone alarm screen reads "7:00 AM" with snooze. The liver, sweating, still crushing orbs one-handed, taps the phone with the other hand. Tilt up.
+8. **12:00 AM, "Tonight you're wiped. So you reach for another..."** Back to navy and scene 1's exact framing. The liver yawns and slumps, then a can slides into its hand from off-frame. Its eyes pop open into scene 1's frame-0 pose, with the can in scene 1's frame-0 position. Dissolve into the replay.
+
+## #2 Cracking your knuckles (v2)
+
+### Hook options (lines 1-2)
+
+| # | Hook | Score | Note |
+| --- | --- | --- | --- |
+| **A (chosen)** | **36,500 cracks. They swore you'd lose your hands to arthritis. I'm your knuckle. But what's that pop?** | **74 STRONG** | spec 74, address 100, stakes 62, curiosity 76, brevity 100; "The Statistic". Names the myth the payoff answers twice (Unger, 2011). |
+| B | 36,500 cracks, and they swore you'd lose your hands. I'm your knuckle. But what is that pop, actually? | 75 STRONG | One point higher, but "actually" is filler, and dropping "arthritis" leaves "lose your hands" vague and scary. |
+| C | 36,500 cracks. They swore you'd lose your hands to arthritis. I'm your knuckle. So what is that pop? | 70 WORKABLE | "So" scores lower than "But". |
+| D | You cracked me 36,500 times. They said you'd lose your hands to arthritis. I'm your knuckle. So where is it? | 62 WORKABLE | It breaks the loop join ("That makes... you cracked me"), and "where is it" pre-answers. |
+| E | 36,500 cracks. Arthritis yet? I'm your knuckle, and nobody told you what that pop really is. | 57 WORKABLE | No stake word; "really" is filler. |
+
+Honest timing: spoken, "thirty-six thousand five hundred" alone takes about 1.8 s, so "lose your hands" lands at about 3.3 s. That is better than v1's 4-7 s, but past 2 s. The number is the recorded story counter and isn't changed (it's tagged `VERIFY` for its source).
+Top text: `THE POP ISN'T` / `WHAT YOU THINK` (kept from v1). None of these words are in line 1, and "pop" only arrives at line 2's end (about 5 s), after the text is gone (`top_until` 2.0).
+
+### Words and runtime
+
+90 spoken words, 8 lines (13, 7, 11, 10, 13, 14, 13, 9). At 170 wpm that is **31.8 s**, plus about 2.1 s of cuts, so **about 34 s**.
+The turn is line 5 at about 55% in. The spoken "In 2015" is now "Then"; the badge and the source line carry the year.
+
+### Loop check (line 8, then line 1)
+
+> "Just gas. Oh... you're bending me again. That makes... **36,500 cracks. They swore you'd lose your hands to arthritis.**"
+
+"That makes 36,500 cracks" is one sentence. Badge: `CRACK #36,499` on line 8 ticks to `CRACK #36,500` on line 1, and the `pop` cue at t = 0 of line 1 *is* the crack that line 8 sets up.
+
+### Scene by scene (the knuckle moves in every scene)
+
+1. **CRACK #36,500, "36,500 cracks. They swore you'd lose your hands to arthritis."** It opens mid-crack: the finger is bent back, the knuckle's eyes squeeze shut, a white POP burst, a shake. On "arthritis" a red ARTHRITIS stamp lands, and the knuckle pops one eye open and leans away from it. Push in.
+2. **"I'm your knuckle. But what's that pop?"** It waves with the fingertip, then cups a "hand" to its ear and shrugs, both bones lifting, as a tiny "?" bubble floats up from the gap. Push.
+3. **CRACK #1, "You bend me, and my bones pull apart."** The badge flash-whips back. A cutaway shows the two bones sliding apart like a drawer: the knuckle's face stretches in an "ooh" mouth, and the fluid capsule thins. Drift left.
+4. **1971, "Pop. For years, people said that was a bubble bursting."** A big bubble bursts with a splash. An old textbook diagram slides in. The knuckle points at it and nods along, mock-serious, adjusting tiny glasses. Whip right.
+5. **TURN, 2015, "Then scientists filmed it in an MRI. It's not bursting. It's being born."** The knuckle slides into a cartoon MRI ring as scan lines sweep. Hush before "born". A tiny bubble appears out of nothing in the gap, the knuckle gasps, hands to cheeks, and cradles it. `BORN` stamps. Source line "PLOS ONE, 2015". Push in.
+6. **50+ YEARS, "One doctor cracked only his left hand for over 50 years. Right hand? Never."** Split screen: the left knuckle pops away on a ticking counter while calendar pages fly. The right knuckle sits arms folded, bored, and shakes its head on "Never". Tilt.
+7. **2011, "No arthritis in either hand. A 2011 study found no link either."** Both hands go onto an X-ray lightbox and two green ticks stamp on. A two-bar chart shuffles in, and the knuckle taps both equal bars: same, same. Pull out.
+8. **CRACK #36,499, "Just gas. Oh, you're bending me again. That makes..."** The knuckle puffs a tiny gas cloud like a sigh, then its eyes go wide as the finger bends back into line 1's exact pose and framing. The counter shows 36,499. Dissolve into the replay's POP.
+
+## #3 24 hours awake (v2)
+
+### Hook options (lines 1-2)
+
+| # | Hook | Score | Note |
+| --- | --- | --- | --- |
+| **A (chosen)** | **24 hours awake, and I'm as impaired as a drunk driver. I'm your brain. But you never drank. How?** | **70 WORKABLE** | spec 74, address 66, stakes 62, curiosity 76, brevity 100; "The Question". The stakes are in the first sentence (about 3 s), and it is the only option whose first sentence completes line 8 on replay. |
+| B | 24 hours awake? I'm your brain, and I'm as impaired as a drunk driver. But you never had a drink. How? | 74 STRONG | 4 points higher (more "you"), but "drunk driver" slips to about 4 s, and "until you're 24 hours awake? I'm your brain" doesn't join line 8 as cleanly. Runner-up. |
+| C | 24 hours awake? I'm as impaired as a drunk driver. I'm your brain. And you never had a drink. How? | 67 WORKABLE | "And" scores lower than "But". |
+| D | You stayed up 24 hours. I'm your brain, and I'm as impaired as a drunk driver. Why? | 58 WORKABLE | Past tense breaks the loop. No "never". |
+| E | 24 hours awake? I work like I'm over the drink-drive limit. I'm your brain. But you never had a drink. | 57 WORKABLE | The fact file's safe fallback wording; it has no question. Kept as the `VERIFY` fallback if "drunk driver" is rejected. |
+
+Top text: `NO ALCOHOL` / `REQUIRED`. None of these words are in lines 1-2.
+
+### Words and runtime
+
+92 spoken words, 8 lines (12, 8, 16, 10, 17, 13, 8, 8). At 170 wpm that is **32.5 s**, plus about 2.1 s of cuts, so **about 34-35 s**. The decimals cost words.
+If the edit needs air, line 7 can become "Just a late night." (-3).
+Badge: HOUR 24 → HOUR 24 → HOUR 17 → HOUR 20 → HOUR 24 → 12:00 AM → 12:00 AM → HOUR 17. The turn is line 6 at about 65% in.
+
+### Loop check (line 8, then line 1)
+
+> "So it's midnight. One more video... until you're **24 hours awake, and I'm as impaired as a drunk driver.**"
+
+"until you're 24 hours awake" is one clause, in the present tense. On replay the badge jumps from HOUR 17 to HOUR 24, which the "until" earns.
+
+### Scene by scene (the brain moves in every scene)
+
+1. **HOUR 24, "24 hours awake, and I'm as impaired as a drunk driver."** The brain sits at a toy steering wheel, swaying, its eyes spiralling, while a cartoon traffic cone wobbles past. `DRUNK DRIVER?` stamps on "drunk". Push in.
+2. **"I'm your brain. But you never drank. How?"** The brain lets go of the wheel to wave one noodle arm limply. It holds up an empty glass, turns it upside down (nothing), and shrugs on "How?". Push.
+3. **HOUR 17, "Rewind. The CDC says I'm already like 0.05% blood alcohol."** Rewind whip into the night bedroom with phone glow. A breathalyser-style meter pops up and its needle swings to 0.05%. The brain leans in, squints, and does a double-take. Drift left.
+4. **HOUR 20, "My reactions slow down. Paying attention gets harder."** A ball is tossed in; the brain reaches a beat late and the ball bonks off its head. Then a sign blurs and drifts, and the brain's eyelids drop halfway. Whip right.
+5. **HOUR 24, "Like 0.10%. Over the US limit of 0.08."** The meter needle slams past a red "0.08 LIMIT" line to 0.10%, and a big `0.10%` stamps. The brain slumps over the meter with its cheek squished and one eye open. Tilt.
+6. **TURN, 12:00 AM, "But hour 17? If you woke up at 7 AM, that's just midnight."** Hush. An alarm clock reads 7:00 AM, and its hands spin fast to 12:00 (clock cue). On "midnight" there's a hit: the brain jolts upright, eyes huge, pointing at the clock. Source line "CDC / NIOSH". Push in.
+7. **12:00 AM, "Not an all-nighter. Just a late night."** The brain flips a wall calendar to an ordinary weeknight, shrugs, and counts on its noodle fingers. Pull out.
+8. **HOUR 17, "So it's midnight. One more video... until you're"** Back to the bedroom with phone glow. A play button pops and the brain's face lights up blue. Its eyes widen as it leans toward the screen, and the wheel from scene 1 slides into its hands. Dissolve into scene 1's framing.
