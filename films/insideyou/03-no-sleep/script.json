@@ -1,0 +1,284 @@
+{
+ "title": "24 Hours Awake: Your Brain Is Over the Limit",
+ "format": "English, 30-38 s vertical Short, soft-3D code-drawn cartoon, first-person brain narrator (Inside You, Minute by Minute #3). Clock structure: the badge counts hours awake.",
+ "label": " ",
+ "series": "INSIDE YOU · #3",
+ "top_until": 2.0,
+ "fade_out": 0.04,
+ "facts": [
+  "CDC/NIOSH: being awake for about 17 hours gives impairment similar to a blood alcohol concentration (BAC) of about 0.05%, and about 24 hours awake similar to about 0.10% (CDC/NIOSH long work hours training, 'impaired'; NIOSH driver fatigue page). Script: 'CDC researchers say' (the comparison is from the studies NIOSH cites, Dawson & Reid, Nature 1997, and Williamson & Feyer 2000, which can go in the description as primary sources). Hedged as 'like', 'about'.",
+  "'As impaired as a drunk driver' (line 2) is shorthand for 'impairment comparable to a BAC above the US legal limit'; line 5 gives the exact numbers. It is a comparison of test performance, not a claim that the person is legally drunk. FOR THE AUDIENCE AUDITOR/RESEARCHER: if 'drunk driver' is judged an overclaim, fallback line 2: 'By hour 24, I work like I'm over the drink-drive limit. And you never had a drink.'",
+  "US per-se drink-drive limit is 0.08% BAC for drivers 21+ in every state except Utah (0.05% since 2018). Script says 'Over the US limit of 0.08', which is true for 49 states plus DC; the description can say 'in most of the US'. FOR THE FACT RESEARCHER: check NHTSA wording.",
+  "'My reactions slow down. Paying attention gets harder.' follows CDC's drowsy-driving page: drowsiness makes drivers less able to pay attention and slows reaction time. Assigned to hour 20 as a story beat, not a measured threshold.",
+  "'If you woke up at 7 AM, that's just midnight' is arithmetic (7 AM + 17 h = 12 AM), the turn of the Short: the 0.05% level is reached on an ordinary late night, not only an all-nighter.",
+  "No medical or driving advice is given. The brain does not tell the viewer to sleep or not to drive; the description carries 'Entertainment and general education only, not medical advice.'"
+ ],
+ "sources": [
+  "CDC/NIOSH training, Long work hours: impairment: https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html",
+  "CDC/NIOSH, Driver fatigue on the job: https://www.cdc.gov/niosh/motor-vehicle/driver-fatigue",
+  "CDC, Drowsy driving (to fetch and confirm the current URL): https://www.cdc.gov/sleep/features/drowsy-driving.html",
+  "Dawson D, Reid K. Fatigue, alcohol and performance impairment. Nature 1997 (primary study, via PubMed): https://pubmed.ncbi.nlm.nih.gov/9230429/"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "You've been awake 17 hours. I'm your brain.",
+     "spoken": "You've been awake seventeen hours. I'm your brain.",
+     "hit": "brain",
+     "year": "HOUR 17",
+     "move": "in",
+     "punch": 0.06,
+     "shake": 0.6,
+     "top": [
+      "ZERO DRINKS.",
+      "STILL IMPAIRED"
+     ],
+     "cues": [
+      {
+       "type": "impact",
+       "t": 0.0,
+       "gain": 0.8
+      },
+      {
+       "type": "pop",
+       "word": "brain",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "text": "By hour 24, I'm as impaired as a drunk driver. But you never had a drink. How?",
+     "spoken": "By hour twenty four, I'm as impaired as a drunk driver. But you never had a drink. How?",
+     "hit": "drunk",
+     "year": "HOUR 24",
+     "flash": true,
+     "move": "in",
+     "punch": 0.08,
+     "shake": 0.5,
+     "in": {
+      "type": "flash"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "drunk",
+       "gain": 0.8
+      },
+      {
+       "type": "ticks",
+       "t": 0.0,
+       "gain": 0.4
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "text": "Rewind. Hour 17. The CDC says I'm already like 0.05% blood alcohol.",
+     "spoken": "Rewind. Hour seventeen. The C D C says I'm already like zero point zero five percent blood alcohol.",
+     "hit": "already",
+     "year": "HOUR 17",
+     "flash": true,
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "Rewind",
+       "gain": 0.5
+      },
+      {
+       "type": "stamp",
+       "word": "already",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "text": "Hour 20. My reactions slow down. Paying attention gets harder.",
+     "spoken": "Hour twenty. My reactions slow down. Paying attention gets harder.",
+     "hit": "slow",
+     "year": "HOUR 20",
+     "flash": true,
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "word": "reactions",
+       "gain": 0.4
+      },
+      {
+       "type": "drop",
+       "word": "slow",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "text": "Hour 24. Now I'm like 0.10%. Over the US limit of 0.08.",
+     "spoken": "Hour twenty four. Now I'm like zero point one percent. Over the U S limit of zero point zero eight.",
+     "hit": "Over",
+     "year": "HOUR 24",
+     "flash": true,
+     "move": "up",
+     "in": {
+      "type": "tilt",
+      "dir": "down"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "percent",
+       "gain": 0.6
+      },
+      {
+       "type": "boom",
+       "word": "Over",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "text": "And hour 17? If you woke up at 7 AM, that's just midnight.",
+     "spoken": "And hour seventeen? If you woke up at seven A M, that's just midnight.",
+     "hit": "midnight",
+     "year": "12:00 AM",
+     "flash": true,
+     "move": "in",
+     "punch": 0.07,
+     "shake": 0.7,
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "clock",
+       "word": "woke",
+       "gain": 0.4,
+       "dur": 1.5
+      },
+      {
+       "type": "boom",
+       "word": "midnight",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "text": "Not an all-nighter. Just a late night.",
+     "spoken": "Not an all nighter. Just a late night.",
+     "hit": "late",
+     "year": "12:00 AM",
+     "move": "out",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "click",
+       "word": "all",
+       "gain": 0.5
+      },
+      {
+       "type": "pop",
+       "word": "late",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "text": "So it's midnight. And you just hit play on one more video...",
+     "spoken": "So it's midnight... and you just hit play on one more video...",
+     "hit": "more",
+     "year": "HOUR 17",
+     "flash": true,
+     "move": "in",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "play",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "C2",
+     "G2",
+     "C3",
+     "Eb3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 3,
+    "chord": [
+     "Ab1",
+     "Eb2",
+     "Ab2",
+     "C3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 5,
+    "chord": [
+     "F1",
+     "C2",
+     "F2",
+     "Ab2"
+    ],
+    "gain": 0.3
+   },
+   {
+    "from": 7,
+    "chord": [
+     "G1",
+     "D2",
+     "G2",
+     "B2"
+    ],
+    "gain": 0.32
+   }
+  ],
+  "pulse": {
+   "from": 3,
+   "to": 6,
+   "period": 0.5,
+   "note": "C1",
+   "gain": 0.35
+  },
+  "hush": [
+   {
+    "line": 6,
+    "word": "midnight",
+    "dur": 0.5
+   }
+  ]
+ }
+}

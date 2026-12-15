@@ -1,0 +1,282 @@
+{
+ "title": "Cracking Your Knuckles 36,500 Times: Your Joint",
+ "format": "English, 30-38 s vertical Short, soft-3D code-drawn cartoon, first-person joint narrator (Inside You, Minute by Minute #2). Counter structure: the badge counts cracks instead of clock time.",
+ "label": " ",
+ "series": "INSIDE YOU · #2",
+ "top_until": 2.0,
+ "fade_out": 0.04,
+ "facts": [
+  "36,500 cracks is a story counter for 'you', not a measured average (about 10 cracks a day for 10 years). The script never claims it is typical. FOR THE FACT RESEARCHER: Unger's own 1998 letter reportedly estimates his left hand was cracked 'at least 36,500 times' (twice a day for 50 years). If that is confirmed in the paper, the description can say the number is his; if not, keep it as a story counter only.",
+  "The pop: real-time MRI showed the sound comes with a gas cavity FORMING in the joint fluid as the joint surfaces separate (tribonucleation), not a bubble collapsing (Kawchuk et al., PLOS ONE 2015). Script: 'scientists filmed it in an MRI ... the bubble is being born'. Note: the forming-vs-collapsing debate is not fully closed (a 2018 Scientific Reports model argued for partial collapse); the script attributes the claim to the 2015 MRI and does not say 'case closed'.",
+  "'My bones pull apart' is a simplification of the joint surfaces separating under traction in Kawchuk 2015.",
+  "Unger (Arthritis & Rheumatism 41(5):949-950, 1998; Ig Nobel Medicine 2009) cracked only his left hand and used his right as a control; he found no arthritis in either hand and no difference between them. Duration is quoted as 50 years in some sources and 60+ in others, so the script says 'for over 50 years', which is safe either way. It is one man, and the script says 'one doctor' out loud so nobody hears it as a trial.",
+  "deWeber et al., JABFM 2011 (n = 215): no association between habitual knuckle cracking and hand osteoarthritis. Script: 'A 2011 study found no link either.' Line 7 'No arthritis in either hand' is Unger's own finding (he examined his own hands), placed right after the doctor line so it reads as his result. The script only says 'no link to arthritis'; it does NOT say cracking is harmless (an older 1990 study, Castellanos, reported hand swelling and lower grip strength in habitual crackers, so 'harmless' would overclaim). No advice to crack or not to crack.",
+  "Line 4 badge '1971': the bubble-collapse explanation is usually traced to Unsworth et al., Ann Rheum Dis 1971 (PubMed). FOR THE FACT RESEARCHER: confirm on PubMed; if it cannot be confirmed, change the badge to 'CRACK #1' (no flash). Badge years (2015, 2011) and counts are story beats; the source line on the turn reads 'PLOS ONE, 2015'."
+ ],
+ "sources": [
+  "Kawchuk GN et al. Real-Time Visualization of Joint Cavitation. PLOS ONE 2015: https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549",
+  "Unger DL. Does knuckle cracking lead to arthritis of the fingers? Arthritis & Rheumatism 1998;41(5):949-950, plus the Ig Nobel 2009 citation: https://improbable.com/2010/02/14/knuckle-cracking-1999/",
+  "deWeber K et al. Knuckle cracking and hand osteoarthritis. J Am Board Fam Med 2011: https://pubmed.ncbi.nlm.nih.gov/21383216/"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "You cracked your knuckles 36,500 times. I'm your knuckle.",
+     "spoken": "You cracked your knuckles thirty-six thousand five hundred times. I'm your knuckle.",
+     "hit": "knuckle",
+     "year": "CRACK #36,500",
+     "move": "in",
+     "punch": 0.06,
+     "shake": 0.6,
+     "top": [
+      "THE POP ISN'T",
+      "WHAT YOU THINK"
+     ],
+     "cues": [
+      {
+       "type": "pop",
+       "t": 0.0,
+       "gain": 0.9
+      },
+      {
+       "type": "impact",
+       "t": 0.05,
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "text": "They said you'd lose your hands to arthritis. But what is that pop?",
+     "spoken": "They said you'd lose your hands to arthritis. But what is that pop?",
+     "hit": "arthritis",
+     "year": "CRACK #36,500",
+     "move": "in",
+     "punch": 0.08,
+     "shake": 0.4,
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "arthritis",
+       "gain": 0.7
+      },
+      {
+       "type": "pop",
+       "word": "pop",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "text": "Rewind. Crack number 1. You bend me, and my bones pull apart.",
+     "spoken": "Rewind. Crack number one. You bend me, and my bones pull apart.",
+     "hit": "apart",
+     "year": "CRACK #1",
+     "flash": true,
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "Rewind",
+       "gain": 0.5
+      },
+      {
+       "type": "slide",
+       "word": "pull",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "text": "Pop. For years, people said that was a bubble bursting.",
+     "spoken": "Pop! For years, people said that was a bubble bursting.",
+     "hit": "bursting",
+     "year": "1971",
+     "flash": true,
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "pop",
+       "word": "Pop",
+       "gain": 0.9
+      },
+      {
+       "type": "pop",
+       "word": "bursting",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "text": "In 2015, scientists filmed it in an MRI. It's not bursting. It's being born.",
+     "spoken": "In twenty fifteen, scientists filmed it in an M R I. It's not bursting. It's being born.",
+     "hit": "born",
+     "year": "2015",
+     "flash": true,
+     "move": "in",
+     "punch": 0.07,
+     "shake": 0.7,
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "filmed",
+       "gain": 0.5
+      },
+      {
+       "type": "boom",
+       "word": "born",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "text": "One doctor cracked only his left hand for over 50 years. Right hand? Never.",
+     "spoken": "One doctor cracked only his left hand for over fifty years. Right hand? Never.",
+     "hit": "Never",
+     "year": "50+ YEARS",
+     "flash": true,
+     "move": "up",
+     "in": {
+      "type": "tilt",
+      "dir": "down"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "word": "cracked",
+       "gain": 0.4
+      },
+      {
+       "type": "stamp",
+       "word": "Never",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "text": "No arthritis in either hand. A 2011 study found no link either.",
+     "spoken": "No arthritis in either hand. A twenty eleven study found no link either.",
+     "hit": "link",
+     "year": "2011",
+     "flash": true,
+     "move": "out",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "No",
+       "gain": 0.6
+      },
+      {
+       "type": "stamp",
+       "word": "link",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "text": "So it's just gas. And look... you're bending me again...",
+     "spoken": "So it's just gas. And look... you're bending me again...",
+     "hit": "again",
+     "year": "CRACK #36,500",
+     "flash": true,
+     "move": "in",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "bending",
+       "gain": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "E2",
+     "B2",
+     "E3",
+     "G3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 3,
+    "chord": [
+     "C2",
+     "G2",
+     "C3",
+     "E3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 5,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.3
+   },
+   {
+    "from": 7,
+    "chord": [
+     "B1",
+     "F#2",
+     "B2",
+     "D#3"
+    ],
+    "gain": 0.32
+   }
+  ],
+  "pulse": {
+   "from": 3,
+   "to": 7,
+   "period": 0.5,
+   "note": "E1",
+   "gain": 0.35
+  },
+  "hush": [
+   {
+    "line": 5,
+    "word": "born",
+    "dur": 0.45
+   }
+  ]
+ }
+}
