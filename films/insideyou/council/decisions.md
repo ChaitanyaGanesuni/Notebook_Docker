@@ -105,3 +105,12 @@ Before any credits are spent, render a silent draft with a hand-written timing f
 1. Approve the 82-credit blind voice A/B, then one take per Short on the half-rate model.
 2. Approve 2 a week until 10 Jan.
 3. Decide later on the long-form voice budget: a bigger plan, half rate, or your own voice.
+
+## Addendum after the auditor's position (`debate_auditor.md`)
+
+- **A1. #2's hook misattributes 36,500.** The number is Dr Unger's count, not the viewer's. New hook shape: "Crack your knuckles twice a day for 50 years: that's 36,500 cracks." The arithmetic is true (2 x 365 x 50), it is also his count, and "One doctor did exactly that..." becomes the turn. Say 36,500 once in the voice.
+- **A2. #3 has no driving scene** (the standards rule): no brain at a steering wheel, no car. Show the comparison as a gauge labelled "LIKE 0.10%" next to a pint glass with a big "0". Use "the legal limit" or "the drink-driving limit" for the global English audience. Keep the decimals to one ("0.10%") in the voice.
+- **A3. #2's top text** must not claim a settled answer, since the MRI finding is one study. Example: `MRI CAUGHT IT`.
+- **A4. Order:** voice #1 and draft-render it before voicing #2 and #3. Write the A/B test line from the frozen v3 hook, not the v1 one.
+- **A5. Already fixed:** the `pulse` crash. All three scripts use a list since v2.
+- **A6. Long form:** after the reset, the roughly 1,450 credits are about 5% of a monthly allowance only if the plan resets to about 30k characters. The current plan's limit is 30,176, so that holds. It stays the owner's call, and the animatic can be made now.
