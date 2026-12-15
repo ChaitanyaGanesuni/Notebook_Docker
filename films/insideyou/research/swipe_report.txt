@@ -1,0 +1,63 @@
+
+  873 videos across 584 channels, outliers at 3.0x or better
+
+    154.29x  16,497,509  vs   106,923 median   CasiCreativo English   Your Organs During Pregnancy
+            Unclassified
+    106.06x  11,339,799  vs   106,923 median   CasiCreativo English   Your Organs When You Walk 10,000 Steps a Day
+            The Statistic
+    76.72x  6,371,905  vs    83,052 median   Institute of Human Ana How Caffeine Affects Exercise & Athletic Performance
+            The Question
+    51.39x  5,494,607  vs   106,923 median   CasiCreativo English   Your Organs When You Eat Too Much Sugar
+            Unclassified
+    46.91x  5,015,928  vs   106,923 median   CasiCreativo English   Your Organs When You Do Intermittent Fasting
+            Unclassified
+    46.65x  4,988,043  vs   106,923 median   CasiCreativo English   Your Organs When You Go For A Run
+            Unclassified
+    39.72x  4,247,331  vs   106,923 median   CasiCreativo English   Your Organs when you Fast for 36 Hours
+            Unclassified
+    39.26x  3,260,362  vs    83,052 median   Institute of Human Ana What Energy Drinks Really Do to Your Body
+            The Question
+    38.75x      2,480  vs        64 median   Organ Chatter          There's Always Room for Pie!
+            Unclassified
+    28.21x  3,016,435  vs   106,923 median   CasiCreativo English   Your Organs When You Take Creatine
+            Unclassified
+    26.43x  2,195,211  vs    83,052 median   Institute of Human Ana The Real Human Body: Internal Organs of the Thorax
+            Unclassified
+    21.86x  1,815,234  vs    83,052 median   Institute of Human Ana How Harmful Is It to "Pop" Your Knuckles?
+            The Question
+    21.81x  2,332,100  vs   106,923 median   CasiCreativo English   Your Organs When You Are In Love
+            Unclassified
+    20.80x  2,224,209  vs   106,923 median   CasiCreativo English   Your Organs when you eat Spicy Food
+            Unclassified
+    20.60x    142,213  vs     6,902 median   Busy Body Toons        Your Organs When You Swallow Your Loose Tooth
+            Unclassified
+    18.84x      1,206  vs        64 median   Organ Chatter          The Turkey Didn't Make You Sleepy!
+            Unclassified
+    13.03x  16,625,980  vs 1,276,169 median   Dr. Eric Berg DC       What Happens to Your Body When You Quit Sugar for 14
+            The Question
+    11.65x    721,255  vs    61,933 median   Organ Drama            Your Organs When You Hold Your Pee For A Long Time
+            Unclassified
+     8.95x  18,001,733  vs 2,012,460 median   TED                    Sleep Is Your Superpower | Matt Walker | TED
+            Unclassified
+     8.57x  8,820,577  vs 1,029,721 median   The Infographics Show  What Happens To Your Body When You Stop Drinking Alc
+            The Warning
+     8.11x    501,973  vs    61,933 median   Organ Drama            Your Organs When You Stop Eating For a Long Time?
+            The Warning
+     6.52x        417  vs        64 median   Organ Chatter          You Breathe Out Fat?! #Shorts
+            Unclassified
+     6.28x  1,195,503  vs   190,426 median   Organismo              Your Organs When You're Pregnant | Organismo
+            Unclassified
+     6.13x    379,649  vs    61,933 median   Organ Drama            Your Organs When You Can't Poop
+            Unclassified
+     6.06x    375,392  vs    61,933 median   Organ Drama            Your Organs When You Hold In a Fart For a Long Time
+            Unclassified
+
+  skipped 564 channel(s) with under 4 videos collected - a median off one or
+  two videos is not a median: Splapp-me-do (1), butters_loves_blanche!×× (1), Health Toons  (1),  Viva DramaTV  (1), VERTEX DRAMA (1), DramaHub Global (1)
+
+  formulas among the outliers
+    28x  Unclassified
+     7x  The Question
+     3x  The Warning
+     2x  The Statistic
+
