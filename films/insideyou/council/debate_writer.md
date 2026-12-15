@@ -61,7 +61,7 @@ Exact cuts I'd accept (my count; none touches a fact the editor fixed):
 | Short | Line | Now | Proposed | Saves |
 | --- | --- | --- | --- | --- |
 | #2 | 4 | "Pop. For years, they called it a bubble bursting." | "Pop. They called it a bubble bursting." | -2 |
-| #2 | 7 | "No arthritis in either hand. A 2011 study found no link either." | "No arthritis in either hand. And a 2011 study? No link." | -2 |
+| #2 | 7 | "No arthritis in either hand. A 2011 study found no link either." | "No arthritis in either hand. A 2011 study: no link." | -2 |
 | #2 | 8 | "The pop? Gas. Oh, you're bending me again. That makes..." | "The pop? Gas. You're bending me again. That makes..." | -1 |
 | #3 | 6 | "But hour 17? If you woke up at 7 AM, that's just midnight." | "But hour 17? Wake up at 7 AM, and that's just midnight." | -2 |
 | #3 | 5 | "Hour 24: like 0.10%. The US limit: 0.08." | "Hour 24: like 0.10%. US limit: 0.08." | -1 |
