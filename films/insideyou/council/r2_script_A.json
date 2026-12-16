@@ -282,8 +282,8 @@
     },
     {
      "id": 6,
-     "text": "And people didn't even notice.",
-     "spoken": "And people didn't even notice.",
+     "text": "People didn't even notice.",
+     "spoken": "People didn't even notice.",
      "hit": "notice",
      "move": "out",
      "in": {
@@ -299,7 +299,7 @@
      "kokoro": {
       "phrases": [
        {
-        "text": "And people didn't even notice.",
+        "text": "People didn't even notice.",
         "speed": 0.88,
         "emph": [
          "notice"
