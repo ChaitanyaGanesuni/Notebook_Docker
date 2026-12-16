@@ -1,0 +1,38 @@
+{
+ "blind/voice_01.mp3": [
+  "orpheus_leo.wav",
+  7.92
+ ],
+ "blind/voice_02.mp3": [
+  "elevenlabs_tom.mp3",
+  7.03
+ ],
+ "blind/voice_03.mp3": [
+  "chatterbox_normal.wav",
+  6.48
+ ],
+ "blind/voice_04.mp3": [
+  "kokoro_am_michael.wav",
+  7.58
+ ],
+ "blind/voice_05.mp3": [
+  "dia.wav",
+  11.49
+ ],
+ "blind/voice_06.mp3": [
+  "kokoro_am_puck.wav",
+  6.58
+ ],
+ "blind/voice_07.mp3": [
+  "kokoro_am_fenrir.wav",
+  7.05
+ ],
+ "blind/voice_08.mp3": [
+  "orpheus_dan.wav",
+  10.95
+ ],
+ "blind/voice_09.mp3": [
+  "chatterbox_dramatic.wav",
+  4.99
+ ]
+}
