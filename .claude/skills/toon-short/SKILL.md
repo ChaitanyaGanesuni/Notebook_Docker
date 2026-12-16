@@ -29,6 +29,7 @@ below come from what went wrong while making it.
 | Picture prompts | `toon_short.py prompts --project P` | `art/prompts.json`, and flags any real name left in a prompt |
 | Voice | `toon_short.py voice --project P` | `audio/lines/segNN.wav`, `audio/timing.json`, `audio/narration.m4a` |
 | Sound | `toon_short.py audio --project P` | `sfx_cues.json`, `audio/score.wav`, `audio/mix_final.m4a` (about -15 LUFS) |
+| Word times (optional) | `audio/words.json` from speech recognition (e.g. `films/insideyou/tools/words_json.py`) | captions, punch-ins, scene actions and effects then land on the real words, not a letter-count estimate |
 | Check | `toon_short.py stills --project P` | `out/stills.jpg`: every shot at its hit word |
 | Draft | `toon_short.py render --project P --draft` | 540x960 fast render |
 | Final | `toon_short.py render --project P` | `out/short.mp4`, 1080x1920, 30 fps |

@@ -95,8 +95,40 @@ class Project:
     def E(self, i): return self.seg[i]["end"]
 
     def words(self, line):
-        """(word, time) for every caption word of a line, timed by each word's share of the letters."""
-        return word_times(line["text"], self.L(line["id"]), self.E(line["id"]))
+        """(word, time) for every caption word of a line, timed by each word's share of the letters.
+
+        If audio/words.json exists (real word times from speech recognition: {"words": [{"text", "start"}, ...]} on
+        the narration timeline), caption words that match a recognised word snap to its real start, and the words in
+        between are spread between those anchors. The caption text itself always comes from the script."""
+        L, E = self.L(line["id"]), self.E(line["id"])
+        est = word_times(line["text"], L, E)
+        asr = getattr(self, "asr", None)
+        if asr is None:
+            f = self.dir / "audio" / "words.json"
+            self.asr = asr = json.loads(f.read_text())["words"] if f.exists() else []
+        cand = [w for w in asr if L - 0.2 <= w["start"] <= E + 0.1]
+        if not cand:
+            return est
+        spoken = {"1": "one", "2": "two", "5": "five", "6": "six", "7": "seven", "am": "am", "a.m.": "am"}
+        key = lambda s: spoken.get(norm(s), norm(s))
+        anchors, j = [(L, L)], 0
+        for (w, te) in est:
+            k = key(w)
+            for jj in range(j, len(cand)):
+                if key(cand[jj]["text"]) == k and k:
+                    anchors.append((te, cand[jj]["start"]))
+                    j = jj + 1
+                    break
+        anchors.append((E, max(E, anchors[-1][1] + 0.05)))
+        out = []
+        for (w, te) in est:
+            for (a0, r0), (a1, r1) in zip(anchors, anchors[1:]):
+                if a0 <= te <= a1:
+                    out.append((w, r0 + (te - a0) / max(1e-6, a1 - a0) * (r1 - r0)))
+                    break
+            else:
+                out.append((w, te))
+        return out
 
     def W(self, line, word):
         """Time the narrator reaches `word` in `line` (first caption word that starts with it)."""
