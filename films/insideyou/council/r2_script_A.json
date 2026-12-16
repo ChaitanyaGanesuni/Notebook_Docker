@@ -1,0 +1,287 @@
+{
+ "title": "Midnight Energy Drink: Still in You at 5 AM",
+ "format": "English, about 30 s vertical Short (r2 draft A (v4 candidate, punch-up of v3): 30 s band, words counted as every token in spoken), soft-3D code-drawn cartoon, first-person organ narrator (Inside You #1)",
+ "label": " ",
+ "series": "INSIDE YOU · #1",
+ "top_until": 2.0,
+ "fade_out": 0.04,
+ "facts": [
+  "Caffeine is broken down mainly by the liver (enzyme CYP1A2); the average adult half-life is about 5 hours, and it varies a lot from person to person (StatPearls, NCBI Bookshelf). Other reviews give 3-7 hours. So 'about half is still there 5 hours later' is hedged as 'about'.",
+  "Caffeine works mainly by blocking adenosine receptors in the brain; adenosine builds up while you are awake and signals sleepiness (StatPearls). Script says 'your brain stops hearing the I'm-tired signal', a simplification.",
+  "Drake et al., J Clin Sleep Med 2013: 400 mg of caffeine taken 6 hours before bed still cut objectively measured sleep by more than 1 hour, and people did not notice. 12 healthy sleepers: script says 'in one sleep study' and 'a big dose'.",
+  "FDA: 400 mg a day is an amount not generally linked to negative effects for most healthy adults. Not stated in the script (no dose talk); goes in the description.",
+  "Times on screen (12:20, 1 AM, 3 AM) are story beats, not measured absorption times: the script only says caffeine is in your blood after midnight and is about half gone by about 5 hours.",
+  "v3 line 1 'By 5 AM, about half of it can still be in your blood' (D1 merge; the fact editor approved 'blood': blood levels are what the half-life measures) uses the editor's hedge ('about' + 'can'): average adult half-life about 5 h, StatPearls range 3-10 h, smoking shortens it, late pregnancy lengthens it, and absorption delays the peak. Line 4 'I'm on the night shift, breaking it down' = the liver breaks caffeine down (fact 1). Line 3 'It's in your blood' at 12:20 is CONFIRMED (blood levels peak 15-120 min after drinking); the script never says it PEAKS at 12:20. Line 3 (v3) 'It blocks the signal that says I'm tired' = the adenosine-receptor simplification (fact 2), worded as D7 asked ('blocks the signal'); v3 drops line 3's 'It's in your blood' because line 1 now says 'blood'.",
+  "v2 turn (lines 5-6) = Drake 2013, CONFIRMED by the editor: n = 12 healthy sleepers, 400 mg in a PILL, 6 h before bed, more than 1 h less sleep on the home monitor, while the sleep diaries showed only 41 min (not significant), so 'people didn't even notice'. Spoken as 'a big dose'. Never 'one can' or 'one energy drink' (a 16 oz drink has 54-328 mg). No dose number on screen or in the voice.",
+  "v3 line 7 says '5 AM.' (D3; 'Dawn' at 5 AM is only true in summer). v3 line 8 'Tonight you're wiped. Didn't notice? So you reach for another...' is story about 'you', not advice: never paired with a dose or a number of cans. 'Didn't notice?' recalls the turn (Drake 2013) and claims nothing new. Description adds the FDA line: 'Medical experts advise against energy drinks for children and teens.' Title (D9) 'Midnight Energy Drink: Half Left at 5 AM?': the description must carry 'for most adults, about half' (fact editor: the '?' is the weakest hedge of the three options).",
+  "r2 draft A changes no claim. Line 1 drops 'of it' from the approved D1 line (same claim and hedge). Line 3 '\"I'm tired\"? Blocked.' = v3 'It blocks the signal that says I'm tired' compressed (fact 2); 'Left on read' is a joke gloss of the same simplification (the signal is sent, nobody answers), not a new claim. Line 4 'You: scrolling' is story about 'you' (the viewer's choice, like 'still scrolling', which the fact editor approved in debate_facts b4). Line 7 'You're welcome' is attitude, no claim. Line 8 'No idea why' replaces 'Didn't notice?' as the same recall of Drake 2013 (people didn't notice the lost sleep); it claims nothing new and is never paired with a dose or a can count."
+ ],
+ "sources": [
+  "StatPearls, Caffeine (NCBI Bookshelf): https://www.ncbi.nlm.nih.gov/books/NBK519490/",
+  "Drake C et al. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. J Clin Sleep Med 2013: https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807",
+  "FDA, Spilling the Beans: How Much Caffeine Is Too Much?: https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+  "StatPearls point-of-care, Caffeine (half-life range): https://www.statpearls.com/point-of-care/18756",
+  "NCBI Bookshelf (IOM), Caffeine for the Sustainment of Mental Task Performance (time to peak): https://www.ncbi.nlm.nih.gov/books/NBK223808/"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "Midnight energy drink? By 5 AM, about half can still be in your blood.",
+     "spoken": "Midnight energy drink? By five A M, about half can still be in your blood.",
+     "hit": "half",
+     "year": "12:00 AM",
+     "move": "in",
+     "punch": 0.08,
+     "shake": 0.6,
+     "top": [
+      "CAN: 1",
+      "SLEEP: 0"
+     ],
+     "cues": [
+      {
+       "type": "pop",
+       "t": 0.0,
+       "gain": 0.7
+      },
+      {
+       "type": "tick",
+       "t": 0.35,
+       "gain": 0.5
+      },
+      {
+       "type": "heartbeat",
+       "t": 0.45,
+       "gain": 0.5
+      },
+      {
+       "type": "stamp",
+       "word": "half",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "text": "I'm your liver. But what did it cost you?",
+     "spoken": "I'm your liver. But what did it cost you?",
+     "hit": "cost",
+     "year": "12:00 AM",
+     "move": "in",
+     "punch": 0.06,
+     "shake": 0.4,
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "pop",
+       "word": "liver",
+       "gain": 0.55
+      },
+      {
+       "type": "click",
+       "word": "cost",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "text": "12:20. \"I'm tired\"? Blocked. Left on read.",
+     "spoken": "Twelve twenty. I'm tired? Blocked. Left on read.",
+     "hit": "blocked",
+     "year": "12:20 AM",
+     "flash": true,
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "t": 0.0,
+       "gain": 0.4
+      },
+      {
+       "type": "click",
+       "word": "blocked",
+       "gain": 0.6
+      },
+      {
+       "type": "pop",
+       "word": "read",
+       "gain": 0.45
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "text": "1 AM. You: scrolling. Me: night shift, breaking it down.",
+     "spoken": "One A M. You: scrolling. Me: night shift, breaking it down.",
+     "hit": "shift",
+     "year": "1:00 AM",
+     "flash": true,
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "pop",
+       "word": "shift",
+       "gain": 0.6
+      },
+      {
+       "type": "snip",
+       "word": "breaking",
+       "gain": 0.5
+      }
+     ],
+     "kokoro_spoken": "One a.m. You? Scrolling. Me? Night shift, breaking it down."
+    },
+    {
+     "id": 5,
+     "text": "One sleep study: a big dose 6 hours before bed still cut over an hour of sleep.",
+     "spoken": "One sleep study: a big dose six hours before bed still cut over an hour of sleep.",
+     "hit": "cut",
+     "move": "in",
+     "punch": 0.07,
+     "shake": 0.7,
+     "in": {
+      "type": "push"
+     },
+     "cues": []
+    },
+    {
+     "id": 6,
+     "text": "And people didn't even notice.",
+     "spoken": "And people didn't even notice.",
+     "hit": "notice",
+     "move": "out",
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "notice",
+       "gain": 0.75
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "text": "5 AM. Alarm in 2 hours. Still on it. You're welcome.",
+     "spoken": "Five A M. Alarm in two hours. Still on it. You're welcome.",
+     "hit": "alarm",
+     "year": "5:00 AM",
+     "flash": true,
+     "move": "up",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "clock",
+       "word": "Alarm",
+       "gain": 0.4,
+       "dur": 1.5
+      },
+      {
+       "type": "click",
+       "word": "welcome",
+       "gain": 0.45
+      }
+     ],
+     "kokoro_spoken": "Five a.m. Alarm in two hours. Still on it. You're welcome."
+    },
+    {
+     "id": 8,
+     "text": "Tonight? Wiped. No idea why. So you reach for another...",
+     "spoken": "Tonight? Wiped. No idea why. So you reach for another...",
+     "hit": "another",
+     "year": "12:00 AM",
+     "flash": true,
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "reach",
+       "gain": 0.5
+      }
+     ],
+     "punch": 0
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 3,
+    "chord": [
+     "Bb1",
+     "F2",
+     "Bb2",
+     "D3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 5,
+    "chord": [
+     "G1",
+     "D2",
+     "G2",
+     "Bb2"
+    ],
+    "gain": 0.3
+   },
+   {
+    "from": 7,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C#3"
+    ],
+    "gain": 0.32
+   }
+  ],
+  "pulse": [
+   {
+    "from": 3,
+    "to": 7,
+    "period": 0.5,
+    "note": "D1",
+    "gain": 0.35
+   }
+  ],
+  "hush": [
+   {
+    "line": 5,
+    "word": "cut",
+    "dur": 0.45
+   }
+  ]
+ }
+}
