@@ -1,6 +1,6 @@
 {
  "title": "Midnight Energy Drink: Still in You at 5 AM",
- "format": "English, about 30 s vertical Short (r2 draft B (v4 candidate, bold rewrite: 9 lines, You/Me running gag): 30 s band, words counted as every token in spoken), soft-3D code-drawn cartoon, first-person organ narrator (Inside You #1)",
+ "format": "English, about 30 s vertical Short (r2 draft B (v4 candidate, bold rewrite: 9 lines, 'your thing? my shift' rule of three): 30 s band, words counted as every token in spoken), soft-3D code-drawn cartoon, first-person organ narrator (Inside You #1)",
  "label": " ",
  "series": "INSIDE YOU · #1",
  "top_until": 2.0,
@@ -14,7 +14,7 @@
   "v3 line 1 'By 5 AM, about half of it can still be in your blood' (D1 merge; the fact editor approved 'blood': blood levels are what the half-life measures) uses the editor's hedge ('about' + 'can'): average adult half-life about 5 h, StatPearls range 3-10 h, smoking shortens it, late pregnancy lengthens it, and absorption delays the peak. Line 4 'I'm on the night shift, breaking it down' = the liver breaks caffeine down (fact 1). Line 3 'It's in your blood' at 12:20 is CONFIRMED (blood levels peak 15-120 min after drinking); the script never says it PEAKS at 12:20. Line 3 (v3) 'It blocks the signal that says I'm tired' = the adenosine-receptor simplification (fact 2), worded as D7 asked ('blocks the signal'); v3 drops line 3's 'It's in your blood' because line 1 now says 'blood'.",
   "v2 turn (lines 5-6) = Drake 2013, CONFIRMED by the editor: n = 12 healthy sleepers, 400 mg in a PILL, 6 h before bed, more than 1 h less sleep on the home monitor, while the sleep diaries showed only 41 min (not significant), so 'people didn't even notice'. Spoken as 'a big dose'. Never 'one can' or 'one energy drink' (a 16 oz drink has 54-328 mg). No dose number on screen or in the voice.",
   "v3 line 7 says '5 AM.' (D3; 'Dawn' at 5 AM is only true in summer). v3 line 8 'Tonight you're wiped. Didn't notice? So you reach for another...' is story about 'you', not advice: never paired with a dose or a number of cans. 'Didn't notice?' recalls the turn (Drake 2013) and claims nothing new. Description adds the FDA line: 'Medical experts advise against energy drinks for children and teens.' Title (D9) 'Midnight Energy Drink: Half Left at 5 AM?': the description must carry 'for most adults, about half' (fact editor: the '?' is the weakest hedge of the three options).",
-  "r2 draft B. Line 1 drops 'of it' from the approved D1 line (same claim, same 'about' + 'can' hedge, 'blood' kept). Line 2 'Nobody asked me' is attitude, no claim (the receipt still unrolls: it lands on 'asked'). Line 3 '\"I'm tired\"? Blocked.' = 'it blocks the signal that says I'm tired' (fact 2, the adenosine simplification); 'Left on read' is a joke gloss of the same thing. Line 4 'Me: breaking it down' = fact 1. Line 5 (3 AM) is a story beat with no body claim ('still at it' = the liver is still breaking caffeine down, true for a 5 h half-life). Lines 6-7 = Drake 2013 verbatim from v3. Line 8 'Me: about halfway' at 5 AM restates line 1's hedged claim from the liver's side (about half broken down = about half left; 'about' kept); fact editor to confirm. 'You: asleep' at 5 AM is story about 'you' and agrees with Drake (people did sleep, just less). 'Alarm: 7' = the v3 'alarm in 2 hours'. Line 9 'Weird.' is sarcastic recall of 'didn't notice', no new claim, no dose, no can count. NEEDS a scene for the new 3 AM line (line 5): reuse s04 with a violet background and the 'you' inset showing a video; lines 6-9 shift to s05-s08."
+  "r2 draft B. Line 1 drops 'of it' from the approved D1 line (same claim, same 'about' + 'can' hedge, 'blood' kept). Line 2 'Nobody asked me' is attitude, no claim (the receipt still unrolls: it lands on 'asked'). Line 3 '\"I'm tired\"? Blocked.' = 'it blocks the signal that says I'm tired' (fact 2, the adenosine simplification); 'Left on read' is a joke gloss of the same thing. Line 4 'Group chat? I'm breaking it down' = fact 1 plus story about 'you'. Line 5 (3 AM) 'One more video?' is story about 'you' (never 'one more can'); 'I'm still at it' = the liver is still breaking caffeine down, true for a 5 h half-life). Lines 6-7 = Drake 2013 verbatim from v3. Line 8 'I'm about halfway' at 5 AM restates line 1's hedged claim from the liver's side (about half broken down = about half left; 'about' kept); fact editor to confirm. 'Finally asleep?' at 5 AM is story about 'you' and agrees with Drake (people did sleep, just less). 'Alarm at 7' = the v3 'alarm in 2 hours'. Line 9 'Weird.' is sarcastic recall of 'didn't notice', no new claim, no dose, no can count. NEEDS a scene for the new 3 AM line (line 5): reuse s04 with a violet background and the 'you' inset showing a video; lines 6-9 shift to s05-s08."
  ],
  "sources": [
   "StatPearls, Caffeine (NCBI Bookshelf): https://www.ncbi.nlm.nih.gov/books/NBK519490/",
@@ -126,8 +126,8 @@
     },
     {
      "id": 4,
-     "text": "1 AM. You: group chat. Me: breaking it down.",
-     "spoken": "One A M. You: group chat. Me: breaking it down.",
+     "text": "1 AM. Group chat? I'm breaking it down.",
+     "spoken": "One A M. Group chat? I'm breaking it down.",
      "hit": "breaking",
      "year": "1:00 AM",
      "flash": true,
@@ -143,14 +143,14 @@
        "gain": 0.5
       }
      ],
-     "kokoro_spoken": "One a.m. You? Group chat. Me? Breaking it down.",
+     "kokoro_spoken": "One a.m. Group chat? I'm breaking it down.",
      "kokoro_speed": 1.03,
      "kokoro_gap": 0.3
     },
     {
      "id": 5,
-     "text": "3 AM. You: one more video. Me: still at it.",
-     "spoken": "Three A M. You: one more video. Me: still at it.",
+     "text": "3 AM. One more video? I'm still at it.",
+     "spoken": "Three A M. One more video? I'm still at it.",
      "hit": "still",
      "year": "3:00 AM",
      "flash": true,
@@ -166,7 +166,7 @@
        "gain": 0.55
       }
      ],
-     "kokoro_spoken": "Three a.m. You? One more video. Me? Still at it.",
+     "kokoro_spoken": "Three a.m. One more video? I'm still at it.",
      "kokoro_speed": 1.03,
      "kokoro_gap": 0.4
     },
@@ -206,8 +206,8 @@
     },
     {
      "id": 8,
-     "text": "5 AM. You: asleep. Me: about halfway. Alarm: 7.",
-     "spoken": "Five A M. You: asleep. Me: about halfway. Alarm: seven.",
+     "text": "5 AM. Finally asleep? I'm about halfway. Alarm at 7.",
+     "spoken": "Five A M. Finally asleep? I'm about halfway. Alarm at seven.",
      "hit": "alarm",
      "year": "5:00 AM",
      "flash": true,
@@ -224,7 +224,7 @@
        "dur": 1.5
       }
      ],
-     "kokoro_spoken": "Five a.m. You? Asleep. Me? About halfway. Alarm? Seven.",
+     "kokoro_spoken": "Five a.m. Finally asleep? I'm about halfway. Alarm at seven.",
      "kokoro_speed": 1.0,
      "kokoro_gap": 0.36
     },

@@ -14,7 +14,7 @@
   "v3 line 1 'By 5 AM, about half of it can still be in your blood' (D1 merge; the fact editor approved 'blood': blood levels are what the half-life measures) uses the editor's hedge ('about' + 'can'): average adult half-life about 5 h, StatPearls range 3-10 h, smoking shortens it, late pregnancy lengthens it, and absorption delays the peak. Line 4 'I'm on the night shift, breaking it down' = the liver breaks caffeine down (fact 1). Line 3 'It's in your blood' at 12:20 is CONFIRMED (blood levels peak 15-120 min after drinking); the script never says it PEAKS at 12:20. Line 3 (v3) 'It blocks the signal that says I'm tired' = the adenosine-receptor simplification (fact 2), worded as D7 asked ('blocks the signal'); v3 drops line 3's 'It's in your blood' because line 1 now says 'blood'.",
   "v2 turn (lines 5-6) = Drake 2013, CONFIRMED by the editor: n = 12 healthy sleepers, 400 mg in a PILL, 6 h before bed, more than 1 h less sleep on the home monitor, while the sleep diaries showed only 41 min (not significant), so 'people didn't even notice'. Spoken as 'a big dose'. Never 'one can' or 'one energy drink' (a 16 oz drink has 54-328 mg). No dose number on screen or in the voice.",
   "v3 line 7 says '5 AM.' (D3; 'Dawn' at 5 AM is only true in summer). v3 line 8 'Tonight you're wiped. Didn't notice? So you reach for another...' is story about 'you', not advice: never paired with a dose or a number of cans. 'Didn't notice?' recalls the turn (Drake 2013) and claims nothing new. Description adds the FDA line: 'Medical experts advise against energy drinks for children and teens.' Title (D9) 'Midnight Energy Drink: Half Left at 5 AM?': the description must carry 'for most adults, about half' (fact editor: the '?' is the weakest hedge of the three options).",
-  "r2 draft A changes no claim. Line 1 drops 'of it' from the approved D1 line (same claim and hedge). Line 3 '\"I'm tired\"? Blocked.' = v3 'It blocks the signal that says I'm tired' compressed (fact 2); 'Left on read' is a joke gloss of the same simplification (the signal is sent, nobody answers), not a new claim. Line 4 'You: scrolling' is story about 'you' (the viewer's choice, like 'still scrolling', which the fact editor approved in debate_facts b4). Line 7 'You're welcome' is attitude, no claim. Line 8 'No idea why' replaces 'Didn't notice?' as the same recall of Drake 2013 (people didn't notice the lost sleep); it claims nothing new and is never paired with a dose or a can count."
+  "r2 draft A changes no claim. Line 1 drops 'of it' from the approved D1 line (same claim and hedge). Line 3 '\"I'm tired\"? Blocked.' = v3 'It blocks the signal that says I'm tired' compressed (fact 2); 'Left on read' is a joke gloss of the same simplification (the signal is sent, nobody answers), not a new claim. Line 4 'You're scrolling' is story about 'you' (the viewer's choice, like 'still scrolling', which the fact editor approved in debate_facts b4). Line 7 'You're welcome' is attitude, no claim. Line 8 'No idea why' replaces 'Didn't notice?' as the same recall of Drake 2013 (people didn't notice the lost sleep); it claims nothing new and is never paired with a dose or a can count."
  ],
  "sources": [
   "StatPearls, Caffeine (NCBI Bookshelf): https://www.ncbi.nlm.nih.gov/books/NBK519490/",
@@ -120,8 +120,8 @@
     },
     {
      "id": 4,
-     "text": "1 AM. You: scrolling. Me: night shift, breaking it down.",
-     "spoken": "One A M. You: scrolling. Me: night shift, breaking it down.",
+     "text": "1 AM. You're scrolling. I'm on the night shift, breaking it down.",
+     "spoken": "One A M. You're scrolling. I'm on the night shift, breaking it down.",
      "hit": "shift",
      "year": "1:00 AM",
      "flash": true,
@@ -142,7 +142,7 @@
        "gain": 0.5
       }
      ],
-     "kokoro_spoken": "One a.m. You? Scrolling. Me? Night shift, breaking it down."
+     "kokoro_spoken": "One a.m. You're scrolling. I'm on the night shift, breaking it down."
     },
     {
      "id": 5,
