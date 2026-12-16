@@ -7,23 +7,17 @@ It passes `check_script.py` at 90 words. `r2_script_A.m4a` has been re-voiced; t
 ## Q1. A or B? Position: A for Short #1. Line 5 changes to a natural order with the number still first.
 
 **Why A, not B:**
-- **A uses the scenes the visual patch already has.** `r2_visual.patch` is built on the 8 v3 lines: hard cuts on 2, 5 and 6, and the new line-6 violet sleeper set.
-- **B would clash with that patch.** B adds a ninth line, and its new 3 AM scene would also want violet. Every line from 6 on would have to be remapped.
+- **A uses the scenes the visual patch already has** (8 lines: hard cuts on 2, 5 and 6, a new line-6 violet sleeper set). B's ninth line and new 3 AM scene would also want violet, and every line from 6 on would need remapping.
 - **A already fixes all four of the auditor's script findings:** the dead line 2, the lecture at 13-17 s, "did I sleep?", and "your wife".
 - **B is funnier, but by margins.** The rule of three, the grudge and "halfway-ish" are B's real edge. Keep B as the template for #2 and #3, where the scenes are not drawn yet.
 - **Rebuttal.** "B is the bolder script, so ship the bolder one." Boldness costs a new scene and a remap on top of a patch that is already the biggest change this round. The auditor's main finding is the 13-17 s swipe, and A fixes it at zero art cost.
 - **Optional, from B, after the fact editor rules:** line 7 "Still on it." could become "I'm halfway-ish." (the same word count). It calls back to the hook's "about half".
 
-**A's line 5 as drafted is not natural English.** "Over an hour of sleep, cut by a big dose even six hours before bed. One sleep study." has three problems:
-- "dose even six" scans as "a big dose, even" rather than "even six hours".
-- The passive "cut by" fragment sounds like a headline.
-- "One sleep study." trails off like a footnote.
+**A's line 5 as drafted is not natural English.** In "Over an hour of sleep, cut by a big dose even six hours before bed. One sleep study.", "dose even six" scans as "a big dose, even", the passive "cut by" sounds like a headline, and "One sleep study." trails off like a footnote.
 
 **The new line 5:** "Over an hour of sleep. That's what a big dose cut in one sleep study, even 6 hours before bed."
 - **The number still comes first.** "hour" now lands at **15.5 s** in the re-voiced A demo (v3: 20.6 s), and the "-1 HOUR" stamp gets a phrase of its own.
-- **The second sentence is ordinary speech:** subject, verb, then where and when.
-- **"One sleep study" stays spoken** (must-not-claim rule 11), and "a big dose" stays (never "a can").
-- **"even 6 hours"** carries the surprise that "still" carried in v3.
+- **The second sentence is ordinary speech.** "One sleep study" stays spoken (rule 11), "a big dose" stays (never "a can"), and "even 6 hours" carries v3's "still".
 - **Visual beats move to the new words:** "hour" gets the stamp and a wide, "study" gets the source line and a punch-in, "six" gets the clock wedge, and "cut" gets the jaw drop.
 - **Line 6** drops "And" to keep the script at 90 words: "People didn't even notice." This is the same as B, so the editor sees one wording.
 
@@ -42,35 +36,15 @@ It passes `check_script.py` at 90 words. `r2_script_A.m4a` has been re-voiced; t
 
 - **Pause after each phrase:** 0.11-0.20 s, following the sound designer's punctuation rule and keeping the retention cap of at most 2.5 pauses over 0.6 s per 10 s.
 - **Expected length:** at the engine's base 1.08 (about 200 wpm, the winners' 194-206), A should land at about 27-28 s. The plain-Kokoro demo reads at 174 wpm and 31.7 s.
-- **The engine's stressed-word list is keyed to v3 and must change:**
-  - remove: cost, blocks, wide, two;
-  - add: pays, tired, Blocked, read, scrolling, asleep, why.
-- **"Didn't notice?" no longer exists**, so its rise goes.
+- **The engine's stress list is keyed to v3:** remove cost, blocks, wide, two; add pays, tired, Blocked, read, scrolling, asleep, why. "Didn't notice?" is gone, so its rise goes too.
 
 ## Q4. What the plan still doesn't fix
 
-1. **Every word key in the plan is a v3 word.** The visual beats ("cost", "study", "6", "dose"), the sound cues and the engine's stress list all need remapping to A. The words to key are:
-   - line 2: pays
-   - line 3: blocked, read
-   - line 4: scrolling, shift
-   - line 5: hour, study, six, cut
-   - line 7: asleep, alarm
-   - line 8: wiped, why, another
-
-   Fix: run `check_script.py` and the Whisper words.json step after the remap, and make the build fail on any cue whose word is missing.
+1. **Every word key in the plan is a v3 word** (visual beats "cost", "study", "6", "dose"; the sound cues; the stress list). Key A's words instead: pays (2), blocked/read (3), scrolling/shift (4), hour/study/six/cut (5), asleep/alarm (7), wiped/why/another (8). Fix: run `check_script.py` and the Whisper words.json step after the remap, and make the build fail on any cue whose word is missing.
 2. **"You" has no picture where A's jokes need one.**
    - **1 AM, "You're scrolling":** the scene needs a big phone-glow inset, not the illegible one the auditor found.
    - **5 AM, "You're asleep":** this is the sleep story's proof. Reuse the line-6 violet sleeper (frowning) as an insert, or the audit's "did I sleep?" problem comes back.
-3. **The fact editor hasn't ruled on four rewordings yet:**
-   - line 5's new order;
-   - "\"I'm tired\"? Blocked.";
-   - "Your sleep pays for this.";
-   - "No idea why."
-
-   Nothing should be voiced for keeps before that ruling. Any fallback must also stay in the 70-90-word band.
-4. **The hook is still about 4.6 s, and "half" only lands at about 3.3 s.**
-   - The tempo change brings that to about 2.9 s.
-   - Line 1 is the approved D1 wording, and I don't reopen it.
-   - But the top text `CAN: 1` / `SLEEP: ?` must be readable by frame 4, with its own slide-in.
+3. **The fact editor hasn't ruled on four rewordings yet:** line 5's new order, "\"I'm tired\"? Blocked.", "Your sleep pays for this." and "No idea why." Nothing should be voiced for keeps before that ruling. Any fallback must also stay in the 70-90-word band.
+4. **The hook is still about 4.6 s, and "half" only lands at about 3.3 s** (about 2.9 s after the tempo change). Line 1 is the approved D1 wording and I don't reopen it, but the top text `CAN: 1` / `SLEEP: ?` must be readable by frame 4, with its own slide-in.
 5. **The loop seam is solved in sound** (the riser and no end fade). In the words, "So you reach for another..." runs into "Midnight energy drink?". With line 1's 5-st rise, the seam reads as one sentence. Keep the 2-st hang on "another" and no tail longer than 0.45 s.
 6. **No ASR gate in the build yet** (the sound designer's §4.8). Until it exists, one bad take ("reached", "drank", "you can reach") can ship. It should be a blocking step, not a report.
