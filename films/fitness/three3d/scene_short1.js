@@ -88,23 +88,29 @@ const TEXT = [
 ];
 
 let C = {};   // per-frame data for the 2D layer
+const TEASE = 0.4, HOOK_P0 = [0.7, 1.45, 4.4], HOOK_A0 = [0, 1.2, 0], HOOK_TURN = (t) => -0.3 + 0.05 * Math.sin(t);
+// blinks every 2.8-4.6 s (deterministic), each 0.16 s
+const BLINKS = []; { let x = 1.3, r = 7; while (x < 60) { BLINKS.push(x); r = (r * 16807) % 2147483647; x += 2.8 + (r % 1000) / 555; } }
+const blinkAt = (t) => { let b = 0; for (const x of BLINKS) { const d = (t - x) / 0.16; if (d > 0 && d < 1) b = Math.max(b, Math.sin(Math.PI * d)); } return b; };
 export function update(frame) {
   const t = frame / FPS;
   const L = lineAt(t), id = L.id, u = clamp((t - L.start) / (L.end - L.start + 0.2));
   const pk = smooth(0, 1, u);
   C = { id, t, u }; B.root.visible = false; A.root.visible = true; A.root.position.set(0, 0, 0);
-  look({ xk: 0, sweat: 0.3, tan: 0.2, def: 0 }); A.setDay(0); grade.uniforms.dark.value = 0;
+  look({ xk: 0, sweat: 0.3, tan: 0.2, def: 0, fk: 0, tk: 0, tw: 1 }); A.setDay(0); grade.uniforms.dark.value = 0;
   if (id === 1) {                                     // hook: Day 1 -> Day 30 while the calendar counts
-    const d = smooth(0.4, L.end - 0.3, t); A.setDay(d); look({ def: d, tan: 0.12 + 0.14 * d, sweat: 0.4 * d });
-    stand(A, { t, turn: -0.3 + 0.05 * Math.sin(t) });
-    cam([0.7, 1.45, 4.4], [0.4, 1.4, 3.3], [0, 1.2, 0], [0, 1.3, 0], pk, 36);
-    C.day = 1 + Math.round(29 * d);
+    const tease = t < TEASE;
+    const d = tease ? 1 : smooth(TEASE + 0.15, 2.7, t); A.setDay(d); look({ def: d, tan: 0.12 + 0.14 * d, sweat: 0.4 * d, tw: 0 });
+    stand(A, { t, turn: HOOK_TURN(t) });
+    const pin = smooth(TEASE, TEASE + 3.2, t);
+    cam(HOOK_P0, [0.4, 1.4, 3.3], HOOK_A0, [0, 1.3, 0], tease ? 0 : pin, 36);
+    C.day = tease ? 30 : 1 + Math.round(29 * d); C.tease = tease;
   } else if (id === 2) {                              // side view, perfect form
     pushup(A, { k: 0.02, look: 0.25 });
     cam([0.95, 0.75, 4.9], [0.95, 0.72, 4.5], [0.92, 0.5, 0], [0.92, 0.5, 0], pk, 46);
     C.sh = A.world('upperarm01.R'); C.wr = A.world('wrist.R'); C.ank = A.world('foot.R');
   } else if (id === 3) {                              // hips sag
-    const sag = smooth(LN[3].start, LN[3].start + 0.3, t);
+    const sag = 1.35 * smooth(LN[3].start - 0.1, at(3, 'sagging') + 0.35, t);   // a slow, exaggerated drop
     pushup(A, { k: 0.05, sag, look: 0.2 });
     cam([0.95, 0.72, 4.8], [0.95, 0.7, 4.4], [0.95, 0.45, 0], [0.95, 0.45, 0], pk, 44);
     C.sh = A.world('upperarm01.R'); C.ank = A.world('foot.R'); C.low = A.world('spine04');
@@ -115,25 +121,29 @@ export function update(frame) {
     pushup(A, { k: rep(t - L.start, T, T * 0.1), look: 0.6 });
     if (id === 4) cam([2.0, 0.95, 4.5], [1.9, 0.9, 4.1], [1.05, 0.5, 0], [1.05, 0.5, 0], pk, 40);
     else if (id === 8) cam([1.4, 0.6, -4.4], [1.3, 0.55, -4.0], [0.9, 0.42, 0], [0.9, 0.42, 0], pk, 42);
-    else cam([3.7, 0.95, 2.7], [3.3, 0.85, 2.3], [1.05, 0.45, 0], [1.05, 0.45, 0], pk, 38);
+    else cam([2.5, 1.05, 4.4], [2.3, 0.95, 4.0], [1.0, 0.48, 0], [1.0, 0.48, 0], pk, 40);
     C.day = Math.round(day); C.dose = id === 4 ? '10 × 10' : id === 8 ? '7 × 15' : '4 × 25';
   } else if (id === 5) {                              // knee push-ups
     pushup(A, { knees: true, k: rep(t - L.start, 1.4, 0.2), look: 0.5 });
     cam([1.7, 0.9, 3.8], [1.6, 0.85, 3.4], [0.95, 0.4, 0], [0.95, 0.4, 0], pk, 42);
     C.knee = A.world('lowerleg01.R');
   } else if (id === 6) {                              // X-ray chest, then triceps label
-    A.setDay(0.2); look({ def: 0.2, sweat: 0.5, xk: smooth(L.start + 0.1, L.start + 0.5, t) });
+    const tri = t >= at(6, 'triceps') - 0.12;
+    A.setDay(0.2); look({ def: 0.2, sweat: 0.5, xk: tri ? 0 : smooth(L.start + 0.1, L.start + 0.5, t), tk: tri ? smooth(at(6, 'triceps') - 0.1, at(6, 'triceps') + 0.2, t) : 0, tw: 1 });
     pushup(A, { k: 0.1 + 0.45 * rep(t - L.start, 2.0, 1.0), look: 0.35 });
-    cam([3.4, 0.26, 0.62], [2.95, 0.24, 0.55], [1.3, 0.45, 0], [1.3, 0.43, 0], pk, 36, 32);
+    if (!tri) cam([3.4, 0.26, 0.62], [2.95, 0.24, 0.55], [1.3, 0.45, 0], [1.3, 0.43, 0], pk, 36, 32);
+    else { const e = A.world('upperarm02.R'); const u2 = smooth(at(6, 'triceps') - 0.12, L.end + 0.2, t);
+      cam([e.x - 0.9, e.y + 0.75, 1.25], [e.x - 0.75, e.y + 0.62, 1.05], [e.x, e.y - 0.02, e.z], [e.x, e.y - 0.02, e.z], u2, 34); }
+    C.trishot = tri;
     const sp = A.world('spine02'), sh = A.world('upperarm01.R'); C.chest = sp.clone().lerp(sh, 0.6).add(V(0.03, -0.1, 0));
-    C.tri = A.world('upperarm02.R').lerp(A.world('lowerarm01.R'), 0.5);
+    C.tri = A.world('upperarm02.R').lerp(A.world('lowerarm01.R'), 0.35);
   } else if (id === 7) {                              // sore: close on the chest, a red pulse
     A.setDay(0.15); stand(A, { t, turn: -0.25 });
     const pulse = 0.5 + 0.5 * Math.sin((t - L.start) * 9);
-    look({ xk: 0.25 + 0.35 * pulse, def: 0.15 });
+    look({ xk: 0.25 + 0.35 * pulse, def: 0.15, tw: 0 }); C.wince = 1;
     cam([0.6, 1.58, 2.7], [0.5, 1.56, 2.3], [0, 1.5, 0], [0, 1.5, 0], pk, 34);
   } else if (id === 9) {                              // myth: no spot fat loss
-    A.setDay(0); stand(A, { t, turn: -0.2 });
+    A.setDay(0); stand(A, { t, turn: -0.2 }); look({ fk: smooth(L.start + 0.05, L.start + 0.4, t) });
     cam([0.55, 1.42, 3.4], [0.45, 1.42, 3.0], [0, 1.38, 0], [0, 1.38, 0], pk, 34);
     C.chest = A.world('spine01').add(V(0.0, -0.06, 0.16));
   } else if (id === 11) {                             // Day 1 vs Day 30 side by side
@@ -141,24 +151,42 @@ export function update(frame) {
     A.root.position.set(-0.48, 0, 0); A.setDay(0); look({ def: 0, tan: 0.12, sweat: 0 }); stand(A, { t, turn: 0.18 });
     B.root.position.set(0.48, 0, 0); B.setDay(1); B.set({ def: 1, tan: 0.28, sweat: 0.4, xk: 0 }); stand(B, { t: t + 1, turn: -0.18 });
     A.root.updateMatrixWorld(true); B.root.updateMatrixWorld(true);
-    cam([0, 1.25, 4.6], [0, 1.27, 4.2], [0, 1.12, 0], [0, 1.15, 0], pk, 38);
+    cam([0, 1.22, 4.1], [0, 1.24, 3.8], [0, 1.12, 0], [0, 1.14, 0], pk, 38);
     C.reveal = at(11, 'thirty');
   } else if (id === 12) {                             // the joke: double-biceps
     A.setDay(1); look({ def: 1, tan: 0.28, sweat: 0.4 });
-    stand(A, { t, flex: smooth(at(12, 'you') - 0.1, at(12, 'you') + 0.25, t), turn: -0.2 });
+    const fx = smooth(at(12, 'you') - 0.1, at(12, 'you') + 0.25, t); stand(A, { t, flex: fx, turn: -0.2 }); A.fist(fx); C.flex = fx;
     const zk = smooth(at(12, 'flex'), at(12, 'flex') + 0.15, t);
     cam([0.5, 1.45, 4.0], [0.4, 1.45, 3.3 - 0.3 * zk], [0, 1.3, 0], [0, 1.38, 0], pk, 38);
     camera.position.x += shake(t, at(12, 'flex'));
-  } else if (id === 13 || id === 14) {                // the study: darkened push-ups behind a number card
-    A.setDay(0.6); look({ def: 0.6, sweat: 0.5 });
-    pushup(A, { k: rep(t, 1.3), look: 0.5 });
-    cam([2.6, 0.9, 2.8], [2.4, 0.85, 2.5], [0.95, 0.42, 0], [0.95, 0.42, 0], smooth(0, 1, (t - LN[13].start) / 9), 40);
-    grade.uniforms.dark.value = 0.72;
+  } else if (id === 13 || id === 14) {                // the study, in three shots
+    const ph = t < at(13, 'had') - 0.12 ? 'a' : t < at(13, 'than') - 0.12 ? 'b' : 'c'; C.ph = ph;
+    if (ph === 'a') {                                 // push-ups with a rep counter to 40
+      A.setDay(0.6); look({ def: 0.6, sweat: 0.6 });
+      const T = 0.62, k = rep(t - LN[13].start, T); pushup(A, { k, look: 0.5 });
+      cam([1.0, 0.8, 4.4], [1.0, 0.75, 4.0], [0.95, 0.5, 0], [0.95, 0.5, 0], smooth(LN[13].start, at(13, 'had'), t), 44);
+      C.reps = Math.min(40, Math.floor((t - LN[13].start) / (at(13, 'had') - 0.3 - LN[13].start) * 40) + 1);
+    } else if (ph === 'b') {                          // standing, the heart glowing through the chest
+      A.setDay(1); look({ def: 1, tan: 0.26, sweat: 0.3 }); stand(A, { t, turn: -0.15 });
+      const u3 = smooth(at(13, 'had') - 0.12, at(13, 'than'), t);
+      cam([0.35, 1.5, 2.3], [0.3, 1.5, 1.9], [0, 1.45, 0], [0, 1.45, 0], u3, 34);
+      C.heart = A.world('spine01').add(V(0.035, 0.0, 0.12));
+      grade.uniforms.dark.value = 0.35;
+    } else {                                          // the citation card over a dark wide shot
+      A.setDay(1); look({ def: 1 }); pushup(A, { k: rep(t, 1.4), look: 0.5 });
+      cam([2.6, 0.9, 2.8], [2.4, 0.85, 2.5], [0.95, 0.42, 0], [0.95, 0.42, 0], smooth(at(13, 'than'), LN[14].end, t), 40);
+      grade.uniforms.dark.value = 0.72;
+    }
   } else {                                            // CTA: hero shot, Day 30
     A.setDay(1); look({ def: 1, tan: 0.28, sweat: 0.35 });
-    stand(A, { t, turn: 0.25, flex: 0 });
-    cam([-0.55, 1.15, 4.4], [-0.6, 1.2, 3.7], [0, 1.32, 0], [0, 1.36, 0], pk, 38);
+    stand(A, { t, turn: HOOK_TURN(t) });
+    look({ tw: 0 });
+    cam([0.2, 1.35, 3.6], HOOK_P0, [0, 1.3, 0], HOOK_A0, smooth(L.start, AL.total, t), 36);
   }
+  { const pushing = [2, 3, 4, 5, 6, 8, 10].includes(id) || (id === 13 && C.ph !== 'b');
+    const effort = pushing ? 0.35 + 0.5 * clamp(A.root.userData.k || 0) : 0;
+    A.face({ blink: blinkAt(t), squint: C.wince ? 0.8 : effort, brow: C.wince ? 1 : effort * 0.7, lips: pushing ? effort : 0 });
+    if (B.root.visible) B.face({ blink: blinkAt(t + 1.7) }); }
   key.target.position.copy(A.world('spine03'));
   grade.uniforms.t.value = frame;
   composer.render();
@@ -169,6 +197,7 @@ const comp = document.createElement('canvas'); comp.width = W; comp.height = H;
 const cx = comp.getContext('2d');
 const scr = (p) => { const v = p.clone().project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
 const INK = 'rgba(8,10,24,0.95)';
+const SAFE_Y = H * 0.76;   // nothing important below this line: the Shorts title, channel and music line cover it
 function stroked(text, x, y, size, fill, stroke = INK, lw = 14) {
   cx.font = `${size}px Cond`; cx.lineJoin = 'round'; cx.lineWidth = lw; cx.strokeStyle = stroke; cx.strokeText(text, x, y); cx.fillStyle = fill; cx.fillText(text, x, y);
 }
@@ -195,7 +224,7 @@ function ring(x, y, r, t, k, color = 'rgba(255,255,255,0.92)') {
 }
 function label(px, py, title, sub, a, side = -1) {
   if (a <= 0) return;
-  const lx = Math.max(60, Math.min(W - 600, px + side * 250 - (side < 0 ? 0 : 0))), ly = py + 330;
+  const lx = Math.max(70, Math.min(W - 620, px + side * 250)), ly = Math.min(SAFE_Y - 70, py + 330);
   cx.save(); cx.globalAlpha = a; cx.strokeStyle = '#fff'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(px, py + 130); cx.lineTo(lx + 240, ly - 50); cx.stroke();
   cx.textAlign = 'left'; stroked(title, lx, ly, 70, '#ffffff', INK, 10); if (sub) stroked(sub, lx, ly + 56, 40, '#ffd23f', INK, 8); cx.restore();
 }
@@ -225,7 +254,10 @@ function overlay(t) {
   const { id } = C;
   // ----- per-shot callouts -----
   if (id === 1) { const k = easeOutBack(clamp((t + 0.2) / 0.3)); calendar(185, 580, C.day, k); cx.textAlign = 'center';
-    if (C.day >= 30) stroked('DAY 30', 185, 740, 58, '#7dffb0', INK, 10); }
+    if (C.day >= 30) stroked('DAY 30', 185, 740, 58, '#7dffb0', INK, 10);
+    if (C.tease) { cx.textAlign = 'center'; stroked('THE END RESULT…', W / 2, 1300, 70, '#ffffff', INK, 10); }
+    const f = 1 - clamp((t - TEASE) / 0.12); if (t >= TEASE && f > 0) { cx.fillStyle = `rgba(255,255,255,${0.65 * f})`; cx.fillRect(0, 0, W, H); }
+    if (t >= TEASE && t < TEASE + 0.5) { cx.textAlign = 'center'; stroked('◀◀ DAY 1', W / 2, 1300, 70, '#ffd23f', INK, 10); } }
   if (id === 2) {
     const s = scr(C.sh), w = scr(C.wr), a = scr(C.ank);
     const t1 = at(2, 'shoulders'), t2 = at(2, 'straight');
@@ -247,42 +279,55 @@ function overlay(t) {
     const [px, py] = scr(C.chest); const tt = at(6, 'triceps');
     ring(px, py, 150, t, easeOutBack(clamp((t - LN[6].start - 0.35) / 0.3)) * (1 - clamp((t - tt + 0.1) / 0.12)));
     label(px - 60, py, 'PECTORALIS MAJOR', 'YOUR MAIN CHEST MUSCLE', clamp((t - LN[6].start - 0.6) / 0.2) * (1 - clamp((t - tt + 0.1) / 0.12)));
-    const [qx, qy] = scr(C.tri);
-    ring(qx, qy, 110, t, easeOutBack(clamp((t - tt) / 0.3)), '#ffd23f');
-    if (t > tt) { cx.textAlign = 'left'; stroked('TRICEPS', Math.max(60, qx - 430), qy + 250, 76, '#ffd23f', INK, 10); }
+    if (C.trishot) { const [qx, qy] = scr(C.tri);
+      ring(qx, qy, 150, t, easeOutBack(clamp((t - tt) / 0.3)), '#ffd23f');
+      label(qx, qy, 'TRICEPS', 'BACK OF THE UPPER ARM', clamp((t - tt - 0.15) / 0.2), 1); }
   }
   if (id === 7) badge(W / 2 + 280, 820, 'check', pop(t, at(7, "that's") + 0.1));
   if (id === 9) {
     const [px, py] = scr(C.chest);
-    const blob = cx.createRadialGradient(px, py, 20, px, py, 260); blob.addColorStop(0, 'rgba(255,214,80,0.55)'); blob.addColorStop(1, 'rgba(255,214,80,0)');
-    cx.fillStyle = blob; cx.fillRect(px - 300, py - 300, 600, 600);
-    cx.textAlign = 'center'; stroked('SPOT FAT LOSS', px, py + 290, 84, '#ffffff', INK, 12);
-    badge(px + 230, py + 230, 'cross', pop(t, at(9, "won't")), 70);
-    cx.save(); cx.globalAlpha = clamp((t - at(9, "won't")) / 0.15); cx.strokeStyle = '#ef3340'; cx.lineWidth = 12; cx.beginPath(); cx.moveTo(px - 290, py + 290); cx.lineTo(px + 290, py + 276); cx.stroke(); cx.restore();
+    const ty = Math.min(SAFE_Y - 60, py + 290);
+    cx.textAlign = 'center'; stroked('SPOT FAT LOSS', px, ty, 84, '#ffffff', INK, 12);
+    badge(px + 250, ty - 70, 'cross', pop(t, at(9, "won't")), 70);
+    cx.save(); cx.globalAlpha = clamp((t - at(9, "won't")) / 0.15); cx.strokeStyle = '#ef3340'; cx.lineWidth = 12; cx.beginPath(); cx.moveTo(px - 290, ty); cx.lineTo(px + 290, ty - 14); cx.stroke(); cx.restore();
   }
   if (id === 11) {
     const rv = C.reveal; cx.textAlign = 'center';
-    stroked('DAY 1', W * 0.3, 1560, 110, '#ffffff', INK, 14);
-    const k = easeOutBack(clamp((t - rv + 0.05) / 0.25)); cx.save(); cx.translate(W * 0.72, 1560); cx.scale(k, k); stroked('DAY 30', 0, 0, 110, '#7dffb0', INK, 14); cx.restore();
-    cx.font = '34px Cond'; cx.fillStyle = 'rgba(255,255,255,0.75)'; cx.fillText('ILLUSTRATION · RESULTS VARY', W / 2, 1830);
+    stroked('DAY 1', W * 0.3, 1330, 110, '#ffffff', INK, 14);
+    const k = easeOutBack(clamp((t - rv + 0.05) / 0.25)); cx.save(); cx.translate(W * 0.7, 1330); cx.scale(k, k); stroked('DAY 30', 0, 0, 110, '#7dffb0', INK, 14); cx.restore();
+    stroked('ILLUSTRATION · RESULTS VARY', W / 2, 1420, 44, 'rgba(255,255,255,0.92)', INK, 8);
   }
   if (id === 13 || id === 14) {
-    const t0 = LN[13].start; const k = easeOutBack(clamp((t - t0) / 0.3));
-    cx.save(); cx.translate(W / 2, 1050); cx.scale(k, k); cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    cx.beginPath(); cx.roundRect(-440, -330, 880, 700, 40); cx.fillStyle = 'rgba(10,12,30,0.82)'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,255,255,0.25)'; cx.stroke();
-    const tb = at(13, 'heart') - 0.3, beat = Math.max(0, Math.sin(Math.max(0, t - tb) * 9.5)) ** 6;
-    heart(0, -170, 1.2, t > tb ? beat : 0);
-    const n = t < at(13, 'ninety') ? '??' : Math.round(96 * smooth(at(13, 'ninety'), at(13, 'ninety') + 0.45, t));
-    stroked(`${n}%`, 0, 30, 230, '#ffd23f', INK, 16);
-    stroked('FEWER HEART EVENTS', 0, 175, 62, '#ffffff', INK, 8);
-    cx.font = '38px Cond'; cx.fillStyle = 'rgba(255,255,255,0.82)'; cx.fillText('40+ PUSH-UPS VS UNDER 10 · 1,104 MALE FIREFIGHTERS · 10 YEARS', 0, 250);
-    cx.fillStyle = '#7dd3fc'; cx.fillText('YANG ET AL. 2019 · JAMA NETWORK OPEN · PMID 30768197', 0, 300);
-    cx.restore();
-    if (id === 14) { cx.textAlign = 'center'; stroked('ASSOCIATION, NOT CAUSE', W / 2, 1520, 64, '#ffffff', INK, 10); }
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    if (C.ph === 'a') {                                  // rep counter
+      const k = easeOutBack(clamp((t - LN[13].start) / 0.25)); const done = C.reps >= 40;
+      cx.save(); cx.translate(W / 2 - 40, 1060); cx.scale(k, k);
+      stroked(done ? '40+' : String(C.reps), 0, 0, 260, done ? '#7dffb0' : '#ffffff', INK, 18); stroked('PUSH-UPS', 0, 150, 70, '#ffd23f', INK, 10); cx.restore();
+    } else if (C.ph === 'b') {                           // the heart through the chest + 96%
+      const [hx, hy] = scr(C.heart); const tb = at(13, 'heart') - 0.3, beat = t > tb ? Math.max(0, Math.sin((t - tb) * 9.5)) ** 6 : Math.max(0, Math.sin(t * 8)) ** 6 * 0.5;
+      const gl = cx.createRadialGradient(hx, hy, 10, hx, hy, 230); gl.addColorStop(0, 'rgba(255,40,70,0.55)'); gl.addColorStop(1, 'rgba(255,40,70,0)');
+      cx.fillStyle = gl; cx.fillRect(hx - 260, hy - 260, 520, 520); heart(hx, hy + 30, 1.25, beat);
+      const tn = at(13, 'ninety'); const k = easeOutBack(clamp((t - tn) / 0.22));
+      if (t < tn) stroked('??%', W / 2 - 40, 1240, 230, '#ffffff', INK, 16);
+      else { cx.save(); cx.translate(W / 2 - 40, 1240); cx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); stroked('96%', 0, 0, 260, '#ffd23f', INK, 18); cx.restore(); }
+      stroked('FEWER HEART EVENTS', W / 2 - 40, 1395, 64, '#ffffff', INK, 9);
+    } else {                                             // the citation card, inside x 8-82 %
+      const k = easeOutBack(clamp((t - at(13, 'than') + 0.12) / 0.3)); const CX = 485;
+      cx.save(); cx.translate(CX, 960); cx.scale(k, k);
+      cx.beginPath(); cx.roundRect(-385, -330, 770, 690, 40); cx.fillStyle = 'rgba(10,12,30,0.86)'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,255,255,0.25)'; cx.stroke();
+      heart(0, -190, 1.0, Math.max(0, Math.sin(t * 9.5)) ** 6);
+      stroked('96%', 0, -10, 210, '#ffd23f', INK, 16);
+      stroked('FEWER HEART EVENTS', 0, 120, 58, '#ffffff', INK, 8);
+      cx.font = '34px Cond'; cx.fillStyle = 'rgba(255,255,255,0.85)';
+      cx.fillText('40+ PUSH-UPS VS UNDER 10', 0, 185); cx.fillText('1,104 MALE FIREFIGHTERS · 10 YEARS', 0, 225);
+      cx.fillStyle = '#7dd3fc'; cx.fillText('YANG ET AL. 2019 · JAMA NETWORK OPEN', 0, 270); cx.fillText('PMID 30768197', 0, 308);
+      if (id === 14) stroked('ASSOCIATION, NOT CAUSE', 0, -275, 50, '#ffffff', INK, 8);
+      cx.restore();
+    }
   }
   if (id === 15) {
     const k = easeOutBack(clamp((t - at(15, 'join') + 0.05) / 0.3));
-    if (k > 0.01) { cx.save(); cx.translate(W / 2, 1700); cx.scale(k * 0.8, k * 0.8);
+    if (k > 0.01) { cx.save(); cx.translate(W / 2 - 40, 1360); cx.scale(k * 0.7, k * 0.7);
       cx.beginPath(); cx.arc(0, 0, 120, 0, Math.PI * 2); cx.fillStyle = '#1fd1b9'; cx.fill(); cx.lineWidth = 10; cx.strokeStyle = '#121426'; cx.stroke();
       cx.textAlign = 'center'; cx.textBaseline = 'middle'; stroked('30', 0, 8, 130, '#ffffff', '#121426', 12); cx.restore(); }
   }

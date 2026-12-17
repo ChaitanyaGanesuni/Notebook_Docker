@@ -12,14 +12,22 @@ function skinMaterial(map) {
   const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd8c8),
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
-    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 } };
+    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
+          // natural colour variation: warmer, redder skin on knees, elbows, knuckles, cheeks, nose and ears
+          { float ax = abs(vRest.x);
+            float red = exp(-pow(length(vec3(ax - 0.17, vRest.y - 0.6, max(0.0, 0.06 - vRest.z) * 0.0)) / 0.05, 2.0))          // knees
+                      + exp(-pow(length(vec2(ax - 0.42, vRest.y - 1.39)) / 0.05, 2.0)) * 0.8                                     // elbows
+                      + exp(-pow(length(vec2(ax - 0.05, vRest.y - 1.83)) / 0.03, 2.0)) * smoothstep(0.08, 0.13, vRest.z) * 0.7    // cheeks
+                      + exp(-pow(length(vec2(ax, vRest.y - 1.85)) / 0.015, 2.0)) * smoothstep(0.12, 0.16, vRest.z) * 0.5          // nose
+                      + exp(-pow(length(vec2(ax - 0.075, vRest.y - 1.86)) / 0.025, 2.0)) * (1.0 - smoothstep(0.02, 0.06, vRest.z)) * 0.6; // ears
+            diffuseColor.rgb *= mix(vec3(1.0), vec3(1.04, 0.9, 0.86), clamp(red, 0.0, 1.0)); }
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.68, 0.52), tan);
           // muscle definition (Day 30): abs grooves, the pec underline and the delt/biceps split, as soft shading
           { float ax = abs(vRest.x), ay = vRest.y, fr = smoothstep(0.0, 0.07, vRest.z);
@@ -48,9 +56,29 @@ function skinMaterial(map) {
           float fib = 0.5 + 0.5 * sin(fs);
           float grain = 0.5 + 0.5 * sin(ang * 1100.0 + rr * 40.0);
           vec3 mus = mix(vec3(0.38, 0.03, 0.06), vec3(0.92, 0.28, 0.3), smoothstep(0.15, 0.95, fib) * (0.8 + 0.2 * grain));
-          float tendon = 1.0 - smoothstep(0.03, 0.06, rr);
-          mus = mix(mus, vec3(0.93, 0.86, 0.8), tendon);
-          diffuseColor.rgb = mix(diffuseColor.rgb, mus, xin);`)
+          float tendon = (1.0 - smoothstep(0.018, 0.032, rr)) * tw;          // a thin tendon at the armpit insertion
+          mus = mix(mus, vec3(0.9, 0.84, 0.8), tendon * 0.85);
+          diffuseColor.rgb = mix(diffuseColor.rgb, mus, xin);
+          // triceps X-ray: the back of the upper arm, fibres running along the arm
+          { vec3 sa = vec3(0.25, 1.62, 0.02), sb = vec3(0.43, 1.39, 0.02);
+            vec3 q = vec3(abs(vRest.x), vRest.y, vRest.z); vec3 ab = sb - sa;
+            float h = clamp(dot(q - sa, ab) / dot(ab, ab), 0.0, 1.0); vec3 c = sa + ab * h; vec3 d = q - c;
+            float inT = smoothstep(0.0, 0.12, h) * (1.0 - smoothstep(0.6, 0.75, h)) * (1.0 - smoothstep(0.058, 0.072, length(d))) * smoothstep(0.035, -0.015, d.z);
+            float tf = 0.5 + 0.5 * sin(atan(d.z, d.x * 0.7 + d.y * 0.7) * 34.0 + h * 6.0);
+            vec3 tm = mix(vec3(0.38, 0.03, 0.06), vec3(0.92, 0.28, 0.3), smoothstep(0.15, 0.95, tf));
+            tm = mix(tm, vec3(0.9, 0.84, 0.8), smoothstep(0.62, 0.74, h) * 0.6);
+            float tin = inT * tk; xin = max(xin, tin); mus = mix(mus, tm, step(0.001, tin));
+            diffuseColor.rgb = mix(diffuseColor.rgb, tm, tin); }
+          // fat X-ray: a soft yellow layer over the chest and belly (for "you can't spot-reduce")
+          { vec3 fq = (vec3(vRest.x, vRest.y, vRest.z) - vec3(0.0, 1.33, 0.08)) / vec3(0.21, 0.27, 0.12);
+            float inF = (1.0 - smoothstep(0.75, 1.0, length(fq))) * smoothstep(-0.02, 0.06, vRest.z) * fk;
+            float blob = 0.5 + 0.5 * sin(vRest.x * 140.0 + sin(vRest.y * 120.0) * 2.0) * sin(vRest.y * 130.0 + sin(vRest.x * 110.0) * 2.0);
+            vec3 fat = mix(vec3(0.98, 0.7, 0.16), vec3(1.0, 0.86, 0.42), smoothstep(0.3, 0.8, blob));
+            diffuseColor.rgb = mix(diffuseColor.rgb, fat, inF * 0.72); xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          // pores: a faint high-frequency normal wobble (skin, not plastic)
+          { vec3 pp = vRest * 420.0; vec3 pn = vec3(sin(pp.x * 1.3 + sin(pp.y * 1.7)), sin(pp.y * 1.1 + sin(pp.z * 1.9)), sin(pp.z * 1.5 + sin(pp.x * 1.2)));
+            normal = normalize(normal + pn * 0.018); }`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           roughnessFactor = mix(roughnessFactor, 0.28, max(sweat * 0.8, xin * 0.7));`)
         .replace('#include <opaque_fragment>', `
@@ -74,7 +102,7 @@ function shortsMaterial() {
     sh.fragmentShader = 'varying vec3 vRest;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
       vec3 hip = vec3(sign(vRest.x) * 0.121, 1.099, -0.004), kn = vec3(sign(vRest.x) * 0.165, 0.593, 0.034);
       float t = dot(vRest - hip, kn - hip) / dot(kn - hip, kn - hip);
-      if (vRest.y < 1.099 && t > 0.3 + 0.03 * sin(atan(vRest.z - hip.z, vRest.x - hip.x))) discard;
+      if (vRest.y < 1.099 && t > 0.5 + 0.02 * sin(atan(vRest.z - hip.z, vRest.x - hip.x))) discard;
       if (vRest.y > 1.13 + 0.025 * vRest.z) discard;
       // waistband: a slightly lighter stripe
       float band = smoothstep(1.095, 1.105, vRest.y + 0.025 * vRest.z);
@@ -96,7 +124,7 @@ export async function loadAthlete(base = '../human/') {
     parts[o.name] = o; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     if (o.name === 'body') o.material = skinMaterial(skin);
     else if (o.name === 'shorts') o.material = shortsMaterial();
-    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.55, color: 0x6a5a50 });
+    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.3, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.55, color: 0x6a5a50 });
     else if (o.name === 'eyebrows') o.material = new THREE.MeshStandardMaterial({ map: brow, transparent: true, depthWrite: false, roughness: 0.8, color: 0x3a2a22 });
     else if (o.name === 'eyelashes') o.material = new THREE.MeshStandardMaterial({ map: lash, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x1a1210 });
     else if (o.name === 'eyes') o.material = new THREE.MeshPhysicalMaterial({ map: eye, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.05, alphaTest: 0.5, envMapIntensity: 0.4 });
@@ -117,6 +145,22 @@ export async function loadAthlete(base = '../human/') {
   const pos0 = new Map(skel.bones.map((b) => [b, b.position.clone()]));
   A.reset = () => { for (const b of skel.bones) { b.quaternion.identity(); b.position.copy(pos0.get(b)); } root.updateMatrixWorld(true); };
   A.set = (o) => { for (const k in o) A.skin.userData.U[k].value = o[k]; };
+  // face (call after the pose): blink 0..1, squint 0..1 (effort), brow 0..1 (furrow), lips 0..1 (parted)
+  A.face = ({ blink = 0, squint = 0, brow = 0, lips = 0 } = {}) => {
+    for (const s of ['L', 'R']) {
+      B[K('orbicularis03.' + s)].rotation.x = 0.5 * Math.max(blink, 0.38 * squint);
+      B[K('orbicularis04.' + s)].rotation.x = -0.14 * squint;
+      B[K('oculi01.' + s)].rotation.x = 0.3 * brow;
+    }
+    B.jaw.rotation.x = 0.05 * lips;
+  };
+  // fist 0..1: curl fingers 2-5 into the palm, thumb across
+  A.fist = (k) => {
+    for (const s of ['L', 'R']) for (let f = 1; f <= 5; f++) for (let j = 1; j <= 3; j++) {
+      const b = B[K(`finger${f}-${j}.${s}`)]; if (!b) continue;
+      b.rotation.x = f === 1 ? -0.45 * k : -1.15 * k;
+    }
+  };
   // aim a bone so that the rest direction (bone head -> child head) points at world point P
   const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _v = new THREE.Vector3(), _d0 = new THREE.Vector3();
   A.aim = (name, child, P) => {
@@ -155,6 +199,7 @@ const len = (A, a, b) => A.rest[a].distanceTo(A.rest[b]);
 // body lies along +X (head end), faces the floor; the camera side (+Z) is the athlete's RIGHT.
 // k: 0 = arms straight (top), 1 = chest near the floor. sag: hips drop (0..1). handX: where the hands are planted.
 export function pushup(A, { k = 0, sag = 0, pike = 0, look = 0, knees = false } = {}) {
+  A.root.userData.k = k;
   if (knees) return kneePushup(A, { k, look });
   A.reset();
   const root = A.bone('root');

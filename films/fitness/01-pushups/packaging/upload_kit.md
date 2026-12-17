@@ -1,7 +1,7 @@
 # Day 30 Club #1: upload kit
 
-**File:** `out/short.mp4` (1080x1920, 30 fps, 48.6 s, -14 LUFS). **Cover:** `packaging/cover.jpg`. Pick the frame
-at about 32.5 s (Day 1 vs Day 30) in the YouTube app if you prefer a frame to the uploaded cover.
+**File:** `out/short.mp4` (1080x1920, 30 fps, 50.6 s, -14 LUFS). **Cover:** `packaging/cover.jpg`. Pick the frame
+at about 34 s (Day 1 vs Day 30) in the YouTube app if you prefer a frame to the uploaded cover.
 
 ## Title (45 characters, `title.py` 100/100 with the cover text)
 100 Push-Ups a Day for 30 Days: What Happens?
@@ -45,4 +45,4 @@ What should he do every day for 30 days next? Most-liked answer gets the next vi
 
 ## Credits (all free and open)
 3D body, skin, hair and clothes: MakeHuman assets (CC0). Gym lighting: the Poly Haven "Crossfit Gym" HDRI (CC0).
-Voice: Kokoro-82M (Apache-2.0). Music and sound effects: made in code for this video.
+Voice: Kokoro-82M (Apache-2.0). Music: "Inspiration" from FreePD (public domain, CC0). Sound effects: made in code.

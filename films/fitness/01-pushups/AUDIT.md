@@ -72,3 +72,27 @@ against the sources. I can't listen, so "how it sounds" comes from measurements,
 The realistic body and gym; Day 1 vs Day 30; the X-ray chest; the green/red form lines; a text change every
 2.4-3 s; the citation on screen; the loop line ("...and find out" -> "What happens to your body..."); -14.0 LUFS
 with a -1.5 dBTP true peak.
+
+## v2: what changed (every item above)
+
+| # | Fix in v2 |
+|---|-----------|
+| 1 | Everything important now sits above 76% of the height. The Day 1/Day 30 labels and the disclaimer are at 69-74%; the study card is inside x = 10-80%; the end badge is at 71%. |
+| 2 | Music about 7 dB up: -27.4 LUFS after ducking (was -34). Lighter ducking (2:1). Real pauses: 0.45 s after the hook, 0.3 s after "sagging?", 0.6 s after "Day thirty", 0.3 s after the 96%. |
+| 3 | The code-made loop is replaced by "Inspiration" (FreePD, public domain / CC0, 117 BPM). It drops out under "Day one… Day thirty" and slams back on the reveal. |
+| 4 | No tail fade or silence; the audio runs to the last frame. The CTA shot ends on the hook's exact camera and Day 30 pose, and the hook now opens on that Day 30 frame, so the loop has no visible jump. |
+| 5 | The study is now three shots: a push-up rep counter to "40+", the heart glowing through the chest with "??%" -> "96%" (no 0%), then the citation card. |
+| 6 | Blinks every 2.8-4.6 s; an effort squint, brow and parted lips that follow each rep; a wince on "sore". Smiles weren't usable: the MakeHuman mouth bones barely move the lips. |
+| 7 | The hook opens on the Day 30 body ("THE END RESULT…"), flashes and rewinds to Day 1 at 0.4 s, then morphs in 2.3 s with a punch-in. |
+| 8 | A triceps X-ray (same shader, fibres along the arm), shown from a back-side camera with its own label. |
+| 9 | Chest fat is now an X-ray yellow fat layer on the body, not a glow. |
+| 10 | The tendon is thinner, and hidden on the standing shots. |
+| 11 | 142 words instead of 150, read 3% slower: 2.85 words/s (was 3.19). |
+| 12 | Week 4 camera pulled back with no window behind his head; the split shot is closer. |
+| 13 | The sag is 35% deeper and drops slowly into the word "sagging". |
+| 14 | Fists on the flex (finger bones curled). |
+| 15 | Pore-scale normal detail, redder knees, elbows, cheeks, nose and ears, and alpha-to-coverage hair edges. |
+| 16 | "The reps should start feeling easier." |
+| 17 | Captions split into cues of 42 characters or fewer. |
+| 18 | Whooshes on every other cut only, with varied seeds. |
+| 19 | Mid-thigh athletic shorts (the shader hem moved from 30% to 50% of the thigh). |

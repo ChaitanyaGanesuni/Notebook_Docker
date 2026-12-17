@@ -6,15 +6,15 @@
  "q_rise_st": 4.0,
  "seed": 8,
  "lead": 0.08,
- "tail": 0.3,
+ "tail": 0.06,
  "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
  "lines": {
   "1": {
-   "gap": 0.16,
+   "gap": 0.45,
    "phrases": [
     {
      "text": "What happens to your body,",
-     "speed": 1.05,
+     "speed": 1.018,
      "emph": [
       "body"
      ],
@@ -22,7 +22,7 @@
     },
     {
      "text": "if you do a hundred push-ups a day, for thirty days?",
-     "speed": 1.08,
+     "speed": 1.048,
      "emph": [
       "hundred",
       "thirty"
@@ -36,8 +36,8 @@
    "gap": 0.16,
    "phrases": [
     {
-     "text": "Hands under your shoulders.",
-     "speed": 1.05,
+     "text": "Hands under shoulders.",
+     "speed": 1.0,
      "emph": [
       "shoulders"
      ],
@@ -45,7 +45,7 @@
     },
     {
      "text": "Body in one straight line.",
-     "speed": 1.05,
+     "speed": 1.0,
      "emph": [
       "straight"
      ],
@@ -54,20 +54,20 @@
    ]
   },
   "3": {
-   "gap": 0.16,
+   "gap": 0.22,
    "phrases": [
     {
      "text": "Hips sagging?",
-     "speed": 1.05,
+     "speed": 1.0,
      "emph": [
       "sagging"
      ],
-     "pause": 0.1,
+     "pause": 0.32,
      "rise": 3.0
     },
     {
      "text": "That can strain your lower back.",
-     "speed": 1.05,
+     "speed": 1.0,
      "emph": [
       "lower"
      ],
@@ -80,7 +80,7 @@
    "phrases": [
     {
      "text": "Week one:",
-     "speed": 1.0,
+     "speed": 0.97,
      "emph": [
       "one"
      ],
@@ -88,7 +88,7 @@
     },
     {
      "text": "ten sets of ten, spread through the day.",
-     "speed": 1.06,
+     "speed": 1.028,
      "emph": [
       "ten"
      ],
@@ -101,16 +101,16 @@
    "phrases": [
     {
      "text": "New to this?",
-     "speed": 1.05,
+     "speed": 1.0,
      "emph": [
       "new"
      ],
-     "pause": 0.08,
+     "pause": 0.1,
      "rise": 3.0
     },
     {
-     "text": "Start on your knees and build up.",
-     "speed": 1.05,
+     "text": "Start on your knees.",
+     "speed": 1.0,
      "emph": [
       "knees"
      ],
@@ -119,11 +119,11 @@
    ]
   },
   "6": {
-   "gap": 0.16,
+   "gap": 0.28,
    "phrases": [
     {
      "text": "Your chest does most of the pushing.",
-     "speed": 1.07,
+     "speed": 1.038,
      "emph": [
       "chest"
      ],
@@ -131,7 +131,7 @@
     },
     {
      "text": "Triceps help.",
-     "speed": 1.03,
+     "speed": 0.999,
      "emph": [
       "triceps"
      ],
@@ -143,17 +143,25 @@
    "gap": 0.16,
    "phrases": [
     {
-     "text": "Sore a day or two later?",
-     "speed": 1.07,
+     "text": "Sore,",
+     "speed": 0.88,
      "emph": [
       "sore"
      ],
-     "pause": 0.08,
+     "pause": 0.07
+    },
+    {
+     "text": "a day or two later?",
+     "speed": 1.0,
+     "emph": [
+      "later"
+     ],
+     "pause": 0.1,
      "rise": 3.0
     },
     {
      "text": "That's normal.",
-     "speed": 1.04,
+     "speed": 1.0,
      "emph": [
       "normal"
      ],
@@ -166,15 +174,15 @@
    "phrases": [
     {
      "text": "Week two:",
-     "speed": 1.0,
+     "speed": 0.98,
      "emph": [
       "two"
      ],
      "pause": 0.08
     },
     {
-     "text": "the reps start feeling easier.",
-     "speed": 1.05,
+     "text": "the reps should start feeling easier.",
+     "speed": 1.02,
      "emph": [
       "easier"
      ],
@@ -186,16 +194,16 @@
    "gap": 0.16,
    "phrases": [
     {
-     "text": "Push-ups won't burn fat off your chest.",
-     "speed": 1.08,
+     "text": "Push-ups won't burn chest fat.",
+     "speed": 1.02,
      "emph": [
       "won't"
      ],
-     "pause": 0.08
+     "pause": 0.12
     },
     {
      "text": "No exercise targets one spot.",
-     "speed": 1.06,
+     "speed": 1.02,
      "emph": [
       "one"
      ],
@@ -208,7 +216,7 @@
    "phrases": [
     {
      "text": "Week four:",
-     "speed": 1.0,
+     "speed": 0.97,
      "emph": [
       "four"
      ],
@@ -216,7 +224,7 @@
     },
     {
      "text": "your chest and arms may look firmer.",
-     "speed": 1.03,
+     "speed": 0.999,
      "emph": [
       "firmer"
      ],
@@ -225,19 +233,19 @@
    ]
   },
   "11": {
-   "gap": 0.16,
+   "gap": 0.6,
    "phrases": [
     {
      "text": "Day one...",
-     "speed": 0.92,
+     "speed": 0.892,
      "emph": [
       "one"
      ],
-     "pause": 0.35
+     "pause": 0.5
     },
     {
      "text": "Day thirty.",
-     "speed": 0.9,
+     "speed": 0.873,
      "emph": [
       "thirty"
      ],
@@ -250,7 +258,7 @@
    "phrases": [
     {
      "text": "Side effect:",
-     "speed": 1.02,
+     "speed": 0.989,
      "emph": [
       "side"
      ],
@@ -258,7 +266,7 @@
     },
     {
      "text": "you flex in every mirror.",
-     "speed": 1.05,
+     "speed": 1.018,
      "emph": [
       "every"
      ],
@@ -267,27 +275,27 @@
    ]
   },
   "13": {
-   "gap": 0.16,
+   "gap": 0.3,
    "phrases": [
     {
-     "text": "In a ten-year study, men who could do over forty push-ups",
-     "speed": 1.12,
+     "text": "In a ten-year study, men who did over forty push-ups",
+     "speed": 1.05,
      "emph": [
       "forty"
      ],
-     "pause": 0.04
+     "pause": 0.06
     },
     {
      "text": "had about ninety-six percent fewer heart problems,",
-     "speed": 1.07,
+     "speed": 1.0,
      "emph": [
       "ninety-six"
      ],
-     "pause": 0.04
+     "pause": 0.3
     },
     {
-     "text": "than men who did under ten.",
-     "speed": 1.1,
+     "text": "than men under ten.",
+     "speed": 1.02,
      "emph": [
       "ten"
      ],
@@ -300,7 +308,7 @@
    "phrases": [
     {
      "text": "It's a link, not proof.",
-     "speed": 1.02,
+     "speed": 0.989,
      "emph": [
       "proof"
      ],
@@ -313,7 +321,7 @@
    "phrases": [
     {
      "text": "Want a stronger chest?",
-     "speed": 1.05,
+     "speed": 1.018,
      "emph": [
       "stronger"
      ],
@@ -322,7 +330,7 @@
     },
     {
      "text": "Join the Day Thirty Club, and find out...",
-     "speed": 1.03,
+     "speed": 0.999,
      "emph": [
       "club"
      ],

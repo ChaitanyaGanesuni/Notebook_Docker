@@ -11,8 +11,8 @@
     },
     {
      "id": 2,
-     "text": "Hands under your shoulders. Body in one straight line.",
-     "spoken": "Hands under your shoulders. Body in one straight line."
+     "text": "Hands under shoulders. Body in one straight line.",
+     "spoken": "Hands under shoulders. Body in one straight line."
     },
     {
      "id": 3,
@@ -26,8 +26,8 @@
     },
     {
      "id": 5,
-     "text": "New to this? Start on your knees and build up.",
-     "spoken": "New to this? Start on your knees and build up."
+     "text": "New to this? Start on your knees.",
+     "spoken": "New to this? Start on your knees."
     },
     {
      "id": 6,
@@ -37,17 +37,17 @@
     {
      "id": 7,
      "text": "Sore a day or two later? That's normal.",
-     "spoken": "Sore a day or two later? That's normal."
+     "spoken": "Sore, a day or two later? That's normal."
     },
     {
      "id": 8,
-     "text": "Week two: the reps start feeling easier.",
-     "spoken": "Week two: the reps start feeling easier."
+     "text": "Week two: the reps should start feeling easier.",
+     "spoken": "Week two: the reps should start feeling easier."
     },
     {
      "id": 9,
-     "text": "Push-ups won't burn fat off your chest. No exercise targets one spot.",
-     "spoken": "Push-ups won't burn fat off your chest. No exercise targets one spot."
+     "text": "Push-ups won't burn chest fat. No exercise targets one spot.",
+     "spoken": "Push-ups won't burn chest fat. No exercise targets one spot."
     },
     {
      "id": 10,
@@ -66,8 +66,8 @@
     },
     {
      "id": 13,
-     "text": "In a 10-year study, men who could do over 40 push-ups had about 96% fewer heart problems than men who did under 10.",
-     "spoken": "In a ten-year study, men who could do over forty push-ups had about ninety-six percent fewer heart problems, than men who did under ten."
+     "text": "In a 10-year study, men who did over 40 push-ups had about 96% fewer heart problems than men under 10.",
+     "spoken": "In a ten-year study, men who did over forty push-ups had about ninety-six percent fewer heart problems, than men under ten."
     },
     {
      "id": 14,
@@ -90,6 +90,7 @@
   "Muscles: push-ups mainly train pectoralis major, triceps brachii and anterior deltoid (standard exercise anatomy).",
   "Form cue: neutral spine; sagging hips 'can' strain the lower back (hedged coaching cue).",
   "Dose: 10 x 10 spread through the day, knee push-ups for beginners: a hedged plan, not a prescription; safety note in the description.",
-  "Day 1 vs Day 30 bodies are an illustration (on screen: 'Illustration. Results vary.'). The voice only says 'may look firmer'."
+  "Day 1 vs Day 30 bodies are an illustration (on screen: 'Illustration. Results vary.'). The voice only says 'may look firmer'.",
+  "v2: line 8 hedged ('should start feeling easier'); line 13 tightened ('men who did over 40 push-ups ... than men under 10'), same study numbers."
  ]
 }

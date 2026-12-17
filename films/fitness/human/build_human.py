@@ -180,7 +180,7 @@ ARMB = {bidx[b] for b in bidx if any(k in b for k in ('arm', 'wrist', 'finger', 
 def in_shorts(v):
     x = DAY1[v]
     if dom(v) in ARMB: return False
-    if x[1] < hipL[1]: return leg_t(x) < 0.46   # generous: the shader cuts the exact hem
+    if x[1] < hipL[1]: return leg_t(x) < 0.62   # generous: the shader cuts the exact hem
     return x[1] < waist + 0.3
 sh = [pts for pts in body_faces if sum(in_shorts(v) for v, _ in pts) >= 3]
 meshes['shorts'] = build(sh, VT0, offset(DAY1, 0.07), offset(DAY30, 0.07), JW)

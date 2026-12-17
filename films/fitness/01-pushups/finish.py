@@ -16,8 +16,22 @@ run("ffmpeg", "-v", "error", "-y", "-i", out / "short.mp4", "-c:v", "libx264", "
     "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out / "preview.mp4")
 # captions
 def ts(x): h, r = divmod(x, 3600); m, s = divmod(r, 60); return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)):03d}"
+# captions: one cue per sentence-ish chunk of at most ~42 characters, timed on Whisper's word times
+cues = []
+for l in AL["lines"]:
+    words = l["text"].split(); ws = l["words"]; n = len(words)
+    chunks, cur = [], []
+    for w in words:
+        if cur and len(" ".join(cur + [w])) > 42: chunks.append(cur); cur = []
+        cur.append(w)
+        if w.endswith((".", "?", ":")) and len(" ".join(cur)) > 14: chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    k = 0
+    for c in chunks:   # map display words to time proportionally across the line
+        a = l["start"] + (l["end"] - l["start"]) * k / n; k += len(c); b = l["start"] + (l["end"] - l["start"]) * k / n
+        cues.append((a, b, " ".join(c)))
 with open(out / "captions.srt", "w") as f:
-    for i, l in enumerate(AL["lines"], 1): f.write(f"{i}\n{ts(l['start'])} --> {ts(l['end'])}\n{l['text']}\n\n")
+    for i, (a, b, t) in enumerate(cues, 1): f.write(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n")
 # contact sheet: one frame every 2 s, 6 across
 run("ffmpeg", "-v", "error", "-y", "-i", out / "short.mp4", "-vf", "fps=0.5,scale=270:-1,tile=6x4", "-frames:v", "1", "-q:v", "3", out / "stills.jpg")
 # loop seam: the last frame next to the first
