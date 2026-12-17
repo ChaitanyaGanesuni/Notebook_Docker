@@ -248,22 +248,22 @@ export function kneePushup(A, { k = 0, look = 0 } = {}) {
 // standing. flex: 0 = relaxed arms, 1 = double-biceps pose. turn: yaw of the whole body.
 export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1) } = {}) {
   A.reset();
+  A.bone('root').rotation.y = turn; A.root.updateMatrixWorld(true);
   const breathe = 0.5 + 0.5 * Math.sin(t * 2.4);
+  const yaw = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), turn);
   for (const s of ['L', 'R']) {
     const sg = s === 'L' ? 1 : -1;
-    const sh = A.rest['upperarm01.' + s];
+    const sh = A.world('upperarm01.' + s);   // world (works wherever the athlete stands)
     const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
-    const E0 = sh.clone().add(V3(sg * (0.07 + 0.01 * breathe), -a * 0.97, 0.03));
-    const E1 = sh.clone().add(V3(sg * a * 0.95, 0.06, -0.02));
+    const E0 = sh.clone().add(V3(sg * (0.07 + 0.01 * breathe), -a * 0.97, 0.03).applyQuaternion(yaw));
+    const E1 = sh.clone().add(V3(sg * a * 0.95, 0.06, -0.02).applyQuaternion(yaw));
     const E = E0.lerp(E1, flex);
     A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
     const el = A.world('lowerarm01.' + s);
-    const W0 = el.clone().add(V3(sg * 0.02, -b * 0.96, 0.07));
-    const W1 = el.clone().add(V3(-sg * 0.06, b * 0.93, 0.08));
+    const W0 = el.clone().add(V3(sg * 0.02, -b * 0.96, 0.07).applyQuaternion(yaw));
+    const W1 = el.clone().add(V3(-sg * 0.06, b * 0.93, 0.08).applyQuaternion(yaw));
     A.aim('lowerarm01.' + s, 'wrist.' + s, W0.lerp(W1, flex));
   }
-  A.bone('root').rotation.y = turn;
-  A.bone('root').updateMatrixWorld(true);
   A.aim2('neck01', 'head', V3(0.0, 1, 0.08).normalize(), V3(0, 0, 1), gaze.clone().applyAxisAngle(V3(0, 1, 0), -turn * 0.5));
   A.root.updateMatrixWorld(true);
 }

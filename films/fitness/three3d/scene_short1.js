@@ -27,7 +27,7 @@ const canvas = document.createElement('canvas'); canvas.width = W; canvas.height
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 const env = await new RGBELoader().loadAsync('../assets/crossfit_gym_1k.hdr'); env.mapping = THREE.EquirectangularReflectionMapping;
@@ -47,7 +47,7 @@ const camera = new THREE.PerspectiveCamera(34, W / H, 0.05, 100);
 
 const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.22, 0.5, 0.92));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.12, 0.4, 0.97));
 const grade = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, t: { value: 0 }, dark: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
@@ -113,7 +113,7 @@ export function update(frame) {
     const d = id === 10 ? smooth(0, 1, u) * 0.9 : id === 8 ? 0.3 : 0.05; A.setDay(d); look({ def: d, sweat: 0.5 });
     const T = id === 4 ? 1.6 : id === 8 ? 1.25 : 1.1;
     pushup(A, { k: rep(t - L.start, T, T * 0.1), look: 0.6 });
-    if (id === 4) cam([2.0, 1.25, 4.5], [1.9, 1.1, 4.1], [0.95, 0.45, 0], [0.95, 0.45, 0], pk, 40);
+    if (id === 4) cam([2.0, 0.95, 4.5], [1.9, 0.9, 4.1], [1.05, 0.5, 0], [1.05, 0.5, 0], pk, 40);
     else if (id === 8) cam([1.4, 0.6, -4.4], [1.3, 0.55, -4.0], [0.9, 0.42, 0], [0.9, 0.42, 0], pk, 42);
     else cam([3.7, 0.95, 2.7], [3.3, 0.85, 2.3], [1.05, 0.45, 0], [1.05, 0.45, 0], pk, 38);
     C.day = Math.round(day); C.dose = id === 4 ? '10 × 10' : id === 8 ? '7 × 15' : '4 × 25';
@@ -133,13 +133,13 @@ export function update(frame) {
     look({ xk: 0.25 + 0.35 * pulse, def: 0.15 });
     cam([0.6, 1.58, 2.7], [0.5, 1.56, 2.3], [0, 1.5, 0], [0, 1.5, 0], pk, 34);
   } else if (id === 9) {                              // myth: no spot fat loss
-    A.setDay(0); stand(A, { t, turn: 0.2 });
-    cam([-0.4, 1.35, 2.5], [-0.3, 1.35, 2.15], [0, 1.3, 0], [0, 1.3, 0], pk, 34);
+    A.setDay(0); stand(A, { t, turn: -0.2 });
+    cam([0.55, 1.42, 3.4], [0.45, 1.42, 3.0], [0, 1.38, 0], [0, 1.38, 0], pk, 34);
     C.chest = A.world('spine01').add(V(0.0, -0.06, 0.16));
   } else if (id === 11) {                             // Day 1 vs Day 30 side by side
     B.root.visible = true;
-    A.setDay(0); look({ def: 0, tan: 0.12, sweat: 0 }); stand(A, { t, turn: 0.18 }); A.root.position.set(-0.48, 0, 0);
-    B.setDay(1); B.set({ def: 1, tan: 0.28, sweat: 0.4, xk: 0 }); stand(B, { t: t + 1, turn: -0.18 }); B.root.position.set(0.48, 0, 0);
+    A.root.position.set(-0.48, 0, 0); A.setDay(0); look({ def: 0, tan: 0.12, sweat: 0 }); stand(A, { t, turn: 0.18 });
+    B.root.position.set(0.48, 0, 0); B.setDay(1); B.set({ def: 1, tan: 0.28, sweat: 0.4, xk: 0 }); stand(B, { t: t + 1, turn: -0.18 });
     A.root.updateMatrixWorld(true); B.root.updateMatrixWorld(true);
     cam([0, 1.25, 4.6], [0, 1.27, 4.2], [0, 1.12, 0], [0, 1.15, 0], pk, 38);
     C.reveal = at(11, 'thirty');
@@ -156,8 +156,8 @@ export function update(frame) {
     grade.uniforms.dark.value = 0.72;
   } else {                                            // CTA: hero shot, Day 30
     A.setDay(1); look({ def: 1, tan: 0.28, sweat: 0.35 });
-    stand(A, { t, turn: -0.25, flex: 0 });
-    cam([0.8, 1.25, 3.9], [0.55, 1.3, 3.2], [0, 1.3, 0], [0, 1.35, 0], pk, 38);
+    stand(A, { t, turn: 0.25, flex: 0 });
+    cam([-0.55, 1.15, 4.4], [-0.6, 1.2, 3.7], [0, 1.32, 0], [0, 1.36, 0], pk, 38);
   }
   key.target.position.copy(A.world('spine03'));
   grade.uniforms.t.value = frame;
@@ -225,7 +225,7 @@ function overlay(t) {
   const { id } = C;
   // ----- per-shot callouts -----
   if (id === 1) { const k = easeOutBack(clamp((t + 0.2) / 0.3)); calendar(185, 580, C.day, k); cx.textAlign = 'center';
-    stroked(C.day >= 30 ? 'DAY 30' : 'DAY 1', 185, 740, 58, C.day >= 30 ? '#7dffb0' : '#ffffff', INK, 10); }
+    if (C.day >= 30) stroked('DAY 30', 185, 740, 58, '#7dffb0', INK, 10); }
   if (id === 2) {
     const s = scr(C.sh), w = scr(C.wr), a = scr(C.ank);
     const t1 = at(2, 'shoulders'), t2 = at(2, 'straight');
@@ -272,7 +272,7 @@ function overlay(t) {
     cx.beginPath(); cx.roundRect(-440, -330, 880, 700, 40); cx.fillStyle = 'rgba(10,12,30,0.82)'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,255,255,0.25)'; cx.stroke();
     const tb = at(13, 'heart') - 0.3, beat = Math.max(0, Math.sin(Math.max(0, t - tb) * 9.5)) ** 6;
     heart(0, -170, 1.2, t > tb ? beat : 0);
-    const n = t < at(13, 'ninety') ? 0 : Math.round(96 * smooth(at(13, 'ninety'), at(13, 'ninety') + 0.45, t));
+    const n = t < at(13, 'ninety') ? '??' : Math.round(96 * smooth(at(13, 'ninety'), at(13, 'ninety') + 0.45, t));
     stroked(`${n}%`, 0, 30, 230, '#ffd23f', INK, 16);
     stroked('FEWER HEART EVENTS', 0, 175, 62, '#ffffff', INK, 8);
     cx.font = '38px Cond'; cx.fillStyle = 'rgba(255,255,255,0.82)'; cx.fillText('40+ PUSH-UPS VS UNDER 10 · 1,104 MALE FIREFIGHTERS · 10 YEARS', 0, 250);
