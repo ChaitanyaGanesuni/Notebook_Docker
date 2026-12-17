@@ -43,12 +43,14 @@ const server = http.createServer((req, res) => {
   }
   if (stills) fs.mkdirSync(stills, { recursive: true });
   const t0 = Date.now();
-  for (let n = from; n < to; n++) {
+  const list = opt('list') ? opt('list').split(',').map(Number) : null;
+  const seq = list || Array.from({ length: to - from }, (_, i) => from + i);
+  for (const n of seq) {
     const url = await page.evaluate((n) => window.renderFrame(n), n);
     const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
     if (ff) { if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
-    if (stills && (every ? (n - from) % every === 0 : true)) fs.writeFileSync(path.join(stills, `f${String(n).padStart(4, '0')}.png`), buf);
-    if (n % 15 === 0) console.log(`frame ${n}  ${((Date.now() - t0) / (n - from + 1)).toFixed(0)} ms/frame`);
+    if (stills && (list || (every ? (n - from) % every === 0 : true))) fs.writeFileSync(path.join(stills, `f${String(n).padStart(4, '0')}.png`), buf);
+    if (n % 90 === 0) console.log(`frame ${n}  ${((Date.now() - t0) / (seq.indexOf(n) + 1)).toFixed(0)} ms/frame`);
   }
   if (ff) { ff.stdin.end(); await new Promise(r => ff.on('close', r)); }
   await browser.close(); server.close();
