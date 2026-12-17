@@ -115,6 +115,29 @@ def slam(A, t0, dur=0.45, amp=22):
     return amp * k * math.sin(A.t * 70), amp * 0.6 * k * math.cos(A.t * 53)
 
 
+PAINTED = HERE / "art" / "painted"
+_PLATES = {}
+
+
+def plate(cv, A, name, zoom=(1.04, 1.1), pan=(0, 0), grade_rgb=None, grade_a=0.0):
+    """A painted background (art/painted/NAME.png, 1440x2560) with a slow push-in and pan.
+    Returns False when the file is missing, so the scene falls back to its code-drawn sky."""
+    f = PAINTED / f"{name}.png"
+    if not f.exists():
+        return False
+    if name not in _PLATES:
+        _PLATES[name] = skia.Image.open(str(f))
+    img = _PLATES[name]
+    k = ease(A.ramp(0, A.dur))
+    z = lerp(zoom[0], zoom[1], k)
+    with cam(cv, z, 720, 1280, dx=pan[0] * (k - 0.5), dy=pan[1] * (k - 0.5)):
+        cv.c.drawImageRect(img, skia.Rect.MakeWH(img.width(), img.height()), skia.Rect.MakeWH(1440, 2560),
+                           skia.SamplingOptions(skia.FilterMode.kLinear), None)
+    if grade_rgb:
+        grade(cv, grade_rgb, grade_a)
+    return True
+
+
 # ------------------------------------------------------------------ 1 and 12: the 21 against the hills (the loop shot)
 DAWN = [(96, 104, 150), (230, 160, 124), (252, 220, 168)]
 DUSK = [(52, 42, 86), (190, 92, 84), (250, 170, 100)]
@@ -124,15 +147,19 @@ def hook_scene(cv, A, dusk=False, hit="भागने", fill=1.0, shake=(0, 0))
     """Twenty men on the parapet, Ishar Singh in front; the hills behind them fill with the crowd.
     Dawn for the opening, dusk for the last line, same framing so the Short loops."""
     t = A.t
-    sky(cv, DUSK if dusk else DAWN, [0, 0.42, 0.6])
     sx, sy = (1110, 930) if dusk else (330, 930)
     sunc = (255, 196, 130) if dusk else (255, 226, 170)
-    sun(cv, sx, sy, 95, sunc, halo=6, a=0.7)
     th = A.w(hit)
+    painted = plate(cv, A, "bg1_dawn_ridge", zoom=(1.0, 1.05), pan=(-30, 0),
+                    grade_rgb=(170, 60, 110) if dusk else None, grade_a=0.45)
+    if not painted:
+        sky(cv, DUSK if dusk else DAWN, [0, 0.42, 0.6])
+        sun(cv, sx, sy, 95, sunc, halo=6, a=0.7)
     with cam(cv, 1.0, dx=shake[0], dy=shake[1]):
-        with layer(cv, A, 0.0):
-            ridge(cv, 1000, 150, (150, 96, 104) if dusk else (176, 140, 140), seed=2, wl=900)
-        haze(cv, 880, 1080, sunc, 0.35)
+        if not painted:
+            with layer(cv, A, 0.0):
+                ridge(cv, 1000, 150, (150, 96, 104) if dusk else (176, 140, 140), seed=2, wl=900)
+        haze(cv, 880, 1080, sunc, 0.2 if painted else 0.35)
         rim = light(sunc, 0.2)
         with layer(cv, A, 0.4):
             for j in range(6):   # rows of the crowd, filling down the hillside
@@ -196,16 +223,22 @@ def name_card(cv, A, t0):
 
 def s02(cv, A):
     t = A.t
-    sky(cv, [(130, 160, 200), (238, 196, 150), (250, 226, 180)], [0, 0.45, 0.6])
-    sun(cv, 240, 1000, 80, (255, 230, 180), halo=5, a=0.5)
-    with layer(cv, A, 0.0):
-        ridge(cv, 1150, 140, (186, 150, 130), seed=21, wl=900)
-    haze(cv, 1000, 1250, (250, 214, 170), 0.35)
-    with layer(cv, A, 0.4):
-        ridge(cv, 1330, 110, (176, 140, 98), seed=22, wl=700)
-        post(cv, 1170, 1350, 360, 140, tower=170, seed=23, door=False)
-    cv.c.drawRect(skia.Rect.MakeLTRB(-100, 1690, 1540, 2700), lin(0, 1690, 0, 2560, [(206, 176, 130), (160, 128, 92)]))
-    scrub(cv, 1700, 1760, n=10, seed=24)
+    painted = plate(cv, A, "bg1_dawn_ridge", zoom=(1.08, 1.0), pan=(60, 0))
+    if painted:
+        with layer(cv, A, 0.4):
+            post(cv, 1170, 1420, 300, 120, tower=150, seed=23, door=False)
+    else:
+        sky(cv, [(130, 160, 200), (238, 196, 150), (250, 226, 180)], [0, 0.45, 0.6])
+        sun(cv, 240, 1000, 80, (255, 230, 180), halo=5, a=0.5)
+        with layer(cv, A, 0.0):
+            ridge(cv, 1150, 140, (186, 150, 130), seed=21, wl=900)
+        haze(cv, 1000, 1250, (250, 214, 170), 0.35)
+        with layer(cv, A, 0.4):
+            ridge(cv, 1330, 110, (176, 140, 98), seed=22, wl=700)
+            post(cv, 1170, 1350, 360, 140, tower=170, seed=23, door=False)
+    if not painted:
+        cv.c.drawRect(skia.Rect.MakeLTRB(-100, 1690, 1540, 2700), lin(0, 1690, 0, 2560, [(206, 176, 130), (160, 128, 92)]))
+        scrub(cv, 1700, 1760, n=10, seed=24)
     dust(cv, t, n=30)
     th = A.w("ईशर")
     x, pose = walker(A, -200, 470, -0.4, th - 0.5, 960)
@@ -291,10 +324,13 @@ def s04(cv, A):
     rise = A.ramp(-0.5, A.w("हज़ारों"))
     sky(cv, [mix((70, 70, 120), (140, 170, 210), rise), mix((200, 120, 100), (246, 190, 150), rise), (252, 214, 160)], [0, 0.5, 0.65])
     sx, sy = 330, 1000 - 250 * rise
-    sun(cv, sx, sy, 100, (255, 226, 170), halo=7, a=0.75)
-    ridge(cv, 900, 260, (150, 112, 104), seed=41, wl=1100)
-    haze(cv, 800, 1100, (255, 210, 160), 0.35)
-    ridge(cv, 1250, 160, (172, 134, 100), seed=42, wl=900)
+    if plate(cv, A, "bg1_dawn_ridge", zoom=(1.15, 1.05), pan=(0, -60), grade_rgb=(90, 80, 150), grade_a=0.4 * (1 - rise)):
+        pass
+    else:
+        sun(cv, sx, sy, 100, (255, 226, 170), halo=7, a=0.75)
+        ridge(cv, 900, 260, (150, 112, 104), seed=41, wl=1100)
+        haze(cv, 800, 1100, (255, 210, 160), 0.35)
+        ridge(cv, 1250, 160, (172, 134, 100), seed=42, wl=900)
     k = A.ramp(0.0, dur + 0.5)
     for j, (n, hgt, sd) in enumerate(((150, 40, 1), (120, 55, 2), (90, 74, 3))):
         dx, dy = 520 * k * (1 + j * 0.3), 300 * k * (1 + j * 0.2)
@@ -302,7 +338,7 @@ def s04(cv, A):
         dustcloud(cv, -600 + dx, 400 + dx, y0 + 20, 130 + 40 * j, rgb=(236, 196, 150), a=0.22, t=t, seed=44 + j, wind=120)
         crowd2(cv, -500 + dx - j * 120, 260 + dx, y0, n, hgt, rgb=(60 - j * 10, 40, 36), seed=40 + sd, t=t + j, slope=0.3,
                rim=(255, 220, 160), banners=0.06, march=1.0)
-    haze(cv, 1300, 1700, (240, 200, 160), 0.12)
+    haze(cv, 1300, 1700, (240, 200, 160), 0.06)
     post(cv, 1270, 1700, 300, 120, tower=150, seed=43, door=False)
     scrub(cv, 1650, 1720, n=12, seed=45, x0=900)
     dust(cv, t, n=90, a=0.4, wind=260)
