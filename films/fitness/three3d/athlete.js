@@ -13,14 +13,15 @@ function skinMaterial(map) {
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
     xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 },
-    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) } };
+    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
+          float fatAmt = 0.0;
           // natural colour variation: warmer, redder skin on knees, elbows, knuckles, cheeks, nose and ears
           { float ax = abs(vRest.x);
             float red = exp(-pow(length(vec3(ax - 0.17, vRest.y - 0.6, max(0.0, 0.06 - vRest.z) * 0.0)) / 0.05, 2.0))          // knees
@@ -75,7 +76,7 @@ function skinMaterial(map) {
             float inF = (1.0 - smoothstep(0.75, 1.0, length(fq))) * smoothstep(-0.02, 0.06, vRest.z) * fk;
             float blob = 0.5 + 0.5 * sin(vRest.x * 140.0 + sin(vRest.y * 120.0) * 2.0) * sin(vRest.y * 130.0 + sin(vRest.x * 110.0) * 2.0);
             vec3 fat = mix(vec3(0.98, 0.7, 0.16), vec3(1.0, 0.86, 0.42), smoothstep(0.3, 0.8, blob));
-            diffuseColor.rgb = mix(diffuseColor.rgb, fat, inF * 0.72); xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
+            diffuseColor.rgb = mix(diffuseColor.rgb, fat, inF * 0.72); fatAmt = inF; xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           // pores: a faint high-frequency normal wobble (skin, not plastic)
           { vec3 pp = vRest * 420.0; vec3 pn = vec3(sin(pp.x * 1.3 + sin(pp.y * 1.7)), sin(pp.y * 1.1 + sin(pp.z * 1.9)), sin(pp.z * 1.5 + sin(pp.x * 1.2)));
@@ -89,6 +90,11 @@ function skinMaterial(map) {
           // X-ray rim: a thin glowing outline around the muscle and a faint inner glow
           float rim = reg * (1.0 - smoothstep(0.0, 0.25, reg * (1.0 - reg) * 4.0 > 0.5 ? 1.0 - reg : 1.0)) * xk;
           outgoingLight += mus * xin * 0.45 + vec3(1.0, 0.2, 0.25) * xin * 0.06;
+          // X-ray mode: the body turns into dark glass with a blue rim; the deep fat glows through it
+          { float fres = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+            vec3 glass = vec3(0.015, 0.035, 0.08) + vec3(0.2, 0.55, 1.0) * fres * 0.9;
+            outgoingLight = mix(outgoingLight, glass, xray * (1.0 - fatAmt * 0.9));
+            outgoingLight += vec3(1.0, 0.62, 0.12) * fatAmt * xray * 0.9; }
           #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'athlete-skin';

@@ -1,134 +1,140 @@
 [
  {
   "line": 1,
+  "text": "Stop trusting your scale.",
+  "speed": 1.0,
+  "sec": 1.46
+ },
+ {
+  "line": 2,
   "text": "Your belly can shrink,",
-  "speed": 1.02,
-  "sec": 1.23
- },
- {
-  "line": 1,
-  "text": "before your scale even moves.",
-  "speed": 1.04,
-  "sec": 1.57
+  "speed": 1.06,
+  "sec": 1.21
  },
  {
   "line": 2,
-  "text": "Why?",
-  "speed": 0.95,
-  "sec": 0.58
+  "text": "before it even moves.",
+  "speed": 1.08,
+  "sec": 1.21
  },
  {
   "line": 2,
-  "text": "Watch ten thousand steps a day, for thirty days.",
-  "speed": 1.05,
-  "sec": 2.81
- },
- {
-  "line": 3,
-  "text": "Day one.",
+  "text": "Watch.",
   "speed": 0.98,
-  "sec": 0.76
+  "sec": 0.66
  },
  {
   "line": 3,
-  "text": "Walk fast enough to talk, but not sing.",
-  "speed": 1.04,
-  "sec": 2.14
+  "text": "Ten thousand steps a day.",
+  "speed": 1.06,
+  "sec": 1.45
  },
  {
   "line": 4,
+  "text": "Day three.",
+  "speed": 1.0,
+  "sec": 0.84
+ },
+ {
+  "line": 4,
+  "text": "Fast enough to talk, but not sing.",
+  "speed": 1.08,
+  "sec": 1.78
+ },
+ {
+  "line": 5,
   "text": "Day seven.",
-  "speed": 0.98,
-  "sec": 0.88
+  "speed": 1.0,
+  "sec": 0.84
  },
  {
-  "line": 4,
-  "text": "Walk right after meals.",
-  "speed": 1.03,
-  "sec": 1.31
+  "line": 5,
+  "text": "Walk after meals.",
+  "speed": 1.06,
+  "sec": 1.06
  },
  {
-  "line": 4,
+  "line": 5,
   "text": "It can blunt the sugar spike.",
-  "speed": 1.03,
-  "sec": 1.61
+  "speed": 1.08,
+  "sec": 1.52
  },
  {
-  "line": 5,
-  "text": "Day fourteen.",
+  "line": 6,
+  "text": "Day ten.",
+  "speed": 1.0,
+  "sec": 0.81
+ },
+ {
+  "line": 6,
+  "text": "The scale?",
+  "speed": 1.0,
+  "sec": 0.81
+ },
+ {
+  "line": 6,
+  "text": "Barely moved.",
   "speed": 0.98,
-  "sec": 1.05
+  "sec": 0.92
  },
  {
-  "line": 5,
-  "text": "Doing crunches?",
-  "speed": 0.95,
-  "sec": 1.19
+  "line": 7,
+  "text": "But look inside.",
+  "speed": 0.98,
+  "sec": 1.14
  },
  {
-  "line": 5,
-  "text": "They won't burn belly fat.",
-  "speed": 1.03,
-  "sec": 1.31
+  "line": 8,
+  "text": "The deep fat around your organs can shrink,",
+  "speed": 1.07,
+  "sec": 2.0
  },
  {
-  "line": 5,
-  "text": "Nobody burns fat from one spot.",
-  "speed": 1.03,
+  "line": 8,
+  "text": "even when your weight barely changes.",
+  "speed": 1.06,
   "sec": 1.74
  },
  {
-  "line": 6,
-  "text": "Day twenty-one.",
+  "line": 9,
+  "text": "And crunches?",
   "speed": 0.98,
-  "sec": 0.97
+  "sec": 1.02
  },
  {
-  "line": 6,
-  "text": "Here's why:",
-  "speed": 0.96,
-  "sec": 0.85
+  "line": 9,
+  "text": "They won't burn belly fat.",
+  "speed": 1.07,
+  "sec": 1.31
  },
  {
-  "line": 6,
-  "text": "brisk walking can shrink the deep fat around your organs,",
-  "speed": 1.05,
-  "sec": 2.87
+  "line": 9,
+  "text": "Nobody burns fat from one spot.",
+  "speed": 1.07,
+  "sec": 1.73
  },
  {
-  "line": 6,
-  "text": "even when your weight barely changes.",
-  "speed": 1.03,
-  "sec": 1.76
- },
- {
-  "line": 7,
-  "text": "Ready?",
-  "speed": 0.95,
-  "sec": 0.71
- },
- {
-  "line": 7,
-  "text": "Day one...",
-  "speed": 0.9,
-  "sec": 0.96
- },
- {
-  "line": 7,
+  "line": 10,
   "text": "Day thirty.",
   "speed": 0.86,
   "sec": 1.1
  },
  {
-  "line": 8,
-  "text": "Results vary, but it starts with one walk.",
-  "speed": 1.03,
-  "sec": 2.28
+  "line": 11,
+  "text": "Results vary.",
+  "speed": 1.04,
+  "sec": 1.01
  },
  {
-  "line": 8,
-  "text": "Follow, and see what thirty days can do for...",
-  "speed": 1.04,
-  "sec": 2.36
+  "line": 11,
+  "text": "Comment your steps today,",
+  "speed": 1.07,
+  "sec": 1.28
+ },
+ {
+  "line": 11,
+  "text": "and follow, for thirty days of dead hangs.",
+  "speed": 1.07,
+  "sec": 2.18
  }
 ]

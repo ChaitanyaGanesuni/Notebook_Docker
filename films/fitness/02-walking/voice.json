@@ -10,63 +10,75 @@
  "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
  "lines": {
   "1": {
-   "gap": 0.12,
+   "gap": 0.1,
    "phrases": [
     {
-     "text": "Your belly can shrink,",
-     "speed": 1.02,
+     "text": "Stop trusting your scale.",
+     "speed": 1.0,
      "emph": [
-      "shrink"
-     ],
-     "pause": 0.06
-    },
-    {
-     "text": "before your scale even moves.",
-     "speed": 1.04,
-     "emph": [
-      "even"
+      "stop",
+      "scale"
      ],
      "pause": 0
     }
    ]
   },
   "2": {
-   "gap": 0.2,
+   "gap": 0.08,
    "phrases": [
     {
-     "text": "Why?",
-     "speed": 0.95,
+     "text": "Your belly can shrink,",
+     "speed": 1.06,
      "emph": [
-      "why"
+      "shrink"
      ],
-     "pause": 0.18,
-     "rise": 4.0
+     "pause": 0.04
     },
     {
-     "text": "Watch ten thousand steps a day, for thirty days.",
-     "speed": 1.05,
+     "text": "before it even moves.",
+     "speed": 1.08,
      "emph": [
-      "thousand",
-      "thirty"
+      "even"
+     ],
+     "pause": 0.12
+    },
+    {
+     "text": "Watch.",
+     "speed": 0.98,
+     "emph": [
+      "watch"
      ],
      "pause": 0
     }
    ]
   },
   "3": {
-   "gap": 0.14,
+   "gap": 0.1,
    "phrases": [
     {
-     "text": "Day one.",
-     "speed": 0.98,
+     "text": "Ten thousand steps a day.",
+     "speed": 1.06,
      "emph": [
-      "one"
+      "thousand"
      ],
-     "pause": 0.1
+     "pause": 0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.1,
+   "phrases": [
+    {
+     "text": "Day three.",
+     "speed": 1.0,
+     "emph": [
+      "three"
+     ],
+     "pause": 0.06
     },
     {
-     "text": "Walk fast enough to talk, but not sing.",
-     "speed": 1.04,
+     "text": "Fast enough to talk, but not sing.",
+     "speed": 1.08,
      "emph": [
       "talk",
       "sing"
@@ -75,28 +87,28 @@
     }
    ]
   },
-  "4": {
-   "gap": 0.14,
+  "5": {
+   "gap": 0.1,
    "phrases": [
     {
      "text": "Day seven.",
-     "speed": 0.98,
+     "speed": 1.0,
      "emph": [
       "seven"
      ],
-     "pause": 0.1
+     "pause": 0.06
     },
     {
-     "text": "Walk right after meals.",
-     "speed": 1.03,
+     "text": "Walk after meals.",
+     "speed": 1.06,
      "emph": [
       "after"
      ],
-     "pause": 0.08
+     "pause": 0.06
     },
     {
      "text": "It can blunt the sugar spike.",
-     "speed": 1.03,
+     "speed": 1.08,
      "emph": [
       "spike"
      ],
@@ -104,74 +116,29 @@
     }
    ]
   },
-  "5": {
-   "gap": 0.14,
+  "6": {
+   "gap": 0.1,
    "phrases": [
     {
-     "text": "Day fourteen.",
-     "speed": 0.98,
+     "text": "Day ten.",
+     "speed": 1.0,
      "emph": [
-      "fourteen"
-     ],
-     "pause": 0.1
-    },
-    {
-     "text": "Doing crunches?",
-     "speed": 0.95,
-     "emph": [
-      "crunches"
-     ],
-     "pause": 0.08,
-     "rise": 3.0
-    },
-    {
-     "text": "They won't burn belly fat.",
-     "speed": 1.03,
-     "emph": [
-      "won't"
+      "ten"
      ],
      "pause": 0.08
     },
     {
-     "text": "Nobody burns fat from one spot.",
-     "speed": 1.03,
+     "text": "The scale?",
+     "speed": 1.0,
      "emph": [
-      "one"
+      "scale"
      ],
-     "pause": 0
-    }
-   ]
-  },
-  "6": {
-   "gap": 0.2,
-   "phrases": [
+     "pause": 0.12,
+     "rise": 3.5
+    },
     {
-     "text": "Day twenty-one.",
+     "text": "Barely moved.",
      "speed": 0.98,
-     "emph": [
-      "twenty"
-     ],
-     "pause": 0.1
-    },
-    {
-     "text": "Here's why:",
-     "speed": 0.96,
-     "emph": [
-      "why"
-     ],
-     "pause": 0.12
-    },
-    {
-     "text": "brisk walking can shrink the deep fat around your organs,",
-     "speed": 1.05,
-     "emph": [
-      "deep"
-     ],
-     "pause": 0.06
-    },
-    {
-     "text": "even when your weight barely changes.",
-     "speed": 1.03,
      "emph": [
       "barely"
      ],
@@ -180,25 +147,72 @@
    ]
   },
   "7": {
-   "gap": 0.35,
+   "gap": 0.12,
    "phrases": [
     {
-     "text": "Ready?",
-     "speed": 0.95,
+     "text": "But look inside.",
+     "speed": 0.98,
      "emph": [
-      "ready"
+      "inside"
      ],
-     "pause": 0.3,
-     "rise": 3.5
+     "pause": 0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.12,
+   "phrases": [
+    {
+     "text": "The deep fat around your organs can shrink,",
+     "speed": 1.07,
+     "emph": [
+      "deep"
+     ],
+     "pause": 0.06
     },
     {
-     "text": "Day one...",
-     "speed": 0.9,
+     "text": "even when your weight barely changes.",
+     "speed": 1.06,
+     "emph": [
+      "barely"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "9": {
+   "gap": 0.12,
+   "phrases": [
+    {
+     "text": "And crunches?",
+     "speed": 0.98,
+     "emph": [
+      "crunches"
+     ],
+     "pause": 0.08,
+     "rise": 3.0
+    },
+    {
+     "text": "They won't burn belly fat.",
+     "speed": 1.07,
+     "emph": [
+      "won't"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "Nobody burns fat from one spot.",
+     "speed": 1.07,
      "emph": [
       "one"
      ],
-     "pause": 0.45
-    },
+     "pause": 0
+    }
+   ]
+  },
+  "10": {
+   "gap": 0.5,
+   "phrases": [
     {
      "text": "Day thirty.",
      "speed": 0.86,
@@ -209,22 +223,30 @@
     }
    ]
   },
-  "8": {
+  "11": {
    "gap": 0.04,
    "phrases": [
     {
-     "text": "Results vary, but it starts with one walk.",
-     "speed": 1.03,
-     "emph": [
-      "one"
-     ],
-     "pause": 0.1
-    },
-    {
-     "text": "Follow, and see what thirty days can do for...",
+     "text": "Results vary.",
      "speed": 1.04,
      "emph": [
-      "thirty"
+      "vary"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "Comment your steps today,",
+     "speed": 1.07,
+     "emph": [
+      "steps"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "and follow, for thirty days of dead hangs.",
+     "speed": 1.07,
+     "emph": [
+      "dead"
      ],
      "pause": 0
     }

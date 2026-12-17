@@ -1,5 +1,5 @@
 {
- "total_duration": 35.375,
+ "total_duration": 31.487,
  "lead_in": 0.08,
  "tail_out": 0.06,
  "tempo": 1.0,
@@ -8,74 +8,101 @@
   {
    "id": 1,
    "scene": "T01",
-   "caption": "Your belly can shrink before your scale even moves.",
-   "vo": "Your belly can shrink, before your scale even moves.",
+   "caption": "Stop trusting your scale.",
+   "vo": "Stop trusting your scale.",
    "start": 0.08,
-   "end": 2.937,
-   "duration": 2.857
+   "end": 1.539,
+   "duration": 1.459
   },
   {
    "id": 2,
    "scene": "T01",
-   "caption": "Why? Watch 10,000 steps a day, for 30 days.",
-   "vo": "Why? Watch ten thousand steps a day, for thirty days.",
-   "start": 3.076,
-   "end": 6.642,
-   "duration": 3.566
+   "caption": "Your belly can shrink before it even moves. Watch.",
+   "vo": "Your belly can shrink, before it even moves. Watch.",
+   "start": 1.632,
+   "end": 4.887,
+   "duration": 3.254
   },
   {
    "id": 3,
    "scene": "T01",
-   "caption": "Day 1. Walk fast enough to talk, but not sing.",
-   "vo": "Day one. Walk fast enough to talk, but not sing.",
-   "start": 6.854,
-   "end": 9.875,
-   "duration": 3.021
+   "caption": "10,000 steps a day.",
+   "vo": "Ten thousand steps a day.",
+   "start": 4.978,
+   "end": 6.425,
+   "duration": 1.446
   },
   {
    "id": 4,
    "scene": "T01",
-   "caption": "Day 7. Walk right after meals. It can blunt the sugar spike.",
-   "vo": "Day seven. Walk right after meals. It can blunt the sugar spike.",
-   "start": 10.01,
-   "end": 13.977,
-   "duration": 3.966
+   "caption": "Day 3. Fast enough to talk, but not sing.",
+   "vo": "Day three. Fast enough to talk, but not sing.",
+   "start": 6.539,
+   "end": 9.211,
+   "duration": 2.671
   },
   {
    "id": 5,
    "scene": "T01",
-   "caption": "Day 14. Doing crunches? They won't burn belly fat. Nobody burns fat from one spot.",
-   "vo": "Day fourteen. Doing crunches? They won't burn belly fat. Nobody burns fat from one spot.",
-   "start": 14.101,
-   "end": 19.622,
-   "duration": 5.522
+   "caption": "Day 7. Walk after meals. It can blunt the sugar spike.",
+   "vo": "Day seven. Walk after meals. It can blunt the sugar spike.",
+   "start": 9.308,
+   "end": 12.82,
+   "duration": 3.512
   },
   {
    "id": 6,
    "scene": "T01",
-   "caption": "Day 21. Here's why: brisk walking can shrink the deep fat around your organs, even when your weight barely changes.",
-   "vo": "Day twenty-one. Here's why: brisk walking can shrink the deep fat around your organs, even when your weight barely changes.",
-   "start": 19.75,
-   "end": 26.482,
-   "duration": 6.733
+   "caption": "Day 10. The scale? Barely moved.",
+   "vo": "Day ten. The scale? Barely moved.",
+   "start": 12.919,
+   "end": 15.638,
+   "duration": 2.719
   },
   {
    "id": 7,
    "scene": "T01",
-   "caption": "Ready? Day 1... Day 30.",
-   "vo": "Ready? Day one... Day thirty.",
-   "start": 26.673,
-   "end": 30.2,
-   "duration": 3.527
+   "caption": "But look inside.",
+   "vo": "But look inside.",
+   "start": 15.725,
+   "end": 16.868,
+   "duration": 1.143
   },
   {
    "id": 8,
    "scene": "T01",
-   "caption": "Results vary, but it starts with one walk. Follow, and see what 30 days can do for...",
-   "vo": "Results vary, but it starts with one walk. Follow, and see what thirty days can do for...",
-   "start": 30.556,
-   "end": 35.315,
-   "duration": 4.76
+   "caption": "The deep fat around your organs can shrink, even when your weight barely changes.",
+   "vo": "The deep fat around your organs can shrink, even when your weight barely changes.",
+   "start": 16.976,
+   "end": 20.793,
+   "duration": 3.817
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "And crunches? They won't burn belly fat. Nobody burns fat from one spot.",
+   "vo": "And crunches? They won't burn belly fat. Nobody burns fat from one spot.",
+   "start": 20.91,
+   "end": 25.105,
+   "duration": 4.195
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "Day 30.",
+   "vo": "Day thirty.",
+   "start": 25.229,
+   "end": 26.329,
+   "duration": 1.1
+  },
+  {
+   "id": 11,
+   "scene": "T01",
+   "caption": "Results vary. Comment your steps today, and follow for 30 days of dead hangs.",
+   "vo": "Results vary. Comment your steps today, and follow, for thirty days of dead hangs.",
+   "start": 26.835,
+   "end": 31.427,
+   "duration": 4.592
   }
  ]
 }

@@ -75,3 +75,13 @@ Built from Short #1's real numbers (first test batch: 210 views, **52% stayed / 
 7. **Score the hook before voicing it** (`.claude/skills/yt-script/hookscore.py`): aim for 70+.
 8. **Check every voiced line with unprompted Whisper.** Reword anything it mishears ("Crunches?" was heard as
    "crunch is"; "Doing crunches?" comes through clean).
+
+## Picture rules (learned on #2 v3, watching it as a viewer)
+1. **Hook with a picture, not just words:** something moves big in the first 0.5 s (a slam push-in on the subject).
+2. **Cut every 1-3 s**; punch-in on key words; never hold a wide shot for more than 2 s.
+3. **Keep a progress device on screen all the time** (DAY N/30 plus a bar), in a corner, never over the face.
+4. **Word-by-word captions** (the current word highlighted), not paraphrased headlines.
+5. **Show the change big and close** (profile torso), and drive it from one clock so it never jumps backward.
+6. **Re-hook with a twist at the midpoint** ("The scale? Barely moved. But look inside."), with a visual mode switch (X-ray).
+7. **The payoff lands on the word**, big; no empty "Ready?" shot before it.
+8. **End by teasing the next episode:** "follow for 30 days of ___".

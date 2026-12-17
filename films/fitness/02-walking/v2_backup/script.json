@@ -1,0 +1,58 @@
+{
+ "title": "Your Belly After 30 Days of 10,000 Steps",
+ "series": "DAY 30 CLUB \u00b7 #2",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "Your belly can shrink before your scale even moves.",
+     "spoken": "Your belly can shrink, before your scale even moves."
+    },
+    {
+     "id": 2,
+     "text": "Why? Watch 10,000 steps a day, for 30 days.",
+     "spoken": "Why? Watch ten thousand steps a day, for thirty days."
+    },
+    {
+     "id": 3,
+     "text": "Day 1. Walk fast enough to talk, but not sing.",
+     "spoken": "Day one. Walk fast enough to talk, but not sing."
+    },
+    {
+     "id": 4,
+     "text": "Day 7. Walk right after meals. It can blunt the sugar spike.",
+     "spoken": "Day seven. Walk right after meals. It can blunt the sugar spike."
+    },
+    {
+     "id": 5,
+     "text": "Day 14. Doing crunches? They won't burn belly fat. Nobody burns fat from one spot.",
+     "spoken": "Day fourteen. Doing crunches? They won't burn belly fat. Nobody burns fat from one spot."
+    },
+    {
+     "id": 6,
+     "text": "Day 21. Here's why: brisk walking can shrink the deep fat around your organs, even when your weight barely changes.",
+     "spoken": "Day twenty-one. Here's why: brisk walking can shrink the deep fat around your organs, even when your weight barely changes."
+    },
+    {
+     "id": 7,
+     "text": "Ready? Day 1... Day 30.",
+     "spoken": "Ready? Day one... Day thirty."
+    },
+    {
+     "id": 8,
+     "text": "Results vary, but it starts with one walk. Follow, and see what 30 days can do for...",
+     "spoken": "Results vary, but it starts with one walk. Follow, and see what thirty days can do for..."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Verheggen RJ et al. 2016, Obesity Reviews 17(8):664-690 (doi 10.1111/obr.12406): meta-analysis of 117 studies (n=4,815). Without weight loss, exercise training was linked to a 6.1% drop in visceral fat (diet alone: 1.1%). Script: 'Your belly can shrink before your scale even moves' and 'even when your weight barely changes'.",
+  "Vissers D et al. 2013, PLoS One 8(2):e56415, PMID 23409182: meta-analysis, 15 studies, 852 overweight/obese adults: moderate or high intensity aerobic training reduced visceral fat even without a calorie-restricted diet. Script line 6: 'brisk walking can shrink the deep fat around your organs' (on screen, the turn fact).",
+  "CDC 'Measuring Physical Activity Intensity': in moderate activity you can talk, but not sing. Script line 3.",
+  "Buffey AJ et al. 2022, Sports Medicine 52(8):1765-1787, PMID 35147898: light walking breaks lowered post-meal glucose vs sitting. Script line 4: 'It can blunt the sugar spike' (hedged).",
+  "Vispute SS et al. 2011, J Strength Cond Res 25(9):2559-64, PMID 21804427: 6 weeks of ab exercises did not reduce belly fat. Script line 5.",
+  "Day 1 vs Day 30 bodies are an illustration (on screen 'Illustration - results vary'; voice says 'Results vary'). No calorie or kg numbers."
+ ]
+}

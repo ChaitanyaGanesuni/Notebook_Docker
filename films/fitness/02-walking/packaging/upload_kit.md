@@ -1,7 +1,7 @@
-# Day 30 Club #2: upload kit (walking 10,000 steps, belly), v2
+# Day 30 Club #2: upload kit (walking 10,000 steps, belly), v3
 
-**File:** `out/short.mp4` (1080x1920, 30 fps, 35.4 s, -14 LUFS). **Cover:** `packaging/cover.jpg`
-(Day 1 vs Day 30 in profile + "WORTH IT?"), or pick the frame at about 29 s (the reveal) in the app.
+**File:** `out/short.mp4` (1080x1920, 30 fps, 31.5 s, -14 LUFS). **Cover:** `packaging/cover.jpg`
+(Day 1 vs Day 30 in profile + "WORTH IT?"), or pick the frame at about 26 s (the reveal) in the app.
 
 ## Title (40 characters: fits the mobile feed whole)
 Your Belly After 30 Days of 10,000 Steps
@@ -10,8 +10,8 @@ Your Belly After 30 Days of 10,000 Steps
 WORTH IT?
 
 ## Description
-Your belly can shrink before your scale even moves. Here's what 10,000 steps a day for 30 days can do, and why
-the scale isn't the whole story. 🚶‍♂️
+Stop trusting your scale. Your belly can shrink before it even moves. Here's what 10,000 steps a day for 30 days
+can do, and what happens inside. 🚶‍♂️
 
 The plan: walk fast enough to talk, but not sing. Walk right after meals. Skip the crunches: nobody burns fat
 from one spot.
@@ -40,7 +40,7 @@ Music: "Inspiration" (FreePD, public domain). 3D body: MakeHuman (CC0).
 #walking #weightloss #bellyfat #30daychallenge #shorts
 
 ## Pinned comment
-How many steps did you walk today? 👇 Next 30-day test is picked from the most-liked reply.
+How many steps did you walk today? 👇 Next up: 30 days of dead hangs. Follow so you don't miss it.
 
 ## Settings
 - Audience: **No, it's not made for kids.**

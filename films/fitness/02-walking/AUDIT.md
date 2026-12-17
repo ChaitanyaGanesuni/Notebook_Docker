@@ -30,3 +30,27 @@ v2 is built for retention:
 - 35.4 s, down from 38.9 s.
 
 Every claim is sourced and hedged ("can", "results vary"). See `script.json` `facts`.
+
+---
+# v3: watched as a viewer (would I swipe?)
+Verdict on v2: **swipe by 2 s.** The words were fine (the hook scored 78), but the video gave a viewer nothing to look at.
+
+| What a viewer feels in v2 | Why | v3 fix |
+|---|---|---|
+| "Nothing's happening" (0-3 s) | 3 s of one wide shot, a guy walking toward me, a faint ring | Frame 0 is a slam push-in on the Day 1 belly in profile; the scale pops in on "scale"; the opener is a command, "Stop trusting your scale." |
+| "Slow" | 8 cuts in 35 s (one every 4.4 s) | A cut every 1-3 s, punch-in zooms on 9 key words, 4-frame smear cuts |
+| "I can't see any change" | Wide shots; Day 1 → 14 looked the same on a phone | One day clock drives the belly; profile and close shots where the silhouette shrinks |
+| "How long is this?" | No progress device; the step counter vanished after 3 s | A DAY N/30 badge and progress bar on screen the whole time |
+| Too much to read | Top text paraphrased the voice, plus chips, bubbles and a graph | Word-by-word captions (the current word in yellow); the top text is gone |
+| The X-ray looks like yellow paint, and the head is cut off | A skin tint, a camera too close | A real X-ray look (the body turns dark glass with a blue rim; the deep fat glows and shrinks as the days run); head in frame |
+| A tiny payoff | Day 1 vs 30 as small far-away figures, after a dead "Ready?" shot | No dead shot: "Day 30" lands on a "?" placeholder with a flash, both men big in profile |
+| A soft ending | "Results vary, it starts with one walk" | "Comment your steps today, and follow for 30 days of dead hangs" (a reason to follow: the next episode) |
+| It looks CG | Full-body wide shots, blank face | Mostly belly and torso shots, which read as more real |
+
+v3 script (31.5 s): Stop trusting your scale. / Your belly can shrink before it even moves. Watch. / 10,000 steps a day. /
+Day 3. Fast enough to talk, but not sing. / Day 7. Walk after meals. It can blunt the sugar spike. / Day 10. The
+scale? Barely moved. / **But look inside.** / The deep fat around your organs can shrink, even when your weight
+barely changes. / And crunches? They won't burn belly fat. Nobody burns fat from one spot. / Day 30. / Results vary.
+Comment your steps today, and follow for 30 days of dead hangs.
+
+Still a limit: it's a three.js body, not a filmed person; the face is neutral and the hair is a solid mesh.

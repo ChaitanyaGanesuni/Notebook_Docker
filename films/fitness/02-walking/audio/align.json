@@ -1,562 +1,541 @@
 {
- "total": 35.375,
+ "total": 31.487,
  "lines": [
   {
    "id": 1,
    "start": 0.08,
-   "end": 2.937,
-   "text": "Your belly can shrink before your scale even moves.",
+   "end": 1.539,
+   "text": "Stop trusting your scale.",
    "words": [
     {
-     "w": "your",
+     "w": "stop",
      "start": 0.0,
-     "end": 0.22
+     "end": 0.34
     },
     {
-     "w": "belly",
-     "start": 0.22,
-     "end": 0.44
-    },
-    {
-     "w": "can",
-     "start": 0.44,
+     "w": "trusting",
+     "start": 0.34,
      "end": 0.74
     },
     {
-     "w": "shrink",
-     "start": 0.74,
-     "end": 1.08
-    },
-    {
-     "w": "before",
-     "start": 1.32,
-     "end": 1.58
-    },
-    {
      "w": "your",
-     "start": 1.58,
-     "end": 1.76
+     "start": 0.74,
+     "end": 0.94
     },
     {
      "w": "scale",
-     "start": 1.76,
-     "end": 2.04
-    },
-    {
-     "w": "even",
-     "start": 2.04,
-     "end": 2.32
-    },
-    {
-     "w": "moves",
-     "start": 2.32,
-     "end": 2.86
+     "start": 0.94,
+     "end": 1.32
     }
    ]
   },
   {
    "id": 2,
-   "start": 3.076,
-   "end": 6.642,
-   "text": "Why? Watch 10,000 steps a day, for 30 days.",
+   "start": 1.632,
+   "end": 4.887,
+   "text": "Your belly can shrink before it even moves. Watch.",
    "words": [
     {
-     "w": "why",
-     "start": 3.4,
-     "end": 3.4
+     "w": "your",
+     "start": 1.7,
+     "end": 1.76
+    },
+    {
+     "w": "belly",
+     "start": 1.76,
+     "end": 2.0
+    },
+    {
+     "w": "can",
+     "start": 2.0,
+     "end": 2.26
+    },
+    {
+     "w": "shrink",
+     "start": 2.26,
+     "end": 2.64
+    },
+    {
+     "w": "before",
+     "start": 2.64,
+     "end": 3.14
+    },
+    {
+     "w": "it",
+     "start": 3.14,
+     "end": 3.32
+    },
+    {
+     "w": "even",
+     "start": 3.32,
+     "end": 3.52
+    },
+    {
+     "w": "moves",
+     "start": 3.52,
+     "end": 3.96
     },
     {
      "w": "watch",
-     "start": 3.9,
-     "end": 4.06
-    },
-    {
-     "w": "ten",
-     "start": 4.06,
-     "end": 4.32
-    },
-    {
-     "w": "thousand",
-     "start": 4.32,
-     "end": 4.66
-    },
-    {
-     "w": "steps",
-     "start": 4.66,
-     "end": 4.98
-    },
-    {
-     "w": "a",
-     "start": 4.98,
-     "end": 5.14
-    },
-    {
-     "w": "day",
-     "start": 5.14,
-     "end": 5.38
-    },
-    {
-     "w": "for",
-     "start": 5.54,
-     "end": 5.76
-    },
-    {
-     "w": "thirty",
-     "start": 5.76,
-     "end": 6.06
-    },
-    {
-     "w": "days",
-     "start": 6.06,
-     "end": 6.52
+     "start": 4.72,
+     "end": 4.72
     }
    ]
   },
   {
    "id": 3,
-   "start": 6.854,
-   "end": 9.875,
-   "text": "Day 1. Walk fast enough to talk, but not sing.",
+   "start": 4.978,
+   "end": 6.425,
+   "text": "10,000 steps a day.",
    "words": [
     {
+     "w": "ten",
+     "start": 4.72,
+     "end": 5.12
+    },
+    {
+     "w": "thousand",
+     "start": 5.12,
+     "end": 5.6
+    },
+    {
+     "w": "steps",
+     "start": 5.6,
+     "end": 5.84
+    },
+    {
+     "w": "a",
+     "start": 5.84,
+     "end": 6.04
+    },
+    {
      "w": "day",
-     "start": 7.0,
-     "end": 7.04
-    },
-    {
-     "w": "one",
-     "start": 7.04,
-     "end": 7.34
-    },
-    {
-     "w": "walk",
-     "start": 7.78,
-     "end": 7.92
-    },
-    {
-     "w": "fast",
-     "start": 7.92,
-     "end": 8.22
-    },
-    {
-     "w": "enough",
-     "start": 8.22,
-     "end": 8.42
-    },
-    {
-     "w": "to",
-     "start": 8.42,
-     "end": 8.64
-    },
-    {
-     "w": "talk",
-     "start": 8.64,
-     "end": 8.9
-    },
-    {
-     "w": "but",
-     "start": 9.06,
-     "end": 9.14
-    },
-    {
-     "w": "not",
-     "start": 9.14,
-     "end": 9.32
-    },
-    {
-     "w": "sing",
-     "start": 9.32,
-     "end": 9.66
+     "start": 6.04,
+     "end": 6.44
     }
    ]
   },
   {
    "id": 4,
-   "start": 10.01,
-   "end": 13.977,
-   "text": "Day 7. Walk right after meals. It can blunt the sugar spike.",
+   "start": 6.539,
+   "end": 9.211,
+   "text": "Day 3. Fast enough to talk, but not sing.",
    "words": [
     {
      "w": "day",
-     "start": 10.08,
-     "end": 10.18
+     "start": 6.72,
+     "end": 6.74
     },
     {
-     "w": "seven",
-     "start": 10.18,
-     "end": 10.62
+     "w": "three",
+     "start": 6.74,
+     "end": 7.16
     },
     {
-     "w": "walk",
-     "start": 11.06,
-     "end": 11.22
+     "w": "fast",
+     "start": 7.56,
+     "end": 7.64
     },
     {
-     "w": "right",
-     "start": 11.22,
-     "end": 11.44
+     "w": "enough",
+     "start": 7.64,
+     "end": 7.86
     },
     {
-     "w": "after",
-     "start": 11.44,
-     "end": 11.72
+     "w": "to",
+     "start": 7.86,
+     "end": 8.06
     },
     {
-     "w": "meals",
-     "start": 11.72,
-     "end": 12.04
+     "w": "talk",
+     "start": 8.06,
+     "end": 8.28
     },
     {
-     "w": "it",
-     "start": 12.4,
-     "end": 12.48
+     "w": "but",
+     "start": 8.28,
+     "end": 8.48
     },
     {
-     "w": "can",
-     "start": 12.48,
-     "end": 12.66
+     "w": "not",
+     "start": 8.48,
+     "end": 8.66
     },
     {
-     "w": "blunt",
-     "start": 12.66,
-     "end": 12.9
-    },
-    {
-     "w": "the",
-     "start": 12.9,
-     "end": 13.08
-    },
-    {
-     "w": "sugar",
-     "start": 13.08,
-     "end": 13.34
-    },
-    {
-     "w": "spike",
-     "start": 13.34,
-     "end": 13.74
+     "w": "sing",
+     "start": 8.66,
+     "end": 8.98
     }
    ]
   },
   {
    "id": 5,
-   "start": 14.101,
-   "end": 19.622,
-   "text": "Day 14. Doing crunches? They won't burn belly fat. Nobody burns fat from one spot.",
+   "start": 9.308,
+   "end": 12.82,
+   "text": "Day 7. Walk after meals. It can blunt the sugar spike.",
    "words": [
     {
      "w": "day",
-     "start": 14.16,
-     "end": 14.28
+     "start": 9.42,
+     "end": 9.5
     },
     {
-     "w": "fourteen",
-     "start": 14.28,
-     "end": 14.82
+     "w": "seven",
+     "start": 9.5,
+     "end": 9.94
     },
     {
-     "w": "doing",
-     "start": 15.24,
-     "end": 15.54
+     "w": "walk",
+     "start": 10.28,
+     "end": 10.4
     },
     {
-     "w": "crunches",
-     "start": 15.54,
-     "end": 16.1
+     "w": "after",
+     "start": 10.4,
+     "end": 10.7
     },
     {
-     "w": "they",
-     "start": 16.44,
-     "end": 16.6
+     "w": "meals",
+     "start": 10.7,
+     "end": 11.02
     },
     {
-     "w": "won't",
-     "start": 16.6,
-     "end": 16.84
+     "w": "it",
+     "start": 11.32,
+     "end": 11.42
     },
     {
-     "w": "burn",
-     "start": 16.84,
-     "end": 17.02
+     "w": "can",
+     "start": 11.42,
+     "end": 11.56
     },
     {
-     "w": "belly",
-     "start": 17.02,
-     "end": 17.32
+     "w": "blunt",
+     "start": 11.56,
+     "end": 11.78
     },
     {
-     "w": "fat",
-     "start": 17.32,
-     "end": 17.64
+     "w": "the",
+     "start": 11.78,
+     "end": 11.96
     },
     {
-     "w": "nobody",
-     "start": 17.96,
-     "end": 18.14
+     "w": "sugar",
+     "start": 11.96,
+     "end": 12.2
     },
     {
-     "w": "burns",
-     "start": 18.14,
-     "end": 18.5
-    },
-    {
-     "w": "fat",
-     "start": 18.5,
-     "end": 18.78
-    },
-    {
-     "w": "from",
-     "start": 18.78,
-     "end": 18.98
-    },
-    {
-     "w": "one",
-     "start": 18.98,
-     "end": 19.18
-    },
-    {
-     "w": "spot",
-     "start": 19.18,
-     "end": 19.54
+     "w": "spike",
+     "start": 12.2,
+     "end": 12.6
     }
    ]
   },
   {
    "id": 6,
-   "start": 19.75,
-   "end": 26.482,
-   "text": "Day 21. Here's why: brisk walking can shrink the deep fat around your organs, even when your weight barely changes.",
+   "start": 12.919,
+   "end": 15.638,
+   "text": "Day 10. The scale? Barely moved.",
    "words": [
     {
      "w": "day",
-     "start": 19.8,
-     "end": 19.94
+     "start": 13.0,
+     "end": 13.12
     },
     {
-     "w": "twenty",
-     "start": 19.94,
-     "end": 20.22
-    },
-    {
-     "w": "-one",
-     "start": 20.22,
-     "end": 20.58
-    },
-    {
-     "w": "here's",
-     "start": 20.86,
-     "end": 21.14
-    },
-    {
-     "w": "why",
-     "start": 21.14,
-     "end": 21.48
-    },
-    {
-     "w": "brisk",
-     "start": 21.9,
-     "end": 22.02
-    },
-    {
-     "w": "walking",
-     "start": 22.02,
-     "end": 22.38
-    },
-    {
-     "w": "can",
-     "start": 22.38,
-     "end": 22.64
-    },
-    {
-     "w": "shrink",
-     "start": 22.64,
-     "end": 22.88
+     "w": "ten",
+     "start": 13.12,
+     "end": 13.52
     },
     {
      "w": "the",
-     "start": 22.88,
-     "end": 23.06
+     "start": 13.84,
+     "end": 13.92
     },
     {
-     "w": "deep",
-     "start": 23.06,
-     "end": 23.28
-    },
-    {
-     "w": "fat",
-     "start": 23.28,
-     "end": 23.6
-    },
-    {
-     "w": "around",
-     "start": 23.6,
-     "end": 23.88
-    },
-    {
-     "w": "your",
-     "start": 23.88,
-     "end": 24.1
-    },
-    {
-     "w": "organs",
-     "start": 24.1,
-     "end": 24.44
-    },
-    {
-     "w": "even",
-     "start": 24.76,
-     "end": 24.9
-    },
-    {
-     "w": "when",
-     "start": 24.9,
-     "end": 25.06
-    },
-    {
-     "w": "your",
-     "start": 25.06,
-     "end": 25.18
-    },
-    {
-     "w": "weight",
-     "start": 25.18,
-     "end": 25.38
+     "w": "scale",
+     "start": 13.92,
+     "end": 14.36
     },
     {
      "w": "barely",
-     "start": 25.38,
-     "end": 25.72
+     "start": 14.82,
+     "end": 15.1
     },
     {
-     "w": "changes",
-     "start": 25.72,
-     "end": 26.2
+     "w": "moved",
+     "start": 15.1,
+     "end": 15.46
     }
    ]
   },
   {
    "id": 7,
-   "start": 26.673,
-   "end": 30.2,
-   "text": "Ready? Day 1... Day 30.",
+   "start": 15.725,
+   "end": 16.868,
+   "text": "But look inside.",
    "words": [
     {
-     "w": "ready",
-     "start": 26.2,
-     "end": 26.92
+     "w": "but",
+     "start": 15.74,
+     "end": 15.84
     },
     {
-     "w": "day",
-     "start": 27.8,
-     "end": 27.96
+     "w": "look",
+     "start": 15.84,
+     "end": 16.02
     },
     {
-     "w": "one",
-     "start": 27.96,
-     "end": 28.3
-    },
-    {
-     "w": "day",
-     "start": 29.06,
-     "end": 29.34
-    },
-    {
-     "w": "thirty",
-     "start": 29.34,
-     "end": 29.84
+     "w": "inside",
+     "start": 16.02,
+     "end": 16.54
     }
    ]
   },
   {
    "id": 8,
-   "start": 30.556,
-   "end": 35.315,
-   "text": "Results vary, but it starts with one walk. Follow, and see what 30 days can do for...",
+   "start": 16.976,
+   "end": 20.793,
+   "text": "The deep fat around your organs can shrink, even when your weight barely changes.",
    "words": [
     {
-     "w": "results",
-     "start": 30.68,
-     "end": 30.82
+     "w": "the",
+     "start": 16.98,
+     "end": 17.08
     },
     {
-     "w": "vary",
-     "start": 30.82,
-     "end": 31.22
+     "w": "deep",
+     "start": 17.08,
+     "end": 17.24
     },
     {
-     "w": "but",
-     "start": 31.46,
-     "end": 31.54
+     "w": "fat",
+     "start": 17.24,
+     "end": 17.48
     },
     {
-     "w": "it",
-     "start": 31.54,
-     "end": 31.64
+     "w": "around",
+     "start": 17.48,
+     "end": 17.72
     },
     {
-     "w": "starts",
-     "start": 31.64,
-     "end": 31.88
+     "w": "your",
+     "start": 17.72,
+     "end": 17.9
     },
     {
-     "w": "with",
-     "start": 31.88,
-     "end": 32.12
-    },
-    {
-     "w": "one",
-     "start": 32.12,
-     "end": 32.34
-    },
-    {
-     "w": "walk",
-     "start": 32.34,
-     "end": 32.68
-    },
-    {
-     "w": "follow",
-     "start": 33.24,
-     "end": 33.24
-    },
-    {
-     "w": "and",
-     "start": 33.48,
-     "end": 33.54
-    },
-    {
-     "w": "see",
-     "start": 33.54,
-     "end": 33.7
-    },
-    {
-     "w": "what",
-     "start": 33.7,
-     "end": 33.88
-    },
-    {
-     "w": "thirty",
-     "start": 33.88,
-     "end": 34.22
-    },
-    {
-     "w": "days",
-     "start": 34.22,
-     "end": 34.48
+     "w": "organs",
+     "start": 17.9,
+     "end": 18.16
     },
     {
      "w": "can",
-     "start": 34.48,
-     "end": 34.74
+     "start": 18.16,
+     "end": 18.44
     },
     {
-     "w": "do",
-     "start": 34.74,
-     "end": 34.94
+     "w": "shrink",
+     "start": 18.44,
+     "end": 18.82
+    },
+    {
+     "w": "even",
+     "start": 19.1,
+     "end": 19.24
+    },
+    {
+     "w": "when",
+     "start": 19.24,
+     "end": 19.4
+    },
+    {
+     "w": "your",
+     "start": 19.4,
+     "end": 19.5
+    },
+    {
+     "w": "weight",
+     "start": 19.5,
+     "end": 19.72
+    },
+    {
+     "w": "barely",
+     "start": 19.72,
+     "end": 20.06
+    },
+    {
+     "w": "changes",
+     "start": 20.06,
+     "end": 20.56
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 20.91,
+   "end": 25.105,
+   "text": "And crunches? They won't burn belly fat. Nobody burns fat from one spot.",
+   "words": [
+    {
+     "w": "and",
+     "start": 20.94,
+     "end": 21.08
+    },
+    {
+     "w": "crunches",
+     "start": 21.08,
+     "end": 21.58
+    },
+    {
+     "w": "they",
+     "start": 21.96,
+     "end": 22.1
+    },
+    {
+     "w": "won't",
+     "start": 22.1,
+     "end": 22.34
+    },
+    {
+     "w": "burn",
+     "start": 22.34,
+     "end": 22.52
+    },
+    {
+     "w": "belly",
+     "start": 22.52,
+     "end": 22.82
+    },
+    {
+     "w": "fat",
+     "start": 22.82,
+     "end": 23.14
+    },
+    {
+     "w": "nobody",
+     "start": 23.44,
+     "end": 23.62
+    },
+    {
+     "w": "burns",
+     "start": 23.62,
+     "end": 23.98
+    },
+    {
+     "w": "fat",
+     "start": 23.98,
+     "end": 24.26
+    },
+    {
+     "w": "from",
+     "start": 24.26,
+     "end": 24.46
+    },
+    {
+     "w": "one",
+     "start": 24.46,
+     "end": 24.66
+    },
+    {
+     "w": "spot",
+     "start": 24.66,
+     "end": 25.02
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 25.229,
+   "end": 26.329,
+   "text": "Day 30.",
+   "words": [
+    {
+     "w": "day",
+     "start": 25.34,
+     "end": 25.48
+    },
+    {
+     "w": "thirty",
+     "start": 25.48,
+     "end": 26.1
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 26.835,
+   "end": 31.427,
+   "text": "Results vary. Comment your steps today, and follow for 30 days of dead hangs.",
+   "words": [
+    {
+     "w": "results",
+     "start": 26.9,
+     "end": 27.1
+    },
+    {
+     "w": "vary",
+     "start": 27.1,
+     "end": 27.58
+    },
+    {
+     "w": "comment",
+     "start": 28.1,
+     "end": 28.18
+    },
+    {
+     "w": "your",
+     "start": 28.18,
+     "end": 28.4
+    },
+    {
+     "w": "steps",
+     "start": 28.4,
+     "end": 28.66
+    },
+    {
+     "w": "today",
+     "start": 28.66,
+     "end": 29.04
+    },
+    {
+     "w": "and",
+     "start": 29.04,
+     "end": 29.34
+    },
+    {
+     "w": "follow",
+     "start": 29.34,
+     "end": 29.64
     },
     {
      "w": "for",
-     "start": 34.94,
-     "end": 35.36
+     "start": 29.64,
+     "end": 29.96
+    },
+    {
+     "w": "thirty",
+     "start": 29.96,
+     "end": 30.24
+    },
+    {
+     "w": "days",
+     "start": 30.24,
+     "end": 30.48
+    },
+    {
+     "w": "of",
+     "start": 30.48,
+     "end": 30.66
+    },
+    {
+     "w": "dead",
+     "start": 30.66,
+     "end": 30.84
+    },
+    {
+     "w": "hangs",
+     "start": 30.84,
+     "end": 31.14
     }
    ]
   }
