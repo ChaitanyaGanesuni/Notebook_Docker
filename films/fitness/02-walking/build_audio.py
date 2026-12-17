@@ -38,22 +38,20 @@ L0 = {i: A[i]["start"] for i in A}
 # ---------- cues (the picture uses the same times for its checks, crosses and flips) ----------
 cues = [
     {"type": "whoosh", "t": 0.0, "gain": 0.3},
-    {"type": "ticks", "t": 0.3, "gain": 0.3},                         # the step counter and calendar running
-    {"type": "pop", "t": at(1, "thirty"), "gain": 0.5},
-    {"type": "shimmer", "t": at(2, "deep"), "gain": 0.3},            # X-ray on
-    {"type": "click", "t": at(2, "without"), "gain": 0.5},
-    {"type": "click", "t": at(3, "talk"), "gain": 0.55}, {"type": "stamp", "t": at(3, "sing"), "gain": 0.5},
-    {"type": "tick", "t": L0[4], "gain": 0.5}, {"type": "pop", "t": at(4, "every"), "gain": 0.45},
-    {"type": "stamp", "t": at(5, "won't"), "gain": 0.65}, {"type": "stamp", "t": at(5, "one"), "gain": 0.5},
-    {"type": "tick", "t": L0[6], "gain": 0.5}, {"type": "tick", "t": at(6, "week", nth=1), "gain": 0.5},
-    {"type": "tick", "t": L0[7], "gain": 0.5}, {"type": "pop", "t": at(7, "sugary"), "gain": 0.45},
-    {"type": "riser", "t": at(7, "sugary") - 0.2, "dur": L0[8] - at(7, "sugary") + 0.4, "gain": 0.4},
-    {"type": "impact", "t": at(8, "thirty"), "gain": 0.6}, {"type": "boom", "t": at(8, "thirty"), "gain": 0.5},
-    {"type": "stamp", "t": at(9, "magic"), "gain": 0.6}, {"type": "pop", "t": at(9, "eight"), "gain": 0.5},
-    {"type": "shimmer", "t": at(10, "club"), "gain": 0.3},
+    {"type": "pop", "t": at(1, "scale"), "gain": 0.45},                 # the bathroom scale pops in
+    {"type": "stamp", "t": at(2, "why"), "gain": 0.55},
+    {"type": "ticks", "t": at(2, "watch"), "gain": 0.3},               # the step counter running
+    {"type": "pop", "t": at(2, "thirty"), "gain": 0.45},
+    {"type": "tick", "t": L0[3], "gain": 0.5}, {"type": "click", "t": at(3, "talk"), "gain": 0.55}, {"type": "stamp", "t": at(3, "sing"), "gain": 0.5},
+    {"type": "tick", "t": L0[4], "gain": 0.5}, {"type": "pop", "t": at(4, "spike"), "gain": 0.45},
+    {"type": "tick", "t": L0[5], "gain": 0.5}, {"type": "stamp", "t": at(5, "won't"), "gain": 0.65}, {"type": "stamp", "t": at(5, "one"), "gain": 0.5},
+    {"type": "tick", "t": L0[6], "gain": 0.5}, {"type": "shimmer", "t": at(6, "deep"), "gain": 0.35}, {"type": "click", "t": at(6, "barely"), "gain": 0.5},
+    {"type": "riser", "t": at(7, "ready") - 0.1, "dur": at(7, "thirty") - at(7, "ready") + 0.1, "gain": 0.4},
+    {"type": "impact", "t": at(7, "thirty"), "gain": 0.6}, {"type": "boom", "t": at(7, "thirty"), "gain": 0.5},
+    {"type": "shimmer", "t": at(8, "follow"), "gain": 0.3},
 ]
 cues = [c for c in cues if c["gain"] > 0]
-for i in range(2, 11, 2):  # a soft whoosh on every other cut (seeds vary the pitch)
+for i in (3, 5, 8):  # a soft whoosh on every other cut (seeds vary the pitch)
     cues.append({"type": "whoosh", "t": max(0, L0[i] - 0.18), "gain": 0.22})
 json.dump({"duration": TOTAL, "cues": cues}, open(P / "sfx_cues.json", "w"), indent=1)
 subprocess.run([sys.executable, SK / "build_sfx.py", "--project", P], check=True)
@@ -61,7 +59,7 @@ subprocess.run([sys.executable, SK / "build_sfx.py", "--project", P], check=True
 # ---------- the bed: "Inspiration" (FreePD, public domain / CC0), 117 BPM ----------
 # a short dip before the Day 30 reveal (the beat drops out, then slams back with the impact); no fade at the end so
 # the loop back to the hook has no dead air
-day30 = at(8, "thirty")
+day30 = at(7, "thirty")
 MUS = P.parent / "music" / "Inspiration.mp3"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUS, "-af",
                 f"atrim=0:{TOTAL + 0.05},asetpts=N/SR/TB,volume='if(between(t,{day30 - 0.55},{day30 - 0.02}),0.18,1)':eval=frame,"

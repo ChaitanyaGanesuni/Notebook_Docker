@@ -1,6 +1,8 @@
 # Day 30 Club #2: walking 10,000 steps a day, belly Day 1 -> Day 30
 
-- `out/short.mp4` (1080x1920, 30 fps, 38.9 s, -14 LUFS, true peak -1.6 dBTP), `out/preview.mp4` (16 MB),
+**v2:** a new retention script (open loop answered at Day 21, day counter 1/7/14/21/30, a held-back reveal, an ending that loops) and a realism pass (natural walk, relaxed hands, deep-belly X-ray, handheld camera). See `AUDIT.md`.
+
+- `out/short.mp4` (1080x1920, 30 fps, 35.4 s, -14 LUFS, true peak -1.6 dBTP), `out/preview.mp4` (16 MB),
   `out/stills.jpg` (1 frame/s), `out/captions.srt`, `packaging/upload_kit.md`, `packaging/cover.jpg`.
 - Built to `../VIRAL_PLAYBOOK.md`: motion from frame 0 (walking at the camera while the calendar and a step counter
   run and the belly shrinks), the sourced fact by 5 s, 39 s long, the payoff at 29 s, on-topic hashtags.

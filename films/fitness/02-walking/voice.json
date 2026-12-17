@@ -10,63 +10,63 @@
  "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
  "lines": {
   "1": {
-   "gap": 0.3,
+   "gap": 0.12,
    "phrases": [
     {
-     "text": "What happens to your belly,",
-     "speed": 1.04,
+     "text": "Your belly can shrink,",
+     "speed": 1.02,
      "emph": [
-      "belly"
+      "shrink"
      ],
-     "pause": 0.05
+     "pause": 0.06
     },
     {
-     "text": "if you walk ten thousand steps a day, for thirty days?",
-     "speed": 1.05,
+     "text": "before your scale even moves.",
+     "speed": 1.04,
      "emph": [
-      "thousand",
-      "thirty"
+      "even"
      ],
-     "pause": 0,
-     "rise": 4.0
+     "pause": 0
     }
    ]
   },
   "2": {
-   "gap": 0.22,
+   "gap": 0.2,
    "phrases": [
     {
-     "text": "Brisk walking can shrink the deep fat around your organs.",
-     "speed": 1.03,
+     "text": "Why?",
+     "speed": 0.95,
      "emph": [
-      "deep"
+      "why"
      ],
-     "pause": 0.2
+     "pause": 0.18,
+     "rise": 4.0
     },
     {
-     "text": "Even without a diet.",
-     "speed": 1.0,
+     "text": "Watch ten thousand steps a day, for thirty days.",
+     "speed": 1.05,
      "emph": [
-      "without"
+      "thousand",
+      "thirty"
      ],
      "pause": 0
     }
    ]
   },
   "3": {
-   "gap": 0.18,
+   "gap": 0.14,
    "phrases": [
     {
-     "text": "Walk tall, arms swinging,",
-     "speed": 1.03,
+     "text": "Day one.",
+     "speed": 0.98,
      "emph": [
-      "tall"
+      "one"
      ],
-     "pause": 0.06
+     "pause": 0.1
     },
     {
-     "text": "at a pace where you can talk, but not sing.",
-     "speed": 1.03,
+     "text": "Walk fast enough to talk, but not sing.",
+     "speed": 1.04,
      "emph": [
       "talk",
       "sing"
@@ -76,48 +76,65 @@
    ]
   },
   "4": {
-   "gap": 0.16,
+   "gap": 0.14,
    "phrases": [
     {
-     "text": "Week one:",
+     "text": "Day seven.",
      "speed": 0.98,
      "emph": [
-      "one"
-     ],
-     "pause": 0.06
-    },
-    {
-     "text": "split it up.",
-     "speed": 1.02,
-     "emph": [
-      "split"
+      "seven"
      ],
      "pause": 0.1
     },
     {
-     "text": "A walk after every meal.",
-     "speed": 1.02,
+     "text": "Walk right after meals.",
+     "speed": 1.03,
      "emph": [
-      "every"
+      "after"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "It can blunt the sugar spike.",
+     "speed": 1.03,
+     "emph": [
+      "spike"
      ],
      "pause": 0
     }
    ]
   },
   "5": {
-   "gap": 0.18,
+   "gap": 0.14,
    "phrases": [
     {
-     "text": "Crunches won't flatten your belly.",
-     "speed": 1.02,
+     "text": "Day fourteen.",
+     "speed": 0.98,
      "emph": [
-      "won't"
+      "fourteen"
      ],
      "pause": 0.1
     },
     {
-     "text": "You can't burn fat from one spot.",
-     "speed": 1.02,
+     "text": "Doing crunches?",
+     "speed": 0.95,
+     "emph": [
+      "crunches"
+     ],
+     "pause": 0.08,
+     "rise": 3.0
+    },
+    {
+     "text": "They won't burn belly fat.",
+     "speed": 1.03,
+     "emph": [
+      "won't"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "Nobody burns fat from one spot.",
+     "speed": 1.03,
      "emph": [
       "one"
      ],
@@ -126,58 +143,54 @@
    ]
   },
   "6": {
-   "gap": 0.16,
+   "gap": 0.2,
    "phrases": [
     {
-     "text": "Week two,",
+     "text": "Day twenty-one.",
      "speed": 0.98,
      "emph": [
-      "two"
+      "twenty"
      ],
-     "pause": 0.05
+     "pause": 0.1
     },
     {
-     "text": "week three:",
-     "speed": 0.98,
+     "text": "Here's why:",
+     "speed": 0.96,
      "emph": [
-      "three"
+      "why"
      ],
-     "pause": 0.08
+     "pause": 0.12
     },
     {
-     "text": "your waist may start to shrink.",
-     "speed": 1.0,
+     "text": "brisk walking can shrink the deep fat around your organs,",
+     "speed": 1.05,
      "emph": [
-      "shrink"
+      "deep"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "even when your weight barely changes.",
+     "speed": 1.03,
+     "emph": [
+      "barely"
      ],
      "pause": 0
     }
    ]
   },
   "7": {
-   "gap": 0.22,
+   "gap": 0.35,
    "phrases": [
     {
-     "text": "Week four:",
-     "speed": 0.98,
+     "text": "Ready?",
+     "speed": 0.95,
      "emph": [
-      "four"
+      "ready"
      ],
-     "pause": 0.06
+     "pause": 0.3,
+     "rise": 3.5
     },
-    {
-     "text": "it works best with fewer sugary drinks.",
-     "speed": 1.02,
-     "emph": [
-      "sugary"
-     ],
-     "pause": 0
-    }
-   ]
-  },
-  "8": {
-   "gap": 0.5,
-   "phrases": [
     {
      "text": "Day one...",
      "speed": 0.9,
@@ -188,7 +201,7 @@
     },
     {
      "text": "Day thirty.",
-     "speed": 0.88,
+     "speed": 0.86,
      "emph": [
       "thirty"
      ],
@@ -196,44 +209,22 @@
     }
    ]
   },
-  "9": {
-   "gap": 0.22,
+  "8": {
+   "gap": 0.04,
    "phrases": [
     {
-     "text": "And ten thousand isn't magic.",
-     "speed": 1.02,
-     "emph": [
-      "magic"
-     ],
-     "pause": 0.12
-    },
-    {
-     "text": "In a big study, the benefits leveled off around eight to ten thousand.",
-     "speed": 1.04,
-     "emph": [
-      "eight"
-     ],
-     "pause": 0
-    }
-   ]
-  },
-  "10": {
-   "gap": 0.06,
-   "phrases": [
-    {
-     "text": "Want a flatter belly?",
+     "text": "Results vary, but it starts with one walk.",
      "speed": 1.03,
      "emph": [
-      "flatter"
+      "one"
      ],
-     "pause": 0.08,
-     "rise": 3.0
+     "pause": 0.1
     },
     {
-     "text": "Join the Day Thirty Club, and find out...",
-     "speed": 1.02,
+     "text": "Follow, and see what thirty days can do for...",
+     "speed": 1.04,
      "emph": [
-      "club"
+      "thirty"
      ],
      "pause": 0
     }

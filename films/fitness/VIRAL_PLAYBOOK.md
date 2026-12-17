@@ -61,3 +61,17 @@ Built from Short #1's real numbers (first test batch: 210 views, **52% stayed / 
 - Every turn fact sourced, the citation on screen, plus "a link, not proof" where it's an association.
 - No spot-reduction claims, no guaranteed results, a safety note in the description, "not made for kids",
   and the altered/synthetic content box ticked.
+
+## Script rules (learned on #2 v2)
+1. **Open a loop in the first line and close it late.** Make a claim that sounds wrong ("your belly can shrink
+   before your scale moves"), ask "why?", and answer it at about 60-70 % of the runtime.
+2. **Give the video a counter as its spine** (Day 1 → 7 → 14 → 21 → 30). Land a new step every 3-5 s, and show a
+   visible change at each one.
+3. **Re-hook with a question every few seconds:** "Why?", "Doing crunches?", "Here's why:", "Ready?"
+4. **Hold the payoff back:** show a placeholder ("?"), then reveal it on the word, with a flash and an impact.
+5. **End mid-sentence into the opening line**, so the replay feels like one continuous thought.
+6. **Ask for something easy with a reason:** "follow, and see what 30 days can do"; on screen, "comment your daily
+   steps" (a number anyone can type).
+7. **Score the hook before voicing it** (`.claude/skills/yt-script/hookscore.py`): aim for 70+.
+8. **Check every voiced line with unprompted Whisper.** Reword anything it mishears ("Crunches?" was heard as
+   "crunch is"; "Doing crunches?" comes through clean).

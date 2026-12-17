@@ -12,12 +12,13 @@ function skinMaterial(map) {
   const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd8c8),
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
-    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 } };
+    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 },
+    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
           // natural colour variation: warmer, redder skin on knees, elbows, knuckles, cheeks, nose and ears
@@ -70,7 +71,7 @@ function skinMaterial(map) {
             float tin = inT * tk; xin = max(xin, tin); mus = mix(mus, tm, step(0.001, tin));
             diffuseColor.rgb = mix(diffuseColor.rgb, tm, tin); }
           // fat X-ray: a soft yellow layer over the chest and belly (for "you can't spot-reduce")
-          { vec3 fq = (vec3(vRest.x, vRest.y, vRest.z) - vec3(0.0, 1.33, 0.08)) / vec3(0.21, 0.27, 0.12);
+          { vec3 fq = (vec3(vRest.x, vRest.y, vRest.z) - fatC) / max(fatS, vec3(0.01));
             float inF = (1.0 - smoothstep(0.75, 1.0, length(fq))) * smoothstep(-0.02, 0.06, vRest.z) * fk;
             float blob = 0.5 + 0.5 * sin(vRest.x * 140.0 + sin(vRest.y * 120.0) * 2.0) * sin(vRest.y * 130.0 + sin(vRest.x * 110.0) * 2.0);
             vec3 fat = mix(vec3(0.98, 0.7, 0.16), vec3(1.0, 0.86, 0.42), smoothstep(0.3, 0.8, blob));
@@ -124,7 +125,7 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
     parts[o.name] = o; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     if (o.name === 'body') o.material = skinMaterial(skin);
     else if (o.name === 'shorts') o.material = shortsMaterial();
-    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.3, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.55, color: 0x6a5a50 });
+    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.3, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.82, color: 0x4a3c33 });
     else if (o.name === 'eyebrows') o.material = new THREE.MeshStandardMaterial({ map: brow, transparent: true, depthWrite: false, roughness: 0.8, color: 0x3a2a22 });
     else if (o.name === 'eyelashes') o.material = new THREE.MeshStandardMaterial({ map: lash, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x1a1210 });
     else if (o.name === 'eyes') o.material = new THREE.MeshPhysicalMaterial({ map: eye, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.05, alphaTest: 0.5, envMapIntensity: 0.4 });
@@ -144,7 +145,7 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
   A.setDay = (k) => { for (const p of Object.values(parts)) if (p.morphTargetInfluences) p.morphTargetInfluences[0] = k; };
   const pos0 = new Map(skel.bones.map((b) => [b, b.position.clone()]));
   A.reset = () => { for (const b of skel.bones) { b.quaternion.identity(); b.position.copy(pos0.get(b)); } root.updateMatrixWorld(true); };
-  A.set = (o) => { for (const k in o) A.skin.userData.U[k].value = o[k]; };
+  A.set = (o) => { for (const k in o) { const u = A.skin.userData.U[k]; if (u.value && u.value.isVector3) u.value.set(...o[k]); else u.value = o[k]; } };
   // face (call after the pose): blink 0..1, squint 0..1 (effort), brow 0..1 (furrow), lips 0..1 (parted)
   A.face = ({ blink = 0, squint = 0, brow = 0, lips = 0 } = {}) => {
     for (const s of ['L', 'R']) {
@@ -159,6 +160,12 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
     for (const s of ['L', 'R']) for (let f = 1; f <= 5; f++) for (let j = 1; j <= 3; j++) {
       const b = B[K(`finger${f}-${j}.${s}`)]; if (!b) continue;
       b.rotation.x = f === 1 ? -0.45 * k : -1.15 * k;
+    }
+  };
+  A.relax = (k = 1) => {
+    for (const s of ['L', 'R']) for (let f = 1; f <= 5; f++) for (let j = 1; j <= 3; j++) {
+      const b = B[K(`finger${f}-${j}.${s}`)]; if (!b) continue;
+      b.rotation.x = f === 1 ? -0.18 * k : -k * [0.3, 0.42, 0.32][j - 1] * (0.85 + 0.12 * (f - 2));
     }
   };
   // aim a bone so that the rest direction (bone head -> child head) points at world point P
@@ -291,7 +298,7 @@ export function kneePushup(A, { k = 0, look = 0 } = {}) {
 }
 
 // standing. flex: 0 = relaxed arms, 1 = double-biceps pose. turn: yaw of the whole body.
-export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1) } = {}) {
+export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1), back = 0 } = {}) {
   A.reset();
   A.bone('root').rotation.y = turn; A.root.updateMatrixWorld(true);
   const breathe = 0.5 + 0.5 * Math.sin(t * 2.4);
@@ -300,16 +307,17 @@ export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1) } = {})
     const sg = s === 'L' ? 1 : -1;
     const sh = A.world('upperarm01.' + s);   // world (works wherever the athlete stands)
     const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
-    const E0 = sh.clone().add(V3(sg * (0.07 + 0.01 * breathe), -a * 0.97, 0.03).applyQuaternion(yaw));
+    const E0 = sh.clone().add(V3(sg * (0.05 + 0.008 * breathe), -a * 0.97, 0.02 - 0.09 * back).applyQuaternion(yaw));
     const E1 = sh.clone().add(V3(sg * a * 0.95, 0.06, -0.02).applyQuaternion(yaw));
     const E = E0.lerp(E1, flex);
     A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
     const el = A.world('lowerarm01.' + s);
-    const W0 = el.clone().add(V3(sg * 0.02, -b * 0.96, 0.07).applyQuaternion(yaw));
+    const W0 = el.clone().add(V3(sg * 0.005, -b * 0.96, 0.06 - 0.03 * back).applyQuaternion(yaw));
     const W1 = el.clone().add(V3(-sg * 0.06, b * 0.93, 0.08).applyQuaternion(yaw));
     A.aim('lowerarm01.' + s, 'wrist.' + s, W0.lerp(W1, flex));
   }
-  A.aim2('neck01', 'head', V3(0.0, 1, 0.08).normalize(), V3(0, 0, 1), gaze.clone().applyAxisAngle(V3(0, 1, 0), -turn * 0.5));
+  A.aim2('neck01', 'head', V3(0.012 * Math.sin(t * 0.7), 1, 0.08 + 0.01 * Math.sin(t * 2.4)).normalize(), V3(0, 0, 1), gaze.clone().applyAxisAngle(V3(0, 1, 0), -turn * 0.5));
+  A.relax(1 - flex);
   A.root.updateMatrixWorld(true);
 }
 
@@ -318,37 +326,59 @@ export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1) } = {})
 export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1 } = {}) {
   A.reset(); A.root.userData.k = 0;
   const root = A.bone('root');
-  const stride = 0.72, hipH = A.rest['upperleg01.L'].y;
-  const p = phase * Math.PI * 2;
+  const stride = 0.72, hipH = A.rest['upperleg01.L'].y, TAU = Math.PI * 2;
+  const p = phase * TAU;
+  const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  // 1) the feet: stance for 60 % of the cycle (heel strike, flat, heel rise), swing for the rest
+  const F = {};
+  for (const s of ['L', 'R']) {
+    const off = s === 'L' ? 0 : Math.PI, q = ((p + off) % TAU + TAU) % TAU;
+    const x = A.rest['foot.' + s].x;
+    let fz, fy, pitch, stance;
+    if (q < 0.6 * TAU) { const u = q / (0.6 * TAU); stance = true;
+      fz = stride * (0.5 - u); const rise = sm(0.72, 1, u); fy = 0.083 + 0.055 * rise;
+      pitch = 0.28 * (1 - sm(0, 0.14, u)) - 0.75 * rise; }                  // toe up at heel strike, toe down at push-off
+    else { const u = (q - 0.6 * TAU) / (0.4 * TAU); stance = false;
+      fz = stride * (-0.5 + u); fy = 0.083 + 0.055 * (1 - sm(0, 0.3, u)) + 0.07 * Math.sin(Math.PI * Math.min(1, u * 1.15));
+      pitch = -0.75 * (1 - sm(0, 0.35, u)) + 0.28 * sm(0.7, 1, u); }
+    F[s] = { x, fz, fy, pitch, stance, ank: V3(x, fy, dist + A.rest['foot.' + s].z + fz) };
+  }
+  // 2) the pelvis: as high as the stance leg allows (a near-straight stance knee, no crouch)
+  const Lleg = len(A, 'upperleg01.L', 'lowerleg01.L') + len(A, 'lowerleg01.L', 'foot.L');
+  let hy = hipH;
+  for (const s of ['L', 'R']) if (F[s].stance) {
+    const dz = F[s].fz - 0.0, dx = 0.02;
+    hy = Math.min(hy, F[s].fy + Math.sqrt(Math.max(0, (0.985 * Lleg) ** 2 - dz * dz - dx * dx)));
+  }
   root.position.copy(A.rest['root']); root.position.z += dist;
-  root.position.y += -0.025 + 0.025 * Math.cos(2 * p);          // bob: lowest at contact
-  root.position.x += 0.02 * Math.sin(p);                        // sway toward the stance leg
-  root.rotation.set(0.04, turn + 0.08 * Math.sin(p), 0.03 * Math.sin(p));
+  root.position.y += hy - hipH;
+  root.position.x += 0.018 * Math.sin(p);                       // sway toward the stance leg
+  root.rotation.set(0.035, turn + 0.07 * Math.sin(p), 0.025 * Math.sin(p));
+  root.updateMatrixWorld(true);
+  // the chest turns against the pelvis (shoulders oppose hips), the spine keeps the head over the feet
+  for (const n of ['spine02', 'spine03']) A.bone(n).rotation.y = -0.06 * Math.sin(p);
+  A.bone('spine04').rotation.x = -0.02;
   root.updateMatrixWorld(true);
   for (const s of ['L', 'R']) {
-    const off = s === 'L' ? 0 : Math.PI, q = ((p + off) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-    const x = A.rest['foot.' + s].x;
-    // stance for the first 60 % of the cycle (foot slides back relative to the body), swing for the rest
-    let fz, fy;
-    if (q < 0.6 * 2 * Math.PI) { const u = q / (0.6 * 2 * Math.PI); fz = stride * (0.5 - u); fy = 0.083; }
-    else { const u = (q - 0.6 * 2 * Math.PI) / (0.4 * 2 * Math.PI); fz = stride * (-0.5 + u); fy = 0.083 + 0.09 * Math.sin(Math.PI * u); }
-    const ank = V3(x, fy, dist + A.rest['foot.' + s].z + fz);
+    const { ank, pitch } = F[s];
     const hip = A.world('upperleg01.' + s);
     const kn = ik2(hip, ank, len(A, 'upperleg01.' + s, 'lowerleg01.' + s), len(A, 'lowerleg01.' + s, 'foot.' + s), V3(0, 0, 1));
     A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
     A.aim('lowerleg01.' + s, 'foot.' + s, ank);
-    const toeLift = q >= 0.5 * 2 * Math.PI && q < 0.6 * 2 * Math.PI ? 0.35 : 0;   // push-off
-    A.aim2('foot.' + s, 'toe3-1.' + s, V3(0, -0.05 - toeLift, 1).normalize(), V3(0, 1, 0), V3(0, 1, 0.1));
+    A.aim2('foot.' + s, 'toe3-1.' + s, V3(0, -0.05 + pitch, 1).normalize(), V3(0, 1, 0), V3(0, 1, 0.1));
   }
+  const yawQ = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), turn);
   for (const s of ['L', 'R']) {
     const sg = s === 'L' ? 1 : -1, sw = Math.sin(p + (s === 'L' ? Math.PI : 0)) * armSwing;   // opposite to the same-side leg
     const sh = A.world('upperarm01.' + s);
     const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
-    const E = sh.clone().add(V3(sg * 0.08, -a * 0.96, 0.22 * a * sw).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), turn)));
+    const E = sh.clone().add(V3(sg * 0.055, -a * 0.97, 0.2 * a * sw - 0.01).applyQuaternion(yawQ));
     A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
     const el = A.world('lowerarm01.' + s);
-    A.aim('lowerarm01.' + s, 'wrist.' + s, el.clone().add(V3(sg * 0.02, -b * 0.85, b * (0.35 + 0.3 * sw)).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), turn))));
+    A.aim('lowerarm01.' + s, 'wrist.' + s, el.clone().add(V3(-sg * 0.01, -b * 0.9, b * (0.28 + 0.24 * Math.max(sw, -0.4))).applyQuaternion(yawQ)));
   }
-  A.aim2('neck01', 'head', V3(0, 1, 0.1).normalize(), V3(0, 0, 1), V3(0, -0.05, 1));
+  A.relax(1);
+  // the head stays level and steady while the body bobs (the eyes keep on the path ahead)
+  A.aim2('neck01', 'head', V3(0, 1, 0.06).normalize(), V3(0, 0, 1), V3(0, -0.06, 1).applyQuaternion(yawQ));
   A.root.updateMatrixWorld(true);
 }
