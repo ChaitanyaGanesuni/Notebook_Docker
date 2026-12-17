@@ -1,0 +1,718 @@
+{
+"words": [
+{
+"text": "What",
+"start": 0.0,
+"end": 0.2,
+"p": 0.43
+},
+{
+"text": "happens",
+"start": 0.2,
+"end": 0.48,
+"p": 0.95
+},
+{
+"text": "to",
+"start": 0.48,
+"end": 0.74,
+"p": 0.99
+},
+{
+"text": "your",
+"start": 0.74,
+"end": 0.86,
+"p": 0.99
+},
+{
+"text": "belly,",
+"start": 0.86,
+"end": 1.14,
+"p": 1.0
+},
+{
+"text": "if",
+"start": 1.46,
+"end": 1.5,
+"p": 0.95
+},
+{
+"text": "you",
+"start": 1.5,
+"end": 1.6,
+"p": 1.0
+},
+{
+"text": "walk",
+"start": 1.6,
+"end": 1.8,
+"p": 0.99
+},
+{
+"text": "ten",
+"start": 1.8,
+"end": 2.08,
+"p": 0.1
+},
+{
+"text": "thousand",
+"start": 2.08,
+"end": 2.42,
+"p": 0.93
+},
+{
+"text": "steps",
+"start": 2.42,
+"end": 2.76,
+"p": 0.99
+},
+{
+"text": "a",
+"start": 2.76,
+"end": 2.92,
+"p": 0.99
+},
+{
+"text": "day,",
+"start": 2.92,
+"end": 3.14,
+"p": 1.0
+},
+{
+"text": "for",
+"start": 3.4,
+"end": 3.52,
+"p": 0.99
+},
+{
+"text": "thirty",
+"start": 3.52,
+"end": 3.82,
+"p": 0.68
+},
+{
+"text": "days?",
+"start": 3.82,
+"end": 4.24,
+"p": 1.0
+},
+{
+"text": "Brisk",
+"start": 4.8,
+"end": 4.94,
+"p": 0.9
+},
+{
+"text": "walking",
+"start": 4.94,
+"end": 5.34,
+"p": 0.98
+},
+{
+"text": "can",
+"start": 5.34,
+"end": 5.6,
+"p": 0.97
+},
+{
+"text": "shrink",
+"start": 5.6,
+"end": 5.8,
+"p": 1.0
+},
+{
+"text": "the",
+"start": 5.8,
+"end": 6.02,
+"p": 0.99
+},
+{
+"text": "deep",
+"start": 6.02,
+"end": 6.24,
+"p": 0.99
+},
+{
+"text": "fat",
+"start": 6.24,
+"end": 6.56,
+"p": 0.99
+},
+{
+"text": "around",
+"start": 6.56,
+"end": 6.84,
+"p": 0.99
+},
+{
+"text": "your",
+"start": 6.84,
+"end": 7.06,
+"p": 0.99
+},
+{
+"text": "organs.",
+"start": 7.06,
+"end": 7.42,
+"p": 1.0
+},
+{
+"text": "Even",
+"start": 7.9,
+"end": 8.04,
+"p": 0.98
+},
+{
+"text": "without",
+"start": 8.04,
+"end": 8.32,
+"p": 1.0
+},
+{
+"text": "a",
+"start": 8.32,
+"end": 8.5,
+"p": 0.99
+},
+{
+"text": "diet.",
+"start": 8.5,
+"end": 8.82,
+"p": 1.0
+},
+{
+"text": "Walk",
+"start": 9.34,
+"end": 9.46,
+"p": 0.99
+},
+{
+"text": "tall,",
+"start": 9.46,
+"end": 9.74,
+"p": 1.0
+},
+{
+"text": "arms",
+"start": 9.86,
+"end": 10.04,
+"p": 0.63
+},
+{
+"text": "swinging,",
+"start": 10.04,
+"end": 10.32,
+"p": 0.99
+},
+{
+"text": "at",
+"start": 10.6,
+"end": 10.72,
+"p": 0.99
+},
+{
+"text": "a",
+"start": 10.72,
+"end": 10.8,
+"p": 0.98
+},
+{
+"text": "pace",
+"start": 10.8,
+"end": 10.98,
+"p": 1.0
+},
+{
+"text": "where",
+"start": 10.98,
+"end": 11.18,
+"p": 0.97
+},
+{
+"text": "you",
+"start": 11.18,
+"end": 11.28,
+"p": 1.0
+},
+{
+"text": "can",
+"start": 11.28,
+"end": 11.44,
+"p": 0.99
+},
+{
+"text": "talk,",
+"start": 11.44,
+"end": 11.76,
+"p": 0.98
+},
+{
+"text": "but",
+"start": 11.9,
+"end": 12.02,
+"p": 0.99
+},
+{
+"text": "not",
+"start": 12.02,
+"end": 12.2,
+"p": 1.0
+},
+{
+"text": "sing.",
+"start": 12.2,
+"end": 12.54,
+"p": 1.0
+},
+{
+"text": "Week",
+"start": 13.1,
+"end": 13.1,
+"p": 0.92
+},
+{
+"text": "one...",
+"start": 13.1,
+"end": 13.88,
+"p": 0.34
+},
+{
+"text": "split",
+"start": 13.88,
+"end": 14.04,
+"p": 0.59
+},
+{
+"text": "it",
+"start": 14.04,
+"end": 14.18,
+"p": 0.99
+},
+{
+"text": "up.",
+"start": 14.18,
+"end": 14.4,
+"p": 1.0
+},
+{
+"text": "A",
+"start": 14.68,
+"end": 14.8,
+"p": 0.93
+},
+{
+"text": "walk",
+"start": 14.8,
+"end": 15.0,
+"p": 0.99
+},
+{
+"text": "after",
+"start": 15.0,
+"end": 15.26,
+"p": 1.0
+},
+{
+"text": "every",
+"start": 15.26,
+"end": 15.68,
+"p": 1.0
+},
+{
+"text": "meal.",
+"start": 15.68,
+"end": 16.0,
+"p": 1.0
+},
+{
+"text": "Crunches",
+"start": 16.36,
+"end": 16.62,
+"p": 0.97
+},
+{
+"text": "won't",
+"start": 16.62,
+"end": 16.92,
+"p": 0.99
+},
+{
+"text": "flatten",
+"start": 16.92,
+"end": 17.26,
+"p": 0.97
+},
+{
+"text": "your",
+"start": 17.26,
+"end": 17.38,
+"p": 0.99
+},
+{
+"text": "belly.",
+"start": 17.38,
+"end": 17.64,
+"p": 1.0
+},
+{
+"text": "You",
+"start": 17.92,
+"end": 18.06,
+"p": 1.0
+},
+{
+"text": "can't",
+"start": 18.06,
+"end": 18.38,
+"p": 1.0
+},
+{
+"text": "burn",
+"start": 18.38,
+"end": 18.5,
+"p": 1.0
+},
+{
+"text": "fat",
+"start": 18.5,
+"end": 18.78,
+"p": 1.0
+},
+{
+"text": "from",
+"start": 18.78,
+"end": 18.98,
+"p": 0.99
+},
+{
+"text": "one",
+"start": 18.98,
+"end": 19.2,
+"p": 1.0
+},
+{
+"text": "spot.",
+"start": 19.2,
+"end": 19.58,
+"p": 1.0
+},
+{
+"text": "Week",
+"start": 19.96,
+"end": 20.06,
+"p": 0.99
+},
+{
+"text": "two...",
+"start": 20.06,
+"end": 20.88,
+"p": 0.91
+},
+{
+"text": "Week",
+"start": 20.88,
+"end": 20.98,
+"p": 0.65
+},
+{
+"text": "three...",
+"start": 20.98,
+"end": 21.78,
+"p": 0.96
+},
+{
+"text": "your",
+"start": 21.78,
+"end": 21.88,
+"p": 0.57
+},
+{
+"text": "waist",
+"start": 21.88,
+"end": 22.14,
+"p": 0.87
+},
+{
+"text": "may",
+"start": 22.14,
+"end": 22.34,
+"p": 0.99
+},
+{
+"text": "start",
+"start": 22.34,
+"end": 22.58,
+"p": 1.0
+},
+{
+"text": "to",
+"start": 22.58,
+"end": 22.78,
+"p": 1.0
+},
+{
+"text": "shrink.",
+"start": 22.78,
+"end": 23.04,
+"p": 1.0
+},
+{
+"text": "Week",
+"start": 23.5,
+"end": 23.64,
+"p": 1.0
+},
+{
+"text": "four...",
+"start": 23.64,
+"end": 24.0,
+"p": 0.98
+},
+{
+"text": "It",
+"start": 24.0,
+"end": 24.44,
+"p": 0.08
+},
+{
+"text": "works",
+"start": 24.44,
+"end": 24.68,
+"p": 0.99
+},
+{
+"text": "best",
+"start": 24.68,
+"end": 24.96,
+"p": 1.0
+},
+{
+"text": "with",
+"start": 24.96,
+"end": 25.18,
+"p": 1.0
+},
+{
+"text": "fewer",
+"start": 25.18,
+"end": 25.46,
+"p": 1.0
+},
+{
+"text": "sugary",
+"start": 25.46,
+"end": 25.88,
+"p": 0.99
+},
+{
+"text": "drinks.",
+"start": 25.88,
+"end": 26.36,
+"p": 1.0
+},
+{
+"text": "Day",
+"start": 26.96,
+"end": 26.96,
+"p": 0.71
+},
+{
+"text": "one...",
+"start": 26.96,
+"end": 28.18,
+"p": 0.25
+},
+{
+"text": "Day",
+"start": 28.18,
+"end": 28.32,
+"p": 0.57
+},
+{
+"text": "thirty.",
+"start": 28.32,
+"end": 28.78,
+"p": 0.36
+},
+{
+"text": "And",
+"start": 29.66,
+"end": 29.78,
+"p": 0.85
+},
+{
+"text": "ten",
+"start": 29.78,
+"end": 29.98,
+"p": 0.87
+},
+{
+"text": "thousand",
+"start": 29.98,
+"end": 30.36,
+"p": 0.95
+},
+{
+"text": "isn't",
+"start": 30.36,
+"end": 30.78,
+"p": 0.99
+},
+{
+"text": "magic.",
+"start": 30.78,
+"end": 31.12,
+"p": 0.99
+},
+{
+"text": "In",
+"start": 31.5,
+"end": 31.58,
+"p": 0.99
+},
+{
+"text": "a",
+"start": 31.58,
+"end": 31.68,
+"p": 1.0
+},
+{
+"text": "big",
+"start": 31.68,
+"end": 31.82,
+"p": 0.99
+},
+{
+"text": "study,",
+"start": 31.82,
+"end": 32.22,
+"p": 1.0
+},
+{
+"text": "the",
+"start": 32.54,
+"end": 32.62,
+"p": 0.98
+},
+{
+"text": "benefits",
+"start": 32.62,
+"end": 32.98,
+"p": 0.99
+},
+{
+"text": "leveled",
+"start": 32.98,
+"end": 33.4,
+"p": 0.98
+},
+{
+"text": "off",
+"start": 33.4,
+"end": 33.68,
+"p": 0.99
+},
+{
+"text": "around",
+"start": 33.68,
+"end": 33.98,
+"p": 0.99
+},
+{
+"text": "eight",
+"start": 33.98,
+"end": 34.26,
+"p": 0.86
+},
+{
+"text": "to",
+"start": 34.26,
+"end": 34.48,
+"p": 0.99
+},
+{
+"text": "ten",
+"start": 34.48,
+"end": 34.7,
+"p": 0.99
+},
+{
+"text": "thousand.",
+"start": 34.7,
+"end": 35.14,
+"p": 1.0
+},
+{
+"text": "Want",
+"start": 35.54,
+"end": 35.74,
+"p": 0.93
+},
+{
+"text": "a",
+"start": 35.74,
+"end": 35.86,
+"p": 0.86
+},
+{
+"text": "flatter",
+"start": 35.86,
+"end": 36.18,
+"p": 0.94
+},
+{
+"text": "belly?",
+"start": 36.18,
+"end": 36.54,
+"p": 0.98
+},
+{
+"text": "Join",
+"start": 36.94,
+"end": 37.02,
+"p": 1.0
+},
+{
+"text": "the",
+"start": 37.02,
+"end": 37.18,
+"p": 0.97
+},
+{
+"text": "Day",
+"start": 37.18,
+"end": 37.36,
+"p": 0.68
+},
+{
+"text": "Thirty",
+"start": 37.36,
+"end": 37.64,
+"p": 0.14
+},
+{
+"text": "Club,",
+"start": 37.64,
+"end": 37.96,
+"p": 0.85
+},
+{
+"text": "and",
+"start": 38.16,
+"end": 38.24,
+"p": 0.99
+},
+{
+"text": "find",
+"start": 38.24,
+"end": 38.44,
+"p": 0.99
+},
+{
+"text": "out...",
+"start": 38.44,
+"end": 38.9,
+"p": 0.5
+}
+]
+}

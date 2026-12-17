@@ -1,0 +1,90 @@
+{
+ "total_duration": 36.777,
+ "lead_in": 0.08,
+ "tail_out": 0.06,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "What happens to your body if you do 100 push-ups a day for 30 days?",
+   "vo": "What happens to your body, if you do a hundred push-ups a day, for thirty days?",
+   "start": 0.08,
+   "end": 4.295,
+   "duration": 4.215
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "It's not just muscle: men who could do over 40 push-ups had about 96% fewer heart problems. A link, not proof.",
+   "vo": "It's not just muscle: men who could do over forty push-ups had about ninety-six percent fewer heart problems. A link, not proof.",
+   "start": 4.614,
+   "end": 12.042,
+   "duration": 7.428
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Hands under shoulders. Body straight. Hips sagging? That can strain your lower back.",
+   "vo": "Hands under shoulders. Body straight. Hips sagging? That can strain your lower back.",
+   "start": 12.288,
+   "end": 17.258,
+   "duration": 4.97
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Week one: ten sets of ten. Beginner? Start on your knees.",
+   "vo": "Week one: ten sets of ten. Beginner? Start on your knees.",
+   "start": 17.437,
+   "end": 21.438,
+   "duration": 4.0
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "Your chest does most of the pushing.",
+   "vo": "Your chest does most of the pushing.",
+   "start": 21.586,
+   "end": 23.346,
+   "duration": 1.761
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "Push-ups won't burn chest fat. No exercise targets one spot.",
+   "vo": "Push-ups won't burn chest fat. No exercise targets one spot.",
+   "start": 23.519,
+   "end": 27.128,
+   "duration": 3.608
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Week four: your chest and arms may look firmer.",
+   "vo": "Week four: your chest and arms may look firmer.",
+   "start": 27.298,
+   "end": 30.13,
+   "duration": 2.833
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Day one... Day thirty.",
+   "vo": "Day one... Day thirty.",
+   "start": 30.355,
+   "end": 32.806,
+   "duration": 2.451
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "Want a stronger chest? Join the Day 30 Club, and find out...",
+   "vo": "Want a stronger chest? Join the Day Thirty Club, and find out...",
+   "start": 33.322,
+   "end": 36.717,
+   "duration": 3.395
+  }
+ ]
+}

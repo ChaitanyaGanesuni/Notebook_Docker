@@ -1,0 +1,99 @@
+{
+ "total_duration": 38.931,
+ "lead_in": 0.08,
+ "tail_out": 0.06,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "What happens to your belly if you walk 10,000 steps a day for 30 days?",
+   "vo": "What happens to your belly, if you walk ten thousand steps a day, for thirty days?",
+   "start": 0.08,
+   "end": 4.387,
+   "duration": 4.307
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "Brisk walking can shrink the deep fat around your organs. Even without a diet.",
+   "vo": "Brisk walking can shrink the deep fat around your organs. Even without a diet.",
+   "start": 4.706,
+   "end": 9.005,
+   "duration": 4.299
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Walk tall, arms swinging, at a pace where you can talk, but not sing.",
+   "vo": "Walk tall, arms swinging, at a pace where you can talk, but not sing.",
+   "start": 9.236,
+   "end": 12.741,
+   "duration": 3.505
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Week one: split it up. A walk after every meal.",
+   "vo": "Week one: split it up. A walk after every meal.",
+   "start": 12.917,
+   "end": 16.097,
+   "duration": 3.181
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "Crunches won't flatten your belly. You can't burn fat from one spot.",
+   "vo": "Crunches won't flatten your belly. You can't burn fat from one spot.",
+   "start": 16.242,
+   "end": 19.718,
+   "duration": 3.477
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "Week two, week three: your waist may start to shrink.",
+   "vo": "Week two, week three: your waist may start to shrink.",
+   "start": 19.888,
+   "end": 23.298,
+   "duration": 3.41
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Week four: it works best with fewer sugary drinks.",
+   "vo": "Week four: it works best with fewer sugary drinks.",
+   "start": 23.446,
+   "end": 26.48,
+   "duration": 3.034
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Day one... Day thirty.",
+   "vo": "Day one... Day thirty.",
+   "start": 26.697,
+   "end": 29.127,
+   "duration": 2.431
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "And 10,000 isn't magic. In a big study, the benefits leveled off around 8,000 to 10,000.",
+   "vo": "And ten thousand isn't magic. In a big study, the benefits leveled off around eight to ten thousand.",
+   "start": 29.631,
+   "end": 35.342,
+   "duration": 5.711
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "Want a flatter belly? Join the Day 30 Club, and find out...",
+   "vo": "Want a flatter belly? Join the Day Thirty Club, and find out...",
+   "start": 35.568,
+   "end": 38.871,
+   "duration": 3.304
+  }
+ ]
+}

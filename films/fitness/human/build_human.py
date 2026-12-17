@@ -67,6 +67,12 @@ DETAIL = {'torso-muscle-pectoral-incr': 1.0, 'torso-muscle-dorsi-incr': 0.9, 'to
           'r-upperarm-fat-decr': 1.0, 'l-upperarm-fat-decr': 1.0, 'measure-shoulder-dist-incr': 0.45,
           'neck-scale-horiz-incr': 0.35, 'measure-neck-circ-incr': 0.4, 'torso-scale-horiz-incr': 0.12}
 DAY30 = common + muscle_weight(1.0, 0.25) + sum(k * T(n) for n, k in DETAIL.items())
+PRESET = sys.argv[3] if len(sys.argv) > 3 else 'muscle'
+if PRESET == 'belly':
+    # Day 1: heavier, a round belly and soft waist. Day 30: lean, flat stomach, a little more muscle tone (walking,
+    # not bodybuilding). The morph between them is linear, so every in-between day is a gradual step.
+    DAY1 = common + muscle_weight(0.42, 0.9) + 0.75 * T('stomach-pregnant-incr') + 0.5 * T('measure-waist-circ-incr') + 0.25 * T('torso-scale-depth-incr')
+    DAY30 = common + muscle_weight(0.6, 0.38) + 0.5 * T('stomach-pregnant-decr') + 0.4 * T('measure-waist-circ-decr') + 0.3 * T('torso-muscle-pectoral-incr') + 0.3 * T('torso-vshape-incr')
 
 # ---------------- skeleton ----------------
 skel = json.load(open(os.path.join(MH, 'default.mhskel')))
@@ -193,6 +199,14 @@ for name, rel in PROX.items():
     PV, PVT, PF = read_obj(os.path.join(os.path.dirname(path), obj))
     X1, X30 = fit(refs, scales, DAY1), fit(refs, scales, DAY30)
     jw = proxy_weights(refs)
+    # proxies that ship their own skin weights (shoes): use them, so rigid parts do not stretch between bones
+    for l in open(path, encoding='utf-8', errors='ignore'):
+        if l.startswith('vertexboneweights_file'):
+            ww = json.load(open(os.path.join(os.path.dirname(path), l.split()[1])))['weights']; acc = [[] for _ in range(len(PV))]
+            for bn, lst in ww.items():
+                if bn in bidx:
+                    for vi, w in lst: acc[vi].append((w, bidx[bn]))
+            jw = [top4(x) if x else jw[i] for i, x in enumerate(acc)]
     meshes[name] = build([pts for _, pts in PF], PVT, X1, X30, jw)
     print(name, len(PV), 'verts ->', len(meshes[name]['pos']))
 print('body', len(meshes['body']['pos']), 'shorts tris', len(meshes['shorts']['idx']))

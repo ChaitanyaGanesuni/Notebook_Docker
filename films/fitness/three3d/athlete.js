@@ -112,8 +112,8 @@ function shortsMaterial() {
   return m;
 }
 
-export async function loadAthlete(base = '../human/') {
-  const gltf = await new GLTFLoader().loadAsync(base + 'athlete.glb');
+export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
+  const gltf = await new GLTFLoader().loadAsync(base + file);
   const [skin, hairD, hairN, brow, lash, eye, shoe] = await Promise.all([
     tex(base + 'tex/skin_diffuse.jpg'), tex(base + 'tex/short02_diffuse.png'), tex(base + 'tex/short02_normal.png', false),
     tex(base + 'tex/eyebrow001.png'), tex(base + 'tex/eyelashes01.png'), tex(base + 'tex/brown_eye.png'), tex(base + 'tex/shoes06_diffuse.png')]);
@@ -310,5 +310,45 @@ export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1) } = {})
     A.aim('lowerarm01.' + s, 'wrist.' + s, W0.lerp(W1, flex));
   }
   A.aim2('neck01', 'head', V3(0.0, 1, 0.08).normalize(), V3(0, 0, 1), gaze.clone().applyAxisAngle(V3(0, 1, 0), -turn * 0.5));
+  A.root.updateMatrixWorld(true);
+}
+
+// walking toward +Z. phase in cycles (1 = two steps); dist = metres walked so far (root z). Feet plant and swing,
+// knees bend forward, the pelvis bobs and sways, the arms swing opposite to the legs.
+export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1 } = {}) {
+  A.reset(); A.root.userData.k = 0;
+  const root = A.bone('root');
+  const stride = 0.72, hipH = A.rest['upperleg01.L'].y;
+  const p = phase * Math.PI * 2;
+  root.position.copy(A.rest['root']); root.position.z += dist;
+  root.position.y += -0.025 + 0.025 * Math.cos(2 * p);          // bob: lowest at contact
+  root.position.x += 0.02 * Math.sin(p);                        // sway toward the stance leg
+  root.rotation.set(0.04, turn + 0.08 * Math.sin(p), 0.03 * Math.sin(p));
+  root.updateMatrixWorld(true);
+  for (const s of ['L', 'R']) {
+    const off = s === 'L' ? 0 : Math.PI, q = ((p + off) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    const x = A.rest['foot.' + s].x;
+    // stance for the first 60 % of the cycle (foot slides back relative to the body), swing for the rest
+    let fz, fy;
+    if (q < 0.6 * 2 * Math.PI) { const u = q / (0.6 * 2 * Math.PI); fz = stride * (0.5 - u); fy = 0.083; }
+    else { const u = (q - 0.6 * 2 * Math.PI) / (0.4 * 2 * Math.PI); fz = stride * (-0.5 + u); fy = 0.083 + 0.09 * Math.sin(Math.PI * u); }
+    const ank = V3(x, fy, dist + A.rest['foot.' + s].z + fz);
+    const hip = A.world('upperleg01.' + s);
+    const kn = ik2(hip, ank, len(A, 'upperleg01.' + s, 'lowerleg01.' + s), len(A, 'lowerleg01.' + s, 'foot.' + s), V3(0, 0, 1));
+    A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
+    A.aim('lowerleg01.' + s, 'foot.' + s, ank);
+    const toeLift = q >= 0.5 * 2 * Math.PI && q < 0.6 * 2 * Math.PI ? 0.35 : 0;   // push-off
+    A.aim2('foot.' + s, 'toe3-1.' + s, V3(0, -0.05 - toeLift, 1).normalize(), V3(0, 1, 0), V3(0, 1, 0.1));
+  }
+  for (const s of ['L', 'R']) {
+    const sg = s === 'L' ? 1 : -1, sw = Math.sin(p + (s === 'L' ? Math.PI : 0)) * armSwing;   // opposite to the same-side leg
+    const sh = A.world('upperarm01.' + s);
+    const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
+    const E = sh.clone().add(V3(sg * 0.08, -a * 0.96, 0.22 * a * sw).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), turn)));
+    A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
+    const el = A.world('lowerarm01.' + s);
+    A.aim('lowerarm01.' + s, 'wrist.' + s, el.clone().add(V3(sg * 0.02, -b * 0.85, b * (0.35 + 0.3 * sw)).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), turn))));
+  }
+  A.aim2('neck01', 'head', V3(0, 1, 0.1).normalize(), V3(0, 0, 1), V3(0, -0.05, 1));
   A.root.updateMatrixWorld(true);
 }

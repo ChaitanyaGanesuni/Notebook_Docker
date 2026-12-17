@@ -1,0 +1,68 @@
+{
+ "title": "Walk 10,000 Steps a Day for 30 Days: Your Belly?",
+ "series": "DAY 30 CLUB \u00b7 #2",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "What happens to your belly if you walk 10,000 steps a day for 30 days?",
+     "spoken": "What happens to your belly, if you walk ten thousand steps a day, for thirty days?"
+    },
+    {
+     "id": 2,
+     "text": "Brisk walking can shrink the deep fat around your organs. Even without a diet.",
+     "spoken": "Brisk walking can shrink the deep fat around your organs. Even without a diet."
+    },
+    {
+     "id": 3,
+     "text": "Walk tall, arms swinging, at a pace where you can talk, but not sing.",
+     "spoken": "Walk tall, arms swinging, at a pace where you can talk, but not sing."
+    },
+    {
+     "id": 4,
+     "text": "Week one: split it up. A walk after every meal.",
+     "spoken": "Week one: split it up. A walk after every meal."
+    },
+    {
+     "id": 5,
+     "text": "Crunches won't flatten your belly. You can't burn fat from one spot.",
+     "spoken": "Crunches won't flatten your belly. You can't burn fat from one spot."
+    },
+    {
+     "id": 6,
+     "text": "Week two, week three: your waist may start to shrink.",
+     "spoken": "Week two, week three: your waist may start to shrink."
+    },
+    {
+     "id": 7,
+     "text": "Week four: it works best with fewer sugary drinks.",
+     "spoken": "Week four: it works best with fewer sugary drinks."
+    },
+    {
+     "id": 8,
+     "text": "Day one... Day thirty.",
+     "spoken": "Day one... Day thirty."
+    },
+    {
+     "id": 9,
+     "text": "And 10,000 isn't magic. In a big study, the benefits leveled off around 8,000 to 10,000.",
+     "spoken": "And ten thousand isn't magic. In a big study, the benefits leveled off around eight to ten thousand."
+    },
+    {
+     "id": 10,
+     "text": "Want a flatter belly? Join the Day 30 Club, and find out...",
+     "spoken": "Want a flatter belly? Join the Day Thirty Club, and find out..."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Vissers D et al. 2013, PLoS One 8(2):e56415, PMID 23409182: meta-analysis, 15 studies, 852 overweight/obese adults: aerobic training of moderate or high intensity reduced visceral (deep belly) fat even without a calorie-restricted diet. Script: 'Brisk walking can shrink the deep fat around your organs. Even without a diet.' (brisk walking = moderate aerobic activity, CDC).",
+  "CDC 'How to Measure Physical Activity Intensity': in moderate-intensity activity you can talk, but not sing. Script line 3.",
+  "Vispute SS et al. 2011, J Strength Cond Res, PMID 21804427: 6 weeks of ab exercises did not reduce belly fat. Script: 'Crunches won't flatten your belly. You can't burn fat from one spot.'",
+  "Paluch AE et al. 2022, Lancet Public Health 7(3):e219-e228, PMID 35247352: 15 cohorts; mortality risk fell with more steps, levelling off at 6,000-8,000/day for adults 60+ and 8,000-10,000/day for adults under 60. Script: 'leveled off around 8,000 to 10,000' (the under-60 figure; the card shows both).",
+  "'A walk after every meal' and 'works best with fewer sugary drinks' are hedged practical tips (Buffey 2022 Sports Med: light walking breaks lowered post-meal glucose vs sitting; NHS free-sugars advice), not claims with numbers.",
+  "Day 1 vs Day 30 bodies: an illustration (on screen 'Illustration \u00b7 results vary'); the voice says 'may start to shrink'. No calorie numbers (no official per-step figure found)."
+ ]
+}

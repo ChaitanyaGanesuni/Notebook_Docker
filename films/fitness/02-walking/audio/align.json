@@ -1,0 +1,680 @@
+{
+ "total": 38.931,
+ "lines": [
+  {
+   "id": 1,
+   "start": 0.08,
+   "end": 4.387,
+   "text": "What happens to your belly if you walk 10,000 steps a day for 30 days?",
+   "words": [
+    {
+     "w": "what",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "w": "happens",
+     "start": 0.2,
+     "end": 0.48
+    },
+    {
+     "w": "to",
+     "start": 0.48,
+     "end": 0.74
+    },
+    {
+     "w": "your",
+     "start": 0.74,
+     "end": 0.86
+    },
+    {
+     "w": "belly",
+     "start": 0.86,
+     "end": 1.14
+    },
+    {
+     "w": "if",
+     "start": 1.46,
+     "end": 1.5
+    },
+    {
+     "w": "you",
+     "start": 1.5,
+     "end": 1.6
+    },
+    {
+     "w": "walk",
+     "start": 1.6,
+     "end": 1.8
+    },
+    {
+     "w": "ten",
+     "start": 1.8,
+     "end": 2.08
+    },
+    {
+     "w": "thousand",
+     "start": 2.08,
+     "end": 2.42
+    },
+    {
+     "w": "steps",
+     "start": 2.42,
+     "end": 2.76
+    },
+    {
+     "w": "a",
+     "start": 2.76,
+     "end": 2.92
+    },
+    {
+     "w": "day",
+     "start": 2.92,
+     "end": 3.14
+    },
+    {
+     "w": "for",
+     "start": 3.4,
+     "end": 3.52
+    },
+    {
+     "w": "thirty",
+     "start": 3.52,
+     "end": 3.82
+    },
+    {
+     "w": "days",
+     "start": 3.82,
+     "end": 4.24
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 4.706,
+   "end": 9.005,
+   "text": "Brisk walking can shrink the deep fat around your organs. Even without a diet.",
+   "words": [
+    {
+     "w": "brisk",
+     "start": 4.8,
+     "end": 4.94
+    },
+    {
+     "w": "walking",
+     "start": 4.94,
+     "end": 5.34
+    },
+    {
+     "w": "can",
+     "start": 5.34,
+     "end": 5.6
+    },
+    {
+     "w": "shrink",
+     "start": 5.6,
+     "end": 5.8
+    },
+    {
+     "w": "the",
+     "start": 5.8,
+     "end": 6.02
+    },
+    {
+     "w": "deep",
+     "start": 6.02,
+     "end": 6.24
+    },
+    {
+     "w": "fat",
+     "start": 6.24,
+     "end": 6.56
+    },
+    {
+     "w": "around",
+     "start": 6.56,
+     "end": 6.84
+    },
+    {
+     "w": "your",
+     "start": 6.84,
+     "end": 7.06
+    },
+    {
+     "w": "organs",
+     "start": 7.06,
+     "end": 7.42
+    },
+    {
+     "w": "even",
+     "start": 7.9,
+     "end": 8.04
+    },
+    {
+     "w": "without",
+     "start": 8.04,
+     "end": 8.32
+    },
+    {
+     "w": "a",
+     "start": 8.32,
+     "end": 8.5
+    },
+    {
+     "w": "diet",
+     "start": 8.5,
+     "end": 8.82
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 9.236,
+   "end": 12.741,
+   "text": "Walk tall, arms swinging, at a pace where you can talk, but not sing.",
+   "words": [
+    {
+     "w": "walk",
+     "start": 9.34,
+     "end": 9.46
+    },
+    {
+     "w": "tall",
+     "start": 9.46,
+     "end": 9.74
+    },
+    {
+     "w": "arms",
+     "start": 9.86,
+     "end": 10.04
+    },
+    {
+     "w": "swinging",
+     "start": 10.04,
+     "end": 10.32
+    },
+    {
+     "w": "at",
+     "start": 10.6,
+     "end": 10.72
+    },
+    {
+     "w": "a",
+     "start": 10.72,
+     "end": 10.8
+    },
+    {
+     "w": "pace",
+     "start": 10.8,
+     "end": 10.98
+    },
+    {
+     "w": "where",
+     "start": 10.98,
+     "end": 11.18
+    },
+    {
+     "w": "you",
+     "start": 11.18,
+     "end": 11.28
+    },
+    {
+     "w": "can",
+     "start": 11.28,
+     "end": 11.44
+    },
+    {
+     "w": "talk",
+     "start": 11.44,
+     "end": 11.76
+    },
+    {
+     "w": "but",
+     "start": 11.9,
+     "end": 12.02
+    },
+    {
+     "w": "not",
+     "start": 12.02,
+     "end": 12.2
+    },
+    {
+     "w": "sing",
+     "start": 12.2,
+     "end": 12.54
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 12.917,
+   "end": 16.097,
+   "text": "Week one: split it up. A walk after every meal.",
+   "words": [
+    {
+     "w": "week",
+     "start": 13.1,
+     "end": 13.1
+    },
+    {
+     "w": "one",
+     "start": 13.1,
+     "end": 13.88
+    },
+    {
+     "w": "split",
+     "start": 13.88,
+     "end": 14.04
+    },
+    {
+     "w": "it",
+     "start": 14.04,
+     "end": 14.18
+    },
+    {
+     "w": "up",
+     "start": 14.18,
+     "end": 14.4
+    },
+    {
+     "w": "a",
+     "start": 14.68,
+     "end": 14.8
+    },
+    {
+     "w": "walk",
+     "start": 14.8,
+     "end": 15.0
+    },
+    {
+     "w": "after",
+     "start": 15.0,
+     "end": 15.26
+    },
+    {
+     "w": "every",
+     "start": 15.26,
+     "end": 15.68
+    },
+    {
+     "w": "meal",
+     "start": 15.68,
+     "end": 16.0
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 16.242,
+   "end": 19.718,
+   "text": "Crunches won't flatten your belly. You can't burn fat from one spot.",
+   "words": [
+    {
+     "w": "crunches",
+     "start": 16.36,
+     "end": 16.62
+    },
+    {
+     "w": "won't",
+     "start": 16.62,
+     "end": 16.92
+    },
+    {
+     "w": "flatten",
+     "start": 16.92,
+     "end": 17.26
+    },
+    {
+     "w": "your",
+     "start": 17.26,
+     "end": 17.38
+    },
+    {
+     "w": "belly",
+     "start": 17.38,
+     "end": 17.64
+    },
+    {
+     "w": "you",
+     "start": 17.92,
+     "end": 18.06
+    },
+    {
+     "w": "can't",
+     "start": 18.06,
+     "end": 18.38
+    },
+    {
+     "w": "burn",
+     "start": 18.38,
+     "end": 18.5
+    },
+    {
+     "w": "fat",
+     "start": 18.5,
+     "end": 18.78
+    },
+    {
+     "w": "from",
+     "start": 18.78,
+     "end": 18.98
+    },
+    {
+     "w": "one",
+     "start": 18.98,
+     "end": 19.2
+    },
+    {
+     "w": "spot",
+     "start": 19.2,
+     "end": 19.58
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 19.888,
+   "end": 23.298,
+   "text": "Week two, week three: your waist may start to shrink.",
+   "words": [
+    {
+     "w": "week",
+     "start": 19.96,
+     "end": 20.06
+    },
+    {
+     "w": "two",
+     "start": 20.06,
+     "end": 20.88
+    },
+    {
+     "w": "week",
+     "start": 20.88,
+     "end": 20.98
+    },
+    {
+     "w": "three",
+     "start": 20.98,
+     "end": 21.78
+    },
+    {
+     "w": "your",
+     "start": 21.78,
+     "end": 21.88
+    },
+    {
+     "w": "waist",
+     "start": 21.88,
+     "end": 22.14
+    },
+    {
+     "w": "may",
+     "start": 22.14,
+     "end": 22.34
+    },
+    {
+     "w": "start",
+     "start": 22.34,
+     "end": 22.58
+    },
+    {
+     "w": "to",
+     "start": 22.58,
+     "end": 22.78
+    },
+    {
+     "w": "shrink",
+     "start": 22.78,
+     "end": 23.04
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 23.446,
+   "end": 26.48,
+   "text": "Week four: it works best with fewer sugary drinks.",
+   "words": [
+    {
+     "w": "week",
+     "start": 23.5,
+     "end": 23.64
+    },
+    {
+     "w": "four",
+     "start": 23.64,
+     "end": 24.0
+    },
+    {
+     "w": "it",
+     "start": 24.0,
+     "end": 24.44
+    },
+    {
+     "w": "works",
+     "start": 24.44,
+     "end": 24.68
+    },
+    {
+     "w": "best",
+     "start": 24.68,
+     "end": 24.96
+    },
+    {
+     "w": "with",
+     "start": 24.96,
+     "end": 25.18
+    },
+    {
+     "w": "fewer",
+     "start": 25.18,
+     "end": 25.46
+    },
+    {
+     "w": "sugary",
+     "start": 25.46,
+     "end": 25.88
+    },
+    {
+     "w": "drinks",
+     "start": 25.88,
+     "end": 26.36
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 26.697,
+   "end": 29.127,
+   "text": "Day one... Day thirty.",
+   "words": [
+    {
+     "w": "day",
+     "start": 26.96,
+     "end": 26.96
+    },
+    {
+     "w": "one",
+     "start": 26.96,
+     "end": 28.18
+    },
+    {
+     "w": "day",
+     "start": 28.18,
+     "end": 28.32
+    },
+    {
+     "w": "thirty",
+     "start": 28.32,
+     "end": 28.78
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 29.631,
+   "end": 35.342,
+   "text": "And 10,000 isn't magic. In a big study, the benefits leveled off around 8,000 to 10,000.",
+   "words": [
+    {
+     "w": "and",
+     "start": 29.66,
+     "end": 29.78
+    },
+    {
+     "w": "ten",
+     "start": 29.78,
+     "end": 29.98
+    },
+    {
+     "w": "thousand",
+     "start": 29.98,
+     "end": 30.36
+    },
+    {
+     "w": "isn't",
+     "start": 30.36,
+     "end": 30.78
+    },
+    {
+     "w": "magic",
+     "start": 30.78,
+     "end": 31.12
+    },
+    {
+     "w": "in",
+     "start": 31.5,
+     "end": 31.58
+    },
+    {
+     "w": "a",
+     "start": 31.58,
+     "end": 31.68
+    },
+    {
+     "w": "big",
+     "start": 31.68,
+     "end": 31.82
+    },
+    {
+     "w": "study",
+     "start": 31.82,
+     "end": 32.22
+    },
+    {
+     "w": "the",
+     "start": 32.54,
+     "end": 32.62
+    },
+    {
+     "w": "benefits",
+     "start": 32.62,
+     "end": 32.98
+    },
+    {
+     "w": "leveled",
+     "start": 32.98,
+     "end": 33.4
+    },
+    {
+     "w": "off",
+     "start": 33.4,
+     "end": 33.68
+    },
+    {
+     "w": "around",
+     "start": 33.68,
+     "end": 33.98
+    },
+    {
+     "w": "eight",
+     "start": 33.98,
+     "end": 34.26
+    },
+    {
+     "w": "to",
+     "start": 34.26,
+     "end": 34.48
+    },
+    {
+     "w": "ten",
+     "start": 34.48,
+     "end": 34.7
+    },
+    {
+     "w": "thousand",
+     "start": 34.7,
+     "end": 35.14
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 35.568,
+   "end": 38.871,
+   "text": "Want a flatter belly? Join the Day 30 Club, and find out...",
+   "words": [
+    {
+     "w": "want",
+     "start": 35.54,
+     "end": 35.74
+    },
+    {
+     "w": "a",
+     "start": 35.74,
+     "end": 35.86
+    },
+    {
+     "w": "flatter",
+     "start": 35.86,
+     "end": 36.18
+    },
+    {
+     "w": "belly",
+     "start": 36.18,
+     "end": 36.54
+    },
+    {
+     "w": "join",
+     "start": 36.94,
+     "end": 37.02
+    },
+    {
+     "w": "the",
+     "start": 37.02,
+     "end": 37.18
+    },
+    {
+     "w": "day",
+     "start": 37.18,
+     "end": 37.36
+    },
+    {
+     "w": "thirty",
+     "start": 37.36,
+     "end": 37.64
+    },
+    {
+     "w": "club",
+     "start": 37.64,
+     "end": 37.96
+    },
+    {
+     "w": "and",
+     "start": 38.16,
+     "end": 38.24
+    },
+    {
+     "w": "find",
+     "start": 38.24,
+     "end": 38.44
+    },
+    {
+     "w": "out",
+     "start": 38.44,
+     "end": 38.9
+    }
+   ]
+  }
+ ]
+}

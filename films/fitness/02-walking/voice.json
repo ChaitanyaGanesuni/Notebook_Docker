@@ -1,0 +1,243 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.3,
+ "emph_st": 1.4,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.06,
+ "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
+ "lines": {
+  "1": {
+   "gap": 0.3,
+   "phrases": [
+    {
+     "text": "What happens to your belly,",
+     "speed": 1.04,
+     "emph": [
+      "belly"
+     ],
+     "pause": 0.05
+    },
+    {
+     "text": "if you walk ten thousand steps a day, for thirty days?",
+     "speed": 1.05,
+     "emph": [
+      "thousand",
+      "thirty"
+     ],
+     "pause": 0,
+     "rise": 4.0
+    }
+   ]
+  },
+  "2": {
+   "gap": 0.22,
+   "phrases": [
+    {
+     "text": "Brisk walking can shrink the deep fat around your organs.",
+     "speed": 1.03,
+     "emph": [
+      "deep"
+     ],
+     "pause": 0.2
+    },
+    {
+     "text": "Even without a diet.",
+     "speed": 1.0,
+     "emph": [
+      "without"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "3": {
+   "gap": 0.18,
+   "phrases": [
+    {
+     "text": "Walk tall, arms swinging,",
+     "speed": 1.03,
+     "emph": [
+      "tall"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "at a pace where you can talk, but not sing.",
+     "speed": 1.03,
+     "emph": [
+      "talk",
+      "sing"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.16,
+   "phrases": [
+    {
+     "text": "Week one:",
+     "speed": 0.98,
+     "emph": [
+      "one"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "split it up.",
+     "speed": 1.02,
+     "emph": [
+      "split"
+     ],
+     "pause": 0.1
+    },
+    {
+     "text": "A walk after every meal.",
+     "speed": 1.02,
+     "emph": [
+      "every"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "5": {
+   "gap": 0.18,
+   "phrases": [
+    {
+     "text": "Crunches won't flatten your belly.",
+     "speed": 1.02,
+     "emph": [
+      "won't"
+     ],
+     "pause": 0.1
+    },
+    {
+     "text": "You can't burn fat from one spot.",
+     "speed": 1.02,
+     "emph": [
+      "one"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "6": {
+   "gap": 0.16,
+   "phrases": [
+    {
+     "text": "Week two,",
+     "speed": 0.98,
+     "emph": [
+      "two"
+     ],
+     "pause": 0.05
+    },
+    {
+     "text": "week three:",
+     "speed": 0.98,
+     "emph": [
+      "three"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "your waist may start to shrink.",
+     "speed": 1.0,
+     "emph": [
+      "shrink"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "7": {
+   "gap": 0.22,
+   "phrases": [
+    {
+     "text": "Week four:",
+     "speed": 0.98,
+     "emph": [
+      "four"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "it works best with fewer sugary drinks.",
+     "speed": 1.02,
+     "emph": [
+      "sugary"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.5,
+   "phrases": [
+    {
+     "text": "Day one...",
+     "speed": 0.9,
+     "emph": [
+      "one"
+     ],
+     "pause": 0.45
+    },
+    {
+     "text": "Day thirty.",
+     "speed": 0.88,
+     "emph": [
+      "thirty"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "9": {
+   "gap": 0.22,
+   "phrases": [
+    {
+     "text": "And ten thousand isn't magic.",
+     "speed": 1.02,
+     "emph": [
+      "magic"
+     ],
+     "pause": 0.12
+    },
+    {
+     "text": "In a big study, the benefits leveled off around eight to ten thousand.",
+     "speed": 1.04,
+     "emph": [
+      "eight"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "10": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "Want a flatter belly?",
+     "speed": 1.03,
+     "emph": [
+      "flatter"
+     ],
+     "pause": 0.08,
+     "rise": 3.0
+    },
+    {
+     "text": "Join the Day Thirty Club, and find out...",
+     "speed": 1.02,
+     "emph": [
+      "club"
+     ],
+     "pause": 0
+    }
+   ]
+  }
+ }
+}
