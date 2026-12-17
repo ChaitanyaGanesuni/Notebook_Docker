@@ -1,0 +1,2 @@
+crossfit_gym_1k.hdr, crossfit_gym_4k.hdr: "Crossfit Gym" HDRI, Poly Haven, CC0 (polyhaven.com/a/crossfit_gym)
+rubber_tiles_*.jpg: "Rubber Tiles" texture, Poly Haven, CC0 (polyhaven.com/a/rubber_tiles)

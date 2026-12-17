@@ -1,0 +1,4 @@
+athlete.glb and tex/*: built from MakeHuman assets released under CC0 1.0 (Sept 2020):
+  base mesh, default skeleton and weights, macro targets (github.com/makehumancommunity/makehuman, makehuman/data)
+  skin young_caucasian_male, hair short02, eyebrow001, eyelashes01, high-poly eyes (brown), shoes06
+  (makehuman_system_assets_cc0.zip, files2.makehumancommunity.org/asset_packs/makehuman_system_assets/)

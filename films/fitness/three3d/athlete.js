@@ -1,0 +1,191 @@
+// Realistic athlete: loads human/athlete.glb (MakeHuman CC0 body + rig + Day 30 morph) and gives it
+// physically based materials, an X-ray muscle shader and a pose API (aim bones at world points).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const tl = new THREE.TextureLoader();
+const tex = (p, srgb = true) => new Promise((res) => tl.load(p, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; res(t); }));
+
+// skin: physical material + a cheap subsurface look (wrap lighting that lets warm red light bleed past the
+// shadow terminator) + an X-ray muscle patch painted in rest-pose object space.
+function skinMaterial(map) {
+  const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd8c8),
+    clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
+  const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
+    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 } };
+  m.userData.U = U;
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; varying vec3 vRest;\n' +
+      sh.fragmentShader
+        .replace('#include <map_fragment>', `#include <map_fragment>
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.68, 0.52), tan);
+          // X-ray muscle: pectoralis major as a fan in armpit-polar coordinates (rest pose, metres).
+          // fibres run radially from the armpit insertion (tendon, white) to the sternum and collarbone.
+          vec2 fa = vec2(abs(vRest.x), vRest.y) - xa;
+          float ang = atan(fa.y, -fa.x), rr = length(fa);
+          float rmax = (xa.x - 0.004) / max(0.2, cos(ang));
+          float front = smoothstep(-0.02, 0.05, vRest.z);
+          float inA = smoothstep(-0.66, -0.56, ang) * (1.0 - smoothstep(0.62, 0.72, ang)) * (1.0 - smoothstep(1.55, 1.575, vRest.y));
+          float inR = smoothstep(0.012, 0.03, rr) * (1.0 - smoothstep(rmax - 0.012, rmax, rr));
+          float lower = 1.0 - smoothstep(0.0, 0.03, (1.43 - 0.35 * (xa.x - abs(vRest.x))) - vRest.y + 0.0);
+          float reg = inA * inR * front;
+          float xd = 1.0 - reg;
+          float xin = reg * xk;
+          float fs = ang * 260.0 + 3.0 * sin(rr * 90.0);
+          float fib = 0.5 + 0.5 * sin(fs);
+          float grain = 0.5 + 0.5 * sin(ang * 1100.0 + rr * 40.0);
+          vec3 mus = mix(vec3(0.38, 0.03, 0.06), vec3(0.92, 0.28, 0.3), smoothstep(0.15, 0.95, fib) * (0.8 + 0.2 * grain));
+          float tendon = 1.0 - smoothstep(0.03, 0.06, rr);
+          mus = mix(mus, vec3(0.93, 0.86, 0.8), tendon);
+          diffuseColor.rgb = mix(diffuseColor.rgb, mus, xin);`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          roughnessFactor = mix(roughnessFactor, 0.28, max(sweat * 0.8, xin * 0.7));`)
+        .replace('#include <opaque_fragment>', `
+          // subsurface bleed: warm light past the terminator, strongest where the surface faces away
+          float sssK = 0.05;
+          outgoingLight += diffuseColor.rgb * vec3(0.9, 0.28, 0.16) * sssK * (1.0 - xin);
+          // X-ray rim: a thin glowing outline around the muscle and a faint inner glow
+          float rim = reg * (1.0 - smoothstep(0.0, 0.25, reg * (1.0 - reg) * 4.0 > 0.5 ? 1.0 - reg : 1.0)) * xk;
+          outgoingLight += mus * xin * 0.45 + vec3(1.0, 0.2, 0.25) * xin * 0.06;
+          #include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => 'athlete-skin';
+  return m;
+}
+
+// shorts: the hem and waistband are cut in the shader from rest-pose positions, so the edges are smooth curves
+function shortsMaterial() {
+  const m = new THREE.MeshPhysicalMaterial({ color: 0x141b38, roughness: 0.72, sheen: 0.7, sheenRoughness: 0.5, sheenColor: new THREE.Color(0x3a4a9a), side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
+    sh.fragmentShader = 'varying vec3 vRest;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      vec3 hip = vec3(sign(vRest.x) * 0.121, 1.099, -0.004), kn = vec3(sign(vRest.x) * 0.165, 0.593, 0.034);
+      float t = dot(vRest - hip, kn - hip) / dot(kn - hip, kn - hip);
+      if (vRest.y < 1.099 && t > 0.3 + 0.03 * sin(atan(vRest.z - hip.z, vRest.x - hip.x))) discard;
+      if (vRest.y > 1.13 + 0.025 * vRest.z) discard;
+      // waistband: a slightly lighter stripe
+      float band = smoothstep(1.095, 1.105, vRest.y + 0.025 * vRest.z);
+      `).replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= 1.0 + 1.4 * band * 0.0;');
+  };
+  m.customProgramCacheKey = () => 'shorts-cut';
+  return m;
+}
+
+export async function loadAthlete(base = '../human/') {
+  const gltf = await new GLTFLoader().loadAsync(base + 'athlete.glb');
+  const [skin, hairD, hairN, brow, lash, eye, shoe] = await Promise.all([
+    tex(base + 'tex/skin_diffuse.jpg'), tex(base + 'tex/short02_diffuse.png'), tex(base + 'tex/short02_normal.png', false),
+    tex(base + 'tex/eyebrow001.png'), tex(base + 'tex/eyelashes01.png'), tex(base + 'tex/brown_eye.png'), tex(base + 'tex/shoes06_diffuse.png')]);
+  const root = gltf.scene;
+  const parts = {};
+  root.traverse((o) => {
+    if (!o.isSkinnedMesh) return;
+    parts[o.name] = o; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+    if (o.name === 'body') o.material = skinMaterial(skin);
+    else if (o.name === 'shorts') o.material = shortsMaterial();
+    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.55, color: 0x6a5a50 });
+    else if (o.name === 'eyebrows') o.material = new THREE.MeshStandardMaterial({ map: brow, transparent: true, depthWrite: false, roughness: 0.8, color: 0x3a2a22 });
+    else if (o.name === 'eyelashes') o.material = new THREE.MeshStandardMaterial({ map: lash, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x1a1210 });
+    else if (o.name === 'eyes') o.material = new THREE.MeshPhysicalMaterial({ map: eye, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.05, alphaTest: 0.5, envMapIntensity: 0.4 });
+    else if (o.name === 'shoes') o.material = new THREE.MeshStandardMaterial({ map: shoe, roughness: 0.6, alphaTest: 0.5 });
+    o.castShadow = !['eyebrows', 'eyelashes'].includes(o.name);
+  });
+  const skel = parts.body.skeleton;
+  // GLTFLoader strips dots from node names (upperarm01.L -> upperarm01L); accept either spelling
+  const K = (n) => n.replace(/[.]/g, '');
+  const B = {}; for (const b of skel.bones) B[b.name] = b;
+  const A = { root, parts, B, skin: parts.body.material };
+  // rest-pose world head positions (rest rotations are identity, so these are fixed)
+  root.updateMatrixWorld(true);
+  const rest = {}; for (const b of skel.bones) rest[b.name] = b.getWorldPosition(new THREE.Vector3());
+  A.rest = new Proxy(rest, { get: (o, k) => o[K(String(k))] });
+  A.bone = (n) => B[K(n)];
+  A.setDay = (k) => { for (const p of Object.values(parts)) if (p.morphTargetInfluences) p.morphTargetInfluences[0] = k; };
+  A.reset = () => { for (const b of skel.bones) b.quaternion.identity(); root.updateMatrixWorld(true); };
+  // aim a bone so that the rest direction (bone head -> child head) points at world point P
+  const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _v = new THREE.Vector3(), _d0 = new THREE.Vector3();
+  A.aim = (name, child, P) => {
+    name = K(name); child = K(child); const b = B[name]; b.parent.updateMatrixWorld(true);
+    _d0.copy(rest[child]).sub(rest[name]).normalize();                // rest dir (also the local dir, since rest rot = I)
+    const hp = b.getWorldPosition(new THREE.Vector3());
+    _v.copy(P).sub(hp).normalize();
+    b.parent.getWorldQuaternion(_pq); _v.applyQuaternion(_pq.invert());
+    b.quaternion.setFromUnitVectors(_d0, _v); b.updateMatrixWorld(true);
+  };
+  // two-vector aim: the rest dir (head -> child) goes to world dir D, and the rest vector `up0` (local) goes as
+  // close as possible to world vector U. Fixes twist (palms down, chest facing the floor).
+  const _m0 = new THREE.Matrix4(), _m1 = new THREE.Matrix4();
+  const basis = (d, u, m) => { const x = d.clone().normalize(); const z = new THREE.Vector3().crossVectors(x, u).normalize(); const y = new THREE.Vector3().crossVectors(z, x); return m.makeBasis(x, y, z); };
+  A.aim2 = (name, child, D, up0, U) => {
+    name = K(name); child = K(child); const b = B[name]; b.parent.updateMatrixWorld(true);
+    _d0.copy(rest[child]).sub(rest[name]);
+    basis(_d0, up0, _m0); basis(D.clone(), U, _m1);
+    const qw = new THREE.Quaternion().setFromRotationMatrix(_m1.multiply(_m0.transpose()));
+    b.parent.getWorldQuaternion(_pq); b.quaternion.copy(_pq.invert().multiply(qw)); b.updateMatrixWorld(true);
+  };
+  A.world = (name) => B[K(name)].getWorldPosition(new THREE.Vector3());
+  return A;
+}
+
+// -------- poses --------
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+export function ik2(S, T, a, b, hint) {
+  const d = Math.min(a + b - 1e-4, S.distanceTo(T));
+  const u = T.clone().sub(S).normalize();
+  const n = hint.clone().sub(u.clone().multiplyScalar(hint.dot(u))).normalize();
+  const c = Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d)));
+  return S.clone().addScaledVector(u, a * c).addScaledVector(n, a * Math.sqrt(1 - c * c));
+}
+const len = (A, a, b) => A.rest[a].distanceTo(A.rest[b]);
+// body lies along +X (head end), faces the floor; the camera side (+Z) is the athlete's RIGHT.
+// k: 0 = arms straight (top), 1 = chest near the floor. sag: hips drop (0..1). handX: where the hands are planted.
+export function pushup(A, { k = 0, sag = 0, pike = 0, look = 0 } = {}) {
+  A.reset();
+  const root = A.bone('root');
+  const ankY = 0.1, ankX = 0.0;
+  const Lsh = A.rest['upperarm01.L'].y - A.rest['foot.L'].y;   // ankle -> shoulder along the body
+  const Lhip = A.rest['root'].y - A.rest['foot.L'].y;
+  const shH = 0.62 - 0.36 * k;
+  const th = Math.asin((shH - ankY) / Lsh);
+  const dir = V3(Math.cos(th), Math.sin(th), 0), down = V3(Math.sin(th), -Math.cos(th), 0);
+  const ank = V3(ankX, ankY, 0);
+  const shC = ank.clone().addScaledVector(dir, Lsh);
+  const pel = ank.clone().addScaledVector(dir, Lhip).addScaledVector(down, 0.13 * sag - 0.1 * pike);
+  // root: up -> pelvis->shoulders, front -> the floor
+  const up = shC.clone().sub(pel).normalize();
+  const front = down.clone().sub(up.clone().multiplyScalar(down.dot(up))).normalize();
+  const m = new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(up, front), up, front);
+  root.quaternion.setFromRotationMatrix(m);
+  // root head sits at the pelvis (rest root head is 8 cm behind the hip line)
+  const off = A.rest['root'].clone().sub(V3(0, A.rest['upperleg01.L'].y, 0.0)); off.x = 0;
+  root.position.copy(pel).add(off.applyQuaternion(root.quaternion.clone())).sub(V3(0, 0, 0));
+  root.updateMatrixWorld(true);
+  // legs: straight to the ankles, feet on the balls of the toes
+  for (const s of ['L', 'R']) {
+    const z = s === 'L' ? -1 : 1;
+    const hip = A.world('upperleg01.' + s);
+    const ankT = V3(ankX, ankY, z * 0.12);
+    const kn = ik2(hip, ankT, len(A, 'upperleg01.' + s, 'lowerleg01.' + s), len(A, 'lowerleg01.' + s, 'foot.' + s), V3(-0.2, -1, 0));
+    A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
+    A.aim('lowerleg01.' + s, 'foot.' + s, ankT);
+    A.aim2('foot.' + s, 'toe3-1.' + s, V3(-0.35, -1, 0).normalize(), V3(0, 1, 0), V3(1, 0.2, 0));
+  }
+  // arms: hands planted under the shoulders, elbows back and a little out
+  for (const s of ['L', 'R']) {
+    const z = s === 'L' ? -1 : 1;
+    const S = A.world('upperarm01.' + s);
+    const T = V3(A.rest['upperarm01.L'].y - A.rest['foot.L'].y + ankX - 0.02, 0.045, z * 0.3);
+    const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
+    const E = ik2(S, T, a, b, V3(-0.9, 0.25, z * 0.7));
+    A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
+    A.aim('lowerarm01.' + s, 'wrist.' + s, T);
+    // hand flat: fingers forward (+X), back of the hand up
+    A.aim2('wrist.' + s, 'finger3-1.' + s, V3(1, -0.05, z * 0.25).normalize(), V3(s === 'L' ? 1 : -1, 0, 0), V3(0, 1, 0));
+  }
+  // head: neutral spine, gaze a little ahead of the hands (look > 0 turns the face toward the camera)
+  const hd = V3(Math.cos(th), Math.sin(th) + 0.15, 0.6 * look).normalize();
+  A.aim2('neck01', 'head', hd, V3(0, 0, 1), V3(0.3, -1, 0.5 * look));
+  A.root.updateMatrixWorld(true);
+}

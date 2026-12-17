@@ -2,8 +2,12 @@
 
 A new channel of 40-50 s vertical Shorts: "What happens to your body if you do X every day for 30 days?"
 We copy the **format and craft** of the reference (`reference/REFERENCE.md`), not its character, name, set or script.
-Everything is rendered in three.js (`three3d/`), reusing the Inside You pipeline: headless Chromium on
-SwiftShader, deterministic frames, toon shading with ink outlines.
+Everything is rendered in three.js (`three3d/`) with the Inside You headless pipeline (Chromium on SwiftShader,
+deterministic frames).
+
+**Update after Gate 1 feedback ("much better, very realistic"):** the hero is now a realistic 3D athlete
+(MakeHuman CC0 body with a Day 1 -> Day 30 morph, real skin texture) in a photoreal HDR gym (Poly Haven CC0).
+See `three3d/gate1r/` and `VIRAL.md`. The toon Rook test stays in `three3d/gate1/` for comparison.
 
 ## 1. Channel name
 
