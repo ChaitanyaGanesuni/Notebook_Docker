@@ -1,0 +1,81 @@
+{
+ "total_duration": 30.55,
+ "lead_in": 0.08,
+ "tail_out": 0.3,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "Midnight energy drink? By 5 AM, about half can still be in your blood.",
+   "vo": "Midnight energy drink? By five A M, about half can still be in your blood.",
+   "start": 0.08,
+   "end": 4.164,
+   "duration": 4.084
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "I'm your liver. Your sleep pays for this.",
+   "vo": "I'm your liver. Your sleep pays for this.",
+   "start": 4.373,
+   "end": 6.582,
+   "duration": 2.209
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "12:20. \"I'm tired\"? Blocked. Left on read.",
+   "vo": "Twelve twenty. I'm tired? Blocked. Left on read.",
+   "start": 6.784,
+   "end": 10.758,
+   "duration": 3.974
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "1 AM. You're scrolling. I'm on night shift, breaking it down.",
+   "vo": "One A M. You're scrolling. I'm on night shift, breaking it down.",
+   "start": 10.963,
+   "end": 14.368,
+   "duration": 3.405
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "One sleep study: over an hour of sleep, cut by a big dose, even 6 hours before bed.",
+   "vo": "One sleep study: over an hour of sleep, cut by a big dose, even six hours before bed.",
+   "start": 14.788,
+   "end": 20.006,
+   "duration": 5.219
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "People didn't even notice.",
+   "vo": "People didn't even notice.",
+   "start": 20.324,
+   "end": 21.889,
+   "duration": 1.565
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "5 AM. You're asleep. Alarm in 2 hours. Still on it.",
+   "vo": "Five A M. You're asleep. Alarm in two hours. Still on it.",
+   "start": 22.171,
+   "end": 26.09,
+   "duration": 3.919
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Tonight? You're wiped. No idea why. So you reach for another...",
+   "vo": "Tonight? You're wiped. No idea why. So you reach for another...",
+   "start": 26.325,
+   "end": 30.25,
+   "duration": 3.925
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.3,
+ "emph_st": 1.4,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.3,
+ "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'."
+}

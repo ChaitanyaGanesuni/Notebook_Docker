@@ -1,0 +1,234 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.3,
+ "emph_st": 1.4,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.3,
+ "lines": {
+  "1": {
+   "gap": 0.19,
+   "phrases": [
+    {
+     "text": "Midnight energy drink?",
+     "speed": 1.13,
+     "emph": [
+      "drink"
+     ],
+     "pause": 0.11,
+     "rise": 5.0
+    },
+    {
+     "text": "By five a.m., about half can still be in your blood.",
+     "speed": 1.097,
+     "emph": [
+      "half"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "2": {
+   "gap": 0.19,
+   "phrases": [
+    {
+     "text": "I'm your liver.",
+     "speed": 1.13,
+     "emph": [
+      "liver"
+     ],
+     "pause": 0.14
+    },
+    {
+     "text": "Your sleep pays for this.",
+     "speed": 1.107,
+     "emph": [
+      "pays"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "3": {
+   "gap": 0.21,
+   "phrases": [
+    {
+     "text": "Twelve twenty.",
+     "speed": 1.153,
+     "emph": [],
+     "pause": 0.16
+    },
+    {
+     "text": "I'm tired?",
+     "speed": 1.017,
+     "emph": [
+      "tired"
+     ],
+     "pause": 0.14,
+     "voice": "af_nicole",
+     "rise": 4.5
+    },
+    {
+     "text": "Blocked.",
+     "speed": 1.085,
+     "emph": [
+      "blocked"
+     ],
+     "pause": 0.14
+    },
+    {
+     "text": "Left on read.",
+     "speed": 1.107,
+     "emph": [
+      "read"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.43,
+   "phrases": [
+    {
+     "text": "One a.m.",
+     "speed": 1.153,
+     "emph": [],
+     "pause": 0.13
+    },
+    {
+     "text": "You're scrolling.",
+     "speed": 1.153,
+     "emph": [
+      "scrolling"
+     ],
+     "pause": 0.13
+    },
+    {
+     "text": "I'm on night shift, breaking it down.",
+     "speed": 1.175,
+     "emph": [
+      "shift"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "5": {
+   "gap": 0.33,
+   "phrases": [
+    {
+     "text": "One sleep study:",
+     "speed": 1.13,
+     "emph": [
+      "study"
+     ],
+     "pause": 0.16
+    },
+    {
+     "text": "over an hour of sleep, cut by a big dose,",
+     "speed": 1.062,
+     "emph": [
+      "hour",
+      "cut"
+     ],
+     "pause": 0.12
+    },
+    {
+     "text": "even six hours before bed.",
+     "speed": 1.107,
+     "emph": [
+      "even"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "6": {
+   "gap": 0.27,
+   "phrases": [
+    {
+     "text": "People didn't even notice.",
+     "speed": 0.994,
+     "emph": [
+      "notice"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "7": {
+   "gap": 0.23,
+   "phrases": [
+    {
+     "text": "Five a.m.",
+     "speed": 1.153,
+     "emph": [],
+     "pause": 0.13
+    },
+    {
+     "text": "You're asleep.",
+     "speed": 1.107,
+     "emph": [
+      "asleep"
+     ],
+     "pause": 0.13
+    },
+    {
+     "text": "Alarm in two hours.",
+     "speed": 1.13,
+     "emph": [
+      "alarm"
+     ],
+     "pause": 0.13
+    },
+    {
+     "text": "Still on it.",
+     "speed": 1.13,
+     "emph": [
+      "still"
+     ],
+     "pause": 0.0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.27,
+   "phrases": [
+    {
+     "text": "Tonight?",
+     "speed": 1.107,
+     "emph": [],
+     "pause": 0.14,
+     "rise": 3.0
+    },
+    {
+     "text": "You're wiped.",
+     "speed": 1.062,
+     "emph": [
+      "wiped"
+     ],
+     "pause": 0.13
+    },
+    {
+     "text": "No idea why.",
+     "speed": 1.13,
+     "emph": [
+      "why"
+     ],
+     "pause": 0.13
+    },
+    {
+     "text": "So you reach for another...",
+     "speed": 1.097,
+     "emph": [
+      "another"
+     ],
+     "pause": 0.0,
+     "rise": 2.0
+    }
+   ]
+  }
+ }
+}
