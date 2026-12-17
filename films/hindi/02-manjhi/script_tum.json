@@ -1,0 +1,299 @@
+{
+ "title": "22 साल, एक हथौड़ा: जिसने पहाड़ काट दिया",
+ "format": "Hindi, 50-second vertical Short, animated stick-figure cartoon, second person",
+ "label": "चित्रण · ILLUSTRATION",
+ "top_until": 2.2,
+ "facts": [
+  "Dashrath Manjhi (c.1929-2007), a labourer from Gehlaur near Gaya, Bihar.",
+  "Accounts agree his wife (Falguni / Phaguni Devi) was hurt crossing the ridge and could not get timely treatment because the town was far round the hill; details of how and when she died differ, so the script keeps to 'injured' and 'you lose her'.",
+  "He began around 1960 (some say 1959) with a hammer and chisel and finished in 1982, about 22 years.",
+  "The cut is usually given as about 110 m (360 ft) long; widths are quoted from 7.6 to 9.1 m, so the script gives only the length.",
+  "The trip between the Atri and Wazirganj blocks fell from about 55 km to about 15 km (one outlier source gives other figures).",
+  "Villagers called him mad at first; he became known as the 'Mountain Man'. India issued a stamp in his honour in 2016."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Dashrath_Manjhi",
+  "https://tourism.bihar.gov.in/en/destinations/gaya/dashrath-manjhi",
+  "https://www.atlasobscura.com/places/dashrath-manjhi-road"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "तुम्हारे गाँव और अस्पताल के बीच एक पहाड़ खड़ा है। तो तुम हथौड़ा उठा लेते हो।",
+     "spoken": "तुम्हारे गाँव और अस्पताल के बीच एक पहाड़ खड़ा है। तो तुम हथौड़ा उठा लेते हो।",
+     "hit": "हथौड़ा",
+     "year": "1960",
+     "move": "in",
+     "cues": [
+      {
+       "type": "impact",
+       "word": "हथौड़ा",
+       "gain": 0.9
+      }
+     ],
+     "top": [
+      "पहाड़ बनाम",
+      "एक हथौड़ा"
+     ],
+     "punch": 0.07,
+     "shake": 1.0
+    },
+    {
+     "id": 2,
+     "text": "बिहार, करीब 1960। तुम दशरथ मांझी हो, गहलौर गाँव के एक मज़दूर।",
+     "spoken": "बिहार, करीब उन्नीस सौ साठ। तुम दशरथ मांझी हो, गहलौर गाँव के एक मज़दूर।",
+     "hit": "मांझी",
+     "move": "up",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
+    },
+    {
+     "id": 3,
+     "text": "शहर जाने के लिए गाँव वालों को पूरे पहाड़ का चक्कर लगाना पड़ता है।",
+     "spoken": "शहर जाने के लिए गाँव वालों को पूरे पहाड़ का चक्कर लगाना पड़ता है।",
+     "hit": "चक्कर",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     }
+    },
+    {
+     "id": 4,
+     "text": "एक दिन पहाड़ पार करते हुए तुम्हारी पत्नी गिरकर घायल हो जाती हैं।",
+     "spoken": "एक दिन पहाड़ पार करते हुए तुम्हारी पत्नी गिरकर घायल हो जाती हैं।",
+     "hit": "घायल",
+     "move": "in",
+     "in": {
+      "type": "tilt",
+      "dir": "up"
+     },
+     "cues": [
+      {
+       "type": "drop",
+       "word": "गिरकर",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "text": "अस्पताल दूर है। वक़्त पर इलाज नहीं मिलता, और तुम उन्हें खो देते हो।",
+     "spoken": "अस्पताल दूर है। वक़्त पर इलाज नहीं मिलता, और तुम उन्हें खो देते हो।",
+     "hit": "खो",
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     }
+    },
+    {
+     "id": 6,
+     "text": "तब तुम ठान लेते हो: इस पहाड़ में रास्ता बनेगा।",
+     "spoken": "तब तुम ठान लेते हो: इस पहाड़ में रास्ता बनेगा।",
+     "hit": "रास्ता",
+     "move": "in",
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "boom",
+       "word": "रास्ता",
+       "gain": 0.7
+      }
+     ],
+     "punch": 0.07
+    },
+    {
+     "id": 7,
+     "text": "एक हथौड़ा, एक छेनी, और तुम। अकेले।",
+     "spoken": "एक हथौड़ा, एक छेनी, और तुम। अकेले।",
+     "hit": "अकेले",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "हथौड़ा",
+       "gain": 0.7
+      },
+      {
+       "type": "stamp",
+       "word": "छेनी",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "text": "गाँव हँसता है। लोग तुम्हें पागल कहते हैं।",
+     "spoken": "गाँव हँसता है। लोग तुम्हें पागल कहते हैं।",
+     "hit": "पागल",
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     }
+    },
+    {
+     "id": 9,
+     "text": "तुम रुकते नहीं। एक साल, दस साल, बीस साल।",
+     "spoken": "तुम रुकते नहीं। एक साल, दस साल, बीस साल।",
+     "hit": "बीस",
+     "year": "1960–1980",
+     "move": "in",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "word": "साल",
+       "gain": 0.5
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "text": "1982 में पहाड़ चीरकर रास्ता निकल आता है: करीब 110 मीटर लंबा।",
+     "spoken": "उन्नीस सौ बयासी में पहाड़ चीरकर रास्ता निकल आता है: करीब एक सौ दस मीटर लंबा।",
+     "hit": "रास्ता",
+     "year": "1982",
+     "move": "out",
+     "in": {
+      "type": "flash"
+     },
+     "cues": [
+      {
+       "type": "impact",
+       "word": "चीरकर",
+       "gain": 0.9
+      },
+      {
+       "type": "shimmer",
+       "word": "रास्ता",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "text": "जो सफ़र 55 किलोमीटर का था, वो अब 15 किलोमीटर रह जाता है।",
+     "spoken": "जो सफ़र पचपन किलोमीटर का था, वो अब पंद्रह किलोमीटर रह जाता है।",
+     "hit": "15",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "pop",
+       "word": "15",
+       "gain": 0.7
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "text": "आज दुनिया तुम्हें माउंटेन मैन कहती है।",
+     "spoken": "आज दुनिया तुम्हें माउंटेन मैन कहती है।",
+     "hit": "माउंटेन",
+     "year": "आज",
+     "move": "in",
+     "in": {
+      "type": "push"
+     }
+    },
+    {
+     "id": 13,
+     "text": "22 साल। एक हथौड़ा। एक आदमी।",
+     "spoken": "बाईस साल। एक हथौड़ा। एक आदमी।",
+     "hit": "आदमी",
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "impact",
+       "word": "आदमी",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "E2",
+     "B2",
+     "E3",
+     "G3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 4,
+    "chord": [
+     "C2",
+     "G2",
+     "C3",
+     "E3"
+    ],
+    "gain": 0.45
+   },
+   {
+    "from": 6,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 10,
+    "chord": [
+     "E2",
+     "B2",
+     "E3",
+     "G#3",
+     "B3"
+    ],
+    "gain": 0.55
+   }
+  ],
+  "pulse": [
+   {
+    "from": 7,
+    "to": 10,
+    "period": 0.7,
+    "note": "E1",
+    "gain": 0.5
+   }
+  ],
+  "ambience": [
+   {
+    "kind": "wind",
+    "from": 1,
+    "to": "end",
+    "gain": 0.3
+   }
+  ]
+ }
+}

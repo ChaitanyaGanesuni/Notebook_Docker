@@ -4,7 +4,7 @@ Video: `out/short.mp4` (1080x1920, 30 fps). Upload as a Short.
 
 ## Title (pick one; A/B test the others later)
 1. 22 साल, एक हथौड़ा: जिसने पहाड़ काट दिया #Shorts
-2. तुम्हारे गाँव और अस्पताल के बीच एक पहाड़ है... #Shorts
+2. गाँव और अस्पताल के बीच एक पहाड़ था... तो एक आदमी ने हथौड़ा उठा लिया #Shorts
 3. Mountain Man Dashrath Manjhi (Hindi) #Shorts
 
 On-screen hook (first 2 s): **पहाड़ बनाम एक हथौड़ा**
@@ -26,7 +26,7 @@ Narration is AI-generated. Pictures are illustrations, not photographs.
 
 ## Pinned comment
 ```
-22 साल तक हार न मानना: तुम किस चीज़ के लिए इतना रुक सकते हो? 👇
+22 साल तक हार न मानना: आप किस चीज़ के लिए इतना रुक सकते हैं? 👇
 ```
 
 ## When to post

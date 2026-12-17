@@ -5,7 +5,7 @@ Video: `out/short.mp4` (1080x1920, 30 fps). Upload as a Short.
 ## Title (pick one; A/B test the others later)
 1. Kesari की असली कहानी: 21 बनाम 10,000 | सारागढ़ी #Shorts
 2. 21 सैनिक बनाम 10,000 | Kesari Real Story (Saragarhi) #Shorts
-3. तुम 21 सैनिक हो... और तुम भागने से मना कर देते हो #Shorts
+3. 21 सैनिक, 10,000 दुश्मन... और उन्होंने भागने से मना कर दिया #Shorts
 
 ## Cover frame
 In the YouTube app's Short editor, pick the frame at about **0:52**: the red "नहीं" stamp over Ishar Singh
@@ -31,7 +31,7 @@ Narration is AI-generated. Pictures are illustrations, not photographs.
 
 ## Pinned comment
 ```
-क्या तुम रुकते? 👇 अगर तुम ईशर सिंह की जगह होते, तो क्या करते?
+आप होते तो रुकते? 👇 अगर आप ईशर सिंह की जगह होते, तो क्या करते?
 भाग 2 जल्द: वो आदमी जिसने अकेले पहाड़ काट दिया। Follow करो ताकि छूटे नहीं।
 ```
 

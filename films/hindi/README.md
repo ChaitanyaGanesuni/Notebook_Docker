@@ -1,6 +1,6 @@
 # Hindi history Shorts: test batch
 
-Three second-person ("तुम") Indian history Shorts, animated stick figures drawn in code with the toon-short skill.
+Three Indian history Shorts told as past-tense stories (the old second-person "तुम" scripts are kept as script_tum.json), animated stick figures drawn in code with the toon-short skill.
 
 | # | Short | Length | Hook |
 | - | ----- | ------ | ---- |

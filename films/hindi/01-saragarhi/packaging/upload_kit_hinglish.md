@@ -1,19 +1,19 @@
 # Hinglish kit: channel + Saragarhi Short
 
 ## Channel
-- Name: **Tum Itihaas Mein**  (handle ideas: @TumItihaasMein, @TumItihasMein)
+- Name: **Itihaas Ke Kisse / इतिहास के किस्से**  (handle ideas: @ItihaasKeKisse, @ItihasKeKisse)
 - Profile photo: `channel_profile_hinglish.png` (800x800)
 - Banner: `channel_banner.png` (2560x1440; text and characters sit inside the 1546x423 safe area)
 
 Channel description:
 ```
-Tum Itihaas Mein — har kahani mein, tum ho. 🇮🇳
-Tum 21 sainik ho jo 10,000 ke saamne nahi bhaage.
-Tum woh aadmi ho jisne akele pahaad kaat diya.
-Tum woh genius ho jise duniya ne pehle nahi samjha.
+Itihaas Ke Kisse — Bharat ke asli veeron ki sacchi kahaniyan. 🇮🇳
+21 sainik jo 10,000 ke saamne nahi bhaage.
+Woh aadmi jisne akele pahaad kaat diya.
+Woh genius jise duniya ne pehle nahi samjha.
 
 India ke asli heroes ki sacchi kahaniyan — 60 second mein, Hindi mein.
-Nayi Short har hafte. Subscribe karo, agli kahani mein tum hi hoge. 🔔
+Nayi Short har hafte. Subscribe karo, agla kissa miss na ho. 🔔
 
 (Pictures illustrations hain; voice AI-generated hai.)
 ```
@@ -22,7 +22,7 @@ Nayi Short har hafte. Subscribe karo, agli kahani mein tum hi hoge. 🔔
 Title (use 1, test the others later):
 1. Kesari ki ASLI kahani 😳 21 vs 10,000 | Saragarhi #Shorts
 2. 21 Sikh vs 10,000… aur unhone kaha "NAHI" 🔥 #Shorts
-3. Tum 21 sainik ho… aur saamne 10,000 dushman #Shorts
+3. 21 sainik… aur saamne 10,000 dushman #Shorts
 
 Thumbnail: `thumbnail_hinglish.jpg` (or pick the frame at 0:52)
 
@@ -31,7 +31,7 @@ Description:
 12 September 1897. Saragarhi ki chhoti si post. 36th Sikh Regiment ke sirf 21 jawaan — saamne lagbhag 10,000 ladake. Madad nahi aa sakti thi. Unka jawaab: NAHI. 🔥
 Film Kesari (2019) isi sacchi ghatna par bani thi — yeh hai uski asli kahani.
 
-Kya tum rukte? Comment mein batao 👇
+Aap hote toh rukte? Comment mein batao 👇
 Part 1 · Bharat Ke Veer | Part 2: woh aadmi jisne akele pahaad kaat diya ⛏️ — Follow karo taaki miss na ho.
 
 Hamlavaron ki ginti ke anumaan 8,000 se 12,000+ tak hain.
@@ -48,6 +48,6 @@ Saragarhi, Kesari, Kesari real story, Kesari asli kahani, Battle of Saragarhi, 2
 
 Pinned comment:
 ```
-Kya tum rukte? 👇 Agar tum Havildar Ishar Singh ki jagah hote, toh kya karte?
+Aap hote toh rukte? 👇 Agar aap Havildar Ishar Singh ki jagah hote, toh kya karte?
 Part 2 jaldi: woh aadmi jisne akele pahaad kaat diya ⛏️ Follow karo taaki miss na ho!
 ```

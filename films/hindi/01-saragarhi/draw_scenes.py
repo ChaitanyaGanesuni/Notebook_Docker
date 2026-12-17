@@ -413,7 +413,7 @@ def s06(cv, A):
         nod = window(A, th - 0.05, th + 1.1, 0.12) * math.sin((t - th) * 15)
         expr = "neutral" if t < th - 1.2 else ("suspicious" if t < th else "stern")
         Figure(cv, x=940, ground=2800, h=2050, kind="sikh", pose="attention", dir=-1, face=-0.3 + 0.45 * nod, look_up=0.12,
-               expr=expr, talk=A.talk(A.w("तुम्हारा"), th + 0.3), blink=A.blink(0.6) if t < th - 1.2 else 0).draw()
+               expr=expr, talk=A.talk(A.w("उनका"), th + 0.3), blink=A.blink(0.6) if t < th - 1.2 else 0).draw()
     sunlight(cv, 1060, 720, (255, 236, 200), a=0.4, rays=True, t=t)
     grade(cv, (255, 200, 150), 0.25)
     vignette_dark(cv, 0.5)
@@ -555,7 +555,7 @@ def s09(cv, A):
         x, pose = walker(A, 640, 440, go, th - 0.2, 920, settle="hold_upright")
         if t < go:
             pose = blend(dict(POSES["reach"], h2=(0.30, -0.10)), "stand", A.ramp(stop - 0.1, stop + 0.3))
-        talking = A.talk(0.1, A.w("माँगता") + 0.3)
+        talking = A.talk(0.1, A.w("माँगी") + 0.3)
         turned = A.ramp(go - 0.2, go)
         cast_shadow(cv, x, 1700, 920, length=0.5)
         gurmukh(cv, x, 1700, pose, dir=-1 if turned > 0.5 else 1, rifle="upright" if rifle_up >= 0.5 else None,
@@ -650,13 +650,13 @@ def ask(cv, A, t0):
     if k <= 0:
         return
     y = 800 + 40 * (1 - k)
-    r = skia.Rect.MakeLTRB(330, y - 80, 1110, y + 60)
+    r = skia.Rect.MakeLTRB(230, y - 80, 1210, y + 60)
     cv.c.saveLayerAlpha(None, int(255 * k))
     cv.c.drawRoundRect(r.makeOffset(8, 10), 24, 24, paint((0, 0, 0), 0.4, blur=10))
     cv.c.drawRoundRect(r, 24, 24, paint((246, 196, 40)))
     cv.c.drawRoundRect(r, 24, 24, paint(INK, 1, stroke=6))
-    htext(cv, 690, y - 6, "क्या तुम रुकते?", 72, HINDI, INK)
-    ax, ay = 1040, y - 10 + 10 * math.sin(A.t * 12)   # a bouncing arrow down to the comments
+    htext(cv, 680, y - 6, "आप होते तो रुकते?", 72, HINDI, INK)
+    ax, ay = 1130, y - 10 + 10 * math.sin(A.t * 12)   # a bouncing arrow down to the comments
     cv.c.drawPath(path([(ax - 26, ay - 30), (ax + 26, ay - 30), (ax + 26, ay), (ax + 44, ay), (ax, ay + 44), (ax - 44, ay), (ax - 26, ay)]), paint((200, 40, 36)))
     cv.c.restore()
 
