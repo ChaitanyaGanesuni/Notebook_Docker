@@ -59,7 +59,14 @@ def muscle_weight(m, w):
     return d
 common = V0 + male + 0.35 * height + 0.6 * prop
 DAY1 = common + muscle_weight(0.38, 0.8)
-DAY30 = common + muscle_weight(1.0, 0.3)
+# Day 30: the macro "max muscle, low weight" body plus local muscle targets (all MakeHuman CC0)
+DETAIL = {'torso-muscle-pectoral-incr': 1.0, 'torso-muscle-dorsi-incr': 0.9, 'torso-vshape-incr': 0.8,
+          'r-upperarm-muscle-incr': 1.0, 'l-upperarm-muscle-incr': 1.0, 'r-lowerarm-muscle-incr': 0.8, 'l-lowerarm-muscle-incr': 0.8,
+          'r-upperleg-muscle-incr': 0.7, 'l-upperleg-muscle-incr': 0.7, 'r-lowerleg-muscle-incr': 0.6, 'l-lowerleg-muscle-incr': 0.6,
+          'measure-upperarm-circ-incr': 0.7, 'measure-waist-circ-decr': 0.6, 'stomach-pregnant-decr': 0.7,
+          'r-upperarm-fat-decr': 1.0, 'l-upperarm-fat-decr': 1.0, 'measure-shoulder-dist-incr': 0.45,
+          'neck-scale-horiz-incr': 0.35, 'measure-neck-circ-incr': 0.4, 'torso-scale-horiz-incr': 0.12}
+DAY30 = common + muscle_weight(1.0, 0.25) + sum(k * T(n) for n, k in DETAIL.items())
 
 # ---------------- skeleton ----------------
 skel = json.load(open(os.path.join(MH, 'default.mhskel')))

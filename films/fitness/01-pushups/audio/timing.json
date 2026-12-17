@@ -1,0 +1,144 @@
+{
+ "total_duration": 48.633,
+ "lead_in": 0.08,
+ "tail_out": 0.3,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "What happens to your body if you do 100 push-ups a day for 30 days?",
+   "vo": "What happens to your body, if you do a hundred push-ups a day, for thirty days?",
+   "start": 0.08,
+   "end": 4.279,
+   "duration": 4.199
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "Hands under your shoulders. Body in one straight line.",
+   "vo": "Hands under your shoulders. Body in one straight line.",
+   "start": 4.458,
+   "end": 7.309,
+   "duration": 2.851
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Hips sagging? That can strain your lower back.",
+   "vo": "Hips sagging? That can strain your lower back.",
+   "start": 7.48,
+   "end": 10.019,
+   "duration": 2.538
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Week one: ten sets of ten, spread through the day.",
+   "vo": "Week one: ten sets of ten, spread through the day.",
+   "start": 10.174,
+   "end": 13.115,
+   "duration": 2.941
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "New to this? Start on your knees and build up.",
+   "vo": "New to this? Start on your knees and build up.",
+   "start": 13.27,
+   "end": 15.768,
+   "duration": 2.497
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "Your chest does most of the pushing. Triceps help.",
+   "vo": "Your chest does most of the pushing. Triceps help.",
+   "start": 15.927,
+   "end": 18.683,
+   "duration": 2.756
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Sore a day or two later? That's normal.",
+   "vo": "Sore a day or two later? That's normal.",
+   "start": 18.833,
+   "end": 21.093,
+   "duration": 2.26
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Week two: the reps start feeling easier.",
+   "vo": "Week two: the reps start feeling easier.",
+   "start": 21.241,
+   "end": 23.695,
+   "duration": 2.454
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "Push-ups won't burn fat off your chest. No exercise targets one spot.",
+   "vo": "Push-ups won't burn fat off your chest. No exercise targets one spot.",
+   "start": 23.851,
+   "end": 27.78,
+   "duration": 3.929
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "Week four: your chest and arms may look firmer.",
+   "vo": "Week four: your chest and arms may look firmer.",
+   "start": 27.944,
+   "end": 30.69,
+   "duration": 2.746
+  },
+  {
+   "id": 11,
+   "scene": "T01",
+   "caption": "Day one... Day thirty.",
+   "vo": "Day one... Day thirty.",
+   "start": 30.916,
+   "end": 33.21,
+   "duration": 2.293
+  },
+  {
+   "id": 12,
+   "scene": "T01",
+   "caption": "Side effect: you flex in every mirror.",
+   "vo": "Side effect: you flex in every mirror.",
+   "start": 33.356,
+   "end": 35.718,
+   "duration": 2.362
+  },
+  {
+   "id": 13,
+   "scene": "T01",
+   "caption": "In a 10-year study, men who could do over 40 push-ups had about 96% fewer heart problems than men who did under 10.",
+   "vo": "In a ten-year study, men who could do over forty push-ups had about ninety-six percent fewer heart problems, than men who did under ten.",
+   "start": 35.929,
+   "end": 43.287,
+   "duration": 7.358
+  },
+  {
+   "id": 14,
+   "scene": "T01",
+   "caption": "It's a link, not proof.",
+   "vo": "It's a link, not proof.",
+   "start": 43.443,
+   "end": 44.74,
+   "duration": 1.297
+  },
+  {
+   "id": 15,
+   "scene": "T01",
+   "caption": "Want a stronger chest? Join the Day 30 Club and find out...",
+   "vo": "Want a stronger chest? Join the Day Thirty Club, and find out...",
+   "start": 44.956,
+   "end": 48.333,
+   "duration": 3.378
+  }
+ ]
+}

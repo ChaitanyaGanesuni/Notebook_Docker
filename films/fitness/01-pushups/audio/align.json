@@ -1,0 +1,900 @@
+{
+ "total": 48.633,
+ "lines": [
+  {
+   "id": 1,
+   "start": 0.08,
+   "end": 4.279,
+   "text": "What happens to your body if you do 100 push-ups a day for 30 days?",
+   "words": [
+    {
+     "w": "what",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "w": "happens",
+     "start": 0.2,
+     "end": 0.5
+    },
+    {
+     "w": "to",
+     "start": 0.5,
+     "end": 0.74
+    },
+    {
+     "w": "your",
+     "start": 0.74,
+     "end": 0.86
+    },
+    {
+     "w": "body",
+     "start": 0.86,
+     "end": 1.18
+    },
+    {
+     "w": "if",
+     "start": 1.48,
+     "end": 1.54
+    },
+    {
+     "w": "you",
+     "start": 1.54,
+     "end": 1.66
+    },
+    {
+     "w": "do",
+     "start": 1.66,
+     "end": 1.78
+    },
+    {
+     "w": "a",
+     "start": 1.78,
+     "end": 1.9
+    },
+    {
+     "w": "hundred",
+     "start": 1.9,
+     "end": 2.22
+    },
+    {
+     "w": "push",
+     "start": 2.22,
+     "end": 2.5
+    },
+    {
+     "w": "-ups",
+     "start": 2.5,
+     "end": 2.68
+    },
+    {
+     "w": "a",
+     "start": 2.68,
+     "end": 2.84
+    },
+    {
+     "w": "day",
+     "start": 2.84,
+     "end": 3.06
+    },
+    {
+     "w": "for",
+     "start": 3.3,
+     "end": 3.42
+    },
+    {
+     "w": "thirty",
+     "start": 3.42,
+     "end": 3.72
+    },
+    {
+     "w": "days",
+     "start": 3.72,
+     "end": 4.12
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 4.458,
+   "end": 7.309,
+   "text": "Hands under your shoulders. Body in one straight line.",
+   "words": [
+    {
+     "w": "hands",
+     "start": 4.62,
+     "end": 4.74
+    },
+    {
+     "w": "under",
+     "start": 4.74,
+     "end": 4.94
+    },
+    {
+     "w": "your",
+     "start": 4.94,
+     "end": 5.16
+    },
+    {
+     "w": "shoulders",
+     "start": 5.16,
+     "end": 5.5
+    },
+    {
+     "w": "body",
+     "start": 5.98,
+     "end": 6.12
+    },
+    {
+     "w": "in",
+     "start": 6.12,
+     "end": 6.34
+    },
+    {
+     "w": "one",
+     "start": 6.34,
+     "end": 6.52
+    },
+    {
+     "w": "straight",
+     "start": 6.52,
+     "end": 6.82
+    },
+    {
+     "w": "line",
+     "start": 6.82,
+     "end": 7.2
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 7.48,
+   "end": 10.019,
+   "text": "Hips sagging? That can strain your lower back.",
+   "words": [
+    {
+     "w": "hips",
+     "start": 7.6,
+     "end": 7.7
+    },
+    {
+     "w": "sagging",
+     "start": 7.7,
+     "end": 8.14
+    },
+    {
+     "w": "that",
+     "start": 8.58,
+     "end": 8.68
+    },
+    {
+     "w": "can",
+     "start": 8.68,
+     "end": 8.82
+    },
+    {
+     "w": "strain",
+     "start": 8.82,
+     "end": 9.12
+    },
+    {
+     "w": "your",
+     "start": 9.12,
+     "end": 9.28
+    },
+    {
+     "w": "lower",
+     "start": 9.28,
+     "end": 9.46
+    },
+    {
+     "w": "back",
+     "start": 9.46,
+     "end": 9.92
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 10.174,
+   "end": 13.115,
+   "text": "Week one: ten sets of ten, spread through the day.",
+   "words": [
+    {
+     "w": "week",
+     "start": 10.32,
+     "end": 10.34
+    },
+    {
+     "w": "one",
+     "start": 10.34,
+     "end": 10.7
+    },
+    {
+     "w": "ten",
+     "start": 11.08,
+     "end": 11.22
+    },
+    {
+     "w": "sets",
+     "start": 11.22,
+     "end": 11.48
+    },
+    {
+     "w": "of",
+     "start": 11.48,
+     "end": 11.64
+    },
+    {
+     "w": "ten",
+     "start": 11.64,
+     "end": 11.92
+    },
+    {
+     "w": "spread",
+     "start": 12.08,
+     "end": 12.34
+    },
+    {
+     "w": "through",
+     "start": 12.34,
+     "end": 12.58
+    },
+    {
+     "w": "the",
+     "start": 12.58,
+     "end": 12.72
+    },
+    {
+     "w": "day",
+     "start": 12.72,
+     "end": 12.98
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 13.27,
+   "end": 15.768,
+   "text": "New to this? Start on your knees and build up.",
+   "words": [
+    {
+     "w": "new",
+     "start": 13.32,
+     "end": 13.46
+    },
+    {
+     "w": "to",
+     "start": 13.46,
+     "end": 13.62
+    },
+    {
+     "w": "this",
+     "start": 13.62,
+     "end": 13.9
+    },
+    {
+     "w": "start",
+     "start": 14.16,
+     "end": 14.36
+    },
+    {
+     "w": "on",
+     "start": 14.36,
+     "end": 14.52
+    },
+    {
+     "w": "your",
+     "start": 14.52,
+     "end": 14.64
+    },
+    {
+     "w": "knees",
+     "start": 14.64,
+     "end": 14.9
+    },
+    {
+     "w": "and",
+     "start": 14.9,
+     "end": 15.2
+    },
+    {
+     "w": "build",
+     "start": 15.2,
+     "end": 15.38
+    },
+    {
+     "w": "up",
+     "start": 15.38,
+     "end": 15.68
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 15.927,
+   "end": 18.683,
+   "text": "Your chest does most of the pushing. Triceps help.",
+   "words": [
+    {
+     "w": "your",
+     "start": 15.96,
+     "end": 16.06
+    },
+    {
+     "w": "chest",
+     "start": 16.06,
+     "end": 16.34
+    },
+    {
+     "w": "does",
+     "start": 16.34,
+     "end": 16.62
+    },
+    {
+     "w": "most",
+     "start": 16.62,
+     "end": 16.88
+    },
+    {
+     "w": "of",
+     "start": 16.88,
+     "end": 17.04
+    },
+    {
+     "w": "the",
+     "start": 17.04,
+     "end": 17.16
+    },
+    {
+     "w": "pushing",
+     "start": 17.16,
+     "end": 17.44
+    },
+    {
+     "w": "triceps",
+     "start": 17.86,
+     "end": 18.08
+    },
+    {
+     "w": "help",
+     "start": 18.08,
+     "end": 18.48
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 18.833,
+   "end": 21.093,
+   "text": "Sore a day or two later? That's normal.",
+   "words": [
+    {
+     "w": "sore",
+     "start": 19.0,
+     "end": 19.06
+    },
+    {
+     "w": "a",
+     "start": 19.06,
+     "end": 19.18
+    },
+    {
+     "w": "day",
+     "start": 19.18,
+     "end": 19.32
+    },
+    {
+     "w": "or",
+     "start": 19.32,
+     "end": 19.46
+    },
+    {
+     "w": "two",
+     "start": 19.46,
+     "end": 19.68
+    },
+    {
+     "w": "later",
+     "start": 19.68,
+     "end": 19.98
+    },
+    {
+     "w": "that's",
+     "start": 20.24,
+     "end": 20.54
+    },
+    {
+     "w": "normal",
+     "start": 20.54,
+     "end": 20.78
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 21.241,
+   "end": 23.695,
+   "text": "Week two: the reps start feeling easier.",
+   "words": [
+    {
+     "w": "week",
+     "start": 20.78,
+     "end": 21.42
+    },
+    {
+     "w": "two",
+     "start": 21.42,
+     "end": 21.78
+    },
+    {
+     "w": "the",
+     "start": 22.18,
+     "end": 22.28
+    },
+    {
+     "w": "reps",
+     "start": 22.28,
+     "end": 22.46
+    },
+    {
+     "w": "start",
+     "start": 22.46,
+     "end": 22.74
+    },
+    {
+     "w": "feeling",
+     "start": 22.74,
+     "end": 23.0
+    },
+    {
+     "w": "easier",
+     "start": 23.0,
+     "end": 23.52
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 23.851,
+   "end": 27.78,
+   "text": "Push-ups won't burn fat off your chest. No exercise targets one spot.",
+   "words": [
+    {
+     "w": "push",
+     "start": 23.98,
+     "end": 24.04
+    },
+    {
+     "w": "-ups",
+     "start": 24.04,
+     "end": 24.2
+    },
+    {
+     "w": "won't",
+     "start": 24.2,
+     "end": 24.52
+    },
+    {
+     "w": "burn",
+     "start": 24.52,
+     "end": 24.7
+    },
+    {
+     "w": "fat",
+     "start": 24.7,
+     "end": 24.98
+    },
+    {
+     "w": "off",
+     "start": 24.98,
+     "end": 25.14
+    },
+    {
+     "w": "your",
+     "start": 25.14,
+     "end": 25.3
+    },
+    {
+     "w": "chest",
+     "start": 25.3,
+     "end": 25.62
+    },
+    {
+     "w": "no",
+     "start": 25.88,
+     "end": 26.02
+    },
+    {
+     "w": "exercise",
+     "start": 26.02,
+     "end": 26.58
+    },
+    {
+     "w": "targets",
+     "start": 26.58,
+     "end": 26.98
+    },
+    {
+     "w": "one",
+     "start": 26.98,
+     "end": 27.32
+    },
+    {
+     "w": "spot",
+     "start": 27.32,
+     "end": 27.7
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 27.944,
+   "end": 30.69,
+   "text": "Week four: your chest and arms may look firmer.",
+   "words": [
+    {
+     "w": "week",
+     "start": 28.1,
+     "end": 28.14
+    },
+    {
+     "w": "four",
+     "start": 28.14,
+     "end": 28.56
+    },
+    {
+     "w": "your",
+     "start": 28.92,
+     "end": 29.02
+    },
+    {
+     "w": "chest",
+     "start": 29.02,
+     "end": 29.28
+    },
+    {
+     "w": "and",
+     "start": 29.28,
+     "end": 29.46
+    },
+    {
+     "w": "arms",
+     "start": 29.46,
+     "end": 29.78
+    },
+    {
+     "w": "may",
+     "start": 29.78,
+     "end": 29.94
+    },
+    {
+     "w": "look",
+     "start": 29.94,
+     "end": 30.12
+    },
+    {
+     "w": "firmer",
+     "start": 30.12,
+     "end": 30.68
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 30.916,
+   "end": 33.21,
+   "text": "Day one... Day thirty.",
+   "words": [
+    {
+     "w": "day",
+     "start": 31.08,
+     "end": 31.14
+    },
+    {
+     "w": "one",
+     "start": 31.14,
+     "end": 32.28
+    },
+    {
+     "w": "day",
+     "start": 32.28,
+     "end": 32.4
+    },
+    {
+     "w": "thirty",
+     "start": 32.4,
+     "end": 32.9
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 33.356,
+   "end": 35.718,
+   "text": "Side effect: you flex in every mirror.",
+   "words": [
+    {
+     "w": "side",
+     "start": 33.42,
+     "end": 33.62
+    },
+    {
+     "w": "effect",
+     "start": 33.62,
+     "end": 33.92
+    },
+    {
+     "w": "you",
+     "start": 34.3,
+     "end": 34.38
+    },
+    {
+     "w": "flex",
+     "start": 34.38,
+     "end": 34.62
+    },
+    {
+     "w": "in",
+     "start": 34.62,
+     "end": 34.86
+    },
+    {
+     "w": "every",
+     "start": 34.86,
+     "end": 35.18
+    },
+    {
+     "w": "mirror",
+     "start": 35.18,
+     "end": 35.56
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "start": 35.929,
+   "end": 43.287,
+   "text": "In a 10-year study, men who could do over 40 push-ups had about 96% fewer heart problems than men who did under 10.",
+   "words": [
+    {
+     "w": "in",
+     "start": 35.96,
+     "end": 36.02
+    },
+    {
+     "w": "a",
+     "start": 36.02,
+     "end": 36.14
+    },
+    {
+     "w": "ten",
+     "start": 36.14,
+     "end": 36.28
+    },
+    {
+     "w": "-year",
+     "start": 36.28,
+     "end": 36.44
+    },
+    {
+     "w": "study",
+     "start": 36.44,
+     "end": 36.84
+    },
+    {
+     "w": "men",
+     "start": 37.24,
+     "end": 37.32
+    },
+    {
+     "w": "who",
+     "start": 37.32,
+     "end": 37.48
+    },
+    {
+     "w": "could",
+     "start": 37.48,
+     "end": 37.62
+    },
+    {
+     "w": "do",
+     "start": 37.62,
+     "end": 37.78
+    },
+    {
+     "w": "over",
+     "start": 37.78,
+     "end": 38.04
+    },
+    {
+     "w": "forty",
+     "start": 38.04,
+     "end": 38.38
+    },
+    {
+     "w": "push",
+     "start": 38.38,
+     "end": 38.66
+    },
+    {
+     "w": "-ups",
+     "start": 38.66,
+     "end": 38.88
+    },
+    {
+     "w": "had",
+     "start": 38.88,
+     "end": 39.22
+    },
+    {
+     "w": "about",
+     "start": 39.22,
+     "end": 39.46
+    },
+    {
+     "w": "ninety",
+     "start": 39.46,
+     "end": 39.78
+    },
+    {
+     "w": "-six",
+     "start": 39.78,
+     "end": 40.14
+    },
+    {
+     "w": "percent",
+     "start": 40.14,
+     "end": 40.48
+    },
+    {
+     "w": "fewer",
+     "start": 40.48,
+     "end": 40.8
+    },
+    {
+     "w": "heart",
+     "start": 40.8,
+     "end": 41.12
+    },
+    {
+     "w": "problems",
+     "start": 41.12,
+     "end": 41.6
+    },
+    {
+     "w": "than",
+     "start": 41.72,
+     "end": 41.94
+    },
+    {
+     "w": "men",
+     "start": 41.94,
+     "end": 42.14
+    },
+    {
+     "w": "who",
+     "start": 42.14,
+     "end": 42.38
+    },
+    {
+     "w": "did",
+     "start": 42.38,
+     "end": 42.56
+    },
+    {
+     "w": "under",
+     "start": 42.56,
+     "end": 42.78
+    },
+    {
+     "w": "ten",
+     "start": 42.78,
+     "end": 43.08
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "start": 43.443,
+   "end": 44.74,
+   "text": "It's a link, not proof.",
+   "words": [
+    {
+     "w": "it's",
+     "start": 43.44,
+     "end": 43.62
+    },
+    {
+     "w": "a",
+     "start": 43.62,
+     "end": 43.72
+    },
+    {
+     "w": "link",
+     "start": 43.72,
+     "end": 43.9
+    },
+    {
+     "w": "not",
+     "start": 44.0,
+     "end": 44.14
+    },
+    {
+     "w": "proof",
+     "start": 44.14,
+     "end": 44.42
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "start": 44.956,
+   "end": 48.333,
+   "text": "Want a stronger chest? Join the Day 30 Club and find out...",
+   "words": [
+    {
+     "w": "want",
+     "start": 44.96,
+     "end": 45.12
+    },
+    {
+     "w": "a",
+     "start": 45.12,
+     "end": 45.26
+    },
+    {
+     "w": "stronger",
+     "start": 45.26,
+     "end": 45.54
+    },
+    {
+     "w": "chest",
+     "start": 45.54,
+     "end": 45.98
+    },
+    {
+     "w": "join",
+     "start": 46.42,
+     "end": 46.5
+    },
+    {
+     "w": "the",
+     "start": 46.5,
+     "end": 46.68
+    },
+    {
+     "w": "day",
+     "start": 46.68,
+     "end": 46.86
+    },
+    {
+     "w": "thirty",
+     "start": 46.86,
+     "end": 47.14
+    },
+    {
+     "w": "club",
+     "start": 47.14,
+     "end": 47.46
+    },
+    {
+     "w": "and",
+     "start": 47.62,
+     "end": 47.7
+    },
+    {
+     "w": "find",
+     "start": 47.7,
+     "end": 47.9
+    },
+    {
+     "w": "out",
+     "start": 47.9,
+     "end": 48.16
+    }
+   ]
+  }
+ ]
+}

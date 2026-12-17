@@ -12,15 +12,26 @@ function skinMaterial(map) {
   const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd8c8),
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
-    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 } };
+    xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.68, 0.52), tan);
+          // muscle definition (Day 30): abs grooves, the pec underline and the delt/biceps split, as soft shading
+          { float ax = abs(vRest.x), ay = vRest.y, fr = smoothstep(0.0, 0.07, vRest.z);
+            float absR = smoothstep(1.12, 1.15, ay) * (1.0 - smoothstep(1.35, 1.37, ay)) * (1.0 - smoothstep(0.095, 0.11, ax));
+            float g = exp(-pow(ax / 0.011, 2.0)) * smoothstep(1.1, 1.16, ay) * (1.0 - smoothstep(1.36, 1.4, ay));
+            g += (exp(-pow((ay - 1.215) / 0.011, 2.0)) + exp(-pow((ay - 1.27) / 0.011, 2.0)) + 0.8 * exp(-pow((ay - 1.325) / 0.011, 2.0))) * absR;
+            g += 0.6 * exp(-pow((ax - 0.1) / 0.014, 2.0)) * smoothstep(1.1, 1.16, ay) * (1.0 - smoothstep(1.34, 1.37, ay));
+            float yl = 1.372 + 0.45 * max(0.0, ax - 0.07);
+            g += 1.0 * exp(-pow((ay - yl) / 0.016, 2.0)) * smoothstep(0.012, 0.03, ax) * (1.0 - smoothstep(0.19, 0.22, ax));
+            float hl = absR * (1.0 - clamp(g, 0.0, 1.0)) * 0.08;
+            diffuseColor.rgb *= 1.0 - 0.2 * clamp(g, 0.0, 1.0) * fr * def;
+            diffuseColor.rgb *= 1.0 + hl * fr * def; }
           // X-ray muscle: pectoralis major as a fan in armpit-polar coordinates (rest pose, metres).
           // fibres run radially from the armpit insertion (tendon, white) to the sternum and collarbone.
           vec2 fa = vec2(abs(vRest.x), vRest.y) - xa;
@@ -103,7 +114,9 @@ export async function loadAthlete(base = '../human/') {
   A.rest = new Proxy(rest, { get: (o, k) => o[K(String(k))] });
   A.bone = (n) => B[K(n)];
   A.setDay = (k) => { for (const p of Object.values(parts)) if (p.morphTargetInfluences) p.morphTargetInfluences[0] = k; };
-  A.reset = () => { for (const b of skel.bones) b.quaternion.identity(); root.updateMatrixWorld(true); };
+  const pos0 = new Map(skel.bones.map((b) => [b, b.position.clone()]));
+  A.reset = () => { for (const b of skel.bones) { b.quaternion.identity(); b.position.copy(pos0.get(b)); } root.updateMatrixWorld(true); };
+  A.set = (o) => { for (const k in o) A.skin.userData.U[k].value = o[k]; };
   // aim a bone so that the rest direction (bone head -> child head) points at world point P
   const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _v = new THREE.Vector3(), _d0 = new THREE.Vector3();
   A.aim = (name, child, P) => {
@@ -141,7 +154,8 @@ export function ik2(S, T, a, b, hint) {
 const len = (A, a, b) => A.rest[a].distanceTo(A.rest[b]);
 // body lies along +X (head end), faces the floor; the camera side (+Z) is the athlete's RIGHT.
 // k: 0 = arms straight (top), 1 = chest near the floor. sag: hips drop (0..1). handX: where the hands are planted.
-export function pushup(A, { k = 0, sag = 0, pike = 0, look = 0 } = {}) {
+export function pushup(A, { k = 0, sag = 0, pike = 0, look = 0, knees = false } = {}) {
+  if (knees) return kneePushup(A, { k, look });
   A.reset();
   const root = A.bone('root');
   const ankY = 0.1, ankX = 0.0;
@@ -187,5 +201,69 @@ export function pushup(A, { k = 0, sag = 0, pike = 0, look = 0 } = {}) {
   // head: neutral spine, gaze a little ahead of the hands (look > 0 turns the face toward the camera)
   const hd = V3(Math.cos(th), Math.sin(th) + 0.15, 0.6 * look).normalize();
   A.aim2('neck01', 'head', hd, V3(0, 0, 1), V3(0.3, -1, 0.5 * look));
+  A.root.updateMatrixWorld(true);
+}
+
+// knee push-up: knees on the floor, shins up behind, the body line pivots at the knees
+export function kneePushup(A, { k = 0, look = 0 } = {}) {
+  A.reset();
+  const root = A.bone('root');
+  const kneY = 0.07, kneX = 0.45;
+  const Lsh = A.rest['upperarm01.L'].y - A.rest['lowerleg01.L'].y;
+  const Lhip = A.rest['root'].y - A.rest['lowerleg01.L'].y;
+  const shH = 0.6 - 0.33 * k;
+  const th = Math.asin((shH - kneY) / Lsh);
+  const dir = V3(Math.cos(th), Math.sin(th), 0), down = V3(Math.sin(th), -Math.cos(th), 0);
+  const kn = V3(kneX, kneY, 0);
+  const shC = kn.clone().addScaledVector(dir, Lsh);
+  const pel = kn.clone().addScaledVector(dir, Lhip);
+  const up = shC.clone().sub(pel).normalize();
+  const front = down.clone().sub(up.clone().multiplyScalar(down.dot(up))).normalize();
+  root.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(up, front), up, front));
+  const off = A.rest['root'].clone().sub(V3(0, A.rest['upperleg01.L'].y, 0.0)); off.x = 0;
+  root.position.copy(pel).add(off.applyQuaternion(root.quaternion.clone()));
+  root.updateMatrixWorld(true);
+  for (const s of ['L', 'R']) {
+    const z = s === 'L' ? -1 : 1;
+    const knT = V3(kneX, kneY, z * 0.12);
+    A.aim('upperleg01.' + s, 'lowerleg01.' + s, knT);
+    const ank = V3(kneX - 0.36, 0.26, z * 0.13);
+    A.aim('lowerleg01.' + s, 'foot.' + s, ank);
+    A.aim2('foot.' + s, 'toe3-1.' + s, V3(-0.6, -0.3, 0).normalize(), V3(0, 1, 0), V3(0.2, 1, 0));
+  }
+  for (const s of ['L', 'R']) {
+    const z = s === 'L' ? -1 : 1;
+    const S = A.world('upperarm01.' + s);
+    const T = V3(kneX + Lsh * Math.cos(Math.asin((0.6 - kneY) / Lsh)) - 0.02, 0.045, z * 0.3);
+    const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
+    const E = ik2(S, T, a, b, V3(-0.9, 0.25, z * 0.7));
+    A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
+    A.aim('lowerarm01.' + s, 'wrist.' + s, T);
+    A.aim2('wrist.' + s, 'finger3-1.' + s, V3(1, -0.05, z * 0.25).normalize(), V3(s === 'L' ? 1 : -1, 0, 0), V3(0, 1, 0));
+  }
+  A.aim2('neck01', 'head', V3(Math.cos(th), Math.sin(th) + 0.15, 0.6 * look).normalize(), V3(0, 0, 1), V3(0.3, -1, 0.5 * look));
+  A.root.updateMatrixWorld(true);
+}
+
+// standing. flex: 0 = relaxed arms, 1 = double-biceps pose. turn: yaw of the whole body.
+export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1) } = {}) {
+  A.reset();
+  const breathe = 0.5 + 0.5 * Math.sin(t * 2.4);
+  for (const s of ['L', 'R']) {
+    const sg = s === 'L' ? 1 : -1;
+    const sh = A.rest['upperarm01.' + s];
+    const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
+    const E0 = sh.clone().add(V3(sg * (0.07 + 0.01 * breathe), -a * 0.97, 0.03));
+    const E1 = sh.clone().add(V3(sg * a * 0.95, 0.06, -0.02));
+    const E = E0.lerp(E1, flex);
+    A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
+    const el = A.world('lowerarm01.' + s);
+    const W0 = el.clone().add(V3(sg * 0.02, -b * 0.96, 0.07));
+    const W1 = el.clone().add(V3(-sg * 0.06, b * 0.93, 0.08));
+    A.aim('lowerarm01.' + s, 'wrist.' + s, W0.lerp(W1, flex));
+  }
+  A.bone('root').rotation.y = turn;
+  A.bone('root').updateMatrixWorld(true);
+  A.aim2('neck01', 'head', V3(0.0, 1, 0.08).normalize(), V3(0, 0, 1), gaze.clone().applyAxisAngle(V3(0, 1, 0), -turn * 0.5));
   A.root.updateMatrixWorld(true);
 }

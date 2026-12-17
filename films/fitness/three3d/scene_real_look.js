@@ -28,9 +28,9 @@ const A = await loadAthlete(); scene.add(A.root);
 console.log(JSON.stringify(Object.fromEntries(['root','spine05','spine04','spine03','spine02','spine01','neck01','neck03','head','clavicle.L','shoulder01.L','upperarm01.L','upperarm02.L','lowerarm01.L','lowerarm02.L','wrist.L','finger3-1.L','pelvis.L','upperleg01.L','upperleg02.L','lowerleg01.L','lowerleg02.L','foot.L','toe1-1.L','toe3-1.L'].map(n=>[n, A.rest[n].toArray().map(v=>+v.toFixed(3))]))));
 const camera = new THREE.PerspectiveCamera(32, W / H, 0.05, 100);
 function update(n) {
-  A.setDay(n === 1 ? 0 : 1); A.skin.userData.U.xk.value = (n >= 4 || n === 0) ? 1 : 0; A.skin.userData.U.tan.value = 0.2;
+  A.setDay(n === 1 ? 0 : 1); A.skin.userData.U.def.value = n === 1 ? 0 : 1; A.skin.userData.U.xk.value = n >= 5 ? 1 : 0; A.skin.userData.U.tan.value = 0.2;
   if (n === 0) { camera.fov = 32; camera.updateProjectionMatrix(); A.reset(); for (const s of ['L', 'R']) { const sh = A.rest['upperarm01.' + s]; A.aim('upperarm01.' + s, 'lowerarm01.' + s, sh.clone().add(new THREE.Vector3(s === 'L' ? 0.05 : -0.05, -0.3, 0.02))); }
-    camera.position.set(0.3, 1.4, 1.6); camera.lookAt(0, 1.35, 0); }
+    camera.position.set(0.5, 1.35, 2.6); camera.lookAt(0, 1.25, 0); }
   if (n === 1) { pushup(A, { k: 0, look: 0.6 }); camera.fov = 45; camera.updateProjectionMatrix(); camera.position.set(1.0, 0.9, 4.3); camera.lookAt(0.85, 0.5, 0); }
   if (n === 2) { pushup(A, { k: 1, look: 0.6 }); camera.fov = 40; camera.updateProjectionMatrix(); camera.position.set(3.4, 0.7, 2.6); camera.lookAt(0.9, 0.35, 0); }
   if (n >= 3) { camera.fov = 34; camera.updateProjectionMatrix(); pushup(A, { k: 0.1, look: 0.4 });
