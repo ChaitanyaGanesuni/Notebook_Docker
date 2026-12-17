@@ -29,6 +29,7 @@ below come from what went wrong while making it.
 | Picture prompts | `toon_short.py prompts --project P` | `art/prompts.json`, and flags any real name left in a prompt |
 | Voice | `toon_short.py voice --project P` | `audio/lines/segNN.wav`, `audio/timing.json`, `audio/narration.m4a` |
 | Sound | `toon_short.py audio --project P` | `sfx_cues.json`, `audio/score.wav`, `audio/mix_final.m4a` (about -15 LUFS) |
+| Word times (optional) | `audio/words.json` from speech recognition (e.g. `films/insideyou/tools/words_json.py`) | captions, punch-ins, scene actions and effects then land on the real words, not a letter-count estimate |
 | Check | `toon_short.py stills --project P` | `out/stills.jpg`: every shot at its hit word |
 | Draft | `toon_short.py render --project P --draft` | 540x960 fast render |
 | Final | `toon_short.py render --project P` | `out/short.mp4`, 1080x1920, 30 fps |
@@ -173,6 +174,18 @@ Worked example: `films/hindi/` (Saragarhi, Dashrath Manjhi, Ramanujan).
 - `text()` draws Latin text and digits on the canvas (no Devanagari shaping there): keep Hindi in the captions.
 - ElevenLabs `eleven_v4` reads Hindi well; one take per Short, lines separated by `[pause]`.
 - `htext(cv, x, y, s, size, font)` draws shaped Devanagari on the canvas (through PIL and raqm): stamps, name lists.
+
+## Telugu Shorts
+
+Worked example: `films/telugu-mythology/01-gajendra/` (channel "Katha Sagaram").
+
+- Put a Telugu font at `<project>/fonts/telugu.ttf`; Noto Sans Telugu ExtraBold (OFL, weight 800 from Google Fonts)
+  works. Captions, top text and badges in Telugu use it at 0.7 of the Latin size (badges and labels at full size).
+  raqm is required: without it Telugu conjuncts and vowel signs fall apart.
+- Timing counts Telugu in aksharas (spoken syllables), not code points: నువ్వు is 6 code points but 2 syllables.
+  `letters()` here and `n_letters()` in `split_takes.py` both do this; Hindi and English counts are unchanged.
+- Telugu captions hold at most two Telugu words (words are long). Write `text` with digits and `spoken` with words.
+- ElevenLabs: only `eleven_v3` and `eleven_v4` speak Telugu. A 50-55 s Telugu script is about 800-1,000 characters.
 
 ## Pace and punch (script.json "score", voice options)
 

@@ -33,8 +33,17 @@ LPS_TOL = 0.35        # flag a line whose letters/sec is more than 35% off the m
 
 
 def n_letters(text):
-    """Letters in a line, in any script: Devanagari vowel signs count, punctuation and spaces do not."""
-    return sum(1 for ch in text if unicodedata.category(ch)[0] in "LM")
+    """Letters in a line, in any script: Devanagari vowel signs count, punctuation and spaces do not.
+    Telugu counts aksharas (spoken syllables): a consonant or vowel not joined to the one before by a virama."""
+    n, prev = 0, ""
+    for ch in text:
+        if "\u0c00" <= ch <= "\u0c7f":
+            if unicodedata.category(ch) == "Lo" and prev != "\u0c4d":
+                n += 1
+        elif unicodedata.category(ch)[0] in "LM":
+            n += 1
+        prev = ch
+    return n
 
 
 def run(cmd):

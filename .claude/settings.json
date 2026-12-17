@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "mcp__Elevenlabs_MCP",
+      "mcp__Canva",
+      "mcp__higgsfield",
+      "mcp__Apify",
+      "mcp__4a6d6cc6-55ce-4b39-8e28-920ea2d502fd",
+      "mcp__90f641b5-83e9-4035-9e87-c20b40d6f6c0",
+      "mcp__d205e75f-b6d7-4af7-b41d-a8136d622741",
+      "mcp__claude-code-remote__read_documentation"
+    ]
+  }
+}

@@ -1,0 +1,286 @@
+{
+ "title": "Awake 24 Hours: Impaired With 0 Drinks?",
+ "format": "English, about 32 s vertical Short (v3 frozen, words counted as every token in spoken), soft-3D code-drawn cartoon, first-person brain narrator (Inside You #3). Clock structure: the badge counts hours awake.",
+ "label": " ",
+ "series": "INSIDE YOU · #3",
+ "top_until": 2.0,
+ "fade_out": 0.04,
+ "facts": [
+  "CDC/NIOSH: being awake for about 17 hours gives impairment similar to a blood alcohol concentration (BAC) of about 0.05%, and about 24 hours awake similar to about 0.10% (CDC/NIOSH long work hours training, 'impaired'; NIOSH driver fatigue page). Script: 'CDC researchers say' (the comparison is from the studies NIOSH cites, Dawson & Reid, Nature 1997, and Williamson & Feyer 2000, which can go in the description as primary sources). Hedged as 'like', 'about'.",
+  "v2 line 1 follows the fact editor's hedge: 'I'm about as impaired as someone over the drink-drive limit' (v3: 'drink-driving limit', addendum A2) (v1 said 'as impaired as a drunk driver', which the editor rejected because 'a drunk driver' has no fixed level). CDC: 24 h awake is 'similar to having a BAC of 0.10% (above the U.S. drunk driving level of 0.08)', measured on performance tests (tracking and reaction tasks), not real driving. It is a comparison, not a claim that the person is legally drunk. Line 5 gives the numbers.",
+  "US limit 0.08 is CONFIRMED with a minor hedge: NHTSA says it is illegal at 0.08 or higher in all states, DC and Puerto Rico, except Utah (0.05 since 30 Dec 2018), and under-21 drivers face zero-tolerance limits. So the description says 'in most of the US'. v2 line 5: 'The US limit: 0.08.'",
+  "'My reactions slow down. Paying attention gets harder.' follows CDC's drowsy-driving page: drowsiness makes drivers less able to pay attention and slows reaction time. Assigned to hour 20 as a story beat, not a measured threshold. CONFIRMED by the editor; CDC drowsy-driving brochure: https://stacks.cdc.gov/view/cdc/35742/cdc_35742_DS1.pdf",
+  "'If you woke up at 7 AM, that's just midnight' is arithmetic (7 AM + 17 h = 12 AM), the turn of the Short: the 0.05% level is reached on an ordinary late night, not only an all-nighter.",
+  "No medical or driving advice is given. The brain does not tell the viewer to sleep or not to drive; the description carries 'Entertainment and general education only, not medical advice.' Never framed as a challenge (no 'try staying up 24 hours'); YouTube lists abstaining from normal health practices among dangerous challenges. The script never says 'so don't drive'. An optional neutral line for the description: 'Drowsy driving is a real risk: see CDC.'",
+  "v2 wording map: line 1 opens on hour 24 (the flash-forward that was v1 line 2) so the stakes land in the first sentence; line 3 'Hour 17' (v3: no spoken 'Rewind', D8; the badge flash plus the engine's whoosh mark the jump back) then runs the clock forward. Line 6 (v3) 'But hour 17? Wake up at 7 AM, and that's just midnight.' (7 AM + 17 h = midnight, CONFIRMED). Line 5 (v3) 'Hour 24: like 0.10%. US limit: 0.08.'",
+  "v2 line 8 '...until you're' joins line 1 on replay ('until you're 24 hours awake'): a story spiral for 'you' (one more video), shown as a warning picture, not a dare or a claim that people stay up 24 hours. Badge HOUR 17 (midnight) on line 8, HOUR 24 on line 1.",
+  "v3 top text (D9) '0 DRINKS / LIKE 0.10%' replaces 'NO ALCOHOL / REQUIRED', which could read as a dare (standards: never frame staying awake as a challenge). 'LIKE 0.10%' is a comparison, said in the voice on line 5. Title (D9) 'Awake 24 Hours: Impaired With 0 Drinks?' is APPROVED by the fact editor ('impaired' is CDC's word). Description: neutral drowsy-driving line; say 'in most of the US', and do not imply 0.08 applies to everyone (under-21 drivers face zero-tolerance limits). Any on-screen gauge is labelled 'LIKE 0.05%' / 'LIKE 0.10%', never 'BAC'.",
+  "v3 addendum A2: one decimal in the voice (line 5 '0.10%'). Line 3 'The CDC says I already test like some countries' legal limit' = CDC/NIOSH: 17 h awake is similar to a BAC of 0.05%, 'the level some countries use for drunk driving violations' (fact editor, debate_facts (b)3); 'test like' is the editor's preferred verb. Line 5 'Over the US legal limit' = CDC 'above the U.S. drunk driving level of 0.08' (0.08 per se in all states except Utah, 0.05; under-21 zero tolerance goes in the description). Line 1 says 'drink-driving limit' for a global English audience (A2). No line describes driving, and no scene shows a car or a steering wheel: the comparison is a gauge labelled 'LIKE 0.10%' next to a pint glass with a big '0'."
+ ],
+ "sources": [
+  "CDC/NIOSH training, Long work hours: impairment: https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html",
+  "CDC/NIOSH, Driver fatigue on the job: https://www.cdc.gov/niosh/motor-vehicle/driver-fatigue",
+  "Dawson D, Reid K. Fatigue, alcohol and performance impairment. Nature 1997 (primary study, via PubMed): https://pubmed.ncbi.nlm.nih.gov/9230429/",
+  "CDC, Drowsy driving brochure: https://stacks.cdc.gov/view/cdc/35742/cdc_35742_DS1.pdf",
+  "NHTSA, Drunk driving: https://www.nhtsa.gov/risky-driving/drunk-driving"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "24 hours awake, and I'm about as impaired as someone over the drink-driving limit.",
+     "spoken": "Twenty four hours awake, and I'm about as impaired as someone over the drink-driving limit.",
+     "hit": "limit",
+     "year": "HOUR 24",
+     "move": "in",
+     "punch": 0.08,
+     "shake": 0.6,
+     "top": [
+      "0 DRINKS",
+      "LIKE 0.10%"
+     ],
+     "cues": [
+      {
+       "type": "tick",
+       "t": 0.0,
+       "gain": 0.5
+      },
+      {
+       "type": "heartbeat",
+       "t": 0.12,
+       "gain": 0.5
+      },
+      {
+       "type": "stamp",
+       "word": "limit",
+       "gain": 0.8
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "text": "I'm your brain. But you never drank. How?",
+     "spoken": "I'm your brain. But you never drank. How?",
+     "hit": "How",
+     "year": "HOUR 24",
+     "move": "in",
+     "punch": 0.06,
+     "shake": 0.4,
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "pop",
+       "word": "brain",
+       "gain": 0.6
+      },
+      {
+       "type": "click",
+       "word": "How",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "text": "Hour 17. The CDC says I already test like some countries' legal limit.",
+     "spoken": "Hour seventeen. The C D C says I already test like some countries' legal limit.",
+     "hit": "already",
+     "year": "HOUR 17",
+     "flash": true,
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "already",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "text": "Hour 20. My reactions slow down. Paying attention gets harder.",
+     "spoken": "Hour twenty. My reactions slow down. Paying attention gets harder.",
+     "hit": "slow",
+     "year": "HOUR 20",
+     "flash": true,
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "word": "reactions",
+       "gain": 0.4
+      },
+      {
+       "type": "drop",
+       "word": "slow",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "text": "Hour 24: like 0.10%. Over the US legal limit.",
+     "spoken": "Hour twenty four: like zero point one percent. Over the U S legal limit.",
+     "hit": "Over",
+     "year": "HOUR 24",
+     "flash": true,
+     "move": "up",
+     "in": {
+      "type": "tilt",
+      "dir": "down"
+     },
+     "cues": [
+      {
+       "type": "stamp",
+       "word": "0.10%",
+       "gain": 0.6
+      },
+      {
+       "type": "drop",
+       "word": "Over",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "text": "But hour 17? Wake up at 7 AM, and that's just midnight.",
+     "spoken": "But hour seventeen? Wake up at seven A M, and that's just midnight.",
+     "hit": "midnight",
+     "year": "12:00 AM",
+     "flash": true,
+     "move": "in",
+     "punch": 0.07,
+     "shake": 0.7,
+     "in": {
+      "type": "push"
+     },
+     "cues": [
+      {
+       "type": "clock",
+       "word": "Wake",
+       "gain": 0.4,
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "text": "Not an all-nighter. Just a late night.",
+     "spoken": "Not an all nighter. Just a late night.",
+     "hit": "late",
+     "year": "12:00 AM",
+     "move": "out",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "cues": [
+      {
+       "type": "click",
+       "word": "all",
+       "gain": 0.5
+      },
+      {
+       "type": "pop",
+       "word": "late",
+       "gain": 0.6
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "text": "So it's midnight. One more video... until you're",
+     "spoken": "So it's midnight. One more video... until you're",
+     "hit": "more",
+     "year": "HOUR 17",
+     "flash": true,
+     "move": "out",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "video",
+       "gain": 0.5
+      }
+     ],
+     "punch": 0
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "C2",
+     "G2",
+     "C3",
+     "Eb3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 3,
+    "chord": [
+     "Ab1",
+     "Eb2",
+     "Ab2",
+     "C3"
+    ],
+    "gain": 0.32
+   },
+   {
+    "from": 5,
+    "chord": [
+     "F1",
+     "C2",
+     "F2",
+     "Ab2"
+    ],
+    "gain": 0.3
+   },
+   {
+    "from": 7,
+    "chord": [
+     "G1",
+     "D2",
+     "G2",
+     "B2"
+    ],
+    "gain": 0.32
+   }
+  ],
+  "pulse": [
+   {
+    "from": 3,
+    "to": 6,
+    "period": 0.5,
+    "note": "C1",
+    "gain": 0.35
+   }
+  ],
+  "hush": [
+   {
+    "line": 6,
+    "word": "midnight",
+    "dur": 0.5
+   }
+  ]
+ }
+}

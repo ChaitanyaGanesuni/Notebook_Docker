@@ -1,0 +1,462 @@
+[
+{
+"text": "Midnight",
+"start": 0,
+"end": 0.441
+},
+{
+"text": "energy",
+"start": 0.499,
+"end": 0.824
+},
+{
+"text": "drink?",
+"start": 0.882,
+"end": 1.324
+},
+{
+"text": "By",
+"start": 1.834,
+"end": 1.997
+},
+{
+"text": "five",
+"start": 2.09,
+"end": 2.415
+},
+{
+"text": "A",
+"start": 2.473,
+"end": 2.543
+},
+{
+"text": "M,",
+"start": 2.612,
+"end": 2.902
+},
+{
+"text": "about",
+"start": 2.949,
+"end": 3.239
+},
+{
+"text": "half",
+"start": 3.32,
+"end": 3.576
+},
+{
+"text": "of",
+"start": 3.634,
+"end": 3.68
+},
+{
+"text": "it",
+"start": 3.75,
+"end": 3.82
+},
+{
+"text": "can",
+"start": 3.866,
+"end": 3.982
+},
+{
+"text": "still",
+"start": 4.04,
+"end": 4.249
+},
+{
+"text": "be",
+"start": 4.307,
+"end": 4.377
+},
+{
+"text": "in",
+"start": 4.412,
+"end": 4.47
+},
+{
+"text": "your",
+"start": 4.516,
+"end": 4.621
+},
+{
+"text": "blood.",
+"start": 4.656,
+"end": 5.074
+},
+{
+"text": "I'm",
+"start": 5.317,
+"end": 5.526
+},
+{
+"text": "your",
+"start": 5.573,
+"end": 5.689
+},
+{
+"text": "liver.",
+"start": 5.735,
+"end": 6.118
+},
+{
+"text": "But",
+"start": 6.293,
+"end": 6.42
+},
+{
+"text": "what",
+"start": 6.444,
+"end": 6.548
+},
+{
+"text": "did",
+"start": 6.583,
+"end": 6.687
+},
+{
+"text": "it",
+"start": 6.734,
+"end": 6.78
+},
+{
+"text": "cost",
+"start": 6.815,
+"end": 7.094
+},
+{
+"text": "you?",
+"start": 7.152,
+"end": 7.442
+},
+{
+"text": "Twelve",
+"start": 8.046,
+"end": 8.371
+},
+{
+"text": "twenty.",
+"start": 8.406,
+"end": 8.789
+},
+{
+"text": "It",
+"start": 8.882,
+"end": 9.009
+},
+{
+"text": "blocks",
+"start": 9.056,
+"end": 9.322
+},
+{
+"text": "the",
+"start": 9.357,
+"end": 9.427
+},
+{
+"text": "signal",
+"start": 9.473,
+"end": 9.752
+},
+{
+"text": "that",
+"start": 9.798,
+"end": 9.903
+},
+{
+"text": "says,",
+"start": 9.949,
+"end": 10.344
+},
+{
+"text": "I'm",
+"start": 10.379,
+"end": 10.541
+},
+{
+"text": "tired.",
+"start": 10.6,
+"end": 11.215
+},
+{
+"text": "One",
+"start": 11.389,
+"end": 11.633
+},
+{
+"text": "A",
+"start": 11.702,
+"end": 11.853
+},
+{
+"text": "M.",
+"start": 11.923,
+"end": 12.306
+},
+{
+"text": "Wide",
+"start": 12.515,
+"end": 12.747
+},
+{
+"text": "awake.",
+"start": 12.771,
+"end": 13.27
+},
+{
+"text": "I'm",
+"start": 13.781,
+"end": 13.92
+},
+{
+"text": "on",
+"start": 13.966,
+"end": 14.048
+},
+{
+"text": "the",
+"start": 14.083,
+"end": 14.152
+},
+{
+"text": "night",
+"start": 14.21,
+"end": 14.384
+},
+{
+"text": "shift,",
+"start": 14.419,
+"end": 14.721
+},
+{
+"text": "breaking",
+"start": 14.756,
+"end": 15.093
+},
+{
+"text": "it",
+"start": 15.151,
+"end": 15.209
+},
+{
+"text": "down.",
+"start": 15.255,
+"end": 15.708
+},
+{
+"text": "One",
+"start": 15.917,
+"end": 16.114
+},
+{
+"text": "sleep",
+"start": 16.149,
+"end": 16.405
+},
+{
+"text": "study:",
+"start": 16.451,
+"end": 16.95
+},
+{
+"text": "a",
+"start": 17.043,
+"end": 17.113
+},
+{
+"text": "big",
+"start": 17.194,
+"end": 17.345
+},
+{
+"text": "dose",
+"start": 17.426,
+"end": 17.682
+},
+{
+"text": "six",
+"start": 17.716,
+"end": 17.925
+},
+{
+"text": "hours",
+"start": 17.995,
+"end": 18.251
+},
+{
+"text": "before",
+"start": 18.32,
+"end": 18.61
+},
+{
+"text": "bed",
+"start": 18.657,
+"end": 18.877
+},
+{
+"text": "still",
+"start": 18.97,
+"end": 19.214
+},
+{
+"text": "cut",
+"start": 19.272,
+"end": 19.481
+},
+{
+"text": "over",
+"start": 19.551,
+"end": 19.76
+},
+{
+"text": "an",
+"start": 19.818,
+"end": 19.876
+},
+{
+"text": "hour",
+"start": 19.946,
+"end": 20.178
+},
+{
+"text": "of",
+"start": 20.247,
+"end": 20.305
+},
+{
+"text": "sleep.",
+"start": 20.352,
+"end": 20.816
+},
+{
+"text": "And",
+"start": 21.141,
+"end": 21.281
+},
+{
+"text": "people",
+"start": 21.327,
+"end": 21.559
+},
+{
+"text": "didn't",
+"start": 21.594,
+"end": 21.78
+},
+{
+"text": "even",
+"start": 21.803,
+"end": 21.977
+},
+{
+"text": "notice.",
+"start": 22.035,
+"end": 22.581
+},
+{
+"text": "Five",
+"start": 22.86,
+"end": 23.196
+},
+{
+"text": "A",
+"start": 23.266,
+"end": 23.394
+},
+{
+"text": "M.",
+"start": 23.44,
+"end": 23.823
+},
+{
+"text": "Alarm",
+"start": 23.87,
+"end": 24.276
+},
+{
+"text": "in",
+"start": 24.346,
+"end": 24.415
+},
+{
+"text": "two",
+"start": 24.473,
+"end": 24.659
+},
+{
+"text": "hours.",
+"start": 24.74,
+"end": 25.367
+},
+{
+"text": "I'm",
+"start": 25.391,
+"end": 25.553
+},
+{
+"text": "still",
+"start": 25.611,
+"end": 25.844
+},
+{
+"text": "on",
+"start": 25.913,
+"end": 26.018
+},
+{
+"text": "it.",
+"start": 26.076,
+"end": 26.413
+},
+{
+"text": "Tonight",
+"start": 26.738,
+"end": 27.063
+},
+{
+"text": "you're",
+"start": 27.098,
+"end": 27.26
+},
+{
+"text": "wiped.",
+"start": 27.295,
+"end": 27.771
+},
+{
+"text": "Didn't",
+"start": 28.015,
+"end": 28.282
+},
+{
+"text": "notice?",
+"start": 28.328,
+"end": 28.781
+},
+{
+"text": "So",
+"start": 28.862,
+"end": 28.99
+},
+{
+"text": "you",
+"start": 29.037,
+"end": 29.106
+},
+{
+"text": "reach",
+"start": 29.176,
+"end": 29.35
+},
+{
+"text": "for",
+"start": 29.385,
+"end": 29.478
+},
+{
+"text": "another...",
+"start": 29.524,
+"end": 30.186
+}
+]

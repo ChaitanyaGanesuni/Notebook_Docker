@@ -1,0 +1,18 @@
+{
+ "cut_before": {
+  "2": 5.45,
+  "3": 10.8,
+  "4": 15.35,
+  "5": 20.4,
+  "6": 26.35,
+  "7": 28.55,
+  "8": 32.5,
+  "9": 38.65,
+  "10": 42.3,
+  "11": 49.05,
+  "12": 52.6,
+  "13": 59.63,
+  "14": 68.5
+ },
+ "source": "eleven_v3 Punnamaraju (male) take: midpoints of detected silences (-40 dB) at each line boundary, matched to the script's clause order"
+}

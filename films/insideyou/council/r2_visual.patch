@@ -1,0 +1,331 @@
+--- organs.py
++++ organs.py
+@@ -156,6 +156,14 @@
+         c.drawOval(skia.Rect.MakeLTRB(x - r * 1.3, top, x + r * 1.3, y + r * 2.2), paint(lc))
+     c.restore()
+     c.drawOval(rect, paint((50, 8, 20), 0.95, stroke=r * 0.065))
++    if lid > 0.9:     # a shut eye reads as a lash line, not a blank disc of body colour
++        k = min(1.0, (lid - 0.9) / 0.1)
++        ln = skia.Path()
++        ln.moveTo(x - r * 0.82, y + r * 0.02)
++        ln.quadTo(x, y + r * 0.5, x + r * 0.82, y + r * 0.02)
++        lp = paint((40, 6, 16), k, stroke=r * 0.15)
++        lp.setStrokeCap(skia.Paint.kRound_Cap)
++        c.drawPath(ln, lp)
+ 
+ 
+ def brow(cv, x, y, r, ang, lift=0.0, rgb=(80, 20, 20)):
+@@ -1004,6 +1012,62 @@
+     cv.c.drawString(s, W / 2 - w / 2, y, f, paint((255, 255, 255), 0.92 * a))
+ 
+ 
++def pop(cv, x, y, s, kind="!", age=0.0, life=1.1, rgb=None):
++    """An emoji-style reaction that pops in at age 0 with squash and stretch, wobbles, and pops out at `life`.
++    kind: "!" (alarm), "?" (puzzled), "lines" (shock lines round a point), "drop" (a big sweat drop)."""
++    if age < 0 or age > life:
++        return
++    c = cv.c
++    k_in = out_back(ease(age / 0.18), 2.6)
++    k_out = 1 - ease((age - life + 0.15) / 0.15)
++    k = k_in * k_out
++    if k <= 0.01:
++        return
++    wob = math.sin(age * 26) * math.exp(-age / 0.18)          # squash and stretch on landing
++    sx, sy = k * (1 + 0.22 * wob), k * (1 - 0.22 * wob)
++    c.save()
++    c.translate(x, y - 18 * s * math.sin(min(1.0, age / 0.25) * math.pi))
++    c.rotate(10 * math.sin(age * 7) * math.exp(-age / 0.5))
++    c.scale(sx, sy)
++    if kind in ("!", "?"):
++        col = rgb or ((240, 50, 60) if kind == "!" else (70, 150, 255))
++        r = 78 * s
++        c.drawCircle(6 * s, 10 * s, r, blurred((10, 0, 20), 0.4, 10 * s))
++        tail = skia.Path()
++        tail.moveTo(-r * 0.5, r * 0.6)
++        tail.lineTo(-r * 0.95, r * 1.15)
++        tail.lineTo(-r * 0.05, r * 0.85)
++        tail.close()
++        c.drawPath(tail, paint(col))
++        c.drawCircle(0, 0, r, rad(-r * 0.3, -r * 0.4, r * 1.4, [light(col, 0.35), col, dark(col, 0.3)], [0, 0.6, 1]))
++        c.drawCircle(0, 0, r, paint((255, 255, 255), 1, stroke=7 * s))
++        text(cv, 0, r * 0.42, kind, int(120 * s), rgb=(255, 255, 255), font=FONT)
++    elif kind == "lines":
++        for j in range(10):
++            ang = j * math.pi / 5 + 0.3
++            r0, r1 = 120 * s, (120 + 90 * min(1.0, age / 0.12)) * s
++            lp = paint(rgb or (255, 255, 255), 0.9, stroke=12 * s)
++            lp.setStrokeCap(skia.Paint.kRound_Cap)
++            c.drawLine(math.cos(ang) * r0, math.sin(ang) * r0, math.cos(ang) * r1, math.sin(ang) * r1, lp)
++    elif kind == "drop":
++        drop(cv, 0, 0, 46 * s)
++    c.restore()
++
++
++def impact_lines(cv, x, y, w, h, age, rgb=(255, 255, 255)):
++    """Short speed lines bursting out round a rectangle for 0.25 s: the 'slam' of a stamp."""
++    if not 0 <= age < 0.3:
++        return
++    u = age / 0.3
++    lp = paint(rgb, 0.9 * (1 - u), stroke=10)
++    lp.setStrokeCap(skia.Paint.kRound_Cap)
++    for j in range(12):
++        ang = j * math.pi / 6 + 0.26
++        ex, ey = math.cos(ang) * w * 0.62, math.sin(ang) * h * 0.95
++        d0, d1 = 1.0 + 0.25 * u, 1.25 + 0.45 * u
++        cv.c.drawLine(x + ex * d0, y + ey * d0, x + ex * d1, y + ey * d1, lp)
++
++
+ def ease(x):
+     x = max(0.0, min(1.0, x))
+     return x * x * (3 - 2 * x)
+--- .claude/skills/toon-short/scripts/toon_short.py
++++ .claude/skills/toon-short/scripts/toon_short.py
+@@ -421,15 +421,16 @@
+             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+         self.im = im
+ 
+-    def frame(self, u, extra_zoom, dx, dy, size, A=None):
+-        """u: 0..1 through the shot; A: the scene's animation time. Returns the frame as an RGB image of `size`."""
++    def frame(self, u, extra_zoom, dx, dy, size, A=None, fx=0.0, fy=0.0):
++        """u: 0..1 through the shot; A: the scene's animation time; fx, fy: a beat's re-framing (-1..1).
++        Returns the frame as an RGB image of `size`."""
+         w, h = size
+         im = self.im if self.scenes is None else Image.fromarray(self.scenes.draw(self.line["id"], A, self.scale))
+         z0, z1, (x0, y0), (x1, y1) = self.move
+         e = smooth(u)
+         z = (z0 + (z1 - z0) * e) * extra_zoom
+-        px = x0 + (x1 - x0) * e + self.focus[0]
+-        py = y0 + (y1 - y0) * e + self.focus[1]
++        px = x0 + (x1 - x0) * e + self.focus[0] + fx
++        py = y0 + (y1 - y0) * e + self.focus[1] + fy
+         iw, ih = im.size
+         ch = min(ih, iw * h / w) / z
+         cw = ch * w / h
+@@ -483,6 +484,8 @@
+             part[-1]["t1"] = p.E(l["id"]) + 0.25
+             self.caps += part
+         self.years = [(t0, l.get("year")) for l, t0, _ in p.shots()]
++        # a source credit in screen space (so beats and zooms never push it into the captions)
++        self.sources = [(t0, t1, l.get("source")) for l, t0, t1 in p.shots()]
+         self.key, self.layer = None, None
+ 
+     def font(self, text, role, shrink=1.0):
+@@ -511,13 +514,17 @@
+         for t0, y in self.years:
+             if t >= t0:
+                 year = y
+-        return cap, top, year
++        src = None
++        for t0, t1, s_ in self.sources:
++            if t0 <= t < t1 and s_:
++                src = s_
++        return cap, top, year, src
+ 
+     def draw(self, t, size):
+-        cap, top, year = self.state(t)
+-        if (cap, top, year) == self.key:
++        cap, top, year, src = self.state(t)
++        if (cap, top, year, src) == self.key:
+             return self.layer
+-        self.key = (cap, top, year)
++        self.key = (cap, top, year, src)
+         w, h = size
+         s = self.s
+         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+@@ -550,6 +557,12 @@
+                 else:
+                     d.text((x - l, y), line, font=f_top, fill=WHITE + (a,), stroke_width=round(7 * s), stroke_fill=(0, 0, 0, int(0.8 * a)))
+                 y += (b - tt) + 44 * s
++        if src:
++            f_s = self.font(src, "small")
++            l, tt, r, b = d.textbbox((0, 0), src, font=f_s)
++            x0, y0 = (w - (r - l)) / 2, round(h * 0.625)
++            d.rounded_rectangle((x0 - 16 * s, y0 - 10 * s, x0 + (r - l) + 16 * s, y0 + (b - tt) + 10 * s), radius=round(10 * s), fill=(20, 10, 20, 150))
++            d.text((x0 - l, y0 - tt), src, font=f_s, fill=(255, 255, 255, 235))
+         if cap is not None:
+             c = self.caps[cap[0]]
+             words = [x.upper() for x, _ in c["words"]]
+@@ -613,13 +626,22 @@
+                 dec = math.exp(-x / 0.22) * line["shake"]
+                 dx = dec * 14 * math.sin(x * 83.0)
+                 dy = dec * 10 * math.sin(x * 61.0 + 1.3)
++    # beats: hard re-framings inside one line (a punch-in, a wide, an insert), each landing on a word
++    fx = fy = 0.0
++    tb, bz = None, 1.0
++    for b in line.get("beats") or []:
++        tw = p.W(line, b["word"]) + b.get("offset", 0.0) if "word" in b else t0 + b["t"]
++        if t >= tw:
++            tb, bz, fx, fy = tw, b.get("zoom", 1.0), b.get("x", 0.0), b.get("y", 0.0)
++    if tb is not None:
++        ez *= bz * (1 + 0.035 * (1 - smooth((t - tb) / 0.22)))   # each new framing lands with a small settle
+     A = None
+     if pics[k].scenes is not None:
+         words = {}
+         for w_, wt in reversed(p.words(line)):
+             words[norm(w_)] = wt - t0
+         A = pics[k].scenes.Anim(t - t0, t1 - t0, (p.W(line, hit) - t0) if hit else None, words)
+-    return np.asarray(pics[k].frame(u, ez, dx, dy, size, A), np.float32)
++    return np.asarray(pics[k].frame(u, ez, dx, dy, size, A, fx, fy), np.float32)
+ 
+ 
+ def blur_axis(f, L, axis):
+--- 01-energy-drink/draw_scenes.py
++++ 01-energy-drink/draw_scenes.py
+@@ -29,7 +29,7 @@
+ HERE = pathlib.Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE.parent))
+ from organs import *  # noqa: E402,F401
+-from organs import ease, out_back, lerp_arms, hand  # noqa: E402
++from organs import ease, out_back, lerp_arms, hand, pop, impact_lines  # noqa: E402
+ 
+ ANIMATED = True
+ ART = HERE / "art"
+@@ -67,14 +67,24 @@
+ 
+ def stamp_in(cv, A, t_hit, x, y, label, sub=None, k_scale=1.0, **kw):
+     """A stamp that slams in on t_hit (overshoot), drawn from then on."""
+-    if A.t <= t_hit - 0.06:
++    if A.t <= t_hit - 0.16:
+         return
+-    k = out_back(ease((A.t - t_hit + 0.06) / 0.22), 2.3)
++    size = kw.get("size", 200)
++    if A.t < t_hit - 0.04:      # anticipation: the shadow of the card darkens where it will land
++        u = ease((A.t - t_hit + 0.16) / 0.12)
++        cv.c.drawOval(skia.Rect.MakeXYWH(x - size * 1.6 * k_scale, y - size * 0.6, size * 3.2 * k_scale, size * 1.0),
++                      blurred((0, 0, 10), 0.35 * u, 30))
++        return
++    age = A.t - t_hit + 0.04
++    k = out_back(ease(age / 0.16), 2.6)
++    wob = math.sin(age * 30) * math.exp(-age / 0.12)           # squash on impact, then stretch back
++    sc = (1.6 - 0.6 * k) * k_scale                              # it falls toward the lens: big, then slams down to size
+     cv.c.save()
+     cv.c.translate(x, y)
+-    cv.c.scale((0.25 + 0.75 * k) * k_scale, (0.25 + 0.75 * k) * k_scale)
++    cv.c.scale(sc * (1 + 0.16 * wob), sc * (1 - 0.16 * wob))
+     stamp(cv, 0, 0, 1.0, label, sub, **kw)
+     cv.c.restore()
++    impact_lines(cv, x, y - size * 0.3, size * 0.55 * len(label) * k_scale, size * 0.6, age - 0.1)
+ 
+ 
+ # ------------------------------------------------------------------ scene 1 / scene 8: the loop frame
+@@ -130,8 +140,8 @@
+     if half > 0:   # the flinch on "half"
+         pose["sq"] *= 1 - 0.08 * math.sin(math.pi * min(1, max(0, (A.t - h + 0.08) / 0.3)))
+     midnight_frame(cv, tt, pose, talk=talking(A) and tt > 0.25, blink=A.blink(1.1) and 0.5 < tt < h - 0.3,
+-                   tag_a=A.ramp(TOP_UNTIL, TOP_UNTIL + 0.25))
+-    stamp_in(cv, A, h, NX + CAN_U[0] * NS - 10, 1060, "~50%", ang=-8, size=150)
++                   tag_a=A.ramp(TOP_UNTIL + 0.3, TOP_UNTIL + 0.55))
++    stamp_in(cv, A, h, NX + CAN_U[0] * NS - 10, 1060, "~HALF", ang=-8, size=170)
+ 
+ 
+ def s08(cv, A):
+@@ -156,6 +166,8 @@
+         pose["expr"] = "shock"         # the yawn: mouth wide, eyes squeezed
+     midnight_frame(cv, tt, pose, talk=talking(A) and yawn < 0.5, blink=(A.blink(0.9) or yawn > 0.5) and tt < -0.5,
+                    can_dx=can_dx, tag_a=0.0)
++    pop(cv, 1060, 880, 1.2, "drop", A.t - wt(A, "wiped"), life=0.9)
++    pop(cv, 330, 860, 1.3, "?", A.t - wt(A, "notic"), life=min(0.9, rc - wt(A, "notic") - 0.1))
+ 
+ 
+ # ------------------------------------------------------------------ 2: "what did it cost you?"
+@@ -187,7 +199,7 @@
+         yy += 34
+         k += 1
+     if L > 160:
+-        text(cv, x, y + L - 22, "???", 64, rgb=(200, 30, 40), font=FONT, a=a)
++        text(cv, x, y + L - 22, "???", 96, rgb=(200, 30, 40), font=FONT, a=a)
+     c.restore()
+ 
+ 
+@@ -204,8 +216,9 @@
+     liver(cv, x, y, s, t=A.t, expr="smug" if squint < 0.5 else "worried", talk=talking(A), blink=A.blink(2.2),
+           look=(0, 0) if squint < 0.5 else (0.8, 0.5), arms=(left, right))
+     if unroll > 0:
+-        receipt(cv, hx, hy + 30, 190, 620 * unroll, t=A.t)
++        receipt(cv, hx, hy + 30, 240, 560 * unroll, t=A.t)
+         hand(cv, hx, hy, s, -90, grip=True)
++    pop(cv, 330, 860, 1.3, "?", A.t - co - 0.05, life=1.6)
+ 
+ 
+ # ------------------------------------------------------------------ 3: it blocks the "I'm tired" signal
+@@ -382,32 +395,70 @@
+     body_bg(cv, A.t, grade="turn", seed=13)
+     cu = wt(A, "cut")
+     hr = wt(A, "hour")
++    st_, do_, six, bed = wt(A, "study"), wt(A, "dose"), wt(A, "6"), wt(A, "bed")
+     drop = A.ramp(cu - 0.1, cu + 0.12)
+     x, y, s = 620, 1230, 1.05
+     cb = (950, 1190 + 40 * drop)
+     liver(cv, x, y, s, t=A.t, expr="shock" if drop > 0.5 else "busy", talk=talking(A) and drop < 0.5, blink=A.blink(1.9) and drop < 0.1,
+           arms=("down", U(cb[0] - 40, cb[1] + 90, s, x, y) + (True, True)), look=(0.9, 0.5) if drop < 0.5 else (0, -0.2),
+           sq=1 + 0.07 * math.exp(-((A.t - cu) / 0.12) ** 2) if drop > 0 else 0.99)
++    # "study": the clipboard is thrust up at the lens (dip first: anticipation), then settles
++    up = out_back(ease((A.t - st_ + 0.05) / 0.3), 2.2) - 0.12 * math.sin(math.pi * min(1, max(0, (A.t - st_ + 0.25) / 0.2)))
++    cs = 1.0 + 0.35 * max(0.0, up) * (1 - A.ramp(do_ - 0.1, do_ + 0.2))
++    cv.c.save()
++    cv.c.translate(cb[0], cb[1])
++    cv.c.scale(cs, cs)
++    cv.c.translate(-cb[0], -cb[1])
+     clipboard(cv, cb[0], cb[1], 230, 300, ang=-12 + 10 * drop)
++    cv.c.restore()
+     hand(cv, cb[0] - 40, cb[1] + 90, s, -60, grip=True)
++    # "big dose": a giant caffeine orb drops in and lands with a squash
++    if A.t > do_ - 0.25:
++        fall = ease((A.t - do_ + 0.25) / 0.25)
++        land = A.t - do_
++        sq_ = 1 - 0.3 * math.sin(land * 24) * math.exp(-land / 0.1) if land > 0 else 1.15
++        into = A.ramp(bed, bed + 0.35)                       # "bed": it arcs into the sleeper
++        ox = 720 + (300 - 720) * into
++        oy = -120 + (840 + 120) * fall + (930 - 840) * into - 160 * math.sin(math.pi * into)
++        if into < 1:
++            cv.c.save()
++            cv.c.translate(ox, oy)
++            cv.c.scale((2 - sq_) * (1 - 0.7 * into), sq_ * (1 - 0.7 * into))
++            orb(cv, 0, 0, 82)
++            cv.c.restore()
++    # "bed": the sleeper pops in, left
++    if A.t > bed - 0.15:
++        k = out_back(ease((A.t - bed + 0.15) / 0.25), 2.0) * (1 - A.ramp(cu + 0.2, cu + 0.45))
++        if k > 0.02:
++            you_inset(cv, 300, 930, 135 * k, t=A.t, awake=into >= 1 and A.t > bed + 0.4, a=1.0)
++    # "6 hours": the clock grows and its hands spin back 6 hours, then forward to bedtime
++    spin = A.ramp(six - 0.05, bed)
++    big = math.sin(math.pi * spin) * 0.45
++    hh = 11 - 6 * math.sin(math.pi * spin) if spin < 1 else 11
+     wedge = ease((A.t - cu) / 0.9) if A.t > cu else 0.0
+-    clock_prop(cv, 1110, 965, 100, 11, 0, t=A.t, wedge=wedge)
++    cv.c.save()
++    cv.c.translate(1110, 965)
++    cv.c.scale(1 + big, 1 + big)
++    cv.c.translate(-1110, -965)
++    clock_prop(cv, 1110, 965, 100, int(hh) % 12, int((hh % 1) * 60), t=A.t, wedge=wedge, ring=0.6 * big)
++    cv.c.restore()
+     stamp_in(cv, A, hr, 720, 760, "-1 HOUR", "OF SLEEP", rgb=(255, 80, 90), ink=(255, 255, 255), ang=-5, size=210)
+-    source_line(cv, SRC, a=A.ramp(0.3, 0.7), y=SRC_Y)
++
+ 
+ 
+ # ------------------------------------------------------------------ 6: and people didn't even notice
+ def s06(cv, A):
+-    body_bg(cv, A.t, grade="turn", seed=13)
++    """Its own set (round 2): the sleeper is the subject, big and centred, in 3 AM violet; the liver is small,
++    bottom left, pointing up at them; "DIDN'T NOTICE" slams over the bed on "notice"."""
++    body_bg(cv, A.t, grade="3am", seed=21)
+     no = wt(A, "notice")
+-    point = A.ramp(0.15, 0.55)
+-    x, y, s = 560, 1230, 1.05
+-    you_inset(cv, 1065, 960, 165, t=A.t, awake=False)
++    k_in = out_back(ease((A.t + 0.1) / 0.3), 1.8)            # the inset pops in on the cut
++    you_inset(cv, 760, 1080, 360 * max(0.05, k_in), t=A.t, awake=False)
++    point = A.ramp(0.1, 0.4)
++    x, y, s = 430, 1440, 0.62
+     liver(cv, x, y, s, t=A.t, expr="worried" if A.t < no - 0.1 else "neutral", talk=talking(A), blink=A.blink(2.9),
+-          arms=lerp_arms(("down", "down"), ("down", (330, -250)), point),
+-          look=(0.9, -0.5) if A.t < no - 0.3 else (0, 0.1))
+-    stamp_in(cv, A, no, 720, 740, "DIDN'T NOTICE", rgb=(255, 255, 255), ink=(30, 30, 40), ang=-4, size=150)
+-    source_line(cv, SRC, y=SRC_Y)
++          arms=lerp_arms(("down", "down"), ("down", (300, -330)), point), look=(0.8, -0.8) if A.t < no - 0.3 else (0.2, 0.0))
++    stamp_in(cv, A, no, 760, 700, "DIDN'T NOTICE", rgb=(255, 255, 255), ink=(30, 30, 40), ang=-4, size=170)
+ 
+ 
+ # ------------------------------------------------------------------ 7: 5 AM, the alarm in 2 hours

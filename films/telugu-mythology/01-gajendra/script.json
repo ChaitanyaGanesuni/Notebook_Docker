@@ -1,0 +1,375 @@
+{
+ "title": "1000 ఏళ్ల యుద్ధం: గజేంద్ర మోక్షం",
+ "format": "Telugu, about 55-second vertical Short, 3D-look illustrations moved in code, second person (నువ్వు)",
+ "label": "చిత్రణ · ILLUSTRATION",
+ "series": "కథా సాగరం #1",
+ "top_until": 3.0,
+ "version": 2,
+ "facts": [
+  "Setting: Trikuta mountain in the ocean of milk; the elephant king (Gajendra) goes into a lake with his herd and a crocodile seizes his leg (Bhagavata 8.2).",
+  "They struggled for a thousand years (Bhagavata 8.2.29); the crocodile grew stronger in the water while the elephant weakened (8.2.30).",
+  "His herd could not free him (8.2). Line 4 keeps to 'could not free you'.",
+  "Line 8 quotes the end of Pothana's verse 'లావొక్కింతయు లేదు... రావే ఈశ్వర; కావవే వరద; సంరక్షింపు భద్రాత్మకా' (Gajendra's plea).",
+  "Lines 10-11 paraphrase Pothana's verse 'సిరికిం జెప్పడు...': Vishnu does not tell Lakshmi, does not take conch and discus, does not call his attendants or Garuda, does not even let go of the end of Lakshmi's upper garment. Pothana's prose then has Lakshmi follow him. This is Pothana's telling; in the Sanskrit Bhagavata (8.3.31) Vishnu arrives on Garuda. The script says 'పోతన రాశాడు' (Pothana wrote) so the version is named.",
+  "When Vishnu appeared, Gajendra lifted a lotus flower with his trunk (Bhagavata 8.3.32); the Sudarshana discus freed him (8.3.33). Not shown graphically.",
+  "Previous lives (Bhagavata 8.4): the crocodile was the Gandharva Huhu, cursed by the sage Devala; Gajendra was King Indradyumna (a Pandya king), cursed by the sage Agastya. Sources differ on why Devala cursed Huhu, so the script says only 'a cursed Gandharva'.",
+  "Line 14 is a reflection, not a claim from the text."
+ ],
+ "sources": [
+  "https://vedabase.io/en/library/sb/8/2/",
+  "https://vedabase.net/sb/8/2/29.htm",
+  "https://vedabase.io/en/library/sb/8/4/3-4/",
+  "https://te.wikipedia.org/wiki/గజేంద్ర_మోక్షం",
+  "https://en.wikipedia.org/wiki/Gajendra_Moksha"
+ ],
+ "comment_prompt": "నీ జీవితంలో 'మొసలి' ఏది? 👇",
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "నువ్వు 1000 ఏళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+     "spoken": "నువ్వు వెయ్యేళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+     "hit": "మొసలితో",
+     "move": "in",
+     "top": [
+      "ఏనుగు vs మొసలి",
+      "1000 ఏళ్ల యుద్ధం"
+     ],
+     "punch": 0.07,
+     "shake": 0.8,
+     "cues": [
+      {
+       "type": "impact",
+       "word": "మొసలితో",
+       "gain": 0.9
+      }
+     ],
+     "picture": "Moonlit lake: Gajendra cries out in pain, the crocodile's jaws on his leg (art/v2/01, clip v2_01)"
+    },
+    {
+     "id": 2,
+     "text": "నువ్వు గజేంద్రుడివి. త్రికూట పర్వతం మీద ఏనుగులకు రాజువి.",
+     "spoken": "నువ్వు గజేంద్రుడివి. త్రికూట పర్వతం మీద ఏనుగులకు రాజువి.",
+     "hit": "గజేంద్రుడివి",
+     "move": "up",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "picture": "Trikuta's three peaks above a sea of clouds; Gajendra leads his herd (v2_02)"
+    },
+    {
+     "id": 3,
+     "text": "దాహంతో సరస్సులోకి దిగావు. ఒక మొసలి నీ కాలు పట్టుకుంది.",
+     "spoken": "దాహంతో సరస్సులోకి దిగావు. ఒక మొసలి నీ కాలు పట్టుకుంది.",
+     "hit": "పట్టుకుంది",
+     "move": "in",
+     "shake": 0.7,
+     "cues": [
+      {
+       "type": "boom",
+       "word": "పట్టుకుంది",
+       "gain": 0.8
+      }
+     ],
+     "picture": "Split view: Gajendra sprays water; under the surface the crocodile glides in and strikes (v2_03)",
+     "in": {
+      "type": "push"
+     }
+    },
+    {
+     "id": 4,
+     "text": "నీ వాళ్లంతా లాగారు. కానీ ఎవరి బలమూ సరిపోలేదు.",
+     "spoken": "నీ వాళ్లంతా లాగారు. కానీ ఎవరి బలమూ సరిపోలేదు.",
+     "hit": "సరిపోలేదు",
+     "move": "left",
+     "in": {
+      "type": "whip",
+      "dir": "left"
+     },
+     "picture": "Sunset shore: the herd pulls with their trunks; the crocodile holds (v2_04)"
+    },
+    {
+     "id": 5,
+     "text": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
+     "spoken": "నీళ్లలో మొసలి బలం పెరిగింది. నీ బలం తగ్గుతూ వచ్చింది.",
+     "hit": "తగ్గుతూ",
+     "move": "down",
+     "picture": "Close on Gajendra's tired, tearful eye; the crocodile looms behind (v2_05)",
+     "in": {
+      "type": "push"
+     }
+    },
+    {
+     "id": 6,
+     "text": "అలా 1000 ఏళ్లు గడిచాయి.",
+     "spoken": "అలా వెయ్యి ఏళ్లు గడిచాయి.",
+     "year": "1000 ఏళ్లు",
+     "hit": "గడిచాయి",
+     "move": "hold",
+     "in": {
+      "type": "dissolve"
+     },
+     "cues": [
+      {
+       "type": "ticks",
+       "t": 0.0,
+       "gain": 0.5,
+       "dur": 2.0
+      }
+     ],
+     "picture": "One frame, many seasons: sun, monsoon, moon and star trails; the struggle unchanged (v2_06)"
+    },
+    {
+     "id": 7,
+     "text": "చివరికి నీకు అర్థమైంది... నీ బలం సరిపోదు.",
+     "spoken": "చివరికి నీకు అర్థమైంది... నీ బలం సరిపోదు.",
+     "hit": "సరిపోదు",
+     "move": "in",
+     "punch": 0.06,
+     "picture": "Twilight, mirror-still lake: Gajendra stops, eyes closed in surrender (v2_07)"
+    },
+    {
+     "id": 8,
+     "text": "నువ్వు ఆకాశం వైపు చూసి పిలిచావు: రావే ఈశ్వర! కావవే వరద!",
+     "spoken": "నువ్వు ఆకాశం వైపు చూసి పిలిచావు: రావే ఈశ్వర! కావవే వరద!",
+     "hit": "రావే",
+     "move": "up",
+     "in": {
+      "type": "tilt",
+      "dir": "up"
+     },
+     "cues": [
+      {
+       "type": "riser",
+       "word": "పిలిచావు",
+       "gain": 0.6
+      }
+     ],
+     "picture": "Gajendra raises his trunk and calls; clouds part, golden light pours down; no god yet (v2_08)",
+     "punch": 0.07,
+     "shake": 0.5
+    },
+    {
+     "id": 9,
+     "text": "వైకుంఠంలో విష్ణువు ఆ పిలుపు విన్నాడు.",
+     "spoken": "వైకుంఠంలో విష్ణువు ఆ పిలుపు విన్నాడు.",
+     "hit": "విన్నాడు",
+     "move": "in",
+     "in": {
+      "type": "flash"
+     },
+     "cues": [
+      {
+       "type": "shimmer",
+       "word": "విన్నాడు",
+       "gain": 0.7
+      }
+     ],
+     "picture": "Vaikuntha: four-armed Vishnu beside Lakshmi turns his head, listening (v2_09)"
+    },
+    {
+     "id": 10,
+     "text": "పోతన రాశాడు: లక్ష్మీదేవికి చెప్పలేదు. శంఖచక్రాలు పట్టలేదు. గరుడుణ్ణి పిలవలేదు.",
+     "spoken": "పోతన రాశాడు: లక్ష్మీదేవికి చెప్పలేదు. శంఖచక్రాలు పట్టలేదు. గరుడుణ్ణి పిలవలేదు.",
+     "hit": "పిలవలేదు",
+     "move": "right",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "picture": "Vishnu springs up empty-handed; conch and discus left on the throne; Garuda and Lakshmi startled (v2_10)",
+     "punch": 0.05
+    },
+    {
+     "id": 11,
+     "text": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
+     "spoken": "లక్ష్మీదేవి కొంగు కూడా వదలకుండా పరుగెత్తాడు.",
+     "hit": "వదలకుండా",
+     "move": "right",
+     "picture": "Vishnu (four arms, empty hands) runs across the clouds still holding the end of Lakshmi's sari (v2_11)",
+     "in": {
+      "type": "whip",
+      "dir": "right"
+     },
+     "punch": 0.06
+    },
+    {
+     "id": 12,
+     "text": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
+     "spoken": "నువ్వు తొండంతో ఒక తామరపువ్వు ఎత్తావు. సుదర్శన చక్రం మెరిసింది.",
+     "hit": "మెరిసింది",
+     "move": "hold",
+     "punch": 0.08,
+     "shake": 1.0,
+     "in": {
+      "type": "tilt",
+      "dir": "down"
+     },
+     "cues": [
+      {
+       "type": "impact",
+       "word": "మెరిసింది",
+       "gain": 1.0
+      }
+     ],
+     "picture": "Gajendra lifts a lotus; Vishnu in the clouds sends the Sudarshana discus streaking down (v2_12)"
+    },
+    {
+     "id": 13,
+     "text": "మొసలి ఒక శాపం పొందిన గంధర్వుడు. నువ్వు శాపం పొందిన రాజువి. ఆ రోజు ఇద్దరికీ విముక్తి.",
+     "spoken": "మొసలి ఒక శాపం పొందిన గంధర్వుడు. నువ్వు శాపం పొందిన రాజువి. ఆ రోజు ఇద్దరికీ విముక్తి.",
+     "hit": "విముక్తి",
+     "move": "up",
+     "in": {
+      "type": "flash"
+     },
+     "picture": "Dawn: the Gandharva (with veena) and the king rise as golden spirits; Vishnu blesses; the elephant is free (v2_13)",
+     "punch": 0.06
+    },
+    {
+     "id": 14,
+     "text": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
+     "spoken": "నీ బలం అయిపోయిన చోటే... ఆయన పరుగు మొదలవుతుంది. మరి నువ్వు... ఇంకా ఒంటరిగానే పోరాడుతున్నావా?",
+     "hit": "పరుగు",
+     "move": "in",
+     "in": {
+      "type": "dissolve"
+     },
+     "picture": "Sunrise: Vishnu's hand on Gajendra's forehead in blessing, Trikuta behind (v2_14)"
+    }
+   ]
+  }
+ ],
+ "score": {
+  "sections": [
+   {
+    "from": 1,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 5,
+    "chord": [
+     "A1",
+     "E2",
+     "A2",
+     "C3"
+    ],
+    "gain": 0.4
+   },
+   {
+    "from": 7,
+    "chord": [
+     "F1",
+     "C2",
+     "F2",
+     "A2"
+    ],
+    "gain": 0.3
+   },
+   {
+    "from": 8,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3",
+     "A3"
+    ],
+    "gain": 0.55
+   },
+   {
+    "from": 10,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3"
+    ],
+    "gain": 0.5
+   },
+   {
+    "from": 13,
+    "chord": [
+     "G2",
+     "D3",
+     "G3",
+     "B3",
+     "D4"
+    ],
+    "gain": 0.65
+   },
+   {
+    "from": 14,
+    "chord": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "gain": 0.45
+   }
+  ],
+  "pulse": [
+   {
+    "from": 3,
+    "to": 7,
+    "period": 0.75,
+    "note": "D1",
+    "gain": 0.5
+   }
+  ],
+  "hush": [
+   {
+    "line": 7,
+    "word": "సరిపోదు",
+    "dur": 0.6
+   },
+   {
+    "line": 12,
+    "word": "మెరిసింది",
+    "dur": 0.45
+   }
+  ],
+  "ambience": [
+   {
+    "kind": "wind",
+    "from": 1,
+    "to": "end",
+    "gain": 0.25
+   }
+  ],
+  "drums": [
+   {
+    "from": 10,
+    "to": 12,
+    "beat": [
+     0.42,
+     0.2
+    ],
+    "gain": 0.65
+   }
+  ]
+ },
+ "hooks_scored": [
+  {
+   "te": "నువ్వు 1000 ఏళ్లుగా ఒక మొసలితో పోరాడుతున్నావు. ఎవరూ రావట్లేదు.",
+   "en": "You have fought for 1000 years. Your strength is gone. Now what? / Nobody comes to save you.",
+   "score": "57 and 55 (WORKABLE), hookscore.py on English glosses"
+  }
+ ],
+ "voice": {
+  "voice_id": "ZkN6a6cgdOqImz0vUUT1",
+  "name": "Punnamaraju - Telugu Narrator (male)",
+  "model": "eleven_v3",
+  "prompt": "audio/voice_prompt_male.txt"
+ }
+}

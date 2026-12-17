@@ -41,12 +41,27 @@ def norm(word):
 
 
 def letters(text):
-    """How many letters a word or line has (Devanagari vowel signs count too): the basis of its timing."""
-    return sum(1 for ch in text if unicodedata.category(ch)[0] in "LM")
+    """How many letters a word or line has: the basis of its timing.
+
+    Devanagari and Latin: letters plus combining marks. Telugu: aksharas (spoken syllables), because one
+    Telugu syllable is 1 to 3 code points (నువ్వు is 6 code points but 2 syllables)."""
+    n, prev = 0, ""
+    for ch in text:
+        if is_telugu(ch):
+            if unicodedata.category(ch) == "Lo" and prev != "\u0c4d":   # a consonant or vowel not joined by a virama
+                n += 1
+        elif unicodedata.category(ch)[0] in "LM":
+            n += 1
+        prev = ch
+    return n
 
 
 def is_hindi(text):
     return any("\u0900" <= ch <= "\u097f" for ch in text)
+
+
+def is_telugu(text):
+    return any("\u0c00" <= ch <= "\u0c7f" for ch in text)
 
 
 def run(cmd, **kw):
@@ -73,13 +88,47 @@ class Project:
         self.font = str(font)
         hi = self.dir / "fonts" / "hindi.ttf"            # Devanagari captions and hook text (Mukta ExtraBold, OFL)
         self.font_hi = str(hi) if hi.exists() else None
+        te = self.dir / "fonts" / "telugu.ttf"           # Telugu captions and hook text (Noto Sans Telugu ExtraBold, OFL)
+        self.font_te = str(te) if te.exists() else None
 
     def L(self, i): return self.seg[i]["start"]
     def E(self, i): return self.seg[i]["end"]
 
     def words(self, line):
-        """(word, time) for every caption word of a line, timed by each word's share of the letters."""
-        return word_times(line["text"], self.L(line["id"]), self.E(line["id"]))
+        """(word, time) for every caption word of a line, timed by each word's share of the letters.
+
+        If audio/words.json exists (real word times from speech recognition: {"words": [{"text", "start"}, ...]} on
+        the narration timeline), caption words that match a recognised word snap to its real start, and the words in
+        between are spread between those anchors. The caption text itself always comes from the script."""
+        L, E = self.L(line["id"]), self.E(line["id"])
+        est = word_times(line["text"], L, E)
+        asr = getattr(self, "asr", None)
+        if asr is None:
+            f = self.dir / "audio" / "words.json"
+            self.asr = asr = json.loads(f.read_text())["words"] if f.exists() else []
+        cand = [w for w in asr if L - 0.2 <= w["start"] <= E + 0.1]
+        if not cand:
+            return est
+        spoken = {"1": "one", "2": "two", "5": "five", "6": "six", "7": "seven", "am": "am", "a.m.": "am"}
+        key = lambda s: spoken.get(norm(s), norm(s))
+        anchors, j = [(L, L)], 0
+        for (w, te) in est:
+            k = key(w)
+            for jj in range(j, len(cand)):
+                if key(cand[jj]["text"]) == k and k:
+                    anchors.append((te, cand[jj]["start"]))
+                    j = jj + 1
+                    break
+        anchors.append((E, max(E, anchors[-1][1] + 0.05)))
+        out = []
+        for (w, te) in est:
+            for (a0, r0), (a1, r1) in zip(anchors, anchors[1:]):
+                if a0 <= te <= a1:
+                    out.append((w, r0 + (te - a0) / max(1e-6, a1 - a0) * (r1 - r0)))
+                    break
+            else:
+                out.append((w, te))
+        return out
 
     def W(self, line, word):
         """Time the narrator reaches `word` in `line` (first caption word that starts with it)."""
@@ -165,7 +214,7 @@ def tighten(path, maxp=0.26, thr=-42):
 
 def cmd_voice(p, a):
     print(run([sys.executable, SK / "split_takes.py", "--project", p.dir, "--gap", str(a.gap), "--take-gap", "0.5"]))
-    saved = sum(tighten(f) for f in sorted((p.dir / "audio" / "lines").glob("seg*.wav")))
+    saved = sum(tighten(f, maxp=a.max_pause) for f in sorted((p.dir / "audio" / "lines").glob("seg*.wav")))
     print(f"tightened pauses: -{saved:.2f}s")
     print(run([sys.executable, SK / "build_narration.py", "--project", p.dir, "--lead", "0.25", "--tail", str(a.tail),
                "--target", str(a.target)]))
@@ -457,7 +506,8 @@ class Overlay:
             part, cur = [], []
             for i, (w, t) in enumerate(ws):
                 cur.append((w, t))
-                if len(cur) >= 3 or w[-1] in STOPS or i == len(ws) - 1:
+                most = 2 if is_telugu(w) else 3       # Telugu words are long: two per caption
+                if len(cur) >= most or w[-1] in STOPS or i == len(ws) - 1:
                     part.append({"words": cur, "t0": cur[0][1]})
                     cur = []
             for x, y in zip(part, part[1:]):
@@ -468,12 +518,16 @@ class Overlay:
         self.key, self.layer = None, None
 
     def font(self, text, role, shrink=1.0):
-        """The font for a piece of text: Bebas Neue for English, the project's Devanagari font for Hindi."""
-        hi = is_hindi(text) and self.p.font_hi
-        size = {"cap": 104, "top": 128, "small": 34, "tag": 66}[role] * (0.8 if hi else 1.0) * shrink
-        key = (bool(hi), round(size * self.s))
+        """The font for a piece of text: Bebas Neue for English, the project's Devanagari or Telugu font otherwise."""
+        path, k = self.p.font, 1.0
+        if is_telugu(text) and self.p.font_te:
+            path, k = self.p.font_te, (1.0 if role == "small" else 0.7)   # Telugu letters are wide and stack; small text stays readable
+        elif is_hindi(text) and self.p.font_hi:
+            path, k = self.p.font_hi, 0.8
+        size = {"cap": 104, "top": 128, "small": 34, "tag": 66}[role] * k * shrink
+        key = (path, round(size * self.s))
         if key not in self._fonts:
-            self._fonts[key] = ImageFont.truetype(self.p.font_hi if hi else self.p.font, key[1])
+            self._fonts[key] = ImageFont.truetype(path, key[1], layout_engine=ImageFont.Layout.RAQM)
         return self._fonts[key]
 
     def state(self, t):
@@ -772,6 +826,8 @@ def main():
     ap.add_argument("--draft", action="store_true", help="half size, fast encode")
     ap.add_argument("--out", help="output path inside the project (default out/short.mp4)")
     ap.add_argument("--gap", type=float, default=0.32, help="silence between lines (s)")
+    ap.add_argument("--max-pause", type=float, default=0.26,
+                    help="longest pause kept inside a line (s); raise it (about 0.5) for emotional reads with dramatic beats")
     ap.add_argument("--tail", type=float, default=0.8, help="hold after the last word (s): the loop point")
     ap.add_argument("--target", type=float, default=0.0, help="finished length (s): speeds the read up to 15%% to fit; 0 keeps it")
     ap.add_argument("--jobs", type=int, default=0, help="render processes (default: one per CPU)")

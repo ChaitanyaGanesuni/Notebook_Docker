@@ -1,0 +1,7 @@
+# rebuildable from audio/take.mp3 + tools/split_by_words.py + toon_short.py audio
+*.wav
+**/audio/trimmed/
+**/audio/mix.m4a
+**/out/draft.mp4
+**/art/*.png
+**/audio/lines/raw*.wav
