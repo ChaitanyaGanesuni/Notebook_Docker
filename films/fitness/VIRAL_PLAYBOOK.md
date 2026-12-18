@@ -85,3 +85,6 @@ Built from Short #1's real numbers (first test batch: 210 views, **52% stayed / 
 6. **Re-hook with a twist at the midpoint** ("The scale? Barely moved. But look inside."), with a visual mode switch (X-ray).
 7. **The payoff lands on the word**, big; no empty "Ready?" shot before it.
 8. **End by teasing the next episode:** "follow for 30 days of ___".
+9. **Motion must be smooth, or viewers read it as a shaky video and swipe.** Before rendering, measure the head
+   motion over a walking shot: the biggest move in one frame should be under 1 cm, the bob 3-4 cm, and the planted
+   foot should slide less than 1 cm.

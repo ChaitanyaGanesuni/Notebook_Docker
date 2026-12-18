@@ -97,16 +97,16 @@ const CAP = []; {
   if (cur.length) CAP.push(cur);
 }
 const PUNCH = [at(1, 'scale'), at(2, 'watch'), at(4, 'sing'), at(5, 'spike'), at(6, 'barely'), at(7, 'inside'), at(8, 'deep'), at(9, "won't"), at(10, 'thirty')];
-const punch = (t) => { let k = 1; for (const p of PUNCH) { const d = t - p; if (d > 0 && d < 0.9) k = Math.min(k, 1 - 0.1 * Math.sin(Math.min(1, d / 0.12) * Math.PI / 2) * Math.exp(-d * 3)); } return k; };
+const punch = (t) => { let k = 1; for (const p of PUNCH) { const d = t - p; if (d > 0 && d < 0.9) k = Math.min(k, 1 - 0.06 * Math.sin(Math.min(1, d / 0.12) * Math.PI / 2) * Math.exp(-d * 3)); } return k; };
 
 let C = {};
 const BLINKS = []; { let x = 1.3, r = 7; while (x < 60) { BLINKS.push(x); r = (r * 16807) % 2147483647; x += 2.8 + (r % 1000) / 555; } }
 const blinkAt = (t) => { let b = 0; for (const x of BLINKS) { const d = (t - x) / 0.16; if (d > 0 && d < 1) b = Math.max(b, Math.sin(Math.PI * d)); } return b; };
-const SPEED = 1.25, STRIDE2 = 1.44;
+const SPEED = 1.25, STRIDE2 = 1.3;                // m/s, metres per walk cycle (step 0.65 m, about 115 steps a minute)
 function walking(Ax, t0, t, back = 1.6, phase0 = 0) {
-  const dist = SPEED * (t - t0) - back; walk(Ax, { phase: phase0 + (dist + back) / STRIDE2, dist }); return dist;
+  const dist = SPEED * (t - t0) - back; walk(Ax, { phase: phase0 + (dist + back) / STRIDE2, dist, cyc: STRIDE2 }); return dist;
 }
-const hh = (t) => V(0.006 * Math.sin(t * 1.3) + 0.004 * Math.sin(t * 2.9 + 1), 0.005 * Math.sin(t * 1.7 + 2) + 0.003 * Math.sin(t * 3.7), 0.004 * Math.sin(t * 1.1 + 4));
+const hh = (t) => V(0.003 * Math.sin(t * 0.9), 0.002 * Math.sin(t * 1.1 + 2), 0.002 * Math.sin(t * 0.7 + 4));   // a slow float, never a shake
 let TNOW = 0;
 function aimCam(target) { camera.position.add(hh(TNOW)); camera.lookAt(target.add(hh(TNOW + 9).multiplyScalar(0.8))); camera.fov *= punch(TNOW); camera.updateProjectionMatrix(); }
 cam = function (p0, p1, a0, a1, k, f0 = 34, f1 = f0) {
@@ -172,7 +172,7 @@ export function update(frame) {
   look({ def: Math.max(0, D - 0.6) * 0.8, tan: 0.16 + 0.1 * D });
   A.face({ blink: blinkAt(t), squint: 0.06, brow: 0 });
   if (B.root.visible) B.face({ blink: blinkAt(t + 1.7) });
-  const sp = A.world('spine03'); key.target.position.copy(sp); key.position.copy(sp).add(V(1.5, 4, 3));
+  const sp = A.world('spine03'); sp.x = A.root.position.x; sp.y = 1.15; sp.z = Math.round(sp.z * 20) / 20; key.target.position.copy(sp); key.position.copy(sp).add(V(1.5, 4, 3));
   grade.uniforms.dark.value = id === 7 || id === 8 ? 0.55 * (C.on || 0) : 0;
   grade.uniforms.t.value = frame;
   composer.render();

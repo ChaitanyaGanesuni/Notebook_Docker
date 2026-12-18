@@ -54,3 +54,23 @@ barely changes. / And crunches? They won't burn belly fat. Nobody burns fat from
 Comment your steps today, and follow for 30 days of dead hangs.
 
 Still a limit: it's a three.js body, not a filmed person; the face is neutral and the hair is a solid mesh.
+
+---
+# v3.1: "the walking looks like the screen is shaking" (owner's note)
+Measured on 75 frames of the side-tracking shot:
+
+| | Before | After |
+|---|---|---|
+| Biggest head move in one frame | 51 mm (a visible jolt at every footstep) | 6 mm |
+| Jerk (sudden change of motion) | 63 mm | 2.5 mm |
+| Head bob per step | 6.5 cm | 3.2 cm (a real walk is about 3-4 cm) |
+| Planted foot sliding per step | about 14 cm (skating) | 0-0.4 cm |
+
+Causes and fixes:
+- **Hip height jumped at every heel strike**, because it was taken from whichever leg was planted. It's now one smooth curve
+  per step: lowest when both feet are down, highest mid-stance.
+- **Stride didn't match walking speed**, so the planted foot slid. Stride is now 60 % of the cycle length (1.3 m per
+  cycle, about 115 steps a minute).
+- **The main light followed the bobbing chest**, so shadows wobbled. It now follows at a fixed height.
+- **Palms faced outward while walking** (a "shrugging" look). The forearms now twist so the palms face the thighs.
+- **The camera is calmer:** a slower, smaller handheld float and gentler zoom punches.

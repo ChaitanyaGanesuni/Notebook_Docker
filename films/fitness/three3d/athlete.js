@@ -327,12 +327,18 @@ export function stand(A, { t = 0, flex = 0, turn = 0, gaze = V3(0, 0, 1), back =
   A.root.updateMatrixWorld(true);
 }
 
+// turn the forearm about its own axis (palms toward the thighs)
+function twistForearm(A, s, ang) {
+  if (!ang) return; const b = A.bone('lowerarm01.' + s);
+  const d0 = A.rest['wrist.' + s].clone().sub(A.rest['lowerarm01.' + s]).normalize();
+  b.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(d0, ang)); b.updateMatrixWorld(true);
+}
 // walking toward +Z. phase in cycles (1 = two steps); dist = metres walked so far (root z). Feet plant and swing,
 // knees bend forward, the pelvis bobs and sways, the arms swing opposite to the legs.
-export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1 } = {}) {
+export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1, cyc = 1.3 } = {}) {
   A.reset(); A.root.userData.k = 0;
   const root = A.bone('root');
-  const stride = 0.72, hipH = A.rest['upperleg01.L'].y, TAU = Math.PI * 2;
+  const stride = 0.6 * cyc, hipH = A.rest['upperleg01.L'].y, TAU = Math.PI * 2;   // stance lasts 60 % of a cycle: the planted foot stays still
   const p = phase * TAU;
   const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
   // 1) the feet: stance for 60 % of the cycle (heel strike, flat, heel rise), swing for the rest
@@ -349,17 +355,15 @@ export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1 } = {}) {
       pitch = -0.75 * (1 - sm(0, 0.35, u)) + 0.28 * sm(0.7, 1, u); }
     F[s] = { x, fz, fy, pitch, stance, ank: V3(x, fy, dist + A.rest['foot.' + s].z + fz) };
   }
-  // 2) the pelvis: as high as the stance leg allows (a near-straight stance knee, no crouch)
+  // 2) the pelvis: one smooth curve per step (no jumps), lowest at double support (heel strike), highest mid-stance
   const Lleg = len(A, 'upperleg01.L', 'lowerleg01.L') + len(A, 'lowerleg01.L', 'foot.L');
-  let hy = hipH;
-  for (const s of ['L', 'R']) if (F[s].stance) {
-    const dz = F[s].fz - 0.0, dx = 0.02;
-    hy = Math.min(hy, F[s].fy + Math.sqrt(Math.max(0, (0.985 * Lleg) ** 2 - dz * dz - dx * dx)));
-  }
+  const Hmax = 0.083 + 0.975 * Lleg, Hc = 0.083 + Math.sqrt((0.99 * Lleg) ** 2 - (stride / 2) ** 2);
+  const amp = Math.min(0.032, Hmax - Hc), top = Math.min(hipH, Hc + amp);   // a real walk bobs about 3-4 cm
+  const hy = top - amp * (0.5 + 0.5 * Math.cos(2 * p));
   root.position.copy(A.rest['root']); root.position.z += dist;
   root.position.y += hy - hipH;
-  root.position.x += 0.018 * Math.sin(p);                       // sway toward the stance leg
-  root.rotation.set(0.035, turn + 0.07 * Math.sin(p), 0.025 * Math.sin(p));
+  root.position.x += 0.012 * Math.sin(p);                       // sway toward the stance leg
+  root.rotation.set(0.035, turn + 0.05 * Math.sin(p), 0.015 * Math.sin(p));
   root.updateMatrixWorld(true);
   // the chest turns against the pelvis (shoulders oppose hips), the spine keeps the head over the feet
   for (const n of ['spine02', 'spine03']) A.bone(n).rotation.y = -0.06 * Math.sin(p);
@@ -382,6 +386,7 @@ export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1 } = {}) {
     A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
     const el = A.world('lowerarm01.' + s);
     A.aim('lowerarm01.' + s, 'wrist.' + s, el.clone().add(V3(-sg * 0.01, -b * 0.9, b * (0.28 + 0.24 * Math.max(sw, -0.4))).applyQuaternion(yawQ)));
+    twistForearm(A, s, -1.4);                         // palms toward the thighs, not facing out
   }
   A.relax(1);
   // the head stays level and steady while the body bobs (the eyes keep on the path ahead)
