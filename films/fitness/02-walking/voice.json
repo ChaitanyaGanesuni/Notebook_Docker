@@ -1,7 +1,7 @@
 {
  "voice": "am_michael:0.6,am_puck:0.4",
- "f0_expand": 1.3,
- "emph_st": 1.4,
+ "f0_expand": 1.45,
+ "emph_st": 1.6,
  "emph_slow": 1.18,
  "q_rise_st": 4.0,
  "seed": 8,
@@ -10,11 +10,11 @@
  "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
  "lines": {
   "1": {
-   "gap": 0.1,
+   "gap": 0.08,
    "phrases": [
     {
      "text": "Stop trusting your scale.",
-     "speed": 1.0,
+     "speed": 1.06,
      "emph": [
       "stop",
       "scale"
@@ -24,27 +24,27 @@
    ]
   },
   "2": {
-   "gap": 0.08,
+   "gap": 0.06,
    "phrases": [
     {
      "text": "Your belly can shrink,",
-     "speed": 1.06,
+     "speed": 1.12,
      "emph": [
       "shrink"
      ],
-     "pause": 0.04
+     "pause": 0.03
     },
     {
      "text": "before it even moves.",
-     "speed": 1.08,
+     "speed": 1.13,
      "emph": [
       "even"
      ],
-     "pause": 0.12
+     "pause": 0.1
     },
     {
      "text": "Watch.",
-     "speed": 0.98,
+     "speed": 1.0,
      "emph": [
       "watch"
      ],
@@ -53,11 +53,11 @@
    ]
   },
   "3": {
-   "gap": 0.1,
+   "gap": 0.08,
    "phrases": [
     {
      "text": "Ten thousand steps a day.",
-     "speed": 1.06,
+     "speed": 1.12,
      "emph": [
       "thousand"
      ],
@@ -66,19 +66,19 @@
    ]
   },
   "4": {
-   "gap": 0.1,
+   "gap": 0.08,
    "phrases": [
     {
      "text": "Day three.",
-     "speed": 1.0,
+     "speed": 1.06,
      "emph": [
       "three"
      ],
-     "pause": 0.06
+     "pause": 0.05
     },
     {
      "text": "Fast enough to talk, but not sing.",
-     "speed": 1.08,
+     "speed": 1.13,
      "emph": [
       "talk",
       "sing"
@@ -88,27 +88,27 @@
    ]
   },
   "5": {
-   "gap": 0.1,
+   "gap": 0.08,
    "phrases": [
     {
      "text": "Day seven.",
-     "speed": 1.0,
+     "speed": 1.06,
      "emph": [
       "seven"
      ],
-     "pause": 0.06
+     "pause": 0.05
     },
     {
      "text": "Walk after meals.",
-     "speed": 1.06,
+     "speed": 1.12,
      "emph": [
       "after"
      ],
-     "pause": 0.06
+     "pause": 0.05
     },
     {
      "text": "It can blunt the sugar spike.",
-     "speed": 1.08,
+     "speed": 1.13,
      "emph": [
       "spike"
      ],
@@ -117,28 +117,28 @@
    ]
   },
   "6": {
-   "gap": 0.1,
+   "gap": 0.08,
    "phrases": [
     {
      "text": "Day ten.",
-     "speed": 1.0,
+     "speed": 1.06,
      "emph": [
       "ten"
      ],
-     "pause": 0.08
+     "pause": 0.07
     },
     {
      "text": "The scale?",
-     "speed": 1.0,
+     "speed": 1.04,
      "emph": [
       "scale"
      ],
-     "pause": 0.12,
+     "pause": 0.1,
      "rise": 3.5
     },
     {
      "text": "Barely moved.",
-     "speed": 0.98,
+     "speed": 1.02,
      "emph": [
       "barely"
      ],
@@ -147,11 +147,11 @@
    ]
   },
   "7": {
-   "gap": 0.12,
+   "gap": 0.1,
    "phrases": [
     {
      "text": "But look inside.",
-     "speed": 0.98,
+     "speed": 1.02,
      "emph": [
       "inside"
      ],
@@ -160,19 +160,19 @@
    ]
   },
   "8": {
-   "gap": 0.12,
+   "gap": 0.1,
    "phrases": [
     {
      "text": "The deep fat around your organs can shrink,",
-     "speed": 1.07,
+     "speed": 1.12,
      "emph": [
       "deep"
      ],
-     "pause": 0.06
+     "pause": 0.05
     },
     {
      "text": "even when your weight barely changes.",
-     "speed": 1.06,
+     "speed": 1.12,
      "emph": [
       "barely"
      ],
@@ -181,43 +181,58 @@
    ]
   },
   "9": {
-   "gap": 0.12,
+   "gap": 0.1,
    "phrases": [
     {
-     "text": "And crunches?",
-     "speed": 0.98,
+     "text": "Skip the endless crunches.",
+     "speed": 1.1,
      "emph": [
-      "crunches"
-     ],
-     "pause": 0.08,
-     "rise": 3.0
-    },
-    {
-     "text": "They won't burn belly fat.",
-     "speed": 1.07,
-     "emph": [
-      "won't"
+      "endless"
      ],
      "pause": 0.06
     },
     {
-     "text": "Nobody burns fat from one spot.",
-     "speed": 1.07,
+     "text": "You can't spot-burn belly fat.",
+     "speed": 1.12,
      "emph": [
-      "one"
+      "spot"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "That's why the walking matters.",
+     "speed": 1.1,
+     "emph": [
+      "walking"
      ],
      "pause": 0
     }
    ]
   },
   "10": {
-   "gap": 0.5,
+   "gap": 0.12,
    "phrases": [
     {
      "text": "Day thirty.",
-     "speed": 0.86,
+     "speed": 0.92,
      "emph": [
       "thirty"
+     ],
+     "pause": 0.35
+    },
+    {
+     "text": "The scale barely moved...",
+     "speed": 1.04,
+     "emph": [
+      "barely"
+     ],
+     "pause": 0.25
+    },
+    {
+     "text": "but look at that waist.",
+     "speed": 1.02,
+     "emph": [
+      "waist"
      ],
      "pause": 0
     }
@@ -227,16 +242,8 @@
    "gap": 0.04,
    "phrases": [
     {
-     "text": "Results vary.",
-     "speed": 1.04,
-     "emph": [
-      "vary"
-     ],
-     "pause": 0.08
-    },
-    {
      "text": "Comment your steps today,",
-     "speed": 1.07,
+     "speed": 1.12,
      "emph": [
       "steps"
      ],
@@ -244,7 +251,7 @@
     },
     {
      "text": "and follow, for thirty days of dead hangs.",
-     "speed": 1.07,
+     "speed": 1.12,
      "emph": [
       "dead"
      ],

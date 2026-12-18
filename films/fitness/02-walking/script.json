@@ -46,18 +46,18 @@
     },
     {
      "id": 9,
-     "text": "And crunches? They won't burn belly fat. Nobody burns fat from one spot.",
-     "spoken": "And crunches? They won't burn belly fat. Nobody burns fat from one spot."
+     "text": "Skip the endless crunches. You can't spot-burn belly fat. That's why the walking matters.",
+     "spoken": "Skip the endless crunches. You can't spot-burn belly fat. That's why the walking matters."
     },
     {
      "id": 10,
-     "text": "Day 30.",
-     "spoken": "Day thirty."
+     "text": "Day 30. The scale barely moved... but look at that waist.",
+     "spoken": "Day thirty. The scale barely moved... but look at that waist."
     },
     {
      "id": 11,
-     "text": "Results vary. Comment your steps today, and follow for 30 days of dead hangs.",
-     "spoken": "Results vary. Comment your steps today, and follow, for thirty days of dead hangs."
+     "text": "Comment your steps today, and follow for 30 days of dead hangs.",
+     "spoken": "Comment your steps today, and follow, for thirty days of dead hangs."
     }
    ]
   }
@@ -67,7 +67,7 @@
   "Vissers D et al. 2013, PLoS One 8(2):e56415, PMID 23409182: meta-analysis, 15 studies, 852 overweight/obese adults: moderate or high intensity aerobic training reduced visceral fat even without a calorie-restricted diet. Script line 8: 'the deep fat around your organs can shrink' (on screen, the turn fact).",
   "CDC 'Measuring Physical Activity Intensity': in moderate activity you can talk, but not sing. Script line 4.",
   "Buffey AJ et al. 2022, Sports Medicine 52(8):1765-1787, PMID 35147898: light walking breaks lowered post-meal glucose vs sitting. Script line 5: 'It can blunt the sugar spike' (hedged).",
-  "Vispute SS et al. 2011, J Strength Cond Res 25(9):2559-64, PMID 21804427: 6 weeks of ab exercises did not reduce belly fat. Script line 9.",
-  "Day 1 vs Day 30 bodies are an illustration (on screen 'Illustration - results vary'; voice says 'Results vary'). No calorie or kg numbers."
+  "Vispute SS et al. 2011, J Strength Cond Res 25(9):2559-64, PMID 21804427: 6 weeks of ab exercises did not reduce belly fat. Script line 9: 'Skip the endless crunches. You can't spot-burn belly fat.' ('That's why the walking matters' links back to the Vissers/Verheggen visceral-fat line, no comparative number.)",
+  "Day 1 vs Day 30 bodies are an illustration, toned down 20% from the full morph (on screen 'Illustration - results vary'). Line 10 ('the scale barely moved... but look at that waist') describes the illustration, matching Verheggen 2016 (visceral fat fell with little or no weight loss); no guaranteed result is spoken. No calorie or kg numbers."
  ]
 }

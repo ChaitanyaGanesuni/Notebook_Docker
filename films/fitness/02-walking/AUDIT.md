@@ -74,3 +74,14 @@ Causes and fixes:
 - **The main light followed the bobbing chest**, so shadows wobbled. It now follows at a fixed height.
 - **Palms faced outward while walking** (a "shrugging" look). The forearms now twist so the palms face the thighs.
 - **The camera is calmer:** a slower, smaller handheld float and gentler zoom punches.
+
+---
+# v4: owner's 6-point review
+| Point | Done |
+|---|---|
+| 1. Day 30 payoff killed by a spoken "results vary" | The voice now says "Day thirty. The scale barely moved... but look at that waist." On screen: SAME SCALE, then a SMALLER WAIST ring. "Illustration · results vary" is small text only. (I didn't use "energy is steadier / belly fat is actually dropping": unsourced and a guaranteed result.) |
+| 2. Make him actually move | He now walks in every shot, including Day 10, the X-ray, crunches, and the reveal (Day 1 and Day 30 side by side) |
+| 3. Audio | Faster, punchier voice (+5-8 % speed, more pitch movement and emphasis). Music: filtered and quieter on Day 1, opening up toward Day 27; 0.4 s of silence before "thirty"; the reveal slams back on a fuller bar with extra bass. New sounds: a sci-fi scan hum under the X-ray, a buzzer on each crunches X, a pop on TALK ✓, a whoosh + impact on the reveal, a whoosh on the rewind |
+| 4. First 2 s | The belly shrinks (counter 1 → 10) while the scale needle sits still, labelled STUCK; on "Watch." it rewinds ◀◀ to Day 1 |
+| 5. Day 21-27 felt disconnected | "Skip the endless crunches. You can't spot-burn belly fat. That's why the walking matters." |
+| 6. Safe zones / realism | Captions moved up from 69 % to 65 % of the height (they were already above the 76 % overlay line). The citations moved up from 76 % to 73 %. Day 30 toned down by 20 % (morph 0.8) |

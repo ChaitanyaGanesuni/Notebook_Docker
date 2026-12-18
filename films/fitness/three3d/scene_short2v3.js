@@ -72,14 +72,18 @@ const shake = (t, t0, a = 0.03) => { const d = t - t0; return d > 0 && d < 0.35 
 
 // ---------- v3: one day clock drives everything (the belly, the counter, the progress bar) ----------
 const WJ = await (await fetch('../02-walking/audio/words.json')).json();
+const W2 = at(2, 'watch');
 const dayAt = (t) => {
+  if (t < W2 - 0.05) return Math.round(lerp(1, 10, smooth(0.35, W2 - 0.1, t)));          // hook: the belly shrinks, the scale doesn't
+  if (t < W2 + 0.35) return Math.max(1, Math.round(lerp(10, 1, smooth(W2 - 0.05, W2 + 0.3, t))));   // rewind to Day 1
   if (t < LN[4].start - 0.12) return 1; if (t < LN[5].start - 0.12) return 3; if (t < LN[6].start - 0.12) return 7;
   if (t < LN[8].start) return 10;
   if (t < LN[9].start - 0.12) return Math.round(lerp(10, 21, smooth(LN[8].start, LN[8].end, t)));
   if (t < LN[10].start - 0.12) return Math.round(lerp(21, 27, smooth(LN[9].start, LN[9].end, t)));
   return 30;
 };
-const DD = (day) => (day - 1) / 29;
+const DMAX = 0.8;                                   // Day 30 toned down 20 % (science-first brand)
+const DD = (day) => DMAX * (day - 1) / 29;
 // word-by-word captions: Whisper's words, numbers shown as digits, 1-3 words a card
 const CAP = []; {
   const ws = WJ.words.map((w) => ({ ...w, d: w.text.replace(/[.,?!:]+$/, ''), end_p: /[.,?!:]$/.test(w.text) }));
@@ -96,7 +100,7 @@ const CAP = []; {
   for (const w of out) { cur.push(w); if (w.end_p || cur.length === 3) { CAP.push(cur); cur = []; } }
   if (cur.length) CAP.push(cur);
 }
-const PUNCH = [at(1, 'scale'), at(2, 'watch'), at(4, 'sing'), at(5, 'spike'), at(6, 'barely'), at(7, 'inside'), at(8, 'deep'), at(9, "won't"), at(10, 'thirty')];
+const PUNCH = [at(1, 'scale'), at(2, 'watch'), at(4, 'sing'), at(5, 'spike'), at(6, 'barely'), at(7, 'inside'), at(8, 'deep'), at(9, 'spot'), at(10, 'thirty'), at(10, 'waist')];
 const punch = (t) => { let k = 1; for (const p of PUNCH) { const d = t - p; if (d > 0 && d < 0.9) k = Math.min(k, 1 - 0.06 * Math.sin(Math.min(1, d / 0.12) * Math.PI / 2) * Math.exp(-d * 3)); } return k; };
 
 let C = {};
@@ -142,28 +146,29 @@ export function update(frame) {
     const dist = walking(A, t0, t, 1.2, 0.6);
     follow(dist, [-1.2, 1.35, 3.0], [0, 1.12, 0], 36);
   } else if (id === 6) {                               // Day 10: the scale barely moved (front, standing)
-    stand(A, { t, turn: -0.12 });
-    cam([0.4, 1.4, 3.4], [0.35, 1.38, 3.0], [0, 1.2, 0], [0, 1.2, 0], smooth(t0, L.end, t), 36);
+    const dist = walking(A, t0, t, 1.2, 0.15);
+    follow(dist, [0.35, 1.38, 3.1], [0, 1.18, 0], 36);
   } else if (id === 7 || id === 8) {                   // look inside: the X-ray; the deep fat shrinks as the days run
-    stand(A, { t, turn: -1.42, back: 1.3 });
-    const bc = belly(A, -1.42, 0.09);
+    const dist = walking(A, SHOT0[7], t, 1.4, 0.4);
+    const bc = belly(A, 0, 0.12);
     const on = id === 7 ? smooth(at(7, 'inside') - 0.05, at(7, 'inside') + 0.15, t) : 1;
     const g = 1 - 0.55 * smooth(LN[8].start, LN[8].end, t);          // the fat layer shrinks Day 10 -> 21
     look({ xray: on, fk: on, fatC: [0, 1.1, 0.1], fatS: [0.22 * g + 0.02, 0.17 * g + 0.02, 0.4] });
     const k = smooth(SHOT0[7], LN[8].end, t);
-    cam([bc.x + 0.06, 1.32, bc.z + 2.6], [bc.x + 0.06, 1.28, bc.z + 2.2], [bc.x + 0.06, 1.25, bc.z], [bc.x + 0.06, 1.2, bc.z], k, 36);
+    follow(dist, [lerp(2.7, 2.3, k), 1.3, 0.25], [0, 1.2, 0.15], 36);
     C.belly = bc; C.on = on;
   } else if (id === 9) {                               // crunches: front, fat layer on the chest and belly
-    stand(A, { t, turn: -0.15 }); look({ fatC: [0, 1.24, 0.08], fatS: [0.2, 0.28, 0.3], fk: 0.8 * smooth(t0, t0 + 0.3, t) });
-    cam([0.45, 1.45, 3.7], [0.4, 1.42, 3.3], [0, 1.25, 0], [0, 1.25, 0], smooth(t0, L.end, t), 34);
+    const dist = walking(A, t0, t, 1.3, 0.7); look({ fatC: [0, 1.24, 0.08], fatS: [0.2, 0.28, 0.3], fk: 0.8 * smooth(t0, t0 + 0.3, t) });
+    follow(dist, [0.4, 1.45, 3.4], [0, 1.25, 0], 34);
     C.chest = A.world('spine03').add(V(0.0, -0.02, 0.18));
-  } else if (id === 10) {                              // the reveal: Day 1 and Day 30 side by side, close, in profile
+  } else if (id === 10) {                              // the reveal: Day 1 and Day 30 walking side by side, in profile
     const rv = at(10, 'thirty'); C.reveal = rv;
     B.root.visible = t >= rv - 0.02;
-    A.root.position.set(-0.24, 0, 0); A.setDay(0); stand(A, { t, turn: -1.42, back: 1.3 });
-    B.root.position.set(0.5, 0, 0); B.setDay(1); B.set({ def: 0.3, tan: 0.22, sweat: 0.3, xk: 0, fk: 0, tk: 0, tw: 0, xray: 0 }); stand(B, { t: t + 1, turn: -1.42, back: 1.3 });
+    A.setDay(0); const dist = walking(A, t0, t, 0.6, 0.1); A.root.position.z += 0.43;
+    B.setDay(DMAX); B.set({ def: 0.25, tan: 0.22, sweat: 0.3, xk: 0, fk: 0, tk: 0, tw: 0, xray: 0 }); B.root.position.set(0, 0, -0.43); walking(B, t0, t, 0.6, 0.35);
     A.root.updateMatrixWorld(true); B.root.updateMatrixWorld(true);
-    cam([0.08, 1.25, 4.2], [0.08, 1.25, 3.9], [0.08, 1.12, 0], [0.08, 1.14, 0], smooth(t0, t0 + 4, t), 36);
+    follow(dist, [lerp(5.3, 5.0, smooth(t0, t0 + 4, t)), 1.2, 0], [0, 1.02, 0], 36);
+    C.bellyB = belly(B, 0, 0.12); C.bellyA = belly(A, 0, 0.12);
     D = 0;
   } else {                                             // CTA: Day 30 walking at us
     const dist = walking(A, t0, t, 2.4, 0.2);
@@ -270,7 +275,10 @@ function overlay(t) {
   const g = cx.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, 'rgba(6,8,20,0.62)'); g.addColorStop(1, 'rgba(6,8,20,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, 560);
   const { id } = C;
   cx.textAlign = 'center'; cx.textBaseline = 'middle';
-  if (id === 1) scaleIcon(830, 860, pop(t, at(1, 'scale') - 0.05) * 1.3, t, 99);
+  if (id === 1 || (id === 2 && t < W2 + 0.4)) { scaleIcon(830, 760, pop(t, at(1, 'scale') - 0.05) * 1.3 * (1 - clamp((t - W2 - 0.2) / 0.15)), t, 0);
+    if (t > at(1, 'scale') + 0.1 && t < W2) { cx.save(); cx.globalAlpha = clamp((t - at(1, 'scale') - 0.1) / 0.2); cx.textAlign = 'center'; stroked('STUCK', 830, 900, 60, '#ff5d6c', INK, 8); cx.restore(); } }
+  if (id === 2 && t > W2 - 0.05 && t < W2 + 0.45) { cx.save(); cx.globalAlpha = 1 - clamp((t - W2 - 0.3) / 0.15); cx.textAlign = 'center';
+    stroked('◀◀ BACK TO DAY 1', W / 2, 1020, 90, '#ffffff', INK, 12); cx.fillStyle = 'rgba(255,255,255,0.12)'; cx.fillRect(0, 0, W, H); cx.restore(); }
   if (id === 3) { const k = easeOutBack(clamp((t - SHOT0[3]) / 0.25)); cx.save(); cx.translate(W / 2, 820); cx.scale(k, k);
     stroked(C.steps.toLocaleString('en-US'), 0, 0, 230, '#ffffff', INK, 20); stroked('STEPS', 0, 140, 90, '#ffd23f', INK, 12); cx.restore(); }
   if (id === 4) { const [hx, hy] = scr(C.head);
@@ -288,20 +296,24 @@ function overlay(t) {
     if (id === 8) { const la = clamp((t - at(8, 'deep')) / 0.2); if (la > 0) { cx.save(); cx.globalAlpha = la; cx.strokeStyle = '#fff'; cx.lineWidth = 5;
         cx.beginPath(); cx.moveTo(bx + 120, by - 60); cx.lineTo(620, 690); cx.stroke(); cx.textAlign = 'left';
         stroked('VISCERAL FAT', 600, 640, 84, '#ffd23f', INK, 10); stroked('THE DEEP FAT', 600, 720, 50, '#ffffff', INK, 8); stroked('AROUND YOUR ORGANS', 600, 770, 50, '#ffffff', INK, 8); cx.restore(); }
-      cx.save(); cx.globalAlpha = clamp((t - at(8, 'deep')) / 0.2); stroked('VISSERS 2013 · PLOS ONE · 15 STUDIES', W / 2, 1420, 36, '#7dd3fc', INK, 6);
-      cx.globalAlpha = clamp((t - at(8, 'even')) / 0.2); stroked('VERHEGGEN 2016 · OBESITY REVIEWS · 117 STUDIES', W / 2, 1462, 36, '#7dd3fc', INK, 6); cx.restore(); }
+      cx.save(); cx.globalAlpha = clamp((t - at(8, 'deep')) / 0.2); stroked('VISSERS 2013 · PLOS ONE · 15 STUDIES', W / 2, 1360, 36, '#7dd3fc', INK, 6);
+      cx.globalAlpha = clamp((t - at(8, 'even')) / 0.2); stroked('VERHEGGEN 2016 · OBESITY REVIEWS · 117 STUDIES', W / 2, 1402, 36, '#7dd3fc', INK, 6); cx.restore(); }
     if (id === 7) { const f = 1 - clamp((t - at(7, 'inside')) / 0.12); if (t >= at(7, 'inside') && f > 0) { cx.fillStyle = `rgba(120,190,255,${0.5 * f})`; cx.fillRect(0, 0, W, H); } } }
   if (id === 9) { const [px, py] = scr(C.chest); const ty = 1060;
     stroked('CRUNCHES', px, ty - 130, 84, '#ffffff', INK, 12); stroked('SPOT FAT LOSS', px, ty, 84, '#ffffff', INK, 12);
     cx.save(); cx.strokeStyle = '#ef3340'; cx.lineWidth = 12;
-    cx.globalAlpha = clamp((t - at(9, "won't")) / 0.15); cx.beginPath(); cx.moveTo(px - 220, ty - 130); cx.lineTo(px + 220, ty - 142); cx.stroke();
-    cx.globalAlpha = clamp((t - at(9, 'one')) / 0.15); cx.beginPath(); cx.moveTo(px - 290, ty); cx.lineTo(px + 290, ty - 14); cx.stroke(); cx.restore();
-    badge(px + 280, ty - 140, 'cross', pop(t, at(9, "won't")), 58); badge(px + 330, ty - 10, 'cross', pop(t, at(9, 'one')), 58); }
+    cx.globalAlpha = clamp((t - at(9, 'endless')) / 0.15); cx.beginPath(); cx.moveTo(px - 220, ty - 130); cx.lineTo(px + 220, ty - 142); cx.stroke();
+    cx.globalAlpha = clamp((t - at(9, 'spot')) / 0.15); cx.beginPath(); cx.moveTo(px - 290, ty); cx.lineTo(px + 290, ty - 14); cx.stroke(); cx.restore();
+    badge(px + 280, ty - 140, 'cross', pop(t, at(9, 'endless')), 58); badge(px + 330, ty - 10, 'cross', pop(t, at(9, 'spot')), 58); }
   if (id === 10) { const rv = C.reveal;
-    stroked('DAY 1', W * 0.3, 1120, 120, '#ffffff', INK, 14);
+    stroked('DAY 1', W * 0.3, 1040, 120, '#ffffff', INK, 14);
     if (t < rv) { cx.save(); cx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 9); stroked('?', W * 0.72, 760, 460, 'rgba(255,255,255,0.9)', INK, 18); cx.restore(); }
-    const k = easeOutBack(clamp((t - rv + 0.05) / 0.25)); cx.save(); cx.translate(W * 0.72, 1120); cx.scale(k, k); stroked('DAY 30', 0, 0, 120, '#7dffb0', INK, 14); cx.restore();
-    if (t >= rv) stroked('ILLUSTRATION · RESULTS VARY', W / 2, 1205, 42, 'rgba(255,255,255,0.92)', INK, 8);
+    const k = easeOutBack(clamp((t - rv + 0.05) / 0.25)); cx.save(); cx.translate(W * 0.72, 1040); cx.scale(k, k); stroked('DAY 30', 0, 0, 120, '#7dffb0', INK, 14); cx.restore();
+    if (t >= rv) stroked('ILLUSTRATION · RESULTS VARY', W / 2, 1120, 40, 'rgba(255,255,255,0.92)', INK, 8);
+    scaleIcon(W / 2, 640, pop(t, at(10, 'scale') - 0.05) * 0.9, t, 0);
+    if (t >= at(10, 'scale') + 0.2) { cx.save(); cx.globalAlpha = clamp((t - at(10, 'scale') - 0.2) / 0.2); cx.textAlign = 'center'; stroked('SAME SCALE', W / 2, 760, 56, '#ffffff', INK, 8); cx.restore(); }
+    if (C.bellyB) { const [bx, by] = scr(C.bellyB); ring(bx, by, 120, t, easeOutBack(clamp((t - at(10, 'waist')) / 0.3)), '#7dffb0');
+      if (t >= at(10, 'waist')) { cx.save(); cx.globalAlpha = clamp((t - at(10, 'waist')) / 0.2); cx.textAlign = 'center'; stroked('SMALLER WAIST', bx, by - 170, 60, '#7dffb0', INK, 8); cx.restore(); } }
     const f = 1 - clamp((t - rv) / 0.12); if (t >= rv && f > 0) { cx.fillStyle = `rgba(255,255,255,${0.6 * f})`; cx.fillRect(0, 0, W, H); } }
   if (id === 11) { const k = easeOutBack(clamp((t - at(11, 'follow') + 0.05) / 0.3));
     if (k > 0.01) { cx.save(); cx.translate(W / 2, 1090); cx.scale(k, k);
@@ -323,8 +335,8 @@ function overlay(t) {
     cx.restore(); }
   // ----- word-by-word captions -----
   { const g = CAP.find((c) => t >= c[0].start - 0.05 && t < (CAP[CAP.indexOf(c) + 1] ? CAP[CAP.indexOf(c) + 1][0].start - 0.05 : c[c.length - 1].end + 0.3));
-    if (g && id !== 10) {
-      const y = 1330, size = 100; cx.font = `${size}px Cond`;
+    if (g && !(id === 10 && t < at(10, 'thirty') + 0.7)) {
+      const y = 1240, size = 100; cx.font = `${size}px Cond`;
       const txt = g.map((w) => w.d.toUpperCase()); const sp = 26; const ws = txt.map((x) => cx.measureText(x).width);
       let total = ws.reduce((a, b) => a + b, 0) + sp * (txt.length - 1); const sc = Math.min(1, (W - 100) / total);
       const gk = easeOutBack(clamp((t - g[0].start + 0.05) / 0.15));

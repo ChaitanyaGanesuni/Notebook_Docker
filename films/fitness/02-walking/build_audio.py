@@ -39,16 +39,18 @@ L0 = {i: A[i]["start"] for i in A}
 cues = [
     {"type": "impact", "t": 0.0, "gain": 0.45},                        # frame 0: the slam push-in
     {"type": "pop", "t": at(1, "scale"), "gain": 0.5},
-    {"type": "whoosh", "t": L0[2] - 0.15, "gain": 0.3}, {"type": "click", "t": at(2, "watch"), "gain": 0.5},
-    {"type": "ticks", "t": L0[3], "gain": 0.35},                       # the step counter racing
-    {"type": "tick", "t": L0[4], "gain": 0.5}, {"type": "click", "t": at(4, "talk"), "gain": 0.5}, {"type": "stamp", "t": at(4, "sing"), "gain": 0.5},
+    {"type": "ticks", "t": at(1, "scale") + 0.2, "gain": 0.25},       # the day counter running while the needle sits still
+    {"type": "whoosh", "t": at(2, "watch") - 0.1, "gain": 0.4},        # the rewind to Day 1
+    {"type": "ticks", "t": L0[3], "gain": 0.4},                        # the step counter racing
+    {"type": "tick", "t": L0[4], "gain": 0.5}, {"type": "pop", "t": at(4, "talk") + 0.1, "gain": 0.6}, {"type": "stamp", "t": at(4, "sing") + 0.1, "gain": 0.45},
     {"type": "tick", "t": L0[5], "gain": 0.5}, {"type": "pop", "t": at(5, "spike"), "gain": 0.45},
-    {"type": "tick", "t": L0[6], "gain": 0.5}, {"type": "stamp", "t": at(6, "barely"), "gain": 0.55},
+    {"type": "tick", "t": L0[6], "gain": 0.5}, {"type": "stamp", "t": at(6, "barely"), "gain": 0.5},
     {"type": "riser", "t": L0[7] - 0.3, "dur": 0.9, "gain": 0.35}, {"type": "boom", "t": at(7, "inside"), "gain": 0.5},
-    {"type": "shimmer", "t": at(8, "deep"), "gain": 0.35}, {"type": "click", "t": at(8, "barely"), "gain": 0.45},
-    {"type": "stamp", "t": at(9, "won't"), "gain": 0.6}, {"type": "stamp", "t": at(9, "one"), "gain": 0.5},
-    {"type": "riser", "t": at(9, "one") + 0.2, "dur": at(10, "thirty") - at(9, "one") - 0.2, "gain": 0.4},
-    {"type": "impact", "t": at(10, "thirty"), "gain": 0.65}, {"type": "boom", "t": at(10, "thirty"), "gain": 0.55},
+    {"type": "shimmer", "t": at(8, "deep"), "gain": 0.3}, {"type": "click", "t": at(8, "barely"), "gain": 0.45},
+    {"type": "riser", "t": at(9, "walking"), "dur": at(10, "thirty") - at(9, "walking"), "gain": 0.45},
+    {"type": "whoosh", "t": at(10, "thirty") - 0.12, "gain": 0.55},
+    {"type": "impact", "t": at(10, "thirty"), "gain": 0.65}, {"type": "boom", "t": at(10, "thirty"), "gain": 0.6},
+    {"type": "pop", "t": at(10, "waist"), "gain": 0.4},
     {"type": "pop", "t": at(11, "comment"), "gain": 0.45}, {"type": "shimmer", "t": at(11, "dead"), "gain": 0.3},
 ]
 cues = [c for c in cues if c["gain"] > 0]
@@ -57,14 +59,42 @@ for i in (4, 5, 6, 9, 11):  # a soft whoosh on every other cut (seeds vary the p
 json.dump({"duration": TOTAL, "cues": cues}, open(P / "sfx_cues.json", "w"), indent=1)
 subprocess.run([sys.executable, SK / "build_sfx.py", "--project", P], check=True)
 
-# ---------- the bed: "Inspiration" (FreePD, public domain / CC0), 117 BPM ----------
-# a short dip before the Day 30 reveal (the beat drops out, then slams back with the impact); no fade at the end so
-# the loop back to the hook has no dead air
+# ---------- two effects the library doesn't have: an X-ray scan hum and a "wrong" buzzer ----------
+SR = 44100
+fx, fsr = sf.read(P / "audio" / "sfx.wav"); fx = fx if fx.ndim == 2 else np.stack([fx, fx], 1)
+def place(sig, t, gain):
+    i = int(t * SR); j = min(len(fx), i + len(sig)); fx[i:j] += (sig[: j - i, None] * gain)
+def scan(dur):     # a rising sci-fi hum with a slow sweep
+    n = int(dur * SR); tt = np.arange(n) / SR; f = 110 + 60 * tt / dur
+    x = 0.6 * np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR) + 0.15 * np.sin(2 * np.pi * np.cumsum(f * 3.0) / SR)
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * 6 * tt); env = np.minimum(1, tt / 0.15) * np.minimum(1, (dur - tt) / 0.4); return x * env
+def buzzer(dur=0.32):  # two short square-ish blips, low
+    n = int(dur * SR); tt = np.arange(n) / SR; x = np.tanh(4 * np.sin(2 * np.pi * 150 * tt)) * 0.5
+    gate = ((tt < 0.13) | ((tt > 0.17) & (tt < 0.3))).astype(float); return x * gate * np.exp(-tt * 3)
+place(scan(min(3.2, L0[9] - at(7, "inside"))), at(7, "inside"), 0.22)
+place(buzzer(), at(9, "endless"), 0.35); place(buzzer(), at(9, "spot"), 0.3)
+sf.write(P / "audio" / "sfx.wav", fx, SR)
+
+# ---------- the bed: "Inspiration" (FreePD, CC0). Build: filtered and quieter on Day 1, opening up toward Day 27;
+# a dropout before the reveal; the reveal slams back in full with extra low end ----------
+from scipy.signal import butter, sosfilt
 day30 = at(10, "thirty")
 MUS = P.parent / "music" / "Inspiration.mp3"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUS, "-af",
-                f"atrim=0:{TOTAL + 0.05},asetpts=N/SR/TB,volume='if(between(t,{day30 - 0.55},{day30 - 0.02}),0.18,1)':eval=frame,"
-                f"afade=t=out:st={TOTAL - 0.03}:d=0.03", "-ar", "44100", "-ac", "2", P / "audio" / "bed.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUS, "-ar", str(SR), "-ac", "2", P / "audio" / "bed_raw.wav"], check=True)
+m, _ = sf.read(P / "audio" / "bed_raw.wav"); m = m[int(2.0 * SR):]                    # start on the beat
+n = int((TOTAL + 0.05) * SR); A1 = m[:n].copy(); B1 = m[int(40 * SR): int(40 * SR) + n].copy()   # the drop: a later bar
+lp = sosfilt(butter(2, 900, "low", fs=SR, output="sos"), A1, axis=0)
+tt = np.arange(n) / SR; k = np.clip((tt - 0.3) / max(1, day30 - 1.0), 0, 1) ** 1.3       # 0 -> 1 over Day 1..27
+build = (lp * (1 - k)[:, None] + A1 * k[:, None]) * (0.5 + 0.75 * k)[:, None]
+bass = sosfilt(butter(2, 140, "low", fs=SR, output="sos"), B1, axis=0)
+dropm = B1 * 1.35 + bass * 1.0
+gap0, gap1 = day30 - 0.5, day30 - 0.02
+bed = np.where((tt < gap0)[:, None], build, 0.0)
+fadein = np.clip((tt - gap1) / 0.01, 0, 1)
+bed = bed + dropm * fadein[:, None]
+bed[(tt >= gap0) & (tt < gap1)] = 0.0
+bed[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))[:, None]
+sf.write(P / "audio" / "bed.wav", np.clip(bed, -1, 1) * 0.9, SR)
 # ---------- mix ----------
 MUSIC_DB = sys.argv[1] if len(sys.argv) > 1 else "-3"
 subprocess.run([sys.executable, SK / "mix_soundtrack.py", "--project", P, "--voice", "audio/narration.m4a", "--sfx", "audio/sfx.wav",

@@ -1,7 +1,7 @@
 # 30days Club #2: upload kit (walking 10,000 steps, belly), v3
 
-**File:** `out/short.mp4` (1080x1920, 30 fps, 31.5 s, -14 LUFS). **Cover:** `packaging/cover.jpg`
-(Day 1 vs Day 30 in profile + "WORTH IT?"), or pick the frame at about 26 s (the reveal) in the app.
+**File:** `out/short.mp4` (1080x1920, 30 fps, 32.3 s, -14 LUFS). **Cover:** `packaging/cover.jpg`
+(Day 1 vs Day 30 in profile + "WORTH IT?"), or pick the frame at about 25.4 s (the reveal) in the app.
 
 ## Title (40 characters: fits the mobile feed whole)
 Your Belly After 30 Days of 10,000 Steps
