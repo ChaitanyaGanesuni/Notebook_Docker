@@ -337,7 +337,7 @@ function overlay(t) {
   // ----- smear cut: 4 frames of horizontal motion blur at each new shot -----
   if (C.cut < 4 / FPS && t > 0.05) { const f = 1 - C.cut / (4 / FPS); cx.save(); cx.globalAlpha = 0.22 * f;
     for (let k = 1; k <= 5; k++) cx.drawImage(comp, (k % 2 ? 1 : -1) * k * 34 * f, 0); cx.restore(); }
-  cx.textAlign = 'center'; cx.textBaseline = 'middle'; stroked('DAY 30 CLUB', W - 190, 118, 44, '#ffffff', 'rgba(8,10,24,0.9)', 8);
+  cx.textAlign = 'center'; cx.textBaseline = 'middle'; stroked('30DAYS CLUB', W - 190, 118, 44, '#ffffff', 'rgba(8,10,24,0.9)', 8);
   cx.restore && 0;
 }
 
