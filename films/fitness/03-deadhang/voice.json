@@ -1,0 +1,272 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.45,
+ "emph_st": 1.6,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.06,
+ "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
+ "lines": {
+  "1": {
+   "gap": 0.12,
+   "phrases": [
+    {
+     "text": "How long can you hang?",
+     "speed": 1.04,
+     "emph": [
+      "long"
+     ],
+     "pause": 0,
+     "rise": 4.0
+    }
+   ]
+  },
+  "2": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Your grip may predict your lifespan.",
+     "speed": 1.1,
+     "emph": [
+      "lifespan"
+     ],
+     "pause": 0.12
+    },
+    {
+     "text": "Watch thirty days of dead hangs.",
+     "speed": 1.12,
+     "emph": [
+      "thirty"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "3": {
+   "gap": 0.1,
+   "phrases": [
+    {
+     "text": "Day one.",
+     "speed": 1.04,
+     "emph": [
+      "one"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "Fifteen seconds...",
+     "speed": 1.04,
+     "emph": [
+      "fifteen"
+     ],
+     "pause": 0.3
+    },
+    {
+     "text": "and his hands give out.",
+     "speed": 1.08,
+     "emph": [
+      "give"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Day five.",
+     "speed": 1.06,
+     "emph": [
+      "five"
+     ],
+     "pause": 0.05
+    },
+    {
+     "text": "Three short hangs.",
+     "speed": 1.1,
+     "emph": [
+      "three"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "Stop before it hurts.",
+     "speed": 1.1,
+     "emph": [
+      "before"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "5": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Day ten.",
+     "speed": 1.06,
+     "emph": [
+      "ten"
+     ],
+     "pause": 0.05
+    },
+    {
+     "text": "Shoulders down,",
+     "speed": 1.08,
+     "emph": [
+      "down"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "not up by your ears.",
+     "speed": 1.12,
+     "emph": [
+      "ears"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "6": {
+   "gap": 0.1,
+   "phrases": [
+    {
+     "text": "Myth:",
+     "speed": 1.0,
+     "emph": [
+      "myth"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "it won't make you taller.",
+     "speed": 1.1,
+     "emph": [
+      "taller"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "Any stretch fades within about an hour.",
+     "speed": 1.12,
+     "emph": [
+      "hour"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "7": {
+   "gap": 0.1,
+   "phrases": [
+    {
+     "text": "Day twenty.",
+     "speed": 1.06,
+     "emph": [
+      "twenty"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "Here's what's working:",
+     "speed": 1.08,
+     "emph": [
+      "working"
+     ],
+     "pause": 0.1
+    },
+    {
+     "text": "your forearms.",
+     "speed": 1.02,
+     "emph": [
+      "forearms"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.12,
+   "phrases": [
+    {
+     "text": "In a hundred and forty thousand people,",
+     "speed": 1.12,
+     "emph": [
+      "forty"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "every five kilos of weaker grip",
+     "speed": 1.12,
+     "emph": [
+      "weaker"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "was linked to a sixteen percent higher risk of death.",
+     "speed": 1.12,
+     "emph": [
+      "sixteen"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "9": {
+   "gap": 0.12,
+   "phrases": [
+    {
+     "text": "Day thirty.",
+     "speed": 0.92,
+     "emph": [
+      "thirty"
+     ],
+     "pause": 0.35
+    },
+    {
+     "text": "Fifteen seconds...",
+     "speed": 1.02,
+     "emph": [
+      "fifteen"
+     ],
+     "pause": 0.25
+    },
+    {
+     "text": "to a full minute.",
+     "speed": 1.0,
+     "emph": [
+      "minute"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "10": {
+   "gap": 0.04,
+   "phrases": [
+    {
+     "text": "Comment your hang time,",
+     "speed": 1.12,
+     "emph": [
+      "hang"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "and follow, for thirty days of squats.",
+     "speed": 1.12,
+     "emph": [
+      "squats"
+     ],
+     "pause": 0
+    }
+   ]
+  }
+ }
+}

@@ -393,3 +393,46 @@ export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1, cyc = 1.3
   A.aim2('neck01', 'head', V3(0, 1, 0.06).normalize(), V3(0, 0, 1), V3(0, -0.06, 1).applyQuaternion(yawQ));
   A.root.updateMatrixWorld(true);
 }
+
+// dead hang from a bar at height barY (the grip line), hands +-grip from the centre, the bar along X at z = barZ.
+// shrug 0..1 = shoulders up by the ears (bad form); fail 0..1 = a grip-failure tremor; drop = metres fallen
+// after letting go (hands open, the whole body falls); sway = a small pendulum angle (radians).
+export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fail = 0, drop = 0, sway = 0, release = 0 } = {}) {
+  A.reset(); A.root.userData.k = 0;
+  const root = A.bone('root');
+  for (const s of ['L', 'R']) { const c = A.bone('clavicle.' + s); c.position.y += 0.045 * shrug; }
+  root.updateMatrixWorld(true);
+  const sh0 = A.world('upperarm01.L');
+  const a = len(A, 'upperarm01.L', 'lowerarm01.L'), b = len(A, 'lowerarm01.L', 'wrist.L'), hnd = 0.075;
+  const reach = 0.985 * (a + b) + hnd, dx = grip - Math.abs(sh0.x);
+  const armL = 0.985 * (a + b); void reach;
+  const shY = barY - 0.085 - hnd * 0.55 - Math.sqrt(Math.max(0.01, armL * armL - dx * dx));
+  root.position.y += shY - sh0.y - drop;
+  root.position.z += barZ;
+  const tr = fail * 0.006;                                       // tremor: tiny, fast, not a shake of the frame
+  root.rotation.set(sway + tr * Math.sin(t * 61), 0, 0.4 * tr * Math.sin(t * 47 + 1));
+  root.updateMatrixWorld(true);
+  for (const s of ['L', 'R']) {
+    const sg = s === 'L' ? 1 : -1;
+    const H = V3(sg * grip, barY - 0.085 - drop + 0.12 * release, barZ - 0.03);   // the hand sits behind the bar, the fingers come over the top   // the hand target (wrist end), on the bar
+    const S = A.world('upperarm01.' + s);
+    const W = H.clone().sub(V3(0, hnd * 0.55, 0));
+    const E = ik2(S, W, a, b, V3(sg * 0.6, 0, -0.8));
+    A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
+    A.aim('lowerarm01.' + s, 'wrist.' + s, W);
+    // overhand grip: fingers up and over the bar, the back of the hand toward the body
+    A.aim2('wrist.' + s, 'finger3-1.' + s, V3(0, 1, -0.1).normalize(), V3(sg, 0, 0), V3(0, 0, 1));
+  }
+  A.fist(1.0 * (1 - release));
+  const thigh = len(A, 'upperleg01.L', 'lowerleg01.L'), shin = len(A, 'lowerleg01.L', 'foot.L');
+  for (const s of ['L', 'R']) {
+    const hip = A.world('upperleg01.' + s);
+    const kn = hip.clone().add(V3(0, -thigh * 0.995, 0.05));
+    A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
+    const an = A.world('lowerleg01.' + s).add(V3(0, -shin * 0.99, -0.025));
+    A.aim('lowerleg01.' + s, 'foot.' + s, an);
+    A.aim2('foot.' + s, 'toe3-1.' + s, V3(0, -0.75, 0.66).normalize(), V3(0, 1, 0), V3(0, 0.6, 0.8));
+  }
+  A.aim2('neck01', 'head', V3(0, 1, 0.04).normalize(), V3(0, 0, 1), V3(0, -0.08, 1));
+  A.root.updateMatrixWorld(true);
+}

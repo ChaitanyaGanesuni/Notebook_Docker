@@ -1,0 +1,99 @@
+{
+ "total_duration": 35.307,
+ "lead_in": 0.08,
+ "tail_out": 0.06,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "How long can you hang?",
+   "vo": "How long can you hang?",
+   "start": 0.08,
+   "end": 1.18,
+   "duration": 1.1
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "Your grip may predict your lifespan. Watch 30 days of dead hangs.",
+   "vo": "Your grip may predict your lifespan. Watch thirty days of dead hangs.",
+   "start": 1.293,
+   "end": 4.872,
+   "duration": 3.578
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Day 1. 15 seconds... and his hands give out.",
+   "vo": "Day one. Fifteen seconds... and his hands give out.",
+   "start": 4.945,
+   "end": 8.415,
+   "duration": 3.47
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Day 5. Three short hangs. Stop before it hurts.",
+   "vo": "Day five. Three short hangs. Stop before it hurts.",
+   "start": 8.51,
+   "end": 11.609,
+   "duration": 3.099
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "Day 10. Shoulders down, not up by your ears.",
+   "vo": "Day ten. Shoulders down, not up by your ears.",
+   "start": 11.673,
+   "end": 14.612,
+   "duration": 2.939
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "Myth: it won't make you taller. Any stretch fades within about an hour.",
+   "vo": "Myth: it won't make you taller. Any stretch fades within about an hour.",
+   "start": 14.682,
+   "end": 18.48,
+   "duration": 3.797
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Day 20. Here's what's working: your forearms.",
+   "vo": "Day twenty. Here's what's working: your forearms.",
+   "start": 18.592,
+   "end": 21.749,
+   "duration": 3.156
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "In 140,000 people, every 5 kilos of weaker grip was linked to a 16% higher risk of death.",
+   "vo": "In a hundred and forty thousand people, every five kilos of weaker grip was linked to a sixteen percent higher risk of death.",
+   "start": 21.852,
+   "end": 28.122,
+   "duration": 6.27
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "Day 30. 15 seconds... to a full minute.",
+   "vo": "Day thirty. Fifteen seconds... to a full minute.",
+   "start": 28.259,
+   "end": 32.022,
+   "duration": 3.763
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "Comment your hang time, and follow for 30 days of squats.",
+   "vo": "Comment your hang time, and follow, for thirty days of squats.",
+   "start": 32.133,
+   "end": 35.247,
+   "duration": 3.114
+  }
+ ]
+}

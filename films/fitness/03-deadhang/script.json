@@ -1,0 +1,66 @@
+{
+ "title": "Dead Hang Every Day for 30 Days: Your Grip?",
+ "series": "30DAYS CLUB \u00b7 #3",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "How long can you hang?",
+     "spoken": "How long can you hang?"
+    },
+    {
+     "id": 2,
+     "text": "Your grip may predict your lifespan. Watch 30 days of dead hangs.",
+     "spoken": "Your grip may predict your lifespan. Watch thirty days of dead hangs."
+    },
+    {
+     "id": 3,
+     "text": "Day 1. 15 seconds... and his hands give out.",
+     "spoken": "Day one. Fifteen seconds... and his hands give out."
+    },
+    {
+     "id": 4,
+     "text": "Day 5. Three short hangs. Stop before it hurts.",
+     "spoken": "Day five. Three short hangs. Stop before it hurts."
+    },
+    {
+     "id": 5,
+     "text": "Day 10. Shoulders down, not up by your ears.",
+     "spoken": "Day ten. Shoulders down, not up by your ears."
+    },
+    {
+     "id": 6,
+     "text": "Myth: it won't make you taller. Any stretch fades within about an hour.",
+     "spoken": "Myth: it won't make you taller. Any stretch fades within about an hour."
+    },
+    {
+     "id": 7,
+     "text": "Day 20. Here's what's working: your forearms.",
+     "spoken": "Day twenty. Here's what's working: your forearms."
+    },
+    {
+     "id": 8,
+     "text": "In 140,000 people, every 5 kilos of weaker grip was linked to a 16% higher risk of death.",
+     "spoken": "In a hundred and forty thousand people, every five kilos of weaker grip was linked to a sixteen percent higher risk of death."
+    },
+    {
+     "id": 9,
+     "text": "Day 30. 15 seconds... to a full minute.",
+     "spoken": "Day thirty. Fifteen seconds... to a full minute."
+    },
+    {
+     "id": 10,
+     "text": "Comment your hang time, and follow for 30 days of squats.",
+     "spoken": "Comment your hang time, and follow, for thirty days of squats."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Leong DP et al. 2015, Lancet 386(9990):266-73, PMID 25982160 (PURE study): 139,691 adults in 17 countries; each 5 kg lower grip strength went with a 16% higher risk of death from any cause (HR 1.16, 95% CI 1.13-1.20), and grip was a stronger predictor of all-cause and cardiovascular death than systolic blood pressure. An association, not proof that training grip extends life (the authors say so). Script lines 2 ('may predict your lifespan') and 8 ('was linked to'); on screen as the turn fact.",
+  "Rodacki ALF et al. 2007, Rev Bras Fisioter 11(1):63-71, doi 10.1590/S1413-35552007000100011: spinal traction raised stature by about 6-7 mm, and the effect was transient, lasting about one hour. Script line 6: 'Any stretch fades within about an hour.'",
+  "Form and dose (lines 4-5): short holds (beginners 10-15 s, build up), shoulders kept down and active, stop before pain; skip it or get advice with a shoulder problem (The Conversation / Swinburne University physiotherapy explainer, 2023). Hedged practical advice, no numbers claimed as research.",
+  "Hang times (15 s on Day 1, 60 s on Day 30) and the body change are an illustration of one person's progress, labelled on screen 'Illustration - results vary'; not a claim about what everyone will reach."
+ ]
+}
