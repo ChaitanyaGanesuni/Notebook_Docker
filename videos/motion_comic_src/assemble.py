@@ -22,6 +22,8 @@ TRANS = [("zoomin", .4),      # aerial -> close-up
          ("circleopen", .4),  # rising to the hero shot
          ("fade", .8)]        # into the sunset silhouette
 FPS = 24
+# frames of each clip to use (the rest broke apart); missing = use all
+USE = {"s02": 76}
 
 inputs, chains = [], []
 for i, slot in enumerate(SLOTS):
@@ -29,8 +31,21 @@ for i, slot in enumerate(SLOTS):
     inputs += ["-i", path]
     # pad each clip so the overlap of the following transition does not eat its slot
     pad = TRANS[i][1] if i < len(TRANS) else 0
-    chains.append(f"[{i}:v]fps={FPS},scale=1920:1080:flags=lanczos,setsar=1,"
-                  f"tpad=stop_mode=clone:stop_duration={slot},trim=duration={slot + pad},"
+    name = f"s{i + 1:02d}"
+    n = USE.get(name) or int(subprocess.run(
+        ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+         "stream=nb_read_frames", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip())
+    need = slot + pad
+    factor = need / (n / FPS)
+    slow = (f"setpts={factor:.4f}*PTS,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+            if factor > 1.05 else "")
+    frames_out = int(need * FPS) + 2
+    # gentle 8% push-in over the shot, so the camera always moves
+    push = (f"zoompan=z='1+0.08*on/{frames_out}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+            f":d=1:s=1920x1080:fps={FPS},")
+    chains.append(f"[{i}:v]trim=end_frame={n},setpts=PTS-STARTPTS,fps={FPS},{slow}"
+                  f"scale=1920:1080:flags=lanczos,setsar=1,{push}"
+                  f"tpad=stop_mode=clone:stop_duration=1,trim=duration={need},"
                   f"setpts=PTS-STARTPTS,format=yuv420p[v{i}]")
 # chain the xfades
 prev, t = "v0", 0.0
