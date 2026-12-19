@@ -407,6 +407,8 @@ export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1, cyc = 1.3
 // dead hang from a bar at height barY (the grip line), hands +-grip from the centre, the bar along X at z = barZ.
 // shrug 0..1 = shoulders up by the ears (bad form); fail 0..1 = a grip-failure tremor; drop = metres fallen
 // after letting go (hands open, the whole body falls); sway = a small pendulum angle (radians).
+// overhand grip: the bar in the palm, the knuckles over the top, the fingertips down the front; the thumb tucked under
+const GRIP = { j: [1.3, 1.6, 1.3], th: [-0.6, 0.0, -1.0], k: 1, hz: -0.022, hy: -0.06 };
 export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fail = 0, drop = 0, sway = 0, release = 0, lower = 0 } = {}) {
   A.reset(); A.root.userData.k = 0;
   const root = A.bone('root');
@@ -416,7 +418,7 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
   const a = len(A, 'upperarm01.L', 'lowerarm01.L'), b = len(A, 'lowerarm01.L', 'wrist.L'), hnd = 0.075;
   const reach = 0.985 * (a + b) + hnd, dx = grip - Math.abs(sh0.x - A.root.position.x);
   const armL = 0.985 * (a + b); void reach;
-  const shY = barY - 0.085 - hnd * 0.55 - Math.sqrt(Math.max(0.01, armL * armL - dx * dx));
+  const shY = barY + GRIP.hy - hnd * 0.55 - Math.sqrt(Math.max(0.01, armL * armL - dx * dx));
   root.position.y += shY - sh0.y - drop;
   root.position.z += barZ - A.root.position.z;
   const tr = fail * 0.006;                                       // tremor: tiny, fast, not a shake of the frame
@@ -424,7 +426,7 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
   root.updateMatrixWorld(true);
   for (const s of ['L', 'R']) {
     const sg = s === 'L' ? 1 : -1;
-    const H = V3(A.root.position.x + sg * grip, barY - 0.085 - drop + 0.12 * release, barZ - 0.03);   // the hand sits behind the bar, the fingers come over the top   // the hand target (wrist end), on the bar
+    const H = V3(A.root.position.x + sg * grip, barY + GRIP.hy - drop + 0.12 * release, barZ + GRIP.hz);   // the hand sits behind the bar, the fingers come over the top   // the hand target (wrist end), on the bar
     const S = A.world('upperarm01.' + s);
     let W = H.clone().sub(V3(0, hnd * 0.55, 0));
     if (lower > 0) { const th = Math.PI * 0.92 * lower, L2 = 0.97 * (a + b);     // overhead -> out to the side -> down by the hips
@@ -437,7 +439,7 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
     A.aim2('wrist.' + s, 'finger3-1.' + s, V3(0, 1, -0.1).normalize(), V3(sg, 0, 0), V3(0, 0, 1));
   }
   // grip: the fingers drape over the bar and curl down its front; the thumb tucks under
-  { const G = { j: [0.55, 1.25, 0.9], th: [-0.6, 0.0, -1.0], k: 1 }; const k = G.k * (1 - release);   // thumb tucked under the bar
+  { const G = GRIP; const k = G.k * (1 - release);   // thumb tucked under the bar
     for (const s of ['L', 'R']) for (let f = 1; f <= 5; f++) for (let j = 1; j <= 3; j++) {
       const b = A.bone(`finger${f}-${j}.${s}`); if (!b) continue;
       if (f === 1) { const sg = s === 'L' ? 1 : -1, w = j === 1 ? 1 : 0.6; b.rotation.set(G.th[0] * k * w, sg * (G.th[2] || 0) * k * w, sg * G.th[1] * k * w); }
@@ -446,10 +448,17 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
   const thigh = len(A, 'upperleg01.L', 'lowerleg01.L'), shin = len(A, 'lowerleg01.L', 'foot.L');
   for (const s of ['L', 'R']) {
     const hip = A.world('upperleg01.' + s);
-    const kn = hip.clone().add(V3(0, -thigh * 0.995, 0.05));
-    A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
-    const an = A.world('lowerleg01.' + s).add(V3(0, -shin * 0.99, -0.025));
-    A.aim('lowerleg01.' + s, 'foot.' + s, an);
+    const FLOOR = 0.083;                                      // ankle height when standing
+    if (hip.y - 0.985 * (thigh + shin) < FLOOR + 0.004) {
+      const ank = V3(hip.x, FLOOR, hip.z + 0.03);
+      const kn = ik2(hip, ank, thigh, shin, V3(0, 0, 1));
+      A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn); A.aim('lowerleg01.' + s, 'foot.' + s, ank);
+    } else {
+      const kn = hip.clone().add(V3(0, -thigh * 0.995, 0.05));
+      A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
+      const an = A.world('lowerleg01.' + s).add(V3(0, -shin * 0.99, -0.025));
+      A.aim('lowerleg01.' + s, 'foot.' + s, an);
+    }
     A.aim2('foot.' + s, 'toe3-1.' + s, V3(0, -0.75, 0.66).normalize(), V3(0, 1, 0), V3(0, 0.6, 0.8));
   }
   A.aim2('neck01', 'head', V3(0, 1, 0.04).normalize(), V3(0, 0, 1), V3(0, -0.08, 1));

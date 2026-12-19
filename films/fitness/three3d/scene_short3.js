@@ -88,7 +88,7 @@ const dayAt = (t) => {
 };
 const DMAX = 0.3;                                   // 30 days of hangs: a small change in the body (grip and time change most)
 const DD = (day) => DMAX * (day - 1) / 29;
-const CATCH = 0.3, GIVE = at(3, 'hands');
+const CATCH = 0.3, GIVE = at(3, 'his');
 // hang timer (seconds shown), per shot; the timer runs faster than real time (labelled as a timer, not a clock)
 const timerAt = (t, id) => {
   if (id <= 3) return Math.min(15, 15 * clamp((t - CATCH) / (GIVE - CATCH)));
@@ -120,7 +120,8 @@ cam = function (p0, p1, a0, a1, k, f0 = 34, f1 = f0) {
   camera.position.lerpVectors(V(...p0), V(...p1), k); camera.fov = lerp(f0, f1, k); aimCam(V(...a0).lerp(V(...a1), k));
 };
 const sway = (t, a = 0.012) => a * Math.sin(t * 2.2);         // a pendulum, a few degrees at most
-const fall = (t0, t) => Math.min(0.235, 4.9 * Math.max(0, t - t0) ** 2);   // after letting go: gravity until the feet land (they hang 24 cm up)
+const fall = (t0, t) => { const d = Math.max(0, t - t0), ff = 4.9 * d * d, tl = Math.sqrt(0.235 / 4.9);   // gravity until the feet land (24 cm)
+  if (d < tl) return ff; const u = d - tl; return 0.235 + 0.09 * Math.sin(Math.min(1, u / 0.35) * Math.PI) * Math.exp(-u * 2) + 0.015 * Math.min(1, u / 0.2); };   // then a knee bend
 const SPLIT8 = at(8, 'was') - 0.12;
 const shotAt = (t) => { const L = lineAt(t); if (L.id === 8 && t >= SPLIT8) return 81; return L.id; };
 const SHOT0 = {}; for (let f = 0; f < FRAMES; f++) { const sh = shotAt(f / FPS); if (!(sh in SHOT0)) SHOT0[sh] = f / FPS; }
@@ -141,9 +142,10 @@ export function update(frame) {
     cam([0.5, 2.72, 0.75], [0.44, 2.66, 0.62], [0.26, 2.4, 0], [0.26, 2.4, 0], pk, 38);
   } else if (id === 3) {                               // Day 1: 15 seconds, the forearms shake, the hands give out
     fail = smooth(L.start, GIVE, t); const rel = smooth(GIVE, GIVE + 0.18, t);
-    hang(A, { t, barY: BAR_Y, fail, release: rel, drop: fall(GIVE + 0.14, t), lower: smooth(GIVE + 0.42, GIVE + 0.85, t), sway: sway(t) });
+    hang(A, { t, barY: BAR_Y, fail, release: rel, drop: fall(GIVE + 0.14, t), lower: smooth(GIVE + 0.45, GIVE + 0.95, t), sway: sway(t) });
     face = { squint: 0.1 + 0.5 * fail, brow: 0.7 * fail };
-    cam([0.0, 1.7, 3.8], [0.0, 1.72, 3.5], [0, 1.78, 0], [0, 1.8, 0], pk, 36);
+    const tilt = smooth(GIVE + 0.1, GIVE + 0.6, t);                                   // the camera follows him down; the empty bar stays in shot
+    cam([0.0, lerp(1.72, 1.55, tilt), 3.8], [0.0, lerp(1.72, 1.52, tilt), 3.5], [0, lerp(1.79, 1.6, tilt), 0], [0, lerp(1.8, 1.58, tilt), 0], pk, 36);
   } else if (id === 4) {                               // Day 5: short sets, side view
     hang(A, { t, barY: BAR_Y, sway: sway(t) });
     cam([3.7, 1.45, 0.7], [3.5, 1.45, 0.65], [0, 1.68, 0], [0, 1.68, 0], pk, 40);
@@ -285,6 +287,8 @@ function overlay(t) {
   const g = cx.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, 'rgba(6,8,20,0.62)'); g.addColorStop(1, 'rgba(6,8,20,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, 560);
   const { id } = C;
   cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  if (id === 3 && t > GIVE + 0.08) { const k = easeOutBack(clamp((t - GIVE - 0.08) / 0.2)); cx.save(); cx.translate(W / 2, 1080); cx.scale(k, k); cx.textAlign = 'center';
+    stroked('GRIP GONE', 0, 0, 130, '#ff5d6c', INK, 16); cx.restore(); }
   if (id === 4) { const ws = ['three', 'short', 'hangs'];
     ws.forEach((w, i) => { const k = pop(t, at(4, w)); if (k > 0.01) { cx.save(); cx.translate(860, 600 + i * 125); cx.scale(k, k);
       cx.beginPath(); cx.roundRect(-140, -48, 280, 96, 30); cx.fillStyle = 'rgba(10,12,30,0.85)'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = '#22c55e'; cx.stroke();

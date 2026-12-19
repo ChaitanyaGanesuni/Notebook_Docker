@@ -38,3 +38,10 @@ start with short holds.
    float. Now on "his hands": the grip opens, he falls the full 24 cm to the floor (a landing thud) and lowers his
    arms. The Day 1 drop in the reveal is fixed the same way.
 4. **The outro:** captions are hidden from "follow", so the NEXT · 30 DAYS OF SQUATS card has the screen to itself.
+
+## v3: two more owner notes
+- **The Day 1 drop now reads on a phone.** He lets go on "his" (was "give"): the timer turns red, GRIP GONE slams
+  in, his hands leave the bar, the camera tilts down to follow him (the empty bar stays in shot), he lands with a
+  knee bend (the feet stay on the floor once they touch it) and lowers his arms. That's about 1 s of the fall, up from 0.4 s.
+- **The front-shot grip:** the fingers curl much more (knuckles over the top, fingertips down the front of the bar),
+  the hand sits a little higher and closer, and the thumb stays tucked under. The top-down close-up still reads.
