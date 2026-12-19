@@ -1,0 +1,1125 @@
+{
+ "n_total_rows": 991,
+ "n_shorts": 987,
+ "tiers": {
+  "low": 408,
+  "mid": 322,
+  "viral": 253,
+  "ours": 4
+ },
+ "by_tier": {
+  "low": {
+   "n": 408,
+   "median_views": 937.0,
+   "median_duration": null,
+   "median_like_rate": 0.0216,
+   "median_comment_rate": 0.0014,
+   "median_title_chars": 60.0,
+   "median_title_words": 11.0,
+   "median_hashtags": 1.0,
+   "median_desc_chars": 0.0,
+   "pct_has_number": 58,
+   "pct_has_emoji": 37,
+   "pct_has_question": 34,
+   "pct_has_shorts_tag": 44,
+   "pct_cta_subscribe": 0,
+   "pct_cta_comment": 0,
+   "pct_series": 3,
+   "pct_fmt_what_happens": 24,
+   "pct_fmt_i_did_challenge": 1,
+   "pct_fmt_n_days_challenge": 33,
+   "pct_fmt_mistake_stop": 13,
+   "pct_fmt_vs_level": 5,
+   "pct_fmt_secret_hidden": 4,
+   "pct_fmt_myth": 4,
+   "pct_fmt_before_after": 4,
+   "pct_fmt_what_if": 9,
+   "pct_fmt_how_to": 3,
+   "pct_fmt_question_title": 34,
+   "pct_caps_heavy": 1,
+   "median_age_days": 28.0,
+   "median_views_per_day": 27.9812
+  },
+  "mid": {
+   "n": 322,
+   "median_views": 28306.0,
+   "median_duration": null,
+   "median_like_rate": 0.0216,
+   "median_comment_rate": 0.0003,
+   "median_title_chars": 56.0,
+   "median_title_words": 10.0,
+   "median_hashtags": 0.0,
+   "median_desc_chars": 0.0,
+   "pct_has_number": 60,
+   "pct_has_emoji": 35,
+   "pct_has_question": 30,
+   "pct_has_shorts_tag": 16,
+   "pct_cta_subscribe": 0,
+   "pct_cta_comment": 0,
+   "pct_series": 3,
+   "pct_fmt_what_happens": 21,
+   "pct_fmt_i_did_challenge": 5,
+   "pct_fmt_n_days_challenge": 39,
+   "pct_fmt_mistake_stop": 5,
+   "pct_fmt_vs_level": 5,
+   "pct_fmt_secret_hidden": 1,
+   "pct_fmt_myth": 2,
+   "pct_fmt_before_after": 9,
+   "pct_fmt_what_if": 3,
+   "pct_fmt_how_to": 5,
+   "pct_fmt_question_title": 30,
+   "pct_caps_heavy": 2,
+   "median_age_days": 310.0,
+   "median_views_per_day": 169.8708
+  },
+  "viral": {
+   "n": 253,
+   "median_views": 3351708,
+   "median_duration": null,
+   "median_like_rate": 0.0352,
+   "median_comment_rate": 0.0003,
+   "median_title_chars": 38,
+   "median_title_words": 7,
+   "median_hashtags": 0,
+   "median_desc_chars": 0,
+   "pct_has_number": 35,
+   "pct_has_emoji": 43,
+   "pct_has_question": 23,
+   "pct_has_shorts_tag": 7,
+   "pct_cta_subscribe": 0,
+   "pct_cta_comment": 0,
+   "pct_series": 0,
+   "pct_fmt_what_happens": 12,
+   "pct_fmt_i_did_challenge": 2,
+   "pct_fmt_n_days_challenge": 18,
+   "pct_fmt_mistake_stop": 4,
+   "pct_fmt_vs_level": 2,
+   "pct_fmt_secret_hidden": 3,
+   "pct_fmt_myth": 1,
+   "pct_fmt_before_after": 11,
+   "pct_fmt_what_if": 5,
+   "pct_fmt_how_to": 5,
+   "pct_fmt_question_title": 23,
+   "pct_caps_heavy": 2,
+   "median_age_days": 399,
+   "median_views_per_day": 14105.2197
+  },
+  "ours": {
+   "n": 4,
+   "median_views": 875.0,
+   "median_duration": null,
+   "median_like_rate": 0.0166,
+   "median_comment_rate": 0.0031,
+   "median_title_chars": 58.0,
+   "median_title_words": 10.0,
+   "median_hashtags": 0.0,
+   "median_desc_chars": 0.0,
+   "pct_has_number": 100,
+   "pct_has_emoji": 0,
+   "pct_has_question": 25,
+   "pct_has_shorts_tag": 0,
+   "pct_cta_subscribe": 0,
+   "pct_cta_comment": 0,
+   "pct_series": 0,
+   "pct_fmt_what_happens": 25,
+   "pct_fmt_i_did_challenge": 0,
+   "pct_fmt_n_days_challenge": 75,
+   "pct_fmt_mistake_stop": 0,
+   "pct_fmt_vs_level": 0,
+   "pct_fmt_secret_hidden": 0,
+   "pct_fmt_myth": 0,
+   "pct_fmt_before_after": 25,
+   "pct_fmt_what_if": 0,
+   "pct_fmt_how_to": 0,
+   "pct_fmt_question_title": 25,
+   "pct_caps_heavy": 0,
+   "median_age_days": 1.5,
+   "median_views_per_day": 496.8333
+  }
+ },
+ "formats": {
+  "what_happens": {
+   "n": 196,
+   "median_views": 5616.0,
+   "pct_viral": 16,
+   "median_like_rate": 0.019,
+   "others_median_views": 16134
+  },
+  "i_did_challenge": {
+   "n": 27,
+   "median_views": 101969,
+   "pct_viral": 15,
+   "median_like_rate": 0.0173,
+   "others_median_views": 12098.0
+  },
+  "n_days_challenge": {
+   "n": 307,
+   "median_views": 10238,
+   "pct_viral": 15,
+   "median_like_rate": 0.0184,
+   "others_median_views": 14446.0
+  },
+  "mistake_stop": {
+   "n": 78,
+   "median_views": 1312.5,
+   "pct_viral": 14,
+   "median_like_rate": 0.0275,
+   "others_median_views": 16400
+  },
+  "vs_level": {
+   "n": 41,
+   "median_views": 4867,
+   "pct_viral": 12,
+   "median_like_rate": 0.0232,
+   "others_median_views": 13928.0
+  },
+  "secret_hidden": {
+   "n": 27,
+   "median_views": 1297,
+   "pct_viral": 26,
+   "median_like_rate": 0.0378,
+   "others_median_views": 13816.0
+  },
+  "myth": {
+   "n": 28,
+   "median_views": 2380.5,
+   "pct_viral": 11,
+   "median_like_rate": 0.0237,
+   "others_median_views": 14007
+  },
+  "before_after": {
+   "n": 76,
+   "median_views": 139979.5,
+   "pct_viral": 38,
+   "median_like_rate": 0.0163,
+   "others_median_views": 10563
+  },
+  "what_if": {
+   "n": 60,
+   "median_views": 1286.0,
+   "pct_viral": 22,
+   "median_like_rate": 0.0306,
+   "others_median_views": 14393
+  },
+  "how_to": {
+   "n": 40,
+   "median_views": 33796.5,
+   "pct_viral": 30,
+   "median_like_rate": 0.0337,
+   "others_median_views": 12637
+  },
+  "question_title": {
+   "n": 293,
+   "median_views": 6643,
+   "pct_viral": 20,
+   "median_like_rate": 0.022,
+   "others_median_views": 17860.0
+  },
+  "title_has_number": {
+   "n": 518,
+   "median_views": 9212.5,
+   "pct_viral": 17,
+   "median_like_rate": 0.0187,
+   "others_median_views": 18552
+  },
+  "title_has_emoji": {
+   "n": 375,
+   "median_views": 13585,
+   "pct_viral": 29,
+   "median_like_rate": 0.0253,
+   "others_median_views": 12516.5
+  },
+  "title_has_question": {
+   "n": 293,
+   "median_views": 6643,
+   "pct_viral": 20,
+   "median_like_rate": 0.022,
+   "others_median_views": 17860.0
+  },
+  "title_series": {
+   "n": 24,
+   "median_views": 1328.0,
+   "pct_viral": 4,
+   "median_like_rate": 0.0196,
+   "others_median_views": 13887
+  },
+  "title_has_shorts_tag": {
+   "n": 250,
+   "median_views": 1230.0,
+   "pct_viral": 7,
+   "median_like_rate": 0.0193,
+   "others_median_views": 29717
+  }
+ },
+ "topics": {
+  "push-ups": {
+   "n": 64,
+   "median_views": 9448.0,
+   "pct_viral": 17,
+   "median_like_rate": 0.0216,
+   "others_median_views": 13585
+  },
+  "squats": {
+   "n": 59,
+   "median_views": 13856,
+   "pct_viral": 8,
+   "median_like_rate": 0.0172,
+   "others_median_views": 13041.0
+  },
+  "plank": {
+   "n": 30,
+   "median_views": 44137.5,
+   "pct_viral": 20,
+   "median_like_rate": 0.0154,
+   "others_median_views": 12496
+  },
+  "walking/steps": {
+   "n": 27,
+   "median_views": 8232,
+   "pct_viral": 4,
+   "median_like_rate": 0.0299,
+   "others_median_views": 13871.5
+  },
+  "running": {
+   "n": 28,
+   "median_views": 14503.0,
+   "pct_viral": 21,
+   "median_like_rate": 0.0226,
+   "others_median_views": 13148
+  },
+  "sugar": {
+   "n": 30,
+   "median_views": 386182.5,
+   "pct_viral": 40,
+   "median_like_rate": 0.0219,
+   "others_median_views": 12128
+  },
+  "water": {
+   "n": 31,
+   "median_views": 54183,
+   "pct_viral": 35,
+   "median_like_rate": 0.0199,
+   "others_median_views": 11472.0
+  },
+  "sleep": {
+   "n": 1,
+   "median_views": 15079901,
+   "pct_viral": 100,
+   "median_like_rate": 0.0261,
+   "others_median_views": 13041.0
+  },
+  "cold shower": {
+   "n": 26,
+   "median_views": 25640.5,
+   "pct_viral": 19,
+   "median_like_rate": 0.021,
+   "others_median_views": 12757
+  },
+  "alcohol": {
+   "n": 25,
+   "median_views": 2527,
+   "pct_viral": 0,
+   "median_like_rate": 0.0155,
+   "others_median_views": 13928.0
+  },
+  "abs/belly": {
+   "n": 34,
+   "median_views": 60536.5,
+   "pct_viral": 32,
+   "median_like_rate": 0.0196,
+   "others_median_views": 12496
+  },
+  "dead hang/grip": {
+   "n": 72,
+   "median_views": 6692.5,
+   "pct_viral": 19,
+   "median_like_rate": 0.0223,
+   "others_median_views": 14171
+  },
+  "posture": {
+   "n": 25,
+   "median_views": 5899,
+   "pct_viral": 24,
+   "median_like_rate": 0.015,
+   "others_median_views": 13505.5
+  },
+  "jumping jacks": {
+   "n": 16,
+   "median_views": 1380.5,
+   "pct_viral": 0,
+   "median_like_rate": 0.0185,
+   "others_median_views": 13887
+  },
+  "pull-ups": {
+   "n": 7,
+   "median_views": 14499,
+   "pct_viral": 14,
+   "median_like_rate": 0.0223,
+   "others_median_views": 12697.0
+  },
+  "phone": {
+   "n": 29,
+   "median_views": 1435,
+   "pct_viral": 7,
+   "median_like_rate": 0.0202,
+   "others_median_views": 14241.5
+  }
+ },
+ "top_like_rate": [
+  {
+   "title": "Stranded Man Builds His Own Motorcycle 😮",
+   "channel": "Zack D. Films",
+   "views": 195689,
+   "like_rate": 0.14705,
+   "dur": null
+  },
+  {
+   "title": "The Dead Readers Society 🧟 (fiction)",
+   "channel": "Zack D. Films",
+   "views": 175574,
+   "like_rate": 0.13888,
+   "dur": null
+  },
+  {
+   "title": "DRINKING 8 LBS OF WATER EVERYDAY",
+   "channel": "charlize chiu",
+   "views": 3460518,
+   "like_rate": 0.07731,
+   "dur": null
+  },
+  {
+   "title": "Are X-Rays Safe? 🤔 (Animation Meme) #shorts",
+   "channel": "Nutshell Animations",
+   "views": 1504238,
+   "like_rate": 0.07509,
+   "dur": null
+  },
+  {
+   "title": "What Happens After 30 Days of Cold Showers",
+   "channel": "Gravity Transformation - Fat Loss Experts",
+   "views": 1206840,
+   "like_rate": 0.0709,
+   "dur": null
+  },
+  {
+   "title": "The Folded Man Stands Straight 😮",
+   "channel": "Zack D. Films",
+   "views": 16312566,
+   "like_rate": 0.07069,
+   "dur": null
+  },
+  {
+   "title": "How Tarantula Hairs Can Blind You 😵",
+   "channel": "Zack D. Films",
+   "views": 172415,
+   "like_rate": 0.06912,
+   "dur": null
+  },
+  {
+   "title": "Blending Up Every Living Human 😱",
+   "channel": "Zack D. Films",
+   "views": 25980515,
+   "like_rate": 0.06694,
+   "dur": null
+  },
+  {
+   "title": "Trapped in Your Own Body 😨",
+   "channel": "Zack D. Films",
+   "views": 12906276,
+   "like_rate": 0.06507,
+   "dur": null
+  },
+  {
+   "title": "it's just.. damage. | #animation #shorts",
+   "channel": "XrayAlphaCharlie",
+   "views": 9776303,
+   "like_rate": 0.06488,
+   "dur": null
+  },
+  {
+   "title": "A Dead Body That Fooled Hitler 😮",
+   "channel": "Zack D. Films",
+   "views": 15001885,
+   "like_rate": 0.06316,
+   "dur": null
+  },
+  {
+   "title": "How Hanging Transforms The Body",
+   "channel": "FitnessFAQs",
+   "views": 3986687,
+   "like_rate": 0.0626,
+   "dur": null
+  },
+  {
+   "title": "What If You Had A Star-Nosed Mole’s Nose? 🤨",
+   "channel": "Zack D. Films",
+   "views": 836720,
+   "like_rate": 0.06245,
+   "dur": null
+  },
+  {
+   "title": "Benefits of Cold Showers 🥶",
+   "channel": "Pierre Dalati",
+   "views": 291156,
+   "like_rate": 0.06036,
+   "dur": null
+  },
+  {
+   "title": "In Space Without A Suit 😨 (not good)",
+   "channel": "Zack D. Films",
+   "views": 30456009,
+   "like_rate": 0.06033,
+   "dur": null
+  }
+ ],
+ "top_30": [
+  {
+   "title": "How Strong Are Human Bones? 🤔",
+   "channel": null,
+   "views": 88314732,
+   "likes": 3262744,
+   "like_rate": 0.03694,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 928,
+   "views_per_day": 95167
+  },
+  {
+   "title": "His Incredible 30 Day Transformation 💪",
+   "channel": "Browney",
+   "views": 76834970,
+   "likes": 3413838,
+   "like_rate": 0.04443,
+   "dur": null,
+   "hashtags": [],
+   "query": "body transformation 30 days",
+   "age_days": 929,
+   "views_per_day": 82707
+  },
+  {
+   "title": "Saved By Belly Fat 😮",
+   "channel": "Zack D. Films",
+   "views": 75380521,
+   "likes": 1324565,
+   "like_rate": 0.01757,
+   "dur": null,
+   "hashtags": [],
+   "query": "belly fat what happens",
+   "age_days": 505,
+   "views_per_day": 149268
+  },
+  {
+   "title": "Cross Back Adjustable Supportive Bra Posture Corrector ( # 2565  ) 1️⃣",
+   "channel": "MaviGadget",
+   "views": 74338022,
+   "likes": 299927,
+   "like_rate": 0.00403,
+   "dur": null,
+   "hashtags": [],
+   "query": "posture fix anatomy shorts",
+   "age_days": 479,
+   "views_per_day": 155194
+  },
+  {
+   "title": "How To Become A Mummy 😱",
+   "channel": "Zack D. Films",
+   "views": 50127761,
+   "likes": 2189764,
+   "like_rate": 0.04368,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 923,
+   "views_per_day": 54310
+  },
+  {
+   "title": "How Far Could Your Bones Draw? 🤔",
+   "channel": "Zack D. Films",
+   "views": 46597499,
+   "likes": 1147539,
+   "like_rate": 0.02463,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 613,
+   "views_per_day": 76015
+  },
+  {
+   "title": "How To Escape A Morgue Freezer 🥶",
+   "channel": "Zack D. Films",
+   "views": 46363054,
+   "likes": 1560535,
+   "like_rate": 0.03366,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 541,
+   "views_per_day": 85699
+  },
+  {
+   "title": "Would Huge Muscles Block A Bullet? 🤔",
+   "channel": "Zack D. Films",
+   "views": 43861078,
+   "likes": 1298399,
+   "like_rate": 0.0296,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 551,
+   "views_per_day": 79603
+  },
+  {
+   "title": "What Really Happens Inside Your Body After You Take Antibiotics? 💊🦠#YouTubeShorts #halo #shorts",
+   "channel": "SyncNexis Anatomy ",
+   "views": 43472720,
+   "likes": 455165,
+   "like_rate": 0.01047,
+   "dur": null,
+   "hashtags": [
+    "#YouTubeShorts",
+    "#halo",
+    "#shorts"
+   ],
+   "query": "3d animation what happens inside your body",
+   "age_days": 119,
+   "views_per_day": 365317
+  },
+  {
+   "title": "Swallowed By A Whale 😧",
+   "channel": "Zack D. Films",
+   "views": 42699426,
+   "likes": 2277099,
+   "like_rate": 0.05333,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 743,
+   "views_per_day": 57469
+  },
+  {
+   "title": "What If You Replaced Your Muscles With Gears 😮",
+   "channel": "Zack D. Films",
+   "views": 41812208,
+   "likes": 1651524,
+   "like_rate": 0.0395,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 399,
+   "views_per_day": 104793
+  },
+  {
+   "title": "Could You Survive Without Bones? 🤯",
+   "channel": "Zack D. Films",
+   "views": 38735321,
+   "likes": 1202927,
+   "like_rate": 0.03106,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 681,
+   "views_per_day": 56880
+  },
+  {
+   "title": "Watch how a deadhang decompresses my spine 🤯🤩 #gym #foryou #fitness",
+   "channel": null,
+   "views": 38319553,
+   "likes": 328388,
+   "like_rate": 0.00857,
+   "dur": null,
+   "hashtags": [
+    "#gym",
+    "#foryou",
+    "#fitness"
+   ],
+   "query": "dead hang every day",
+   "age_days": 494,
+   "views_per_day": 77570
+  },
+  {
+   "title": "X-Ray in public 😱",
+   "channel": "Winchumbo",
+   "views": 35679498,
+   "likes": 420646,
+   "like_rate": 0.01179,
+   "dur": null,
+   "hashtags": [],
+   "query": "xray body animation shorts",
+   "age_days": 1563,
+   "views_per_day": 22828
+  },
+  {
+   "title": "Pullups Level 1 To 100",
+   "channel": "Browney",
+   "views": 35268621,
+   "likes": 818820,
+   "like_rate": 0.02322,
+   "dur": null,
+   "hashtags": [],
+   "query": "level 1 to level 100 push ups",
+   "age_days": 670,
+   "views_per_day": 52640
+  },
+  {
+   "title": "The Chipotle Bowl Ordering Hack 😏",
+   "channel": "Zack D. Films",
+   "views": 33642983,
+   "likes": 1063775,
+   "like_rate": 0.03162,
+   "dur": null,
+   "hashtags": [],
+   "query": "@zackdfilms",
+   "age_days": 8,
+   "views_per_day": 4205373
+  },
+  {
+   "title": "Explore the Dynamic Movements Inside Your Body   #anatomy #meded #3danimation",
+   "channel": "SciePro",
+   "views": 31398563,
+   "likes": 284084,
+   "like_rate": 0.00905,
+   "dur": null,
+   "hashtags": [
+    "#anatomy",
+    "#meded",
+    "#3danimation"
+   ],
+   "query": "inside the body 3d short",
+   "age_days": 908,
+   "views_per_day": 34580
+  },
+  {
+   "title": "In Space Without A Suit 😨 (not good)",
+   "channel": "Zack D. Films",
+   "views": 30456009,
+   "likes": 1837315,
+   "like_rate": 0.06033,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 1050,
+   "views_per_day": 29006
+  },
+  {
+   "title": "Inside the Human Body-ScienceinMotion#humanbody#anatomy#3danimation#sciencetok#aiart#digestivesystem",
+   "channel": "Vitals Visualized ",
+   "views": 28882807,
+   "likes": 91878,
+   "like_rate": 0.00318,
+   "dur": null,
+   "hashtags": [
+    "#humanbody",
+    "#anatomy",
+    "#3danimation",
+    "#sciencetok",
+    "#aiart",
+    "#digestivesystem"
+   ],
+   "query": "inside the body 3d short",
+   "age_days": 535,
+   "views_per_day": 53987
+  },
+  {
+   "title": "Quit Sugar For 14 Days and Watch What Happens👌 #sugar #health #shorts",
+   "channel": "Gerard Hall",
+   "views": 28785358,
+   "likes": 1206829,
+   "like_rate": 0.04193,
+   "dur": null,
+   "hashtags": [
+    "#sugar",
+    "#health",
+    "#shorts"
+   ],
+   "query": "what happens to your body when you stop eating sugar",
+   "age_days": 1025,
+   "views_per_day": 28083
+  },
+  {
+   "title": "The primary muscles of mastication",
+   "channel": "Anatomy Standard",
+   "views": 27788685,
+   "likes": 366795,
+   "like_rate": 0.0132,
+   "dur": null,
+   "hashtags": [],
+   "query": "3d anatomy muscle shorts",
+   "age_days": 1521,
+   "views_per_day": 18270
+  },
+  {
+   "title": "Can You Survive Being Swallowed? 😨",
+   "channel": "Zack D. Films",
+   "views": 26986020,
+   "likes": 491790,
+   "like_rate": 0.01822,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 136,
+   "views_per_day": 198427
+  },
+  {
+   "title": "Blending Up Every Living Human 😱",
+   "channel": "Zack D. Films",
+   "views": 25980515,
+   "likes": 1739012,
+   "like_rate": 0.06694,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 799,
+   "views_per_day": 32516
+  },
+  {
+   "title": "What If A Human Was The Bullet 🤔",
+   "channel": "Zack D. Films",
+   "views": 23460889,
+   "likes": 880300,
+   "like_rate": 0.03752,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 497,
+   "views_per_day": 47205
+  },
+  {
+   "title": "She Became A Gymnast Without Legs 😮",
+   "channel": "Zack D. Films",
+   "views": 23262665,
+   "likes": 703084,
+   "like_rate": 0.03022,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 111,
+   "views_per_day": 209574
+  },
+  {
+   "title": "What 100 Squats Every Day Does To Your Body",
+   "channel": "Browney",
+   "views": 23202612,
+   "likes": 766663,
+   "like_rate": 0.03304,
+   "dur": null,
+   "hashtags": [],
+   "query": "30 days of squats",
+   "age_days": 726,
+   "views_per_day": 31960
+  },
+  {
+   "title": "The Ship Of Theseus Paradox 😵‍💫",
+   "channel": "Zack D. Films",
+   "views": 23074322,
+   "likes": 1326184,
+   "like_rate": 0.05747,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 833,
+   "views_per_day": 27700
+  },
+  {
+   "title": "Growth of subcutaneous fat #meded  #anatomy",
+   "channel": "SciePro",
+   "views": 21878636,
+   "likes": 477908,
+   "like_rate": 0.02184,
+   "dur": null,
+   "hashtags": [
+    "#meded",
+    "#anatomy"
+   ],
+   "query": "belly fat what happens",
+   "age_days": 958,
+   "views_per_day": 22838
+  },
+  {
+   "title": "Jumping Into A Pool Of Stomach Acid? 😱",
+   "channel": "Zack D. Films",
+   "views": 21592535,
+   "likes": 536617,
+   "like_rate": 0.02485,
+   "dur": null,
+   "hashtags": [],
+   "query": "zack d films body",
+   "age_days": 544,
+   "views_per_day": 39692
+  },
+  {
+   "title": "What Happens If You Eat NOTHING for 3 Days",
+   "channel": "Gravity Transformation - Fat Loss Experts",
+   "views": 21494695,
+   "likes": 785601,
+   "like_rate": 0.03655,
+   "dur": null,
+   "hashtags": [],
+   "query": "@GravityTransformation",
+   "age_days": 1407,
+   "views_per_day": 15277
+  }
+ ],
+ "ours": [
+  {
+   "title": "Your Grip Predicts Your Lifespan (30 Days of Dead Hangs)",
+   "views": 571,
+   "likes": 9,
+   "like_rate": 0.01576,
+   "dur": null,
+   "comments": null,
+   "hashtags": []
+  },
+  {
+   "title": "Your Legs Control How Fast Your Brain Ages (30 Days of Squats)",
+   "views": 374,
+   "likes": 9,
+   "like_rate": 0.02406,
+   "dur": null,
+   "comments": 2,
+   "hashtags": []
+  },
+  {
+   "title": "Why Your Belly Shrinks BEFORE the Scale Moves (10,000 Steps)",
+   "views": 1179,
+   "likes": 10,
+   "like_rate": 0.00848,
+   "dur": null,
+   "comments": null,
+   "hashtags": []
+  },
+  {
+   "title": "100 Push-Ups a Day for 30 Days: What Happens?",
+   "views": 1268,
+   "likes": 22,
+   "like_rate": 0.01735,
+   "dur": null,
+   "comments": 1,
+   "hashtags": []
+  }
+ ],
+ "viral_channels": [
+  [
+   "Zack D. Films",
+   69
+  ],
+  [
+   "Kurzgesagt – In a Nutshell",
+   42
+  ],
+  [
+   "Gravity Transformation - Fat Loss Experts",
+   13
+  ],
+  [
+   null,
+   7
+  ],
+  [
+   "Howz",
+   4
+  ],
+  [
+   "Browney",
+   3
+  ],
+  [
+   "Jeff Nippard",
+   3
+  ],
+  [
+   "Squat University",
+   3
+  ],
+  [
+   "SciePro",
+   3
+  ],
+  [
+   "Stan Browney",
+   2
+  ],
+  [
+   "Keltie O'Connor",
+   2
+  ],
+  [
+   "Billy Brendan",
+   2
+  ],
+  [
+   "Mario Rios",
+   2
+  ],
+  [
+   "Muscle \\u0026 Motion",
+   2
+  ],
+  [
+   "GrowFit Health ",
+   2
+  ],
+  [
+   "Daylix",
+   2
+  ],
+  [
+   "Health Unlocked",
+   2
+  ],
+  [
+   "Pierre Dalati",
+   2
+  ],
+  [
+   "Fitonomy Coach",
+   2
+  ],
+  [
+   "Dr. Rod",
+   2
+  ],
+  [
+   "Calisthenic Crafted",
+   1
+  ],
+  [
+   "Carl Pointer",
+   1
+  ],
+  [
+   "Gerry ",
+   1
+  ],
+  [
+   "Mr Asamoah",
+   1
+  ],
+  [
+   "Fitness With Anthony",
+   1
+  ]
+ ],
+ "viral_hashtags": [
+  [
+   "#shorts",
+   18
+  ],
+  [
+   "#fitness",
+   7
+  ],
+  [
+   "#anatomy",
+   4
+  ],
+  [
+   "#health",
+   4
+  ],
+  [
+   "#meded",
+   3
+  ],
+  [
+   "#humanbody",
+   3
+  ],
+  [
+   "#viral",
+   2
+  ],
+  [
+   "#motivation",
+   2
+  ],
+  [
+   "#gym",
+   2
+  ],
+  [
+   "#youtubeshorts",
+   2
+  ],
+  [
+   "#animation",
+   2
+  ],
+  [
+   "#sugar",
+   2
+  ],
+  [
+   "#bodytransformation",
+   2
+  ],
+  [
+   "#homeworkout",
+   2
+  ],
+  [
+   "#3danimation",
+   2
+  ],
+  [
+   "#pushups",
+   1
+  ],
+  [
+   "#weightlossjourney",
+   1
+  ],
+  [
+   "#walking",
+   1
+  ],
+  [
+   "#foryou",
+   1
+  ],
+  [
+   "#deadhang",
+   1
+  ],
+  [
+   "#backpain",
+   1
+  ],
+  [
+   "#deadhangs",
+   1
+  ],
+  [
+   "#spinehealth",
+   1
+  ],
+  [
+   "#sixpack",
+   1
+  ],
+  [
+   "#plank",
+   1
+  ],
+  [
+   "#abs",
+   1
+  ],
+  [
+   "#transformation",
+   1
+  ],
+  [
+   "#plants",
+   1
+  ],
+  [
+   "#quitsugar",
+   1
+  ],
+  [
+   "#food",
+   1
+  ]
+ ]
+}

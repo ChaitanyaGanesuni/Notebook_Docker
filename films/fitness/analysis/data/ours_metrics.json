@@ -1,0 +1,46 @@
+[
+ {
+  "short": "01-pushups",
+  "words": 140,
+  "duration_sec": 50.6,
+  "wpm": 166,
+  "cuts": 16,
+  "seconds_per_cut": 3.2,
+  "first_line": "What happens to your body if you do 100 push-ups a day for 30 days?",
+  "first_line_words": 15,
+  "last_line": "Want a stronger chest? Join the Day 30 Club and find out..."
+ },
+ {
+  "short": "02-walking",
+  "words": 97,
+  "duration_sec": 32.3,
+  "wpm": 180,
+  "cuts": 10,
+  "seconds_per_cut": 3.2,
+  "first_line": "Stop trusting your scale.",
+  "first_line_words": 4,
+  "last_line": "Comment your steps today, and follow for 30 days of dead hangs."
+ },
+ {
+  "short": "03-deadhang",
+  "words": 101,
+  "duration_sec": 35.3,
+  "wpm": 172,
+  "cuts": 11,
+  "seconds_per_cut": 3.2,
+  "first_line": "How long can you hang?",
+  "first_line_words": 5,
+  "last_line": "Comment your hang time, and follow for 30 days of squats."
+ },
+ {
+  "short": "04-squats",
+  "words": 106,
+  "duration_sec": 34.5,
+  "wpm": 185,
+  "cuts": 6,
+  "seconds_per_cut": 5.7,
+  "first_line": "Can you do 100 squats a day? Your legs may predict how fast your brain ages.",
+  "first_line_words": 16,
+  "last_line": "Comment your number, subscribe for 30 days of planks... and be honest:"
+ }
+]
