@@ -27,3 +27,14 @@ Body: the regular athlete (`human/athlete.glb`, rebuilt with the shoe fix). The 
 30 days of hangs changes grip and time, not a physique. The hang times are an illustration, labelled on screen.
 Sources: see `script.json` facts. Safety line for the description: skip or get advice if you have a shoulder problem;
 start with short holds.
+
+## v2: owner's 4-point review
+1. **The 6 s study card is broken up:** the X-ray forearms stay on for "In 140,000 people, every 5 kilos of weaker
+   grip" with a GRIP meter dropping by -5 KG, then a short punch card (+16% RISK OF DEATH · a link, not proof ·
+   Leong 2015) from "was linked".
+2. **Grip:** the thumbs tuck under the bar (they stuck out sideways, which read as open hands), and the fingers drape
+   over the bar and curl down its front.
+3. **The Day 1 drop:** the fall was capped at 11 cm from before the bar was raised, so he slipped and seemed to
+   float. Now on "his hands": the grip opens, he falls the full 24 cm to the floor (a landing thud) and lowers his
+   arms. The Day 1 drop in the reveal is fixed the same way.
+4. **The outro:** captions are hidden from "follow", so the NEXT · 30 DAYS OF SQUATS card has the screen to itself.

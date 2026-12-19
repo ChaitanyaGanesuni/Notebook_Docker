@@ -96,7 +96,7 @@ const timerAt = (t, id) => {
   if (id === 5) return 25 * smooth(LN[5].start, LN[5].end, t);
   if (id === 6) return lerp(25, 30, smooth(LN[6].start, LN[6].end, t));
   if (id === 7) return 40 * smooth(LN[7].start, LN[7].end, t);
-  if (id === 8) return lerp(40, 50, smooth(LN[8].start, LN[8].end, t));
+  if (id === 8 || id === 81) return lerp(40, 50, smooth(LN[8].start, LN[8].end, t));
   return 60;
 };
 const mmss = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
@@ -120,13 +120,14 @@ cam = function (p0, p1, a0, a1, k, f0 = 34, f1 = f0) {
   camera.position.lerpVectors(V(...p0), V(...p1), k); camera.fov = lerp(f0, f1, k); aimCam(V(...a0).lerp(V(...a1), k));
 };
 const sway = (t, a = 0.012) => a * Math.sin(t * 2.2);         // a pendulum, a few degrees at most
-const fall = (t0, t) => Math.min(0.11, 4.9 * Math.max(0, t - t0) ** 2);   // after letting go: gravity until the feet land
-const shotAt = (t) => { const L = lineAt(t); return L.id; };
+const fall = (t0, t) => Math.min(0.235, 4.9 * Math.max(0, t - t0) ** 2);   // after letting go: gravity until the feet land (they hang 24 cm up)
+const SPLIT8 = at(8, 'was') - 0.12;
+const shotAt = (t) => { const L = lineAt(t); if (L.id === 8 && t >= SPLIT8) return 81; return L.id; };
 const SHOT0 = {}; for (let f = 0; f < FRAMES; f++) { const sh = shotAt(f / FPS); if (!(sh in SHOT0)) SHOT0[sh] = f / FPS; }
 
 export function update(frame) {
   const t = frame / FPS; TNOW = t;
-  const id = shotAt(t), t0 = SHOT0[id], L = LN[id];
+  const id = shotAt(t), t0 = SHOT0[id], L = LN[id === 81 ? 8 : id];
   const day = dayAt(t); const D = DD(day); const pk = smooth(t0, L.end + 0.2, t);
   C = { id, t, day, cut: t - t0, timer: timerAt(t, id) }; B.root.visible = false; A.root.visible = true; A.root.position.set(0, 0, 0);
   look({ xk: 0, sweat: 0.25, tan: 0.16, def: 0, fk: 0, tk: 0, tw: 0, xray: 0, faK: 0 }); A.setDay(D); grade.uniforms.dark.value = 0;
@@ -140,7 +141,7 @@ export function update(frame) {
     cam([0.5, 2.72, 0.75], [0.44, 2.66, 0.62], [0.26, 2.4, 0], [0.26, 2.4, 0], pk, 38);
   } else if (id === 3) {                               // Day 1: 15 seconds, the forearms shake, the hands give out
     fail = smooth(L.start, GIVE, t); const rel = smooth(GIVE, GIVE + 0.18, t);
-    hang(A, { t, barY: BAR_Y, fail, release: rel, drop: fall(GIVE + 0.14, t), sway: sway(t) });
+    hang(A, { t, barY: BAR_Y, fail, release: rel, drop: fall(GIVE + 0.14, t), lower: smooth(GIVE + 0.42, GIVE + 0.85, t), sway: sway(t) });
     face = { squint: 0.1 + 0.5 * fail, brow: 0.7 * fail };
     cam([0.0, 1.7, 3.8], [0.0, 1.72, 3.5], [0, 1.78, 0], [0, 1.8, 0], pk, 36);
   } else if (id === 4) {                               // Day 5: short sets, side view
@@ -161,16 +162,19 @@ export function update(frame) {
     look({ xray: on, faK: on });
     cam([0.95, 2.0, 2.0], [0.85, 2.0, 1.8], [0, 2.08, 0], [0, 2.08, 0], pk, 36);
     C.fore = A.world('lowerarm01.L').lerp(A.world('wrist.L'), 0.45); C.on = on;
-  } else if (id === 8) {                               // the study, over a dark wide shot
-    hang(A, { t, barY: BAR_Y, sway: sway(t) }); look({ xray: 0.0 });
-    cam([0.0, 1.5, 5.0], [0.0, 1.5, 4.7], [0, 1.6, 0], [0, 1.6, 0], pk, 38);
-    grade.uniforms.dark.value = 0.7 * smooth(L.start, L.start + 0.3, t);
+  } else if (id === 8) {                               // the study, part 1: the X-ray forearms stay on, a grip meter drops 5 kg
+    hang(A, { t, barY: BAR_Y, sway: sway(t) }); look({ xray: 1, faK: 1 });
+    cam([-0.9, 2.0, 1.9], [-0.8, 2.0, 1.7], [0, 2.08, 0], [0, 2.08, 0], smooth(t0, SPLIT8, t), 36);
+  } else if (id === 81) {                              // part 2: the punch card, short
+    hang(A, { t, barY: BAR_Y, sway: sway(t) });
+    cam([0.0, 1.5, 5.0], [0.0, 1.5, 4.7], [0, 1.6, 0], [0, 1.6, 0], smooth(t0, L.end + 0.2, t), 38);
+    grade.uniforms.dark.value = 0.7 * smooth(t0, t0 + 0.2, t);
   } else if (id === 9) {                               // the reveal: Day 1 vs Day 30 on one bar; Day 1 drops at 0:15, Day 30 hits 1:00
     const rv = at(9, 'thirty'), f15 = at(9, 'fifteen'), m60 = at(9, 'minute'); C.reveal = rv; C.f15 = f15; C.m60 = m60;
     B.root.visible = t >= rv - 0.02;
     A.root.position.set(-0.42, 0, 0); A.setDay(0);
     const relA = smooth(f15 + 0.05, f15 + 0.22, t);
-    hang(A, { t, barY: BAR_Y, grip: 0.25, fail: smooth(t0, f15, t), release: relA, drop: fall(f15 + 0.18, t), sway: sway(t) });
+    hang(A, { t, barY: BAR_Y, grip: 0.25, fail: smooth(t0, f15, t), release: relA, drop: fall(f15 + 0.18, t), lower: smooth(f15 + 0.45, f15 + 0.9, t), sway: sway(t) });
     B.root.position.set(0.42, 0, 0); B.setDay(DMAX); B.set({ def: 0.15, tan: 0.2, sweat: 0.3, xk: 0, fk: 0, tk: 0, tw: 0, xray: 0, faK: 0 });
     hang(B, { t: t + 1.3, barY: BAR_Y, grip: 0.25, sway: sway(t + 1.3) });
     A.root.updateMatrixWorld(true); B.root.updateMatrixWorld(true);
@@ -301,14 +305,26 @@ function overlay(t) {
   if (id === 7 && C.on > 0.05) { const [fx, fy] = scr(C.fore); ring(fx, fy, 110, t, easeOutBack(clamp((t - at(7, 'forearms')) / 0.3)), '#ff5d6c');
     cx.save(); cx.globalAlpha = C.on; cx.strokeStyle = '#fff'; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(fx - 60, fy + 90); cx.lineTo(300, 1080); cx.stroke(); cx.textAlign = 'center';
     stroked('FOREARM FLEXORS', 300, 1120, 70, '#ff8a8a', INK, 10); stroked('YOUR GRIP MUSCLES', 300, 1180, 48, '#ffffff', INK, 8); cx.restore(); }
-  if (id === 8) { const k = easeOutBack(clamp((t - LN[8].start) / 0.3));
-    cx.save(); cx.translate(W / 2, 880); cx.scale(k, k);
-    cx.beginPath(); cx.roundRect(-430, -300, 860, 600, 40); cx.fillStyle = 'rgba(10,12,30,0.88)'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,255,255,0.25)'; cx.stroke();
-    stroked('139,691 ADULTS · 17 COUNTRIES', 0, -235, 52, '#ffffff', INK, 7);
-    stroked('EVERY 5 KG WEAKER GRIP', 0, -130, 84, '#ffffff', INK, 10);
-    const s16 = easeOutBack(clamp((t - at(8, 'sixteen')) / 0.25)); cx.save(); cx.translate(0, 0); cx.scale(s16, s16); stroked('+16% RISK OF DEATH', 0, 0, 110, '#ff5d6c', INK, 14); cx.restore();
-    stroked('A LINK, NOT PROOF', 0, 110, 52, '#ffd23f', INK, 7);
-    cx.font = '34px Cond'; cx.fillStyle = '#7dd3fc'; cx.textAlign = 'center'; cx.fillText('LEONG ET AL. 2015 · THE LANCET · PMID 25982160', 0, 200); cx.restore(); }
+  if (id === 8) {                                      // grip meter: 140,000 people, then -5 KG
+    const k = easeOutBack(clamp((t - LN[8].start) / 0.25));
+    cx.save(); cx.translate(W / 2, 640); cx.scale(k, k); cx.textAlign = 'center';
+    cx.beginPath(); cx.roundRect(-330, -70, 660, 140, 34); cx.fillStyle = 'rgba(10,12,30,0.82)'; cx.fill();
+    stroked('139,691 PEOPLE · 17 COUNTRIES', 0, 2, 56, '#ffffff', INK, 7); cx.restore();
+    const g = 1 - 0.35 * smooth(at(8, 'five'), at(8, 'grip') + 0.2, t);                 // the bar drops by a third
+    const gx = 860, gy = 1080, gh = 380, kg = easeOutBack(clamp((t - at(8, 'every')) / 0.25));
+    if (kg > 0.01) { cx.save(); cx.translate(gx, gy); cx.scale(kg, kg);
+      cx.fillStyle = 'rgba(10,12,30,0.82)'; cx.beginPath(); cx.roundRect(-70, -gh / 2 - 70, 140, gh + 140, 30); cx.fill();
+      cx.fillStyle = 'rgba(255,255,255,0.15)'; cx.fillRect(-30, -gh / 2, 60, gh);
+      cx.fillStyle = g < 0.9 ? '#ff5d6c' : '#7dffb0'; cx.fillRect(-30, gh / 2 - gh * g, 60, gh * g);
+      cx.textAlign = 'center'; stroked('GRIP', 0, -gh / 2 - 35, 46, '#ffffff', INK, 6);
+      if (t > at(8, 'five')) stroked('-5 KG', 0, gh / 2 + 40, 56, '#ff5d6c', INK, 8); cx.restore(); } }
+  if (id === 81) { const k = easeOutBack(clamp((t - SHOT0[81]) / 0.25));
+    cx.save(); cx.translate(W / 2, 860); cx.scale(k, k);
+    cx.beginPath(); cx.roundRect(-430, -190, 860, 380, 40); cx.fillStyle = 'rgba(10,12,30,0.88)'; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,90,108,0.6)'; cx.stroke();
+    stroked('EVERY 5 KG WEAKER GRIP', 0, -115, 64, '#ffffff', INK, 8);
+    const s16 = easeOutBack(clamp((t - at(8, 'sixteen')) / 0.25)); cx.save(); cx.scale(0.6 + 0.4 * s16, 0.6 + 0.4 * s16); cx.globalAlpha = clamp((t - at(8, 'sixteen') + 0.05) / 0.1); stroked('+16% RISK OF DEATH', 0, -10, 112, '#ff5d6c', INK, 14); cx.restore();
+    stroked('A LINK, NOT PROOF', 0, 80, 50, '#ffd23f', INK, 7);
+    cx.font = '32px Cond'; cx.fillStyle = '#7dd3fc'; cx.textAlign = 'center'; cx.fillText('LEONG ET AL. 2015 · THE LANCET · PMID 25982160', 0, 145); cx.restore(); }
   if (id === 9) { const rv = C.reveal;
     const [ax, ay] = scr(V(-0.42, 1.0, 0)), [bx2, by2] = scr(V(0.42, 1.0, 0));
     stroked('DAY 1', ax, 1000, 110, '#ffffff', INK, 14);
@@ -342,7 +358,7 @@ function overlay(t) {
     cx.restore(); }
   // ----- word-by-word captions -----
   { const g = CAP.find((c) => t >= c[0].start - 0.05 && t < (CAP[CAP.indexOf(c) + 1] ? CAP[CAP.indexOf(c) + 1][0].start - 0.05 : c[c.length - 1].end + 0.3));
-    if (g && !(id === 9 && t < at(9, 'minute') + 0.5) && id !== 8) {
+    if (g && !(id === 9 && t < at(9, 'minute') + 0.5) && id !== 81 && !(id === 10 && t >= at(10, 'follow') - 0.1)) {
       const y = 1240, size = 100; cx.font = `${size}px Cond`;
       const txt = g.map((w) => w.d.toUpperCase()); const sp = 26; const ws = txt.map((x) => cx.measureText(x).width);
       let total = ws.reduce((a, b) => a + b, 0) + sp * (txt.length - 1); const sc = Math.min(1, (W - 100) / total);

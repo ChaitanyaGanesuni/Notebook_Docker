@@ -407,7 +407,7 @@ export function walk(A, { phase = 0, dist = 0, turn = 0, armSwing = 1, cyc = 1.3
 // dead hang from a bar at height barY (the grip line), hands +-grip from the centre, the bar along X at z = barZ.
 // shrug 0..1 = shoulders up by the ears (bad form); fail 0..1 = a grip-failure tremor; drop = metres fallen
 // after letting go (hands open, the whole body falls); sway = a small pendulum angle (radians).
-export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fail = 0, drop = 0, sway = 0, release = 0 } = {}) {
+export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fail = 0, drop = 0, sway = 0, release = 0, lower = 0 } = {}) {
   A.reset(); A.root.userData.k = 0;
   const root = A.bone('root');
   for (const s of ['L', 'R']) { const c = A.bone('clavicle.' + s); c.position.y += 0.045 * shrug; }
@@ -426,14 +426,23 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
     const sg = s === 'L' ? 1 : -1;
     const H = V3(A.root.position.x + sg * grip, barY - 0.085 - drop + 0.12 * release, barZ - 0.03);   // the hand sits behind the bar, the fingers come over the top   // the hand target (wrist end), on the bar
     const S = A.world('upperarm01.' + s);
-    const W = H.clone().sub(V3(0, hnd * 0.55, 0));
+    let W = H.clone().sub(V3(0, hnd * 0.55, 0));
+    if (lower > 0) { const th = Math.PI * 0.92 * lower, L2 = 0.97 * (a + b);     // overhead -> out to the side -> down by the hips
+      const Wd = S.clone().add(V3(sg * Math.sin(th) * L2 * 0.55 + sg * 0.05, Math.cos(th) * L2, 0.06 * Math.sin(th)));
+      W = W.lerp(Wd, Math.min(1, lower * 1.3)); }
     const E = ik2(S, W, a, b, V3(sg * 0.6, 0, -0.8));
     A.aim('upperarm01.' + s, 'lowerarm01.' + s, E);
     A.aim('lowerarm01.' + s, 'wrist.' + s, W);
     // overhand grip: fingers up and over the bar, the back of the hand toward the body
     A.aim2('wrist.' + s, 'finger3-1.' + s, V3(0, 1, -0.1).normalize(), V3(sg, 0, 0), V3(0, 0, 1));
   }
-  A.fist(1.0 * (1 - release));
+  // grip: the fingers drape over the bar and curl down its front; the thumb tucks under
+  { const G = { j: [0.55, 1.25, 0.9], th: [-0.6, 0.0, -1.0], k: 1 }; const k = G.k * (1 - release);   // thumb tucked under the bar
+    for (const s of ['L', 'R']) for (let f = 1; f <= 5; f++) for (let j = 1; j <= 3; j++) {
+      const b = A.bone(`finger${f}-${j}.${s}`); if (!b) continue;
+      if (f === 1) { const sg = s === 'L' ? 1 : -1, w = j === 1 ? 1 : 0.6; b.rotation.set(G.th[0] * k * w, sg * (G.th[2] || 0) * k * w, sg * G.th[1] * k * w); }
+      else b.rotation.x = -G.j[j - 1] * k;
+    } }
   const thigh = len(A, 'upperleg01.L', 'lowerleg01.L'), shin = len(A, 'lowerleg01.L', 'foot.L');
   for (const s of ['L', 'R']) {
     const hip = A.world('upperleg01.' + s);

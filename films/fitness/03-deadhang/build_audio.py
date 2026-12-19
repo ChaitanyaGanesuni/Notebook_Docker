@@ -41,6 +41,7 @@ cues = [
     {"type": "clock", "t": 0.35, "dur": 1.0, "gain": 0.3},                                     # the hang timer starts
     {"type": "pop", "t": at(2, "lifespan"), "gain": 0.45}, {"type": "whoosh", "t": at(2, "watch") - 0.1, "gain": 0.3},
     {"type": "tick", "t": L0[3], "gain": 0.5}, {"type": "heartbeat", "t": at(3, "fifteen") - 0.6, "gain": 0.35},
+    {"type": "impact", "t": at(3, "hands") + 0.4, "gain": 0.3}, {"type": "whoosh", "t": SPLIT8 if False else at(8, "was") - 0.15, "gain": 0.3},
     {"type": "tick", "t": L0[4], "gain": 0.5}, {"type": "pop", "t": at(4, "three"), "gain": 0.45}, {"type": "pop", "t": at(4, "short"), "gain": 0.4}, {"type": "pop", "t": at(4, "hangs"), "gain": 0.4},
     {"type": "tick", "t": L0[5], "gain": 0.5}, {"type": "pop", "t": at(5, "down"), "gain": 0.55},
     {"type": "stamp", "t": at(6, "myth"), "gain": 0.5}, {"type": "slide", "t": at(6, "taller"), "gain": 0.4}, {"type": "drop", "t": at(6, "fades"), "gain": 0.4},
@@ -48,7 +49,7 @@ cues = [
     {"type": "stamp", "t": at(8, "sixteen"), "gain": 0.6},
     {"type": "riser", "t": at(8, "risk"), "dur": at(9, "thirty") - at(8, "risk"), "gain": 0.4},
     {"type": "whoosh", "t": at(9, "thirty") - 0.12, "gain": 0.5}, {"type": "impact", "t": at(9, "thirty"), "gain": 0.6}, {"type": "boom", "t": at(9, "thirty"), "gain": 0.5},
-    {"type": "impact", "t": at(9, "minute"), "gain": 0.6}, {"type": "pop", "t": at(9, "minute") + 0.05, "gain": 0.45},
+    {"type": "impact", "t": at(9, "fifteen") + 0.45, "gain": 0.25}, {"type": "impact", "t": at(9, "minute"), "gain": 0.6}, {"type": "pop", "t": at(9, "minute") + 0.05, "gain": 0.45},
     {"type": "pop", "t": at(10, "comment"), "gain": 0.45}, {"type": "shimmer", "t": at(10, "squats"), "gain": 0.3},
 ]
 cues = [c for c in cues if c["gain"] > 0]
