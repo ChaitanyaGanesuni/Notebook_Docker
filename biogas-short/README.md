@@ -55,3 +55,41 @@ npm run studio                  # live editing in Remotion Studio
 - Lower half: text stays left of x=900, clear of the like/share buttons.
 
 World-anchored labels are clamped into these bounds automatically. Run `npm run previews` to check them.
+
+---
+
+# Style B: 3D diorama version (`Main3D` → `out/final_3d.mp4`)
+
+The same topic, restructured as a numbered five-stop journey (`NO. 1 · THE COWSHED` … `NO. 5 · THE FIELDS`). Time of day moves forward at each stop: dawn, morning, noon, misty afternoon, sunset, night. It is a real-time 3D scene built with **three.js** (`@remotion/three` + react-three-fiber + drei + postprocessing). Remotion renders it frame by frame in headless Chromium using SwiftShader WebGL (`--gl=swangle`), so no GPU is needed. **Blender** (`bpy`) is used offline to build and optimise the assets.
+
+```bash
+pip install bpy edge-tts                 # Blender as a Python module (asset building only)
+npm run assets3d     # CC0 Poly Haven textures/HDRIs/models -> decimated GLBs; procedural cows; Wikimedia photos
+npm run audio3d      # voiceover + word captions + cinematic piano bed  (add -- --reuse-tts)
+npm run previews3d   # QA stills -> out/previews/3d_*.png   (or add frame numbers: ... 400 1050)
+npm run render3d     # -> out/final_3d.mp4 (H.264 CRF 18, yuv420p).  About 2 s/frame on 4 CPU cores.
+```
+
+| Part | File |
+|---|---|
+| Script, stops, time of day, cues | `script/storyboard_3d.json` |
+| CC0 assets (Poly Haven) and credits | `scripts/fetch-assets.py`, then `public/3d/CREDITS.txt` |
+| Blender decimation to a triangle budget (for software WebGL) | `scripts/blender/optimize_models.py` |
+| Blender procedural zebu cows (skin modifier, voxel remesh, animated head/tail nodes) | `scripts/blender/build_cows.py` |
+| Polaroid photos with attribution (freely licensed, Wikimedia Commons) | `scripts/fetch-photos.py` → `src/data3d/photos.json` |
+| World layout (metres) and pins | `src/three/layout.ts` |
+| Terrain, soil cut face, half-section brick digester | `src/three/Terrain.tsx` |
+| Cowshed, cows, dung heap, mixing tank, gas pipe | `src/three/Farm.tsx` |
+| House with real window/door openings and kitchen | `src/three/House3D.tsx` |
+| Instanced vegetation, fodder field, fireflies | `src/three/Nature.tsx` |
+| Glowing route line and pins | `src/three/Route.tsx` |
+| Sky, fog and light presets blended per stop | `src/three/timeOfDay.ts` |
+| Hermite camera flythrough keyed to spoken cues (orbit, window pass-through, cut) | `src/three/cameraPath.ts` |
+| Canvas, shadows, Bloom, ACES tone mapping, Vignette | `src/three/Scene3D.tsx` |
+| HUD layers: gold header and progress dots, editorial captions (Inter + Lora italic keywords), gauges, ratio bars, projected 8 FT depth ruler, world-anchored chips, route map, Polaroids, CTA | `src/hud3d/*` |
+
+HUD elements that point at 3D objects use `project(frame, [x,y,z])`, which runs a matching camera, so they stay attached to the depth ruler, chips and pin numbers.
+
+The heavy assets (`public/3d/tex`, `hdri`, `opt/*.glb`) are gitignored. Run `npm run assets3d` to regenerate them. The cows, audio and photos are committed.
+
+If Wikimedia rate-limits the photo fetch, re-run `python3 scripts/fetch-photos.py` later. It keeps the photos it already has, and Polaroids without a photo are skipped.

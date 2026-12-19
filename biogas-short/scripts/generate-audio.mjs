@@ -11,6 +11,7 @@
  *    -> src/data/timeline.ts            (scene frames, cue frames, camera keyframes, SFX list)
  *
  * Usage: node scripts/generate-audio.mjs [--reuse-tts]
+ *   Style B (3D):  BOARD=script/storyboard_3d.json DATA_DIR=src/data3d AUDIO_DIR=public/3d node scripts/generate-audio.mjs
  *   TTS provider comes from storyboard meta.tts.provider ("edge-tts" | "elevenlabs");
  *   override with TTS_PROVIDER=elevenlabs (needs ELEVENLABS_API_KEY, optional ELEVENLABS_VOICE_ID).
  */
@@ -21,10 +22,15 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SR = 48000;
-const board = JSON.parse(fs.readFileSync(path.join(ROOT, "script/storyboard.json"), "utf8"));
+const BOARD = path.resolve(ROOT, process.env.BOARD || "script/storyboard.json");
+const DATA_DIR = path.resolve(ROOT, process.env.DATA_DIR || "src/data");
+const AUDIO_DIR = path.resolve(ROOT, process.env.AUDIO_DIR || "public");
+const board = JSON.parse(fs.readFileSync(BOARD, "utf8"));
 const FPS = board.meta.fps;
 const SPF = SR / FPS; // samples per frame (1600)
-const TMP = path.join(ROOT, "public/_tmp");
+const TMP = path.join(ROOT, "public/_tmp", path.basename(BOARD, ".json"));
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(AUDIO_DIR, { recursive: true });
 fs.mkdirSync(TMP, { recursive: true });
 const reuse = process.argv.includes("--reuse-tts");
 const provider = process.env.TTS_PROVIDER || board.meta.tts.provider || "edge-tts";
@@ -66,7 +72,7 @@ async function runTTS() {
   if (reuse && have) return console.log("• Reusing cached TTS in public/_tmp");
   console.log(`• Synthesizing voice with ${provider}`);
   if (provider === "elevenlabs") return ttsElevenLabs();
-  const r = spawnSync("python3", [path.join(ROOT, "scripts/tts_edge.py"), path.join(ROOT, "script/storyboard.json"), TMP], { stdio: "inherit" });
+  const r = spawnSync("python3", [path.join(ROOT, "scripts/tts_edge.py"), BOARD, TMP], { stdio: "inherit" });
   if (r.status !== 0) throw new Error("edge-tts failed (pip install edge-tts)");
 }
 
@@ -135,7 +141,7 @@ function assemble() {
       } else { x.display = x.text; x.punct = ""; x.breakAfter = 0; }
     }
     words.push(...sw);
-    scenes.push({ id: scene.id, beat: scene.beat, startFrame, endFrame, durationInFrames: endFrame - startFrame });
+    scenes.push({ id: scene.id, beat: scene.beat ?? "", stop: scene.stop ?? 0, header: scene.header ?? "", time: scene.time ?? "", startFrame, endFrame, durationInFrames: endFrame - startFrame });
 
     const find = (word, nth = 1) => {
       const hits = sw.filter((x) => norm(x.text) === norm(word));
@@ -146,13 +152,15 @@ function assemble() {
     for (const c of scene.cues || []) {
       const f = Math.max(startFrame, find(c.word, c.nth).startFrame - LEAD);
       cues[c.id] = f;
-      if (c.sfx && c.sfx !== "none") sfx.push({ frame: f, type: c.sfx });
+      const type = c.sfx ?? board.meta.defaultCueSfx;
+      if (type && type !== "none") sfx.push({ frame: f, type, soft: board.meta.music === "cinematic" });
     }
     for (const k of scene.camera || []) {
       const f = k.at === "start" ? startFrame : Math.max(startFrame, find(k.at, k.nth).startFrame - 4);
       camera.push({ frame: f, x: k.x, y: k.y, scale: k.scale, scene: scene.id });
       if (si > 0 || k.at !== "start") sfx.push({ frame: f, type: "whoosh", soft: true });
     }
+    if (board.meta.music === "cinematic" && si > 0) sfx.push({ frame: startFrame, type: "whoosh" });
     cursor += len;
   });
   const vo = new Float32Array(cursor);
@@ -237,6 +245,57 @@ function music(totalSec) {
   return [L, R];
 }
 
+// cinematic score for Style B: felt-piano arpeggios, warm pad, sub drone and shimmer, ~78 BPM
+function musicCinematic(totalSec) {
+  console.log("• Composing procedural cinematic score");
+  const n = Math.round(totalSec * SR), L = new Float32Array(n), R = new Float32Array(n);
+  const beat = 60 / 78;
+  const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // Dmaj9 - Bm7 - Gmaj7 - Asus4, one bar each
+  const chords = [[50, 57, 62, 66, 69, 76], [47, 54, 59, 62, 66, 73], [43, 50, 59, 62, 66, 71], [45, 52, 57, 62, 64, 69]];
+  const add = (sig, at, gl, gr) => { const s0 = Math.round(at * SR); for (let i = 0; i < sig.length && s0 + i < n; i++) { L[s0 + i] += sig[i] * gl; R[s0 + i] += sig[i] * gr; } };
+  const piano = (f, dur, amp) => {
+    const s = new Float32Array(Math.round(dur * SR));
+    for (let i = 0; i < s.length; i++) {
+      const t = i / SR;
+      const env = Math.min(1, t * 300) * (0.65 * Math.exp(-t * 2.2) + 0.35 * Math.exp(-t * 0.6));
+      s[i] = (Math.sin(2 * Math.PI * f * t) + 0.35 * Math.sin(4 * Math.PI * f * t) * Math.exp(-t * 3) + 0.12 * Math.sin(6 * Math.PI * f * t) * Math.exp(-t * 5)) * env * amp;
+    }
+    return s;
+  };
+  const arp = [3, 4, 5, 4, 3, 5, 4, 2];
+  for (let b = 0, t = 0; t < totalSec; b++, t = b * beat / 2) {
+    const ch = chords[Math.floor(b / 8) % 4];
+    const note = ch[arp[b % 8]];
+    const pan = 0.5 + 0.3 * Math.sin(b * 0.9);
+    add(piano(midi(note), beat * 3, 0.22), t, 1 - pan * 0.6, 0.4 + pan * 0.6);
+    if (b % 8 === 0) { add(piano(midi(ch[0]), beat * 6, 0.35), t, 0.8, 0.8); add(piano(midi(ch[1]), beat * 6, 0.18), t + 0.02, 0.7, 0.9); }
+  }
+  for (let i = 0; i < n; i++) {
+    const t = i / SR, ch = chords[Math.floor(t / (beat * 4)) % 4];
+    const tb = (t % (beat * 4)) / (beat * 4);
+    const swell = 0.6 + 0.4 * Math.sin(Math.PI * tb);
+    let v = 0;
+    for (const m of ch.slice(1, 4)) v += (Math.sin(2 * Math.PI * midi(m) * t) + 0.5 * Math.sin(2 * Math.PI * midi(m) * 1.003 * t + 1)) * 0.03;
+    v += Math.sin(2 * Math.PI * midi(ch[0] - 12) * t) * 0.07; // sub drone
+    v += Math.sin(2 * Math.PI * midi(ch[5] + 12) * t + Math.sin(t * 5)) * 0.008 * (0.5 + 0.5 * Math.sin(t * 0.7)); // shimmer
+    v *= swell;
+    L[i] += v; R[i] += v * 0.98;
+  }
+  // soft heartbeat pulse
+  for (let b = 0, t = 0; t < totalSec; b += 2, t = b * beat) {
+    const k = new Float32Array(Math.round(0.3 * SR));
+    let ph = 0;
+    for (let i = 0; i < k.length; i++) { const tt = i / SR; ph += 2 * Math.PI * (48 + 30 * Math.exp(-tt * 25)) / SR; k[i] = Math.sin(ph) * Math.exp(-tt * 10) * 0.35; }
+    add(k, t, 0.7, 0.7);
+  }
+  const fadeIn = 0.8 * SR, fadeOut = 2.2 * SR;
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
+  for (let i = 0; i < n; i++) { const g = Math.min(1, i / fadeIn, (n - i) / fadeOut) / peak; L[i] *= g; R[i] *= g; }
+  return [L, R];
+}
+
 // ---------------------------------------------------------------- 4. procedural SFX
 function sfxSample(type) {
   const mk = (d) => new Float32Array(Math.round(d * SR));
@@ -284,7 +343,7 @@ let vp = 0;
 for (const v of T.vo) vp = Math.max(vp, Math.abs(v));
 for (let i = 0; i < T.vo.length; i++) T.vo[i] *= dB(-1) / vp;
 
-const [mL, mR] = music(totalSec);
+const [mL, mR] = board.meta.music === "cinematic" ? musicCinematic(totalSec) : music(totalSec);
 const sL = new Float32Array(T.vo.length), sR = new Float32Array(T.vo.length);
 const sfxGain = { whoosh: -6, pop: -4, click: -6, ding: -7, buzz: -8, bloop: -5 };
 for (const e of T.sfx) {
@@ -302,11 +361,11 @@ for (let i = 0; i < T.vo.length; i++) {
 writeWav(path.join(TMP, "voiceover.wav"), [T.vo]);
 writeWav(path.join(TMP, "mix.wav"), [outL, outR]);
 writeWav(path.join(TMP, "music.wav"), [mL, mR]);
-console.log("• Encoding public/voiceover.mp3 and public/mix.mp3 (loudness-normalised to -14 LUFS)");
-encodeMp3(path.join(TMP, "voiceover.wav"), path.join(ROOT, "public/voiceover.mp3"), true);
-encodeMp3(path.join(TMP, "mix.wav"), path.join(ROOT, "public/mix.mp3"), true);
+console.log(`• Encoding ${path.relative(ROOT, AUDIO_DIR)}/voiceover.mp3 + mix.mp3`, " (loudness-normalised to -14 LUFS)");
+encodeMp3(path.join(TMP, "voiceover.wav"), path.join(AUDIO_DIR, "voiceover.mp3"), true);
+encodeMp3(path.join(TMP, "mix.wav"), path.join(AUDIO_DIR, "mix.mp3"), true);
 
-fs.writeFileSync(path.join(ROOT, "src/data/captions.json"), JSON.stringify({ fps: FPS, words: T.words }, null, 1));
+fs.writeFileSync(path.join(DATA_DIR, "captions.json"), JSON.stringify({ fps: FPS, words: T.words }, null, 1));
 const ts = `// AUTO-GENERATED by scripts/generate-audio.mjs from script/storyboard.json — do not edit by hand.
 // Every frame below is derived from the real voiceover word timestamps.
 export const FPS = ${FPS};
@@ -314,7 +373,7 @@ export const DURATION_IN_FRAMES = ${T.totalFrames};
 export const HANDLE = ${JSON.stringify(board.meta.handle)};
 
 export type SceneId = ${T.scenes.map((s) => JSON.stringify(s.id)).join(" | ")};
-export interface SceneTiming { id: SceneId; beat: string; startFrame: number; endFrame: number; durationInFrames: number }
+export interface SceneTiming { id: SceneId; beat: string; stop: number; header: string; time: string; startFrame: number; endFrame: number; durationInFrames: number }
 export interface CameraKey { frame: number; x: number; y: number; scale: number; scene: SceneId }
 
 export const SCENES: SceneTiming[] = ${JSON.stringify(T.scenes, null, 2)};
@@ -331,5 +390,5 @@ export const SFX_EVENTS = ${JSON.stringify(T.sfx)};
 
 export const sceneById = (id: SceneId) => SCENES.find((s) => s.id === id)!;
 `;
-fs.writeFileSync(path.join(ROOT, "src/data/timeline.ts"), ts);
-console.log(`• Wrote src/data/captions.json (${T.words.length} words) and src/data/timeline.ts (${T.scenes.length} scenes, ${Object.keys(T.cues).length} cues, ${T.camera.length} camera keys, ${T.sfx.length} sfx)`);
+fs.writeFileSync(path.join(DATA_DIR, "timeline.ts"), ts);
+console.log(`• Wrote ${path.relative(ROOT, DATA_DIR)}/captions.json (${T.words.length} words) and timeline.ts (${T.scenes.length} scenes, ${Object.keys(T.cues).length} cues, ${T.camera.length} camera keys, ${T.sfx.length} sfx)`);

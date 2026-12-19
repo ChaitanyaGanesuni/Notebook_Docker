@@ -3,3 +3,10 @@ out/*.mp4
 out/previews/
 public/_tmp/
 .cache/
+# Style B heavy CC0 assets: regenerate with scripts/fetch-assets.py + scripts/blender/optimize_models.py
+public/3d/tex/
+public/3d/hdri/
+public/3d/models/
+public/3d/opt/*
+!public/3d/opt/cow_white.glb
+!public/3d/opt/cow_brown.glb

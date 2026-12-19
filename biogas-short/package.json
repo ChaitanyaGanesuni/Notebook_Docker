@@ -10,22 +10,35 @@
     "previews": "node scripts/render-previews.mjs",
     "render": "remotion render Main out/final.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "build": "npm run audio && npm run previews && npm run render",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audio3d": "BOARD=script/storyboard_3d.json DATA_DIR=src/data3d AUDIO_DIR=public/3d node scripts/generate-audio.mjs",
+    "assets3d": "python3 scripts/fetch-assets.py && python3 scripts/blender/optimize_models.py && rm -rf public/3d/models && python3 scripts/blender/build_cows.py && python3 scripts/fetch-photos.py",
+    "previews3d": "node scripts/render-previews.mjs --comp=Main3D",
+    "render3d": "remotion render Main3D out/final_3d.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --gl=swangle"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/lora": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "@remotion/bundler": "^4.0.550",
     "@remotion/cli": "^4.0.550",
     "@remotion/fonts": "^4.0.550",
     "@remotion/renderer": "^4.0.550",
+    "@remotion/three": "^4.0.550",
     "@remotion/transitions": "^4.0.550",
+    "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.550"
+    "remotion": "^4.0.550",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
+    "@types/three": "^0.187.0",
     "typescript": "^7.1.2"
   }
 }
