@@ -5,7 +5,7 @@
 "disp": "Can",
 "start": 0.0,
 "end": 0.2,
-"p": 0.36
+"p": 0.4
 },
 {
 "text": "you",
@@ -25,22 +25,22 @@
 "text": "a",
 "disp": "a",
 "start": 0.5,
-"end": 0.64,
-"p": 0.56
+"end": 0.62,
+"p": 0.51
 },
 {
 "text": "hundred",
 "disp": "hundred",
-"start": 0.64,
+"start": 0.62,
 "end": 0.96,
-"p": 0.86
+"p": 0.84
 },
 {
 "text": "squats",
 "disp": "squats",
 "start": 0.96,
 "end": 1.3,
-"p": 0.92
+"p": 0.9
 },
 {
 "text": "a",
@@ -59,14 +59,14 @@
 {
 "text": "Your",
 "disp": "Your",
-"start": 1.96,
-"end": 2.06,
+"start": 1.98,
+"end": 2.04,
 "p": 0.99
 },
 {
 "text": "legs",
 "disp": "legs",
-"start": 2.06,
+"start": 2.04,
 "end": 2.3,
 "p": 1.0
 },
@@ -88,13 +88,13 @@
 "text": "how",
 "disp": "how",
 "start": 2.84,
-"end": 3.06,
+"end": 3.04,
 "p": 0.99
 },
 {
 "text": "fast",
 "disp": "fast",
-"start": 3.06,
+"start": 3.04,
 "end": 3.3,
 "p": 1.0
 },
@@ -124,68 +124,68 @@
 "disp": "Day",
 "start": 4.54,
 "end": 4.54,
-"p": 0.88
+"p": 0.86
 },
 {
 "text": "one,",
-"disp": "1,",
+"disp": "one,",
 "start": 4.54,
 "end": 4.88,
-"p": 0.37
+"p": 0.6
 },
 {
 "text": "by",
 "disp": "by",
 "start": 5.08,
-"end": 5.24,
-"p": 0.95
+"end": 5.22,
+"p": 0.98
 },
 {
 "text": "rep",
 "disp": "rep",
-"start": 5.24,
-"end": 5.4,
-"p": 0.82
+"start": 5.22,
+"end": 5.38,
+"p": 0.87
 },
 {
 "text": "twenty-five",
 "disp": "25",
-"start": 5.4,
-"end": 5.9,
-"p": 0.98
+"start": 5.38,
+"end": 5.88,
+"p": 0.94
 },
 {
 "text": "your",
 "disp": "your",
-"start": 5.9,
-"end": 6.26,
-"p": 0.51
+"start": 5.88,
+"end": 6.24,
+"p": 0.5
 },
 {
 "text": "quads",
 "disp": "quads",
-"start": 6.26,
-"end": 6.62,
-"p": 0.99
+"start": 6.24,
+"end": 6.6,
+"p": 1.0
 },
 {
 "text": "are",
 "disp": "are",
-"start": 6.62,
-"end": 6.74,
+"start": 6.6,
+"end": 6.72,
 "p": 1.0
 },
 {
 "text": "on",
 "disp": "on",
-"start": 6.74,
-"end": 6.88,
+"start": 6.72,
+"end": 6.84,
 "p": 1.0
 },
 {
 "text": "fire.",
 "disp": "fire.",
-"start": 6.88,
+"start": 6.84,
 "end": 7.24,
 "p": 1.0
 },
@@ -193,83 +193,83 @@
 "text": "By",
 "disp": "By",
 "start": 7.56,
-"end": 7.68,
-"p": 0.98
+"end": 7.66,
+"p": 0.99
 },
 {
 "text": "day",
 "disp": "day",
-"start": 7.68,
-"end": 7.88,
-"p": 0.74
+"start": 7.66,
+"end": 7.86,
+"p": 0.98
 },
 {
 "text": "three",
-"disp": "3",
-"start": 7.88,
+"disp": "three",
+"start": 7.86,
 "end": 8.2,
-"p": 0.9
+"p": 0.78
 },
 {
 "text": "even",
 "disp": "even",
 "start": 8.2,
 "end": 8.5,
-"p": 0.82
+"p": 0.67
 },
 {
 "text": "stairs",
 "disp": "stairs",
 "start": 8.5,
-"end": 8.84,
-"p": 0.56
+"end": 8.82,
+"p": 0.53
 },
 {
 "text": "hurt.",
 "disp": "hurt.",
-"start": 8.84,
+"start": 8.82,
 "end": 9.16,
 "p": 1.0
 },
 {
 "text": "By",
 "disp": "By",
-"start": 9.42,
-"end": 9.54,
+"start": 9.4,
+"end": 9.52,
 "p": 0.99
 },
 {
 "text": "week",
 "disp": "week",
-"start": 9.54,
+"start": 9.52,
 "end": 9.68,
-"p": 0.97
+"p": 0.98
 },
 {
 "text": "two",
-"disp": "2",
+"disp": "two",
 "start": 9.68,
-"end": 9.92,
-"p": 0.87
+"end": 9.9,
+"p": 0.94
 },
 {
 "text": "the",
 "disp": "the",
-"start": 9.92,
-"end": 10.1,
-"p": 0.91
+"start": 9.9,
+"end": 10.08,
+"p": 0.85
 },
 {
 "text": "soreness",
 "disp": "soreness",
-"start": 10.1,
-"end": 10.4,
-"p": 0.99
+"start": 10.08,
+"end": 10.42,
+"p": 1.0
 },
 {
 "text": "fades,",
 "disp": "fades,",
-"start": 10.4,
+"start": 10.42,
 "end": 10.72,
 "p": 0.99
 },
@@ -277,13 +277,13 @@
 "text": "and",
 "disp": "and",
 "start": 11.06,
-"end": 11.2,
+"end": 11.18,
 "p": 0.98
 },
 {
 "text": "no",
 "disp": "no",
-"start": 11.2,
+"start": 11.18,
 "end": 11.38,
 "p": 1.0
 },
@@ -291,20 +291,20 @@
 "text": "squats",
 "disp": "squats",
 "start": 11.38,
-"end": 11.74,
-"p": 0.96
+"end": 11.72,
+"p": 0.95
 },
 {
 "text": "won't",
 "disp": "won't",
-"start": 11.74,
-"end": 12.0,
+"start": 11.72,
+"end": 11.98,
 "p": 0.99
 },
 {
 "text": "ruin",
 "disp": "ruin",
-"start": 12.0,
+"start": 11.98,
 "end": 12.18,
 "p": 1.0
 },
@@ -312,41 +312,41 @@
 "text": "healthy",
 "disp": "healthy",
 "start": 12.18,
-"end": 12.5,
-"p": 0.98
+"end": 12.46,
+"p": 0.99
 },
 {
 "text": "knees.",
 "disp": "knees.",
-"start": 12.5,
-"end": 12.8,
+"start": 12.46,
+"end": 12.78,
 "p": 0.99
 },
 {
 "text": "Good",
 "disp": "Good",
-"start": 13.14,
-"end": 13.26,
-"p": 0.99
+"start": 13.12,
+"end": 13.24,
+"p": 1.0
 },
 {
 "text": "form",
 "disp": "form",
-"start": 13.26,
+"start": 13.24,
 "end": 13.6,
-"p": 0.99
+"p": 1.0
 },
 {
 "text": "builds",
 "disp": "builds",
 "start": 13.6,
-"end": 14.02,
+"end": 14.0,
 "p": 0.99
 },
 {
 "text": "the",
 "disp": "the",
-"start": 14.02,
+"start": 14.0,
 "end": 14.2,
 "p": 1.0
 },
@@ -355,7 +355,7 @@
 "disp": "muscles",
 "start": 14.2,
 "end": 14.46,
-"p": 0.99
+"p": 1.0
 },
 {
 "text": "that",
@@ -368,111 +368,111 @@
 "text": "protect",
 "disp": "protect",
 "start": 14.7,
-"end": 15.02,
+"end": 15.0,
 "p": 1.0
 },
 {
 "text": "them.",
 "disp": "them.",
-"start": 15.02,
+"start": 15.0,
 "end": 15.34,
 "p": 1.0
 },
 {
 "text": "Your",
 "disp": "Your",
-"start": 15.5,
-"end": 15.58,
+"start": 15.46,
+"end": 15.56,
 "p": 0.99
 },
 {
 "text": "legs",
 "disp": "legs",
-"start": 15.58,
-"end": 15.8,
+"start": 15.56,
+"end": 15.78,
 "p": 1.0
 },
 {
 "text": "hold",
 "disp": "hold",
-"start": 15.8,
-"end": 16.06,
-"p": 0.99
+"start": 15.78,
+"end": 16.04,
+"p": 1.0
 },
 {
 "text": "your",
 "disp": "your",
-"start": 16.06,
-"end": 16.24,
-"p": 0.99
+"start": 16.04,
+"end": 16.22,
+"p": 1.0
 },
 {
 "text": "biggest",
 "disp": "biggest",
-"start": 16.24,
-"end": 16.5,
+"start": 16.22,
+"end": 16.48,
 "p": 1.0
 },
 {
 "text": "muscles,",
 "disp": "muscles,",
-"start": 16.5,
-"end": 16.96,
+"start": 16.48,
+"end": 16.94,
 "p": 0.99
 },
 {
 "text": "and",
 "disp": "and",
-"start": 17.16,
-"end": 17.3,
+"start": 17.14,
+"end": 17.26,
 "p": 1.0
 },
 {
 "text": "muscle",
 "disp": "muscle",
-"start": 17.3,
-"end": 17.56,
+"start": 17.26,
+"end": 17.54,
 "p": 1.0
 },
 {
 "text": "is",
 "disp": "is",
-"start": 17.56,
-"end": 17.74,
+"start": 17.54,
+"end": 17.7,
 "p": 1.0
 },
 {
 "text": "where",
 "disp": "where",
-"start": 17.74,
-"end": 17.88,
+"start": 17.7,
+"end": 17.86,
 "p": 1.0
 },
 {
 "text": "most",
 "disp": "most",
-"start": 17.88,
-"end": 18.1,
+"start": 17.86,
+"end": 18.08,
 "p": 0.99
 },
 {
 "text": "blood",
 "disp": "blood",
-"start": 18.1,
-"end": 18.4,
+"start": 18.08,
+"end": 18.38,
 "p": 1.0
 },
 {
 "text": "sugar",
 "disp": "sugar",
-"start": 18.4,
-"end": 18.68,
+"start": 18.38,
+"end": 18.66,
 "p": 0.99
 },
 {
 "text": "gets",
 "disp": "gets",
-"start": 18.68,
+"start": 18.66,
 "end": 18.96,
 "p": 0.99
 },
@@ -480,22 +480,22 @@
 "text": "used.",
 "disp": "used.",
 "start": 18.96,
-"end": 19.4,
+"end": 19.38,
 "p": 1.0
 },
 {
 "text": "Even",
 "disp": "Even",
-"start": 19.6,
-"end": 19.82,
+"start": 19.58,
+"end": 19.8,
 "p": 0.99
 },
 {
 "text": "wilder,",
 "disp": "wilder,",
-"start": 19.82,
-"end": 20.3,
-"p": 0.8
+"start": 19.8,
+"end": 20.28,
+"p": 0.79
 },
 {
 "text": "in",
@@ -508,274 +508,253 @@
 "text": "a",
 "disp": "a",
 "start": 20.62,
-"end": 20.72,
+"end": 20.68,
 "p": 0.99
 },
 {
 "text": "ten",
 "disp": "10",
-"start": 20.72,
-"end": 20.88,
-"p": 0.82
+"start": 20.68,
+"end": 20.84,
+"p": 0.63
 },
 {
 "text": "year",
 "disp": "year",
-"start": 20.88,
-"end": 21.04,
-"p": 0.72
+"start": 20.84,
+"end": 21.0,
+"p": 0.64
 },
 {
 "text": "study",
 "disp": "study",
-"start": 21.04,
-"end": 21.38,
+"start": 21.0,
+"end": 21.36,
 "p": 1.0
 },
 {
 "text": "of",
 "disp": "of",
-"start": 21.38,
-"end": 21.66,
+"start": 21.36,
+"end": 21.64,
 "p": 0.99
 },
 {
 "text": "three",
 "disp": "324",
-"start": 21.66,
-"end": 22.44,
-"p": 0.99
+"start": 21.64,
+"end": 22.42,
+"p": 0.98
 },
 {
 "text": "twins,",
 "disp": "twins,",
-"start": 22.44,
+"start": 22.42,
 "end": 23.16,
 "p": 0.99
 },
 {
 "text": "women",
 "disp": "women",
-"start": 23.46,
-"end": 23.56,
+"start": 23.42,
+"end": 23.54,
 "p": 0.99
 },
 {
 "text": "with",
 "disp": "with",
-"start": 23.56,
-"end": 23.76,
+"start": 23.54,
+"end": 23.74,
 "p": 1.0
 },
 {
 "text": "more",
 "disp": "more",
-"start": 23.76,
-"end": 23.98,
+"start": 23.74,
+"end": 23.94,
 "p": 1.0
 },
 {
 "text": "powerful",
 "disp": "powerful",
-"start": 23.98,
-"end": 24.34,
+"start": 23.94,
+"end": 24.32,
 "p": 1.0
 },
 {
 "text": "legs",
 "disp": "legs",
-"start": 24.34,
-"end": 24.68,
+"start": 24.32,
+"end": 24.66,
 "p": 1.0
 },
 {
 "text": "had",
 "disp": "had",
-"start": 24.68,
-"end": 24.94,
-"p": 0.97
+"start": 24.66,
+"end": 24.9,
+"p": 0.98
 },
 {
 "text": "less",
 "disp": "less",
-"start": 24.94,
-"end": 25.18,
+"start": 24.9,
+"end": 25.14,
 "p": 1.0
 },
 {
 "text": "brain",
 "disp": "brain",
-"start": 25.18,
-"end": 25.54,
+"start": 25.14,
+"end": 25.5,
 "p": 1.0
 },
 {
 "text": "aging.",
 "disp": "aging.",
-"start": 25.54,
-"end": 25.9,
+"start": 25.5,
+"end": 25.88,
 "p": 0.98
 },
 {
 "text": "And",
 "disp": "And",
-"start": 25.9,
-"end": 26.22,
-"p": 0.24
+"start": 25.88,
+"end": 26.2,
+"p": 0.19
 },
 {
 "text": "on",
 "disp": "on",
-"start": 26.22,
-"end": 26.42,
-"p": 0.86
+"start": 26.2,
+"end": 26.38,
+"p": 0.79
 },
 {
 "text": "day",
 "disp": "day",
-"start": 26.42,
-"end": 26.6,
-"p": 0.71
+"start": 26.38,
+"end": 26.58,
+"p": 0.77
 },
 {
 "text": "thirty,",
 "disp": "30,",
-"start": 26.6,
-"end": 27.14,
+"start": 26.58,
+"end": 27.1,
 "p": 0.97
 },
 {
 "text": "twenty-five",
 "disp": "25",
-"start": 27.64,
-"end": 28.06,
+"start": 27.62,
+"end": 28.02,
 "p": 0.97
 },
 {
 "text": "reps,",
 "disp": "reps,",
-"start": 28.06,
-"end": 28.44,
+"start": 28.02,
+"end": 28.42,
 "p": 0.99
 },
 {
 "text": "to",
 "disp": "to",
-"start": 28.96,
-"end": 29.04,
+"start": 28.92,
+"end": 29.02,
 "p": 0.97
 },
 {
 "text": "hundred,",
 "disp": "100,",
-"start": 29.04,
-"end": 29.58,
-"p": 0.77
+"start": 29.02,
+"end": 29.56,
+"p": 0.71
 },
 {
 "text": "comment",
 "disp": "comment",
-"start": 30.14,
-"end": 30.38,
-"p": 0.97
+"start": 30.12,
+"end": 30.36,
+"p": 0.95
 },
 {
-"text": "how",
-"disp": "how",
-"start": 30.38,
-"end": 30.64,
+"text": "your",
+"disp": "your",
+"start": 30.36,
+"end": 30.6,
 "p": 1.0
 },
 {
-"text": "many",
-"disp": "many",
-"start": 30.64,
-"end": 30.84,
+"text": "number,",
+"disp": "number,",
+"start": 30.6,
+"end": 30.9,
 "p": 1.0
-},
-{
-"text": "squats",
-"disp": "squats",
-"start": 30.84,
-"end": 31.14,
-"p": 0.99
-},
-{
-"text": "you",
-"disp": "you",
-"start": 31.14,
-"end": 31.36,
-"p": 1.0
-},
-{
-"text": "can",
-"disp": "can",
-"start": 31.36,
-"end": 31.5,
-"p": 0.99
-},
-{
-"text": "do",
-"disp": "do",
-"start": 31.5,
-"end": 31.7,
-"p": 1.0
-},
-{
-"text": "non-stop,",
-"disp": "non-stop,",
-"start": 31.7,
-"end": 32.24,
-"p": 0.99
-},
-{
-"text": "and",
-"disp": "and",
-"start": 32.48,
-"end": 32.54,
-"p": 0.98
 },
 {
 "text": "subscribe",
 "disp": "subscribe",
-"start": 32.54,
-"end": 32.98,
-"p": 0.94
+"start": 31.2,
+"end": 31.56,
+"p": 0.97
 },
 {
 "text": "for",
 "disp": "for",
-"start": 32.98,
-"end": 33.26,
-"p": 1.0
+"start": 31.56,
+"end": 31.84,
+"p": 0.99
 },
 {
 "text": "thirty",
 "disp": "30",
-"start": 33.26,
-"end": 33.54,
+"start": 31.84,
+"end": 32.1,
 "p": 0.99
 },
 {
 "text": "days",
 "disp": "days",
-"start": 33.54,
-"end": 33.74,
-"p": 0.95
+"start": 32.1,
+"end": 32.32,
+"p": 0.96
 },
 {
 "text": "of",
 "disp": "of",
-"start": 33.74,
-"end": 33.94,
+"start": 32.32,
+"end": 32.5,
 "p": 1.0
 },
 {
-"text": "planks.",
-"disp": "planks.",
-"start": 33.94,
-"end": 34.32,
+"text": "planks,",
+"disp": "planks,",
+"start": 32.5,
+"end": 32.96,
 "p": 0.98
+},
+{
+"text": "and",
+"disp": "and",
+"start": 33.3,
+"end": 33.4,
+"p": 0.98
+},
+{
+"text": "be",
+"disp": "be",
+"start": 33.4,
+"end": 33.54,
+"p": 0.99
+},
+{
+"text": "honest.",
+"disp": "honest.",
+"start": 33.54,
+"end": 33.88,
+"p": 1.0
 }
 ]
 }

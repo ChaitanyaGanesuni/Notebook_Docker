@@ -88,3 +88,6 @@ Built from Short #1's real numbers (first test batch: 210 views, **52% stayed / 
 9. **Motion must be smooth, or viewers read it as a shaky video and swipe.** Before rendering, measure the head
    motion over a walking shot: the biggest move in one frame should be under 1 cm, the bob 3-4 cm, and the planted
    foot should slide less than 1 cm.
+10. **Open on the channel's most distinctive image** (the X-ray), not a generic gym shot; snap to normal on Day 1.
+11. **End mid-thought into the first line** ("...and be honest:" → "Can you do 100 squats a day?") so replays feel
+    seamless and push average viewed past 100%.

@@ -6,7 +6,7 @@
  "q_rise_st": 4.0,
  "seed": 8,
  "lead": 0.08,
- "tail": 0.45,
+ "tail": 0.3,
  "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
  "lines": {
   "1": {
@@ -178,20 +178,29 @@
    "gap": 0.04,
    "phrases": [
     {
-     "text": "Comment how many squats you can do nonstop,",
-     "speed": 1.16,
+     "text": "Comment your number,",
+     "speed": 1.14,
      "emph": [
-      "nonstop"
+      "number"
      ],
      "pause": 0.04
     },
     {
-     "text": "and subscribe, for thirty days of planks.",
-     "speed": 1.15,
+     "text": "subscribe for thirty days of planks...",
+     "speed": 1.14,
      "emph": [
       "planks"
      ],
-     "pause": 0
+     "pause": 0.22
+    },
+    {
+     "text": "and be honest:",
+     "speed": 1.06,
+     "emph": [
+      "honest"
+     ],
+     "pause": 0,
+     "rise": 2.0
     }
    ]
   }

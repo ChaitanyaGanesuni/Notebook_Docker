@@ -1,6 +1,6 @@
 # 30days Club #4: upload kit (100 squats a day)
 
-**File:** `out/short.mp4` (1080x1920, 30 fps, 34.9 s incl. a 0.45 s tail, -14 LUFS). **Cover:** `packaging/cover.jpg`
+**File:** `out/short.mp4` (1080x1920, 30 fps, 34.5 s incl. a 0.3 s tail; the ending loops into the opening line, -14 LUFS). **Cover:** `packaging/cover.jpg`
 (Day 1 25 reps ✗ vs Day 30 100 reps ✓, with "25 OR 100?").
 
 ## Title (56 characters, title.py 94/100; "may predict" keeps it accurate: the study shows a link, not control)

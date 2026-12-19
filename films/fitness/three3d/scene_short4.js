@@ -130,7 +130,10 @@ export function update(frame) {
   let face = { squint: 0.05, brow: 0 };
   if (id === 1) {                                      // frame 0: he drops into a squat; a slam push-in
     squat(A, { t, k: t < 0.5 ? smooth(0, 0.5, t) : depth(t - 0.5 + TEMPO / 2) });
+    look({ xray: 1, lgK: 1 }); grade.uniforms.dark.value = 0.35;              // the hook opens in X-ray: legs glowing, a line to the brain
     cam([0.6, 1.0, 4.4], [0.45, 1.05, 3.4], [0, 0.95, 0], [0, 0.98, 0], 1 - Math.pow(1 - clamp(t / 0.6), 3), 38);
+    C.thighL = A.world('upperleg01.L').lerp(A.world('lowerleg01.L'), 0.5); C.thighR = A.world('upperleg01.R').lerp(A.world('lowerleg01.R'), 0.5);
+    C.headP = A.world('head').add(V(0, 0.08, 0)); C.on = 1;
   } else if (id === 2) {                               // Day 1: shaking by rep 25, drops to a knee; Day 3 stairs hurt
     const kn = smooth(FIRE - 0.05, FIRE + 0.45, t), sh = smooth(L.start, FIRE, t);
     squat(A, { t, k: lerp(depth(t, 0.3) * (0.7 + 0.3 * (1 - sh)), 1, kn), shake: sh * (1 - kn), kneel: kn });
@@ -262,11 +265,23 @@ function sugarGraph(x, y, k, p) {
   cx.font = '28px Cond'; cx.fillStyle = 'rgba(255,255,255,0.75)'; cx.fillText('SKETCH · BUFFEY 2022 · SPORTS MED', -295, 145); cx.restore();
 }
 const dayChange = (t) => { let tc = 0; const d = dayAt(t); for (let x = t; x > 0 && dayAt(x) === d; x -= 1 / FPS) tc = x; return tc; };
+function brainLink(tx, ty, hx, hy, k, t, glow = 0) {
+  cx.save(); cx.strokeStyle = '#ffd23f'; cx.lineWidth = 8; cx.setLineDash([22, 14]); cx.lineDashOffset = -t * 120; cx.globalAlpha = k;
+  cx.beginPath(); cx.moveTo(tx, ty); cx.quadraticCurveTo(tx + 260, (ty + hy) / 2, hx + 40, hy + 30); cx.stroke(); cx.setLineDash([]);
+  cx.translate(hx, hy - 10); const s = 1 + 0.08 * glow * Math.sin(t * 9); cx.scale(s, s);
+  if (glow) { cx.shadowColor = 'rgba(255,120,160,0.9)'; cx.shadowBlur = 40 * glow; }
+  cx.fillStyle = 'rgba(255,140,170,0.92)'; cx.beginPath(); cx.ellipse(-22, 0, 44, 36, 0, 0, Math.PI * 2); cx.ellipse(22, 0, 44, 36, 0, 0, Math.PI * 2); cx.fill();
+  cx.shadowColor = 'transparent'; cx.strokeStyle = 'rgba(120,20,60,0.8)'; cx.lineWidth = 4;
+  for (const yy of [-14, 4, 20]) { cx.beginPath(); cx.moveTo(-55, yy); cx.quadraticCurveTo(-20, yy - 12, 0, yy); cx.quadraticCurveTo(20, yy + 12, 55, yy); cx.stroke(); }
+  cx.restore();
+}
 function overlay(t) {
   cx.drawImage(canvas, 0, 0);
   const g = cx.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, 'rgba(6,8,20,0.62)'); g.addColorStop(1, 'rgba(6,8,20,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, 560);
   const { id } = C;
   cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  if (id === 1) { const [hx, hy] = scr(C.headP); const [tx, ty] = scr(C.thighL); brainLink(tx, ty, hx, hy, clamp((t - 0.15) / 0.3), t, smooth(at(1, 'brain') - 0.1, at(1, 'brain') + 0.2, t)); }
+  if (id === 2 && t - LN[2].start < 0.25 && t >= SHOT0[2]) { const f = 1 - clamp((t - SHOT0[2]) / 0.18); cx.fillStyle = `rgba(255,255,255,${0.55 * f})`; cx.fillRect(0, 0, W, H); }
   if (id === 1) { const k1 = easeOutBack(clamp((t - 0.1) / 0.25)), sw = at(1, 'your') - 0.05;
     cx.save(); cx.translate(W / 2, 620); cx.scale(k1, k1); cx.textAlign = 'center';
     stroked(t < sw ? '100 SQUATS A DAY?' : 'LEG POWER ↔ BRAIN AGE?', 0, 0, t < sw ? 120 : 104, t < sw ? '#ffffff' : '#ffd23f', INK, 16);
@@ -295,11 +310,7 @@ function overlay(t) {
     const k1 = easeOutBack(clamp((t - at(6, 'ten')) / 0.25)), k2 = clamp((t - at(6, 'women')) / 0.4), k3 = easeOutBack(clamp((t - at(6, 'less')) / 0.25));
     if (k1 > 0.01) { cx.save(); cx.translate(W / 2, 560); cx.scale(k1, k1); cx.beginPath(); cx.roundRect(-340, -55, 680, 110, 34); cx.fillStyle = 'rgba(10,12,30,0.82)'; cx.fill();
       cx.textAlign = 'center'; stroked('10-YEAR TWIN STUDY · 324 WOMEN', 0, 4, 56, '#ffffff', INK, 7); cx.restore(); }
-    if (k2 > 0) { cx.save(); cx.strokeStyle = '#ffd23f'; cx.lineWidth = 8; cx.setLineDash([22, 14]); cx.lineDashOffset = -t * 120; cx.globalAlpha = k2;
-      cx.beginPath(); cx.moveTo(tx, ty); cx.quadraticCurveTo(tx + 260, (ty + hy) / 2, hx + 40, hy + 30); cx.stroke(); cx.setLineDash([]);
-      cx.translate(hx, hy - 10); cx.fillStyle = 'rgba(255,140,170,0.9)'; cx.beginPath(); cx.ellipse(-22, 0, 44, 36, 0, 0, Math.PI * 2); cx.ellipse(22, 0, 44, 36, 0, 0, Math.PI * 2); cx.fill();
-      cx.strokeStyle = 'rgba(120,20,60,0.8)'; cx.lineWidth = 4; for (const yy of [-14, 4, 20]) { cx.beginPath(); cx.moveTo(-55, yy); cx.quadraticCurveTo(-20, yy - 12, 0, yy); cx.quadraticCurveTo(20, yy + 12, 55, yy); cx.stroke(); }
-      cx.restore(); }
+    if (k2 > 0) brainLink(tx, ty, hx, hy, k2, t);
     if (k3 > 0.01) { cx.save(); cx.translate(W / 2, 1060); cx.scale(k3, k3); cx.textAlign = 'center';
       stroked('MORE LEG POWER', 0, -45, 84, '#ffffff', INK, 10); stroked('= LESS BRAIN AGING', 0, 45, 84, '#7dffb0', INK, 10); cx.restore(); }
     cx.save(); cx.globalAlpha = k1; cx.textAlign = 'center'; stroked('STEVES ET AL. 2015 · GERONTOLOGY · A LINK, NOT PROOF', W / 2, 1380, 34, '#7dd3fc', INK, 6); cx.restore(); }

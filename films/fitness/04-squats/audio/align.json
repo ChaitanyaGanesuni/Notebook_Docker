@@ -1,10 +1,10 @@
 {
- "total": 34.901,
+ "total": 34.454,
  "lines": [
   {
    "id": 1,
    "start": 0.08,
-   "end": 4.301,
+   "end": 4.302,
    "text": "Can you do 100 squats a day? Your legs may predict how fast your brain ages.",
    "words": [
     {
@@ -25,11 +25,11 @@
     {
      "w": "a",
      "start": 0.5,
-     "end": 0.64
+     "end": 0.62
     },
     {
      "w": "hundred",
-     "start": 0.64,
+     "start": 0.62,
      "end": 0.96
     },
     {
@@ -49,12 +49,12 @@
     },
     {
      "w": "your",
-     "start": 1.96,
-     "end": 2.06
+     "start": 1.98,
+     "end": 2.04
     },
     {
      "w": "legs",
-     "start": 2.06,
+     "start": 2.04,
      "end": 2.3
     },
     {
@@ -70,11 +70,11 @@
     {
      "w": "how",
      "start": 2.84,
-     "end": 3.06
+     "end": 3.04
     },
     {
      "w": "fast",
-     "start": 3.06,
+     "start": 3.04,
      "end": 3.3
     },
     {
@@ -96,8 +96,8 @@
   },
   {
    "id": 2,
-   "start": 4.4,
-   "end": 9.324,
+   "start": 4.401,
+   "end": 9.314,
    "text": "Day 1. By rep 25, your quads are on fire. By Day 3, even stairs hurt.",
    "words": [
     {
@@ -113,56 +113,56 @@
     {
      "w": "by",
      "start": 5.08,
-     "end": 5.24
+     "end": 5.22
     },
     {
      "w": "rep",
-     "start": 5.24,
-     "end": 5.4
+     "start": 5.22,
+     "end": 5.38
     },
     {
      "w": "twenty-five",
-     "start": 5.4,
-     "end": 5.9
+     "start": 5.38,
+     "end": 5.88
     },
     {
      "w": "your",
-     "start": 5.9,
-     "end": 6.26
+     "start": 5.88,
+     "end": 6.24
     },
     {
      "w": "quads",
-     "start": 6.26,
-     "end": 6.62
+     "start": 6.24,
+     "end": 6.6
     },
     {
      "w": "are",
-     "start": 6.62,
-     "end": 6.74
+     "start": 6.6,
+     "end": 6.72
     },
     {
      "w": "on",
-     "start": 6.74,
-     "end": 6.88
+     "start": 6.72,
+     "end": 6.84
     },
     {
      "w": "fire",
-     "start": 6.88,
+     "start": 6.84,
      "end": 7.24
     },
     {
      "w": "by",
      "start": 7.56,
-     "end": 7.68
+     "end": 7.66
     },
     {
      "w": "day",
-     "start": 7.68,
-     "end": 7.88
+     "start": 7.66,
+     "end": 7.86
     },
     {
      "w": "three",
-     "start": 7.88,
+     "start": 7.86,
      "end": 8.2
     },
     {
@@ -173,112 +173,112 @@
     {
      "w": "stairs",
      "start": 8.5,
-     "end": 8.84
+     "end": 8.82
     },
     {
      "w": "hurt",
-     "start": 8.84,
+     "start": 8.82,
      "end": 9.16
     }
    ]
   },
   {
    "id": 3,
-   "start": 9.399,
-   "end": 11.012,
+   "start": 9.389,
+   "end": 11.002,
    "text": "By week 2, the soreness fades.",
    "words": [
     {
      "w": "by",
-     "start": 9.42,
-     "end": 9.54
+     "start": 9.4,
+     "end": 9.52
     },
     {
      "w": "week",
-     "start": 9.54,
+     "start": 9.52,
      "end": 9.68
     },
     {
      "w": "two",
      "start": 9.68,
-     "end": 9.92
+     "end": 9.9
     },
     {
      "w": "the",
-     "start": 9.92,
-     "end": 10.1
+     "start": 9.9,
+     "end": 10.08
     },
     {
      "w": "soreness",
-     "start": 10.1,
-     "end": 10.4
+     "start": 10.08,
+     "end": 10.42
     },
     {
      "w": "fades",
-     "start": 10.4,
+     "start": 10.42,
      "end": 10.72
     }
    ]
   },
   {
    "id": 4,
-   "start": 11.088,
-   "end": 15.408,
+   "start": 11.078,
+   "end": 15.386,
    "text": "And no, squats won't ruin healthy knees. Good form builds the muscles that protect them.",
    "words": [
     {
      "w": "and",
      "start": 11.06,
-     "end": 11.2
+     "end": 11.18
     },
     {
      "w": "no",
-     "start": 11.2,
+     "start": 11.18,
      "end": 11.38
     },
     {
      "w": "squats",
      "start": 11.38,
-     "end": 11.74
+     "end": 11.72
     },
     {
      "w": "won't",
-     "start": 11.74,
-     "end": 12.0
+     "start": 11.72,
+     "end": 11.98
     },
     {
      "w": "ruin",
-     "start": 12.0,
+     "start": 11.98,
      "end": 12.18
     },
     {
      "w": "healthy",
      "start": 12.18,
-     "end": 12.5
+     "end": 12.46
     },
     {
      "w": "knees",
-     "start": 12.5,
-     "end": 12.8
+     "start": 12.46,
+     "end": 12.78
     },
     {
      "w": "good",
-     "start": 13.14,
-     "end": 13.26
+     "start": 13.12,
+     "end": 13.24
     },
     {
      "w": "form",
-     "start": 13.26,
+     "start": 13.24,
      "end": 13.6
     },
     {
      "w": "builds",
      "start": 13.6,
-     "end": 14.02
+     "end": 14.0
     },
     {
      "w": "the",
-     "start": 14.02,
+     "start": 14.0,
      "end": 14.2
     },
     {
@@ -294,113 +294,113 @@
     {
      "w": "protect",
      "start": 14.7,
-     "end": 15.02
+     "end": 15.0
     },
     {
      "w": "them",
-     "start": 15.02,
+     "start": 15.0,
      "end": 15.34
     }
    ]
   },
   {
    "id": 5,
-   "start": 15.463,
-   "end": 19.52,
+   "start": 15.441,
+   "end": 19.495,
    "text": "Your legs hold your biggest muscles, and muscle is where most blood sugar gets used.",
    "words": [
     {
      "w": "your",
-     "start": 15.5,
-     "end": 15.58
+     "start": 15.46,
+     "end": 15.56
     },
     {
      "w": "legs",
-     "start": 15.58,
-     "end": 15.8
+     "start": 15.56,
+     "end": 15.78
     },
     {
      "w": "hold",
-     "start": 15.8,
-     "end": 16.06
+     "start": 15.78,
+     "end": 16.04
     },
     {
      "w": "your",
-     "start": 16.06,
-     "end": 16.24
+     "start": 16.04,
+     "end": 16.22
     },
     {
      "w": "biggest",
-     "start": 16.24,
-     "end": 16.5
+     "start": 16.22,
+     "end": 16.48
     },
     {
      "w": "muscles",
-     "start": 16.5,
-     "end": 16.96
+     "start": 16.48,
+     "end": 16.94
     },
     {
      "w": "and",
-     "start": 17.16,
-     "end": 17.3
+     "start": 17.14,
+     "end": 17.26
     },
     {
      "w": "muscle",
-     "start": 17.3,
-     "end": 17.56
+     "start": 17.26,
+     "end": 17.54
     },
     {
      "w": "is",
-     "start": 17.56,
-     "end": 17.74
+     "start": 17.54,
+     "end": 17.7
     },
     {
      "w": "where",
-     "start": 17.74,
-     "end": 17.88
+     "start": 17.7,
+     "end": 17.86
     },
     {
      "w": "most",
-     "start": 17.88,
-     "end": 18.1
+     "start": 17.86,
+     "end": 18.08
     },
     {
      "w": "blood",
-     "start": 18.1,
-     "end": 18.4
+     "start": 18.08,
+     "end": 18.38
     },
     {
      "w": "sugar",
-     "start": 18.4,
-     "end": 18.68
+     "start": 18.38,
+     "end": 18.66
     },
     {
      "w": "gets",
-     "start": 18.68,
+     "start": 18.66,
      "end": 18.96
     },
     {
      "w": "used",
      "start": 18.96,
-     "end": 19.4
+     "end": 19.38
     }
    ]
   },
   {
    "id": 6,
-   "start": 19.579,
-   "end": 26.06,
+   "start": 19.555,
+   "end": 26.035,
    "text": "Even wilder: in a 10-year study of 324 twins, women with more powerful legs had less brain aging.",
    "words": [
     {
      "w": "even",
-     "start": 19.6,
-     "end": 19.82
+     "start": 19.58,
+     "end": 19.8
     },
     {
      "w": "wilder",
-     "start": 19.82,
-     "end": 20.3
+     "start": 19.8,
+     "end": 20.28
     },
     {
      "w": "in",
@@ -410,213 +410,198 @@
     {
      "w": "a",
      "start": 20.62,
-     "end": 20.72
+     "end": 20.68
     },
     {
      "w": "ten",
-     "start": 20.72,
-     "end": 20.88
+     "start": 20.68,
+     "end": 20.84
     },
     {
      "w": "year",
-     "start": 20.88,
-     "end": 21.04
+     "start": 20.84,
+     "end": 21.0
     },
     {
      "w": "study",
-     "start": 21.04,
-     "end": 21.38
+     "start": 21.0,
+     "end": 21.36
     },
     {
      "w": "of",
-     "start": 21.38,
-     "end": 21.66
+     "start": 21.36,
+     "end": 21.64
     },
     {
      "w": "three",
-     "start": 21.66,
-     "end": 22.44
+     "start": 21.64,
+     "end": 22.42
     },
     {
      "w": "twins",
-     "start": 22.44,
+     "start": 22.42,
      "end": 23.16
     },
     {
      "w": "women",
-     "start": 23.46,
-     "end": 23.56
+     "start": 23.42,
+     "end": 23.54
     },
     {
      "w": "with",
-     "start": 23.56,
-     "end": 23.76
+     "start": 23.54,
+     "end": 23.74
     },
     {
      "w": "more",
-     "start": 23.76,
-     "end": 23.98
+     "start": 23.74,
+     "end": 23.94
     },
     {
      "w": "powerful",
-     "start": 23.98,
-     "end": 24.34
+     "start": 23.94,
+     "end": 24.32
     },
     {
      "w": "legs",
-     "start": 24.34,
-     "end": 24.68
+     "start": 24.32,
+     "end": 24.66
     },
     {
      "w": "had",
-     "start": 24.68,
-     "end": 24.94
+     "start": 24.66,
+     "end": 24.9
     },
     {
      "w": "less",
-     "start": 24.94,
-     "end": 25.18
+     "start": 24.9,
+     "end": 25.14
     },
     {
      "w": "brain",
-     "start": 25.18,
-     "end": 25.54
+     "start": 25.14,
+     "end": 25.5
     },
     {
      "w": "aging",
-     "start": 25.54,
-     "end": 25.9
+     "start": 25.5,
+     "end": 25.88
     }
    ]
   },
   {
    "id": 7,
-   "start": 26.127,
-   "end": 29.85,
+   "start": 26.102,
+   "end": 29.829,
    "text": "And on Day 30? 25 reps... to 100.",
    "words": [
     {
      "w": "and",
-     "start": 25.9,
-     "end": 26.22
+     "start": 25.88,
+     "end": 26.2
     },
     {
      "w": "on",
-     "start": 26.22,
-     "end": 26.42
+     "start": 26.2,
+     "end": 26.38
     },
     {
      "w": "day",
-     "start": 26.42,
-     "end": 26.6
+     "start": 26.38,
+     "end": 26.58
     },
     {
      "w": "thirty",
-     "start": 26.6,
-     "end": 27.14
+     "start": 26.58,
+     "end": 27.1
     },
     {
      "w": "twenty-five",
-     "start": 27.64,
-     "end": 28.06
+     "start": 27.62,
+     "end": 28.02
     },
     {
      "w": "reps",
-     "start": 28.06,
-     "end": 28.44
+     "start": 28.02,
+     "end": 28.42
     },
     {
      "w": "to",
-     "start": 28.96,
-     "end": 29.04
+     "start": 28.92,
+     "end": 29.02
     },
     {
      "w": "hundred",
-     "start": 29.04,
-     "end": 29.58
+     "start": 29.02,
+     "end": 29.56
     }
    ]
   },
   {
    "id": 8,
-   "start": 30.147,
-   "end": 34.451,
-   "text": "Comment how many squats you can do nonstop, and subscribe for 30 days of planks.",
+   "start": 30.126,
+   "end": 34.154,
+   "text": "Comment your number, subscribe for 30 days of planks... and be honest:",
    "words": [
     {
      "w": "comment",
-     "start": 30.14,
-     "end": 30.38
+     "start": 30.12,
+     "end": 30.36
     },
     {
-     "w": "how",
-     "start": 30.38,
-     "end": 30.64
+     "w": "your",
+     "start": 30.36,
+     "end": 30.6
     },
     {
-     "w": "many",
-     "start": 30.64,
-     "end": 30.84
-    },
-    {
-     "w": "squats",
-     "start": 30.84,
-     "end": 31.14
-    },
-    {
-     "w": "you",
-     "start": 31.14,
-     "end": 31.36
-    },
-    {
-     "w": "can",
-     "start": 31.36,
-     "end": 31.5
-    },
-    {
-     "w": "do",
-     "start": 31.5,
-     "end": 31.7
-    },
-    {
-     "w": "non-stop",
-     "start": 31.7,
-     "end": 32.24
-    },
-    {
-     "w": "and",
-     "start": 32.48,
-     "end": 32.54
+     "w": "number",
+     "start": 30.6,
+     "end": 30.9
     },
     {
      "w": "subscribe",
-     "start": 32.54,
-     "end": 32.98
+     "start": 31.2,
+     "end": 31.56
     },
     {
      "w": "for",
-     "start": 32.98,
-     "end": 33.26
+     "start": 31.56,
+     "end": 31.84
     },
     {
      "w": "thirty",
-     "start": 33.26,
-     "end": 33.54
+     "start": 31.84,
+     "end": 32.1
     },
     {
      "w": "days",
-     "start": 33.54,
-     "end": 33.74
+     "start": 32.1,
+     "end": 32.32
     },
     {
      "w": "of",
-     "start": 33.74,
-     "end": 33.94
+     "start": 32.32,
+     "end": 32.5
     },
     {
      "w": "planks",
-     "start": 33.94,
-     "end": 34.32
+     "start": 32.5,
+     "end": 32.96
+    },
+    {
+     "w": "and",
+     "start": 33.3,
+     "end": 33.4
+    },
+    {
+     "w": "be",
+     "start": 33.4,
+     "end": 33.54
+    },
+    {
+     "w": "honest",
+     "start": 33.54,
+     "end": 33.88
     }
    ]
   }

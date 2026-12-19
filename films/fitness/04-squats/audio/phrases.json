@@ -15,7 +15,7 @@
   "line": 2,
   "text": "Day one.",
   "speed": 1.06,
-  "sec": 0.69
+  "sec": 0.68
  },
  {
   "line": 2,
@@ -45,7 +45,7 @@
   "line": 4,
   "text": "Good form builds the muscles that protect them.",
   "speed": 1.15,
-  "sec": 2.32
+  "sec": 2.3
  },
  {
   "line": 5,
@@ -93,18 +93,24 @@
   "line": 7,
   "text": "to a hundred.",
   "speed": 1.0,
-  "sec": 0.94
+  "sec": 0.95
  },
  {
   "line": 8,
-  "text": "Comment how many squats you can do nonstop,",
-  "speed": 1.16,
-  "sec": 2.25
+  "text": "Comment your number,",
+  "speed": 1.14,
+  "sec": 0.98
  },
  {
   "line": 8,
-  "text": "and subscribe, for thirty days of planks.",
-  "speed": 1.15,
-  "sec": 2.02
+  "text": "subscribe for thirty days of planks...",
+  "speed": 1.14,
+  "sec": 1.92
+ },
+ {
+  "line": 8,
+  "text": "and be honest:",
+  "speed": 1.06,
+  "sec": 0.88
  }
 ]

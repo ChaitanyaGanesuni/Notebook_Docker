@@ -14,3 +14,11 @@ drops to a knee); there are no static cards (the study plays as small chips over
 
 Rebuild: `prosody_voice.py . voice.json` → Whisper words (unprompted) → `build_audio.py` →
 `node render.js scene_short4.js pic.mp4` → `python3 finish.py pic.mp4`. Pose: `squat()` in `three3d/athlete.js`.
+
+## v2: X-ray hook and loop ending
+- **Frame 0 is the X-ray:** the blue glass body, glowing red quads and glutes, and a dashed line from the legs to a brain that
+  pulses on "brain". It snaps back to normal skin with a flash on "Day 1". This is the channel's most distinctive image, and it
+  used to first appear at 15 s.
+- **The loop:** the last line ends "...subscribe for 30 days of planks... and be honest:", which runs straight into the
+  opening "Can you do a hundred squats a day?" on replay. The tail is 0.3 s (was 0.45 s), so the seam stays tight but
+  nothing clips. Lines 1-7 kept their timing (max shift 0.03 s).
