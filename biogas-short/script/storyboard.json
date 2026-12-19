@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "How one village biogas plant powers a whole farm",
+    "style": "STYLE_A_2D_CUTAWAY",
+    "language": "English",
+    "tone": "punchy, curious, authoritative storyteller",
+    "targetDurationSec": [55, 75],
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "handle": "@yourhandle",
+    "tts": {
+      "provider": "edge-tts",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "+12%",
+      "pitch": "+0Hz"
+    },
+    "retention": {
+      "structure": "Problem -> Solution -> But... -> Therefore... every 8-10s, closing on a zoomed-out closed-loop summary",
+      "visualChangeRuleSec": 2,
+      "notes": "Every camera key and cue below fires on a spoken word; the generator resolves them to exact frames in src/data/timeline.ts."
+    }
+  },
+  "_cueFormat": "cue.word matches a spoken word (lowercase, punctuation stripped). cue.nth picks the nth match (1-based). camera[].at is 'start' or a word. sfx: pop | whoosh | ding | buzz | bloop | click | none",
+  "scenes": [
+    {
+      "id": "hook",
+      "beat": "HOOK",
+      "text": "This family cooks every single meal on cow dung. And their kitchen doesn't smell at all.",
+      "captionKeywords": ["cow", "dung", "smell"],
+      "camera": [
+        { "at": "start", "x": 1760, "y": 1530, "scale": 1.75 },
+        { "at": "dung", "x": 1330, "y": 1640, "scale": 0.82 }
+      ],
+      "cues": [
+        { "id": "hookFlame", "word": "cooks", "sfx": "click" },
+        { "id": "hookDung", "word": "dung", "sfx": "pop" },
+        { "id": "hookNoSmell", "word": "smell", "sfx": "ding" }
+      ]
+    },
+    {
+      "id": "problem",
+      "beat": "PROBLEM",
+      "text": "Here's the problem. Two cows make 25 kilos of dung every day. Left in a pile, it stinks, it draws flies, and it leaks methane into the sky.",
+      "captionKeywords": ["problem", "25", "kilos", "stinks", "flies", "methane"],
+      "camera": [
+        { "at": "start", "x": 420, "y": 1430, "scale": 1.05 },
+        { "at": "pile", "x": 860, "y": 1560, "scale": 1.45 },
+        { "at": "methane", "x": 860, "y": 1260, "scale": 0.95 }
+      ],
+      "cues": [
+        { "id": "probCows", "word": "cows", "sfx": "pop" },
+        { "id": "probKg", "word": "25", "sfx": "pop" },
+        { "id": "probStink", "word": "stinks", "sfx": "buzz" },
+        { "id": "probFlies", "word": "flies", "sfx": "pop" },
+        { "id": "probMethane", "word": "methane", "sfx": "whoosh" }
+      ]
+    },
+    {
+      "id": "solution",
+      "beat": "SOLUTION",
+      "text": "The fix is hiding underground. A sealed, airtight tank called a biogas digester.",
+      "captionKeywords": ["underground", "airtight", "biogas", "digester"],
+      "camera": [
+        { "at": "start", "x": 1250, "y": 1620, "scale": 0.95 },
+        { "at": "underground", "x": 1600, "y": 2250, "scale": 0.78 },
+        { "at": "biogas", "x": 1600, "y": 2330, "scale": 1.0 }
+      ],
+      "cues": [
+        { "id": "solReveal", "word": "underground", "sfx": "whoosh" },
+        { "id": "solSealed", "word": "airtight", "sfx": "click" },
+        { "id": "solLabel", "word": "digester", "sfx": "pop" }
+      ]
+    },
+    {
+      "id": "input",
+      "beat": "SOLUTION",
+      "text": "Every morning, Ravi mixes 25 kilos of dung with 25 litres of water, and pours it in.",
+      "captionKeywords": ["25", "kilos", "litres", "water", "pours"],
+      "camera": [
+        { "at": "start", "x": 960, "y": 1560, "scale": 1.3 },
+        { "at": "pours", "x": 1230, "y": 2120, "scale": 0.88 }
+      ],
+      "cues": [
+        { "id": "inRavi", "word": "ravi", "sfx": "click" },
+        { "id": "inKg", "word": "25", "nth": 1, "sfx": "pop" },
+        { "id": "inWater", "word": "25", "nth": 2, "sfx": "pop" },
+        { "id": "inPour", "word": "pours", "sfx": "bloop" }
+      ]
+    },
+    {
+      "id": "bacteria",
+      "beat": "BUT",
+      "text": "But on day one, nothing happens. The bacteria inside can't stand oxygen, and they need weeks to multiply. Then they wake up, and start feasting.",
+      "captionKeywords": ["but", "nothing", "bacteria", "oxygen", "weeks", "feasting"],
+      "camera": [
+        { "at": "start", "x": 1600, "y": 2380, "scale": 1.25 },
+        { "at": "bacteria", "x": 1600, "y": 2450, "scale": 1.55 },
+        { "at": "weeks", "x": 1600, "y": 2330, "scale": 1.2 },
+        { "at": "feasting", "x": 1600, "y": 2260, "scale": 1.05 }
+      ],
+      "cues": [
+        { "id": "bacDay", "word": "day", "sfx": "click" },
+        { "id": "bacAppear", "word": "bacteria", "sfx": "pop" },
+        { "id": "bacOxygen", "word": "oxygen", "sfx": "buzz" },
+        { "id": "bacWeeks", "word": "weeks", "sfx": "whoosh" },
+        { "id": "bacHappy", "word": "wake", "sfx": "ding" },
+        { "id": "bacFeast", "word": "feasting", "sfx": "bloop" }
+      ]
+    },
+    {
+      "id": "gas",
+      "beat": "THEREFORE",
+      "text": "So the dome fills up with biogas, mostly methane. The pressure pushes it up a pipe, straight into the kitchen stove.",
+      "captionKeywords": ["dome", "biogas", "methane", "pipe", "stove"],
+      "camera": [
+        { "at": "start", "x": 1600, "y": 2200, "scale": 1.15 },
+        { "at": "pressure", "x": 1650, "y": 1860, "scale": 0.82 },
+        { "at": "stove", "x": 1720, "y": 1540, "scale": 1.55 }
+      ],
+      "cues": [
+        { "id": "gasFill", "word": "fills", "sfx": "bloop" },
+        { "id": "gasMethane", "word": "methane", "sfx": "pop" },
+        { "id": "gasFlow", "word": "pipe", "sfx": "whoosh" },
+        { "id": "gasIgnite", "word": "stove", "sfx": "click" }
+      ]
+    },
+    {
+      "id": "cooking",
+      "beat": "THEREFORE",
+      "text": "That's about two hours of cooking gas, every single day. No LPG cylinders. No smoky firewood.",
+      "captionKeywords": ["two", "hours", "lpg", "smoky", "firewood"],
+      "camera": [
+        { "at": "start", "x": 1640, "y": 1480, "scale": 1.3 },
+        { "at": "lpg", "x": 1560, "y": 1500, "scale": 1.12 },
+        { "at": "firewood", "x": 1500, "y": 1520, "scale": 1.22 }
+      ],
+      "cues": [
+        { "id": "cookHours", "word": "two", "sfx": "pop" },
+        { "id": "cookLpg", "word": "lpg", "sfx": "buzz" },
+        { "id": "cookWood", "word": "firewood", "sfx": "buzz" }
+      ]
+    },
+    {
+      "id": "slurry",
+      "beat": "BUT",
+      "text": "But wait, why doesn't the tank overflow? Every litre that goes in pushes old slurry out the other side.",
+      "captionKeywords": ["but", "overflow", "slurry", "out"],
+      "camera": [
+        { "at": "start", "x": 1600, "y": 2150, "scale": 0.76 },
+        { "at": "pushes", "x": 1700, "y": 2250, "scale": 0.85 },
+        { "at": "slurry", "x": 2100, "y": 1900, "scale": 1.15 }
+      ],
+      "cues": [
+        { "id": "slQuestion", "word": "overflow", "sfx": "click" },
+        { "id": "slPush", "word": "pushes", "sfx": "whoosh" },
+        { "id": "slLabel", "word": "slurry", "sfx": "pop" },
+        { "id": "slOut", "word": "side", "sfx": "bloop" }
+      ]
+    },
+    {
+      "id": "fertilizer",
+      "beat": "THEREFORE",
+      "text": "And that slurry is power-packed fertilizer. Greener fodder, healthier cows, more milk, and more dung.",
+      "captionKeywords": ["fertilizer", "greener", "healthier", "milk", "dung"],
+      "camera": [
+        { "at": "start", "x": 2480, "y": 1560, "scale": 1.0 },
+        { "at": "greener", "x": 2600, "y": 1500, "scale": 1.25 },
+        { "at": "healthier", "x": 420, "y": 1440, "scale": 1.1 },
+        { "at": "dung", "x": 700, "y": 1520, "scale": 1.3 }
+      ],
+      "cues": [
+        { "id": "ferFlow", "word": "fertilizer", "sfx": "pop" },
+        { "id": "ferGrow", "word": "greener", "sfx": "ding" },
+        { "id": "ferCows", "word": "healthier", "sfx": "pop" },
+        { "id": "ferMilk", "word": "milk", "sfx": "pop" },
+        { "id": "ferDung", "word": "dung", "sfx": "bloop" }
+      ]
+    },
+    {
+      "id": "summary",
+      "beat": "CLOSED LOOP",
+      "text": "One closed loop. Dung becomes gas. Gas becomes dinner. And the leftovers feed the farm again.",
+      "captionKeywords": ["closed", "loop", "gas", "dinner", "again"],
+      "camera": [
+        { "at": "start", "x": 1500, "y": 1950, "scale": 0.37 }
+      ],
+      "cues": [
+        { "id": "sumLoop", "word": "loop", "sfx": "whoosh" },
+        { "id": "sum1", "word": "gas", "nth": 1, "sfx": "ding" },
+        { "id": "sum2", "word": "dinner", "sfx": "ding" },
+        { "id": "sum3", "word": "farm", "sfx": "ding" },
+        { "id": "sum4", "word": "again", "sfx": "ding" }
+      ]
+    },
+    {
+      "id": "cta",
+      "beat": "CTA",
+      "text": "Would you build one, or stick with LPG? Send this to someone who farms, and follow for more.",
+      "captionKeywords": ["build", "lpg", "send", "farms", "follow"],
+      "tailSec": 1.4,
+      "camera": [
+        { "at": "start", "x": 1550, "y": 1700, "scale": 0.5 }
+      ],
+      "cues": [
+        { "id": "ctaBuild", "word": "build", "sfx": "pop" },
+        { "id": "ctaLpg", "word": "lpg", "sfx": "pop" },
+        { "id": "ctaSend", "word": "send", "sfx": "whoosh" },
+        { "id": "ctaFollow", "word": "follow", "sfx": "ding" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "biogas-short",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Programmatic 9:16 explainer short: how one village biogas plant powers a farm (Remotion, STYLE_A_2D_CUTAWAY)",
+  "scripts": {
+    "audio": "node scripts/generate-audio.mjs",
+    "studio": "remotion studio",
+    "previews": "node scripts/render-previews.mjs",
+    "render": "remotion render Main out/final.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "build": "npm run audio && npm run previews && npm run render",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
