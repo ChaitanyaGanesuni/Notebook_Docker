@@ -1,0 +1,162 @@
+{
+ "duration": 35.307,
+ "cues": [
+  {
+   "type": "whoosh",
+   "t": 0.0,
+   "gain": 0.35
+  },
+  {
+   "type": "impact",
+   "t": 0.3,
+   "gain": 0.5
+  },
+  {
+   "type": "clock",
+   "t": 0.35,
+   "dur": 1.0,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 2.32,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 3.26,
+   "gain": 0.3
+  },
+  {
+   "type": "tick",
+   "t": 4.945,
+   "gain": 0.5
+  },
+  {
+   "type": "heartbeat",
+   "t": 5.2,
+   "gain": 0.35
+  },
+  {
+   "type": "tick",
+   "t": 8.51,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "t": 9.38,
+   "gain": 0.45
+  },
+  {
+   "type": "pop",
+   "t": 9.56,
+   "gain": 0.4
+  },
+  {
+   "type": "pop",
+   "t": 9.8,
+   "gain": 0.4
+  },
+  {
+   "type": "tick",
+   "t": 11.673,
+   "gain": 0.5
+  },
+  {
+   "type": "pop",
+   "t": 12.74,
+   "gain": 0.55
+  },
+  {
+   "type": "stamp",
+   "t": 14.94,
+   "gain": 0.5
+  },
+  {
+   "type": "slide",
+   "t": 15.98,
+   "gain": 0.4
+  },
+  {
+   "type": "drop",
+   "t": 17.02,
+   "gain": 0.4
+  },
+  {
+   "type": "tick",
+   "t": 18.592,
+   "gain": 0.5
+  },
+  {
+   "type": "boom",
+   "t": 20.94,
+   "gain": 0.45
+  },
+  {
+   "type": "shimmer",
+   "t": 20.94,
+   "gain": 0.3
+  },
+  {
+   "type": "stamp",
+   "t": 26.2,
+   "gain": 0.6
+  },
+  {
+   "type": "riser",
+   "t": 27.26,
+   "dur": 1.1999999999999993,
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "t": 28.34,
+   "gain": 0.5
+  },
+  {
+   "type": "impact",
+   "t": 28.46,
+   "gain": 0.6
+  },
+  {
+   "type": "boom",
+   "t": 28.46,
+   "gain": 0.5
+  },
+  {
+   "type": "impact",
+   "t": 31.42,
+   "gain": 0.6
+  },
+  {
+   "type": "pop",
+   "t": 31.470000000000002,
+   "gain": 0.45
+  },
+  {
+   "type": "pop",
+   "t": 32.26,
+   "gain": 0.45
+  },
+  {
+   "type": "shimmer",
+   "t": 34.66,
+   "gain": 0.3
+  },
+  {
+   "type": "whoosh",
+   "t": 8.33,
+   "gain": 0.22
+  },
+  {
+   "type": "whoosh",
+   "t": 14.502,
+   "gain": 0.22
+  },
+  {
+   "type": "whoosh",
+   "t": 21.672,
+   "gain": 0.22
+  }
+ ]
+}

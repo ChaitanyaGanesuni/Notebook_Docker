@@ -13,15 +13,15 @@ function skinMaterial(map) {
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
     xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 },
-    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 } };
+    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 }, faK: { value: 0 }, faA: { value: new THREE.Vector3(0.42, 1.39, 0.02) }, faB: { value: new THREE.Vector3(0.6, 1.15, 0.05) } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; uniform float faK; uniform vec3 faA; uniform vec3 faB; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
-          float fatAmt = 0.0;
+          float fatAmt = 0.0; float musAmt = 0.0;
           // natural colour variation: warmer, redder skin on knees, elbows, knuckles, cheeks, nose and ears
           { float ax = abs(vRest.x);
             float red = exp(-pow(length(vec3(ax - 0.17, vRest.y - 0.6, max(0.0, 0.06 - vRest.z) * 0.0)) / 0.05, 2.0))          // knees
@@ -76,7 +76,14 @@ function skinMaterial(map) {
             float inF = (1.0 - smoothstep(0.75, 1.0, length(fq))) * smoothstep(-0.02, 0.06, vRest.z) * fk;
             float blob = 0.5 + 0.5 * sin(vRest.x * 140.0 + sin(vRest.y * 120.0) * 2.0) * sin(vRest.y * 130.0 + sin(vRest.x * 110.0) * 2.0);
             vec3 fat = mix(vec3(0.98, 0.7, 0.16), vec3(1.0, 0.86, 0.42), smoothstep(0.3, 0.8, blob));
-            diffuseColor.rgb = mix(diffuseColor.rgb, fat, inF * 0.72); fatAmt = inF; xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
+            diffuseColor.rgb = mix(diffuseColor.rgb, fat, inF * 0.72); fatAmt = inF;
+            // forearm X-ray: the grip muscles (forearm flexors) along each forearm, fibres running down the arm
+            { vec3 q = vec3(abs(vRest.x), vRest.y, vRest.z); vec3 ab = faB - faA;
+              float h = clamp(dot(q - faA, ab) / dot(ab, ab), 0.0, 1.0); float d = length(q - (faA + ab * h));
+              float inM = (1.0 - smoothstep(0.052, 0.068, d)) * smoothstep(0.0, 0.1, h) * (1.0 - smoothstep(0.9, 1.0, h)) * faK;
+              vec3 m2 = mix(vec3(0.38, 0.03, 0.06), vec3(0.95, 0.3, 0.32), smoothstep(0.2, 0.9, 0.5 + 0.5 * sin(h * 95.0 + d * 260.0)));
+              m2 = mix(m2, vec3(0.92, 0.86, 0.82), smoothstep(0.72, 0.9, h) * 0.6);            // the tendons toward the wrist
+              diffuseColor.rgb = mix(diffuseColor.rgb, m2, inM * 0.85); musAmt = inM; } xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           // pores: a faint high-frequency normal wobble (skin, not plastic)
           { vec3 pp = vRest * 420.0; vec3 pn = vec3(sin(pp.x * 1.3 + sin(pp.y * 1.7)), sin(pp.y * 1.1 + sin(pp.z * 1.9)), sin(pp.z * 1.5 + sin(pp.x * 1.2)));
@@ -93,7 +100,8 @@ function skinMaterial(map) {
           // X-ray mode: the body turns into dark glass with a blue rim; the deep fat glows through it
           { float fres = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
             vec3 glass = vec3(0.015, 0.035, 0.08) + vec3(0.2, 0.55, 1.0) * fres * 0.9;
-            outgoingLight = mix(outgoingLight, glass, xray * (1.0 - fatAmt * 0.9));
+            outgoingLight = mix(outgoingLight, glass, xray * (1.0 - max(fatAmt, musAmt) * 0.9));
+            outgoingLight += vec3(1.0, 0.22, 0.28) * musAmt * xray * 0.9;
             outgoingLight += vec3(1.0, 0.62, 0.12) * fatAmt * xray * 0.9; }
           #include <opaque_fragment>`);
   };
@@ -147,6 +155,8 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
   root.updateMatrixWorld(true);
   const rest = {}; for (const b of skel.bones) rest[b.name] = b.getWorldPosition(new THREE.Vector3());
   A.rest = new Proxy(rest, { get: (o, k) => o[K(String(k))] });
+  { const U = parts.body.material.userData.U, la = rest[K('lowerarm01.L')], wr = rest[K('wrist.L')];
+    U.faA.value.set(Math.abs(la.x), la.y, la.z); U.faB.value.set(Math.abs(wr.x), wr.y, wr.z); }
   A.bone = (n) => B[K(n)];
   A.setDay = (k) => { for (const p of Object.values(parts)) if (p.morphTargetInfluences) p.morphTargetInfluences[0] = k; };
   const pos0 = new Map(skel.bones.map((b) => [b, b.position.clone()]));
@@ -404,17 +414,17 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
   root.updateMatrixWorld(true);
   const sh0 = A.world('upperarm01.L');
   const a = len(A, 'upperarm01.L', 'lowerarm01.L'), b = len(A, 'lowerarm01.L', 'wrist.L'), hnd = 0.075;
-  const reach = 0.985 * (a + b) + hnd, dx = grip - Math.abs(sh0.x);
+  const reach = 0.985 * (a + b) + hnd, dx = grip - Math.abs(sh0.x - A.root.position.x);
   const armL = 0.985 * (a + b); void reach;
   const shY = barY - 0.085 - hnd * 0.55 - Math.sqrt(Math.max(0.01, armL * armL - dx * dx));
   root.position.y += shY - sh0.y - drop;
-  root.position.z += barZ;
+  root.position.z += barZ - A.root.position.z;
   const tr = fail * 0.006;                                       // tremor: tiny, fast, not a shake of the frame
   root.rotation.set(sway + tr * Math.sin(t * 61), 0, 0.4 * tr * Math.sin(t * 47 + 1));
   root.updateMatrixWorld(true);
   for (const s of ['L', 'R']) {
     const sg = s === 'L' ? 1 : -1;
-    const H = V3(sg * grip, barY - 0.085 - drop + 0.12 * release, barZ - 0.03);   // the hand sits behind the bar, the fingers come over the top   // the hand target (wrist end), on the bar
+    const H = V3(A.root.position.x + sg * grip, barY - 0.085 - drop + 0.12 * release, barZ - 0.03);   // the hand sits behind the bar, the fingers come over the top   // the hand target (wrist end), on the bar
     const S = A.world('upperarm01.' + s);
     const W = H.clone().sub(V3(0, hnd * 0.55, 0));
     const E = ik2(S, W, a, b, V3(sg * 0.6, 0, -0.8));

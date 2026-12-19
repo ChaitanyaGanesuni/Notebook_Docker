@@ -1,0 +1,711 @@
+{
+"words": [
+{
+"text": "How",
+"disp": "How",
+"start": 0.0,
+"end": 0.24,
+"p": 0.14
+},
+{
+"text": "long",
+"disp": "long",
+"start": 0.24,
+"end": 0.46,
+"p": 0.9
+},
+{
+"text": "can",
+"disp": "can",
+"start": 0.46,
+"end": 0.66,
+"p": 0.99
+},
+{
+"text": "you",
+"disp": "you",
+"start": 0.66,
+"end": 0.8,
+"p": 1.0
+},
+{
+"text": "hang?",
+"disp": "hang?",
+"start": 0.8,
+"end": 1.04,
+"p": 0.99
+},
+{
+"text": "Your",
+"disp": "Your",
+"start": 1.34,
+"end": 1.42,
+"p": 0.97
+},
+{
+"text": "grip",
+"disp": "grip",
+"start": 1.42,
+"end": 1.62,
+"p": 1.0
+},
+{
+"text": "may",
+"disp": "may",
+"start": 1.62,
+"end": 1.86,
+"p": 0.99
+},
+{
+"text": "predict",
+"disp": "predict",
+"start": 1.86,
+"end": 2.14,
+"p": 0.99
+},
+{
+"text": "your",
+"disp": "your",
+"start": 2.14,
+"end": 2.32,
+"p": 0.99
+},
+{
+"text": "lifespan.",
+"disp": "lifespan.",
+"start": 2.32,
+"end": 2.82,
+"p": 0.74
+},
+{
+"text": "Watch",
+"disp": "Watch",
+"start": 3.36,
+"end": 3.4,
+"p": 0.97
+},
+{
+"text": "thirty",
+"disp": "30",
+"start": 3.4,
+"end": 3.74,
+"p": 0.89
+},
+{
+"text": "days",
+"disp": "days",
+"start": 3.74,
+"end": 3.98,
+"p": 0.97
+},
+{
+"text": "of",
+"disp": "of",
+"start": 3.98,
+"end": 4.18,
+"p": 1.0
+},
+{
+"text": "dead",
+"disp": "dead",
+"start": 4.18,
+"end": 4.36,
+"p": 0.99
+},
+{
+"text": "hangs.",
+"disp": "hangs.",
+"start": 4.36,
+"end": 4.76,
+"p": 0.91
+},
+{
+"text": "Day",
+"disp": "Day",
+"start": 5.1,
+"end": 5.12,
+"p": 0.85
+},
+{
+"text": "one,",
+"disp": "1,",
+"start": 5.12,
+"end": 5.5,
+"p": 0.61
+},
+{
+"text": "fifteen",
+"disp": "15",
+"start": 5.8,
+"end": 6.16,
+"p": 0.98
+},
+{
+"text": "seconds,",
+"disp": "seconds,",
+"start": 6.16,
+"end": 6.68,
+"p": 0.99
+},
+{
+"text": "and",
+"disp": "and",
+"start": 7.06,
+"end": 7.32,
+"p": 0.92
+},
+{
+"text": "his",
+"disp": "his",
+"start": 7.32,
+"end": 7.44,
+"p": 0.98
+},
+{
+"text": "hands",
+"disp": "hands",
+"start": 7.44,
+"end": 7.74,
+"p": 0.99
+},
+{
+"text": "give",
+"disp": "give",
+"start": 7.74,
+"end": 7.98,
+"p": 1.0
+},
+{
+"text": "out.",
+"disp": "out.",
+"start": 7.98,
+"end": 8.32,
+"p": 1.0
+},
+{
+"text": "Day",
+"disp": "Day",
+"start": 8.64,
+"end": 8.66,
+"p": 0.99
+},
+{
+"text": "five,",
+"disp": "5,",
+"start": 8.66,
+"end": 9.12,
+"p": 0.97
+},
+{
+"text": "three",
+"disp": "3",
+"start": 9.38,
+"end": 9.56,
+"p": 0.78
+},
+{
+"text": "short",
+"disp": "short",
+"start": 9.56,
+"end": 9.8,
+"p": 1.0
+},
+{
+"text": "hangs.",
+"disp": "hangs.",
+"start": 9.8,
+"end": 10.16,
+"p": 0.98
+},
+{
+"text": "Stop",
+"disp": "Stop",
+"start": 10.46,
+"end": 10.66,
+"p": 0.98
+},
+{
+"text": "before",
+"disp": "before",
+"start": 10.66,
+"end": 10.96,
+"p": 1.0
+},
+{
+"text": "it",
+"disp": "it",
+"start": 10.96,
+"end": 11.12,
+"p": 1.0
+},
+{
+"text": "hurts.",
+"disp": "hurts.",
+"start": 11.12,
+"end": 11.38,
+"p": 1.0
+},
+{
+"text": "Day",
+"disp": "Day",
+"start": 11.7,
+"end": 11.84,
+"p": 1.0
+},
+{
+"text": "ten,",
+"disp": "10,",
+"start": 11.84,
+"end": 12.26,
+"p": 1.0
+},
+{
+"text": "shoulders",
+"disp": "shoulders",
+"start": 12.6,
+"end": 12.74,
+"p": 0.9
+},
+{
+"text": "down,",
+"disp": "down,",
+"start": 12.74,
+"end": 13.24,
+"p": 1.0
+},
+{
+"text": "not",
+"disp": "not",
+"start": 13.58,
+"end": 13.66,
+"p": 0.97
+},
+{
+"text": "up",
+"disp": "up",
+"start": 13.66,
+"end": 13.8,
+"p": 0.99
+},
+{
+"text": "by",
+"disp": "by",
+"start": 13.8,
+"end": 13.96,
+"p": 1.0
+},
+{
+"text": "your",
+"disp": "your",
+"start": 13.96,
+"end": 14.06,
+"p": 1.0
+},
+{
+"text": "ears.",
+"disp": "ears.",
+"start": 14.06,
+"end": 14.4,
+"p": 1.0
+},
+{
+"text": "Myth,",
+"disp": "Myth,",
+"start": 14.94,
+"end": 14.98,
+"p": 0.94
+},
+{
+"text": "it",
+"disp": "it",
+"start": 15.4,
+"end": 15.48,
+"p": 0.93
+},
+{
+"text": "won't",
+"disp": "won't",
+"start": 15.48,
+"end": 15.6,
+"p": 0.99
+},
+{
+"text": "make",
+"disp": "make",
+"start": 15.6,
+"end": 15.78,
+"p": 1.0
+},
+{
+"text": "you",
+"disp": "you",
+"start": 15.78,
+"end": 15.98,
+"p": 1.0
+},
+{
+"text": "taller.",
+"disp": "taller.",
+"start": 15.98,
+"end": 16.34,
+"p": 1.0
+},
+{
+"text": "Any",
+"disp": "Any",
+"start": 16.64,
+"end": 16.76,
+"p": 0.6
+},
+{
+"text": "stretch",
+"disp": "stretch",
+"start": 16.76,
+"end": 17.02,
+"p": 1.0
+},
+{
+"text": "fades",
+"disp": "fades",
+"start": 17.02,
+"end": 17.34,
+"p": 0.98
+},
+{
+"text": "within",
+"disp": "within",
+"start": 17.34,
+"end": 17.68,
+"p": 0.99
+},
+{
+"text": "about",
+"disp": "about",
+"start": 17.68,
+"end": 17.92,
+"p": 0.97
+},
+{
+"text": "an",
+"disp": "an",
+"start": 17.92,
+"end": 18.06,
+"p": 0.99
+},
+{
+"text": "hour.",
+"disp": "hour.",
+"start": 18.06,
+"end": 18.32,
+"p": 1.0
+},
+{
+"text": "Day",
+"disp": "Day",
+"start": 18.64,
+"end": 18.76,
+"p": 0.99
+},
+{
+"text": "twenty,",
+"disp": "20,",
+"start": 18.76,
+"end": 19.26,
+"p": 1.0
+},
+{
+"text": "here's",
+"disp": "here's",
+"start": 19.64,
+"end": 19.86,
+"p": 0.95
+},
+{
+"text": "what's",
+"disp": "what's",
+"start": 19.86,
+"end": 20.08,
+"p": 0.99
+},
+{
+"text": "working.",
+"disp": "working.",
+"start": 20.08,
+"end": 20.46,
+"p": 1.0
+},
+{
+"text": "Your",
+"disp": "Your",
+"start": 20.8,
+"end": 20.94,
+"p": 0.97
+},
+{
+"text": "forearms",
+"disp": "forearms",
+"start": 20.94,
+"end": 21.54,
+"p": 0.99
+},
+{
+"text": "in",
+"disp": "in",
+"start": 21.54,
+"end": 21.96,
+"p": 0.52
+},
+{
+"text": "140,000",
+"disp": "140,000",
+"start": 21.96,
+"end": 23.4,
+"p": 1
+},
+{
+"text": "people,",
+"disp": "people,",
+"start": 23.4,
+"end": 23.76,
+"p": 1.0
+},
+{
+"text": "every",
+"disp": "every",
+"start": 23.92,
+"end": 24.16,
+"p": 1.0
+},
+{
+"text": "five",
+"disp": "5",
+"start": 24.16,
+"end": 24.5,
+"p": 0.89
+},
+{
+"text": "kilos",
+"disp": "kilos",
+"start": 24.5,
+"end": 24.88,
+"p": 0.96
+},
+{
+"text": "of",
+"disp": "of",
+"start": 24.88,
+"end": 24.98,
+"p": 0.56
+},
+{
+"text": "weaker",
+"disp": "weaker",
+"start": 24.98,
+"end": 25.2,
+"p": 1.0
+},
+{
+"text": "grip,",
+"disp": "grip,",
+"start": 25.2,
+"end": 25.54,
+"p": 1.0
+},
+{
+"text": "was",
+"disp": "was",
+"start": 25.62,
+"end": 25.74,
+"p": 0.99
+},
+{
+"text": "linked",
+"disp": "linked",
+"start": 25.74,
+"end": 25.94,
+"p": 1.0
+},
+{
+"text": "to",
+"disp": "to",
+"start": 25.94,
+"end": 26.1,
+"p": 1.0
+},
+{
+"text": "a",
+"disp": "a",
+"start": 26.1,
+"end": 26.2,
+"p": 0.99
+},
+{
+"text": "sixteen",
+"disp": "16%",
+"start": 26.2,
+"end": 26.96,
+"p": 1
+},
+{
+"text": "higher",
+"disp": "higher",
+"start": 26.96,
+"end": 27.26,
+"p": 1.0
+},
+{
+"text": "risk",
+"disp": "risk",
+"start": 27.26,
+"end": 27.54,
+"p": 1.0
+},
+{
+"text": "of",
+"disp": "of",
+"start": 27.54,
+"end": 27.74,
+"p": 1.0
+},
+{
+"text": "death.",
+"disp": "death.",
+"start": 27.74,
+"end": 27.98,
+"p": 1.0
+},
+{
+"text": "Day",
+"disp": "Day",
+"start": 27.98,
+"end": 28.46,
+"p": 0.07
+},
+{
+"text": "thirty,",
+"disp": "30,",
+"start": 28.46,
+"end": 29.08,
+"p": 0.96
+},
+{
+"text": "fifteen",
+"disp": "15",
+"start": 29.54,
+"end": 30.02,
+"p": 0.97
+},
+{
+"text": "seconds,",
+"disp": "seconds,",
+"start": 30.02,
+"end": 30.46,
+"p": 0.97
+},
+{
+"text": "to",
+"disp": "to",
+"start": 30.9,
+"end": 31.08,
+"p": 0.98
+},
+{
+"text": "a",
+"disp": "a",
+"start": 31.08,
+"end": 31.24,
+"p": 0.99
+},
+{
+"text": "full",
+"disp": "full",
+"start": 31.24,
+"end": 31.42,
+"p": 1.0
+},
+{
+"text": "minute.",
+"disp": "minute.",
+"start": 31.42,
+"end": 31.84,
+"p": 0.99
+},
+{
+"text": "Comment",
+"disp": "Comment",
+"start": 32.26,
+"end": 32.4,
+"p": 0.95
+},
+{
+"text": "your",
+"disp": "your",
+"start": 32.4,
+"end": 32.6,
+"p": 0.99
+},
+{
+"text": "hang",
+"disp": "hang",
+"start": 32.6,
+"end": 32.8,
+"p": 0.99
+},
+{
+"text": "time",
+"disp": "time",
+"start": 32.8,
+"end": 33.12,
+"p": 0.96
+},
+{
+"text": "and",
+"disp": "and",
+"start": 33.12,
+"end": 33.46,
+"p": 0.76
+},
+{
+"text": "follow",
+"disp": "follow",
+"start": 33.46,
+"end": 33.7,
+"p": 1.0
+},
+{
+"text": "for",
+"disp": "for",
+"start": 33.7,
+"end": 33.98,
+"p": 0.99
+},
+{
+"text": "thirty",
+"disp": "30",
+"start": 33.98,
+"end": 34.28,
+"p": 0.99
+},
+{
+"text": "days",
+"disp": "days",
+"start": 34.28,
+"end": 34.48,
+"p": 0.98
+},
+{
+"text": "of",
+"disp": "of",
+"start": 34.48,
+"end": 34.66,
+"p": 1.0
+},
+{
+"text": "squats.",
+"disp": "squats.",
+"start": 34.66,
+"end": 34.94,
+"p": 1.0
+}
+]
+}

@@ -1,4 +1,11 @@
-# 30days Club #3: dead hang every day for 30 days (Gate 1: script + look)
+# 30days Club #3: dead hang every day for 30 days
+
+**Built:** `out/short.mp4` (35.3 s, -14 LUFS, true peak -1.7), `out/preview.mp4`, `out/stills.jpg`, `out/captions.srt`,
+`packaging/cover.jpg`, `packaging/upload_kit.md`. Scene: `three3d/scene_short3.js`; pose: `hang()` in `three3d/athlete.js`.
+Rebuild: `prosody_voice.py . voice.json` → Whisper words (unprompted, numbers kept as digits for captions) →
+`build_audio.py` → `node render.js scene_short3.js pic.mp4` → `python3 finish.py pic.mp4`.
+
+## Gate 1 plan (kept for reference)
 
 **Hook (hookscore 74, STRONG):** "How long can you hang? Your grip may predict your lifespan." The question opens at
 0 s and is answered at about 25 s by the Leong study.
