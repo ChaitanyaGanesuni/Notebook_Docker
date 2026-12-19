@@ -1,0 +1,56 @@
+{
+ "title": "Your Legs May Predict How Fast Your Brain Ages (30 Days of Squats)",
+ "series": "30DAYS CLUB \u00b7 #4",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "Can you do 100 squats a day? Your legs may predict how fast your brain ages.",
+     "spoken": "Can you do a hundred squats a day? Your legs may predict how fast your brain ages."
+    },
+    {
+     "id": 2,
+     "text": "Day 1. By rep 25, your quads are on fire. By Day 3, even stairs hurt.",
+     "spoken": "Day one. By rep twenty-five, your quads are on fire. By day three, even stairs hurt."
+    },
+    {
+     "id": 3,
+     "text": "By week 2, the soreness fades.",
+     "spoken": "By week two, the soreness fades."
+    },
+    {
+     "id": 4,
+     "text": "And no, squats won't ruin healthy knees. Good form builds the muscles that protect them.",
+     "spoken": "And no, squats won't ruin healthy knees. Good form builds the muscles that protect them."
+    },
+    {
+     "id": 5,
+     "text": "Your legs hold your biggest muscles, and muscle is where most blood sugar gets used.",
+     "spoken": "Your legs hold your biggest muscles, and muscle is where most blood sugar gets used."
+    },
+    {
+     "id": 6,
+     "text": "Even wilder: in a 10-year study of 324 twins, women with more powerful legs had less brain aging.",
+     "spoken": "Even wilder: in a ten-year study of three hundred twenty-four twins, women with more powerful legs had less brain aging."
+    },
+    {
+     "id": 7,
+     "text": "And on Day 30? 25 reps... to 100.",
+     "spoken": "And on day thirty? Twenty-five reps... to a hundred."
+    },
+    {
+     "id": 8,
+     "text": "Comment how many squats you can do nonstop, and subscribe for 30 days of planks.",
+     "spoken": "Comment how many squats you can do nonstop, and subscribe, for thirty days of planks."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Steves CJ et al. 2015 (online; print 2016), Gerontology 62(2):138-49, PMID 26551663: 324 healthy female twins (TwinsUK, age 43-73 at baseline); leg power predicted less 10-year cognitive decline and more total grey matter, robust within twin pairs. Observational: a link, not proof. Script lines 1 ('may predict') and 6 ('had less brain aging'); on screen with citation.",
+  "Hartmann H et al. 2013, Sports Med 43(10):993-1008, PMID 23821469: review; with correct technique and progressive loading, deep squats were not shown to raise injury risk for healthy knees and strengthen the lower extremity. Script line 4 ('won't ruin healthy knees ... build the muscles that protect them'). Note: a 2001 review (Escamilla, PMID 11194098) prefers parallel depth; the video shows parallel squats.",
+  "DeFronzo RA et al. 1981, J Clin Invest, PMID 7033285: under insulin stimulation, skeletal muscle accounted for over 85% of glucose disposal. Script line 5 ('muscle is where most of your blood sugar gets used'); the legs hold the largest muscles (quadriceps, gluteus maximus).",
+  "Day 1 soreness (DOMS) peaks a day or two after new exercise: general physiology, no number claimed. Rep counts (25 on Day 1, 100 on Day 30) are an illustration, labelled on screen 'Illustration - results vary'."
+ ]
+}

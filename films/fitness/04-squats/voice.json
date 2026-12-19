@@ -1,0 +1,199 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.45,
+ "emph_st": 1.6,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.45,
+ "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
+ "lines": {
+  "1": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Can you do a hundred squats a day?",
+     "speed": 1.11,
+     "emph": [
+      "hundred"
+     ],
+     "pause": 0.1,
+     "rise": 4.0
+    },
+    {
+     "text": "Your legs may predict how fast your brain ages.",
+     "speed": 1.15,
+     "emph": [
+      "brain"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "2": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "Day one.",
+     "speed": 1.06,
+     "emph": [
+      "one"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "By rep twenty-five, your quads are on fire.",
+     "speed": 1.15,
+     "emph": [
+      "fire"
+     ],
+     "pause": 0.12
+    },
+    {
+     "text": "By day three, even stairs hurt.",
+     "speed": 1.14,
+     "emph": [
+      "hurt"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "3": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "By week two, the soreness fades.",
+     "speed": 1.13,
+     "emph": [
+      "fades"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "And no, squats won't ruin healthy knees.",
+     "speed": 1.15,
+     "emph": [
+      "won't"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "Good form builds the muscles that protect them.",
+     "speed": 1.15,
+     "emph": [
+      "protect"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "5": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "Your legs hold your biggest muscles,",
+     "speed": 1.15,
+     "emph": [
+      "biggest"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "and muscle is where most blood sugar gets used.",
+     "speed": 1.15,
+     "emph": [
+      "sugar"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "6": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Even wilder:",
+     "speed": 1.07,
+     "emph": [
+      "wilder"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "in a ten-year study of three hundred twenty-four twins,",
+     "speed": 1.16,
+     "emph": [
+      "twins"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "women with more powerful legs had less brain aging.",
+     "speed": 1.15,
+     "emph": [
+      "less"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "7": {
+   "gap": 0.3,
+   "phrases": [
+    {
+     "text": "And on day thirty?",
+     "speed": 1.06,
+     "emph": [
+      "thirty"
+     ],
+     "pause": 0.32,
+     "rise": 3.5
+    },
+    {
+     "text": "Twenty-five reps...",
+     "speed": 1.02,
+     "emph": [
+      "twenty"
+     ],
+     "pause": 0.25
+    },
+    {
+     "text": "to a hundred.",
+     "speed": 1.0,
+     "emph": [
+      "hundred"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.04,
+   "phrases": [
+    {
+     "text": "Comment how many squats you can do nonstop,",
+     "speed": 1.16,
+     "emph": [
+      "nonstop"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "and subscribe, for thirty days of planks.",
+     "speed": 1.15,
+     "emph": [
+      "planks"
+     ],
+     "pause": 0
+    }
+   ]
+  }
+ }
+}

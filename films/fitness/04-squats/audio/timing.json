@@ -1,0 +1,81 @@
+{
+ "total_duration": 34.901,
+ "lead_in": 0.08,
+ "tail_out": 0.45,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "Can you do 100 squats a day? Your legs may predict how fast your brain ages.",
+   "vo": "Can you do a hundred squats a day? Your legs may predict how fast your brain ages.",
+   "start": 0.08,
+   "end": 4.301,
+   "duration": 4.221
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "Day 1. By rep 25, your quads are on fire. By Day 3, even stairs hurt.",
+   "vo": "Day one. By rep twenty-five, your quads are on fire. By day three, even stairs hurt.",
+   "start": 4.4,
+   "end": 9.324,
+   "duration": 4.924
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "By week 2, the soreness fades.",
+   "vo": "By week two, the soreness fades.",
+   "start": 9.399,
+   "end": 11.012,
+   "duration": 1.613
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "And no, squats won't ruin healthy knees. Good form builds the muscles that protect them.",
+   "vo": "And no, squats won't ruin healthy knees. Good form builds the muscles that protect them.",
+   "start": 11.088,
+   "end": 15.408,
+   "duration": 4.32
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "Your legs hold your biggest muscles, and muscle is where most blood sugar gets used.",
+   "vo": "Your legs hold your biggest muscles, and muscle is where most blood sugar gets used.",
+   "start": 15.463,
+   "end": 19.52,
+   "duration": 4.058
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "Even wilder: in a 10-year study of 324 twins, women with more powerful legs had less brain aging.",
+   "vo": "Even wilder: in a ten-year study of three hundred twenty-four twins, women with more powerful legs had less brain aging.",
+   "start": 19.579,
+   "end": 26.06,
+   "duration": 6.481
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "And on Day 30? 25 reps... to 100.",
+   "vo": "And on day thirty? Twenty-five reps... to a hundred.",
+   "start": 26.127,
+   "end": 29.85,
+   "duration": 3.722
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Comment how many squats you can do nonstop, and subscribe for 30 days of planks.",
+   "vo": "Comment how many squats you can do nonstop, and subscribe, for thirty days of planks.",
+   "start": 30.147,
+   "end": 34.451,
+   "duration": 4.305
+  }
+ ]
+}

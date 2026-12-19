@@ -13,12 +13,12 @@ function skinMaterial(map) {
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
     xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 },
-    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 }, faK: { value: 0 }, faA: { value: new THREE.Vector3(0.42, 1.39, 0.02) }, faB: { value: new THREE.Vector3(0.6, 1.15, 0.05) } };
+    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 }, faK: { value: 0 }, faA: { value: new THREE.Vector3(0.42, 1.39, 0.02) }, faB: { value: new THREE.Vector3(0.6, 1.15, 0.05) }, lgK: { value: 0 }, lgA: { value: new THREE.Vector3(0.1, 0.98, 0.0) }, lgB: { value: new THREE.Vector3(0.12, 0.55, 0.03) } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; uniform float faK; uniform vec3 faA; uniform vec3 faB; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; uniform float faK; uniform vec3 faA; uniform vec3 faB; uniform float lgK; uniform vec3 lgA; uniform vec3 lgB; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
           float fatAmt = 0.0; float musAmt = 0.0;
@@ -83,7 +83,15 @@ function skinMaterial(map) {
               float inM = (1.0 - smoothstep(0.052, 0.068, d)) * smoothstep(0.0, 0.1, h) * (1.0 - smoothstep(0.9, 1.0, h)) * faK;
               vec3 m2 = mix(vec3(0.38, 0.03, 0.06), vec3(0.95, 0.3, 0.32), smoothstep(0.2, 0.9, 0.5 + 0.5 * sin(h * 95.0 + d * 260.0)));
               m2 = mix(m2, vec3(0.92, 0.86, 0.82), smoothstep(0.72, 0.9, h) * 0.6);            // the tendons toward the wrist
-              diffuseColor.rgb = mix(diffuseColor.rgb, m2, inM * 0.85); musAmt = inM; } xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
+              diffuseColor.rgb = mix(diffuseColor.rgb, m2, inM * 0.85); musAmt = inM; }
+            // leg X-ray: quadriceps on the front of the thigh, gluteus maximus on the back of the hips
+            { vec3 q = vec3(abs(vRest.x), vRest.y, vRest.z); vec3 ab = lgB - lgA;
+              float h = clamp(dot(q - lgA, ab) / dot(ab, ab), 0.0, 1.0); vec3 c = lgA + ab * h; vec3 dd = q - c; float d = length(dd);
+              float quad = (1.0 - smoothstep(0.075, 0.095, d)) * smoothstep(0.0, 0.12, h) * (1.0 - smoothstep(0.86, 0.98, h)) * smoothstep(-0.01, 0.03, dd.z);
+              float glute = (1.0 - smoothstep(0.08, 0.11, length((q - vec3(0.085, 1.0, -0.06)) / vec3(1.0, 0.9, 0.8)))) * smoothstep(0.0, -0.05, vRest.z - 0.0);
+              float inL = max(quad, glute) * lgK;
+              vec3 m3 = mix(vec3(0.38, 0.03, 0.06), vec3(0.95, 0.3, 0.32), smoothstep(0.2, 0.9, 0.5 + 0.5 * sin(h * 70.0 + dd.x * 160.0)));
+              diffuseColor.rgb = mix(diffuseColor.rgb, m3, inL * 0.85); musAmt = max(musAmt, inL); } xin = max(xin, inF * 0.6); mus = mix(mus, fat, step(0.001, inF)); }`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           // pores: a faint high-frequency normal wobble (skin, not plastic)
           { vec3 pp = vRest * 420.0; vec3 pn = vec3(sin(pp.x * 1.3 + sin(pp.y * 1.7)), sin(pp.y * 1.1 + sin(pp.z * 1.9)), sin(pp.z * 1.5 + sin(pp.x * 1.2)));
@@ -156,7 +164,8 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
   const rest = {}; for (const b of skel.bones) rest[b.name] = b.getWorldPosition(new THREE.Vector3());
   A.rest = new Proxy(rest, { get: (o, k) => o[K(String(k))] });
   { const U = parts.body.material.userData.U, la = rest[K('lowerarm01.L')], wr = rest[K('wrist.L')];
-    U.faA.value.set(Math.abs(la.x), la.y, la.z); U.faB.value.set(Math.abs(wr.x), wr.y, wr.z); }
+    U.faA.value.set(Math.abs(la.x), la.y, la.z); U.faB.value.set(Math.abs(wr.x), wr.y, wr.z);
+    const ul = rest[K('upperleg01.L')], ll = rest[K('lowerleg01.L')]; U.lgA.value.set(Math.abs(ul.x), ul.y, ul.z); U.lgB.value.set(Math.abs(ll.x), ll.y, ll.z); }
   A.bone = (n) => B[K(n)];
   A.setDay = (k) => { for (const p of Object.values(parts)) if (p.morphTargetInfluences) p.morphTargetInfluences[0] = k; };
   const pos0 = new Map(skel.bones.map((b) => [b, b.position.clone()]));
@@ -464,3 +473,59 @@ export function hang(A, { t = 0, barY = 2.3, barZ = 0, grip = 0.3, shrug = 0, fa
   A.aim2('neck01', 'head', V3(0, 1, 0.04).normalize(), V3(0, 0, 1), V3(0, -0.08, 1));
   A.root.updateMatrixWorld(true);
 }
+
+
+// bodyweight squat. k 0..1 = depth (1 = thighs parallel); shake 0..1 = a fatigue tremor; kneel 0..1 = drop onto the
+// right knee (Day 1 failure); the feet stay planted, the hips go back and down, the knees track over the toes,
+// the chest stays up, the arms reach forward for balance.
+export function squat(A, { t = 0, k = 0, shake = 0, kneel = 0 } = {}) {
+  A.reset(); A.root.userData.k = 0;
+  const root = A.bone('root');
+  const hipH = A.rest['upperleg01.L'].y;
+  const thigh = len(A, 'upperleg01.L', 'lowerleg01.L'), shin = len(A, 'lowerleg01.L', 'foot.L');
+  const tr = shake * 0.004 * Math.sin(t * 57);
+  const dropS = 0.4 * k, backS = 0.17 * k;                          // pelvis path in the squat
+  const dropK = hipH - (0.06 + thigh * 0.97), backK = 0.06;          // pelvis over the kneeling knee
+  const drop = lerp3(dropS, dropK, kneel), back = lerp3(backS, backK, kneel);
+  root.position.y -= drop - tr; root.position.z -= back;
+  root.rotation.set(0.5 * k * (1 - kneel) + 0.15 * kneel, 0, 0);     // the torso leans forward with depth
+  root.updateMatrixWorld(true);
+  A.bone('spine03').rotation.x = -0.18 * k * (1 - kneel);           // ...but the chest stays proud
+  root.updateMatrixWorld(true);
+  for (const s of ['L', 'R']) {
+    const sg = s === 'L' ? 1 : -1;
+    const hip = A.world('upperleg01.' + s);
+    const foot = A.rest['foot.' + s], ox = A.root.position.x, oz = A.root.position.z;
+    let ank = V3(ox + foot.x * 1.12, 0.083, oz + foot.z + 0.02);      // feet just outside hip width
+    let hint = V3(sg * 0.14, 0, 1);                                    // knees track over the toes
+    if (kneel > 0) {
+      if (s === 'R') { const knT = V3(ox + foot.x * 1.12, 0.06, hip.z + 0.02), ankK = V3(ox + foot.x * 1.12, 0.11, hip.z - shin * 0.93);
+        const kn0 = ik2(hip, ank, thigh, shin, hint); const kn = kn0.lerp(knT, kneel); const an = ank.clone().lerp(ankK, kneel);
+        A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn); A.aim('lowerleg01.' + s, 'foot.' + s, an);
+        A.aim2('foot.' + s, 'toe3-1.' + s, V3(0, -0.2 - 0.6 * kneel, 1 - 0.7 * kneel).normalize(), V3(0, 1, 0), V3(0, 1, 0.1)); continue; }
+      ank = ank.lerp(V3(ox + foot.x * 1.12, 0.083, hip.z + 0.42), kneel);
+    }
+    const kn = ik2(hip, ank, thigh, shin, hint);
+    A.aim('upperleg01.' + s, 'lowerleg01.' + s, kn);
+    A.aim('lowerleg01.' + s, 'foot.' + s, ank);
+    A.aim2('foot.' + s, 'toe3-1.' + s, V3(sg * 0.18, -0.05, 1).normalize(), V3(0, 1, 0), V3(0, 1, 0.1));
+  }
+  // arms: forward to shoulder height as the hips go down (counterbalance); on the knee, a hand on the front thigh
+  for (const s of ['L', 'R']) {
+    const sg = s === 'L' ? 1 : -1;
+    const sh = A.world('upperarm01.' + s);
+    const a = len(A, 'upperarm01.' + s, 'lowerarm01.' + s), b = len(A, 'lowerarm01.' + s, 'wrist.' + s);
+    const reach = Math.min(1, k * 1.3) * (1 - kneel);
+    const down = V3(sg * 0.05, -1, 0.05).normalize(), fwd = V3(sg * 0.08, -0.05, 1).normalize();
+    const dir = down.clone().lerp(fwd, reach).normalize();
+    let W = sh.clone().addScaledVector(dir, 0.97 * (a + b));
+    if (kneel > 0 && s === 'L') W = W.lerp(A.world('lowerleg01.L').add(V3(0, 0.06, 0.02)), kneel);
+    const E = ik2(sh, W, a, b, V3(sg * 0.5, -0.3, -0.6));
+    A.aim('upperarm01.' + s, 'lowerarm01.' + s, E); A.aim('lowerarm01.' + s, 'wrist.' + s, W);
+  }
+  A.relax(1);
+  // head: eyes forward, slightly down when kneeling (exhausted)
+  A.aim2('neck01', 'head', V3(0, 1, 0.1 + 0.3 * kneel).normalize(), V3(0, 0, 1), V3(0, -0.1 - 0.4 * kneel, 1));
+  A.root.updateMatrixWorld(true);
+}
+const lerp3 = (a, b, k) => a + (b - a) * k;
