@@ -55,7 +55,8 @@ export const CAM_KEYS: CamKey[] = [
   { at: E("s4"), p: [ST.x - 0.6, 1.3, ST.z + 0.9], t: [ST.x, ST.y + 0.05, ST.z], fov: 36 },
   // NO.5 FIELDS (golden hour) — hard cut
   { at: S("s5"), p: [20.5, 5.8, 12.5], t: [14.5, 0.2, 0.5], fov: 38, cut: true },
-  { at: C("s5Fodder"), p: [16.5, 3.4, 9.0], t: [14.5, 0.4, 0.5], fov: 34 },
+  { at: C("s5Fert"), p: [17.4, 1.5, 6.6], t: [14.2, 0.3, 1.2], fov: 32 },
+  { at: C("s5Fodder"), p: [12.2, 2.6, 6.4], t: [14.8, 0.5, 0.2], fov: 36 },
   { at: C("s5Cows") - 4, p: [6, 10, 19], t: [-4, 0, 0], fov: 40 },
   // LOOP: cut back into the kitchen and land on the exact frame-0 flame macro
   { at: C("s5Loop") - 16, p: [ST.x + 0.6, ST.y + 0.5, ST.z + 1.4], t: FLAME_T, fov: 40, cut: true },
