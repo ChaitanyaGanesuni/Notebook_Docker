@@ -1,0 +1,242 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.45,
+ "emph_st": 1.6,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.3,
+ "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
+ "lines": {
+  "1": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "He quit sugar for thirty days.",
+     "speed": 1.08,
+     "emph": [
+      "quit"
+     ],
+     "pause": 0.12
+    },
+    {
+     "text": "Watch his liver.",
+     "speed": 1.04,
+     "emph": [
+      "liver"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "2": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "Day one.",
+     "speed": 1.06,
+     "emph": [
+      "one"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "One can of soda:",
+     "speed": 1.1,
+     "emph": [
+      "can"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "about eight teaspoons of sugar.",
+     "speed": 1.12,
+     "emph": [
+      "eight"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "3": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "That's more than a whole day's limit.",
+     "speed": 1.12,
+     "emph": [
+      "whole"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.06,
+   "phrases": [
+    {
+     "text": "Day three.",
+     "speed": 1.06,
+     "emph": [
+      "three"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "The cravings can hit hard.",
+     "speed": 1.1,
+     "emph": [
+      "hard"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "5": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "But look inside.",
+     "speed": 1.02,
+     "emph": [
+      "inside"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "6": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "In one study, a litre of cola a day for six months",
+     "speed": 1.14,
+     "emph": [
+      "litre"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "more than doubled liver fat.",
+     "speed": 1.1,
+     "emph": [
+      "doubled"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "7": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Day nine.",
+     "speed": 1.06,
+     "emph": [
+      "nine"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "The twist:",
+     "speed": 1.04,
+     "emph": [
+      "twist"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "when kids cut sugar for just nine days,",
+     "speed": 1.14,
+     "emph": [
+      "nine"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "their liver fat dropped, without losing weight.",
+     "speed": 1.13,
+     "emph": [
+      "without"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.08,
+   "phrases": [
+    {
+     "text": "Week three.",
+     "speed": 1.06,
+     "emph": [
+      "three"
+     ],
+     "pause": 0.04
+    },
+    {
+     "text": "Fruit can start tasting sweeter.",
+     "speed": 1.1,
+     "emph": [
+      "sweeter"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "9": {
+   "gap": 0.3,
+   "phrases": [
+    {
+     "text": "And on day thirty?",
+     "speed": 1.06,
+     "emph": [
+      "thirty"
+     ],
+     "pause": 0.32,
+     "rise": 3.5
+    },
+    {
+     "text": "Look at his liver.",
+     "speed": 1.0,
+     "emph": [
+      "liver"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "10": {
+   "gap": 0.04,
+   "phrases": [
+    {
+     "text": "How many days could you last?",
+     "speed": 1.12,
+     "emph": [
+      "days"
+     ],
+     "pause": 0.06,
+     "rise": 3.0
+    },
+    {
+     "text": "Comment below...",
+     "speed": 1.12,
+     "emph": [
+      "comment"
+     ],
+     "pause": 0.2
+    },
+    {
+     "text": "and remember:",
+     "speed": 1.04,
+     "emph": [
+      "remember"
+     ],
+     "pause": 0,
+     "rise": 2.0
+    }
+   ]
+  }
+ }
+}

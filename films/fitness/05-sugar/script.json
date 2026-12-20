@@ -1,0 +1,68 @@
+{
+ "title": "His 30-Day Sugar Detox 😮",
+ "series": "30DAYS CLUB · #5",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "He quit sugar for 30 days. Watch his liver.",
+     "spoken": "He quit sugar for thirty days. Watch his liver."
+    },
+    {
+     "id": 2,
+     "text": "Day 1. One can of soda: about 8 teaspoons of sugar.",
+     "spoken": "Day one. One can of soda: about eight teaspoons of sugar."
+    },
+    {
+     "id": 3,
+     "text": "That's more than a whole day's limit.",
+     "spoken": "That's more than a whole day's limit."
+    },
+    {
+     "id": 4,
+     "text": "Day 3. The cravings can hit hard.",
+     "spoken": "Day three. The cravings can hit hard."
+    },
+    {
+     "id": 5,
+     "text": "But look inside.",
+     "spoken": "But look inside."
+    },
+    {
+     "id": 6,
+     "text": "In one study, a litre of cola a day for 6 months more than doubled liver fat.",
+     "spoken": "In one study, a litre of cola a day for six months more than doubled liver fat."
+    },
+    {
+     "id": 7,
+     "text": "Day 9. The twist: when kids cut sugar for just 9 days, their liver fat dropped, without losing weight.",
+     "spoken": "Day nine. The twist: when kids cut sugar for just nine days, their liver fat dropped, without losing weight."
+    },
+    {
+     "id": 8,
+     "text": "Week 3. Fruit can start tasting sweeter.",
+     "spoken": "Week three. Fruit can start tasting sweeter."
+    },
+    {
+     "id": 9,
+     "text": "And on Day 30? Look at his liver.",
+     "spoken": "And on day thirty? Look at his liver."
+    },
+    {
+     "id": 10,
+     "text": "How many days could you last? Comment below... and remember:",
+     "spoken": "How many days could you last? Comment below... and remember:"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Sugar in a can of cola: about 35 g per 330 ml can on average (QMUL 2016 survey of UK fizzy drinks), roughly 8 teaspoons at ~4.2 g per teaspoon. Script line 2 ('about 8 teaspoons').",
+  "NHS: adults should have no more than 30 g of free sugars a day (about 7 sugar cubes). One 35 g can is more than that. Script line 3 ('more than a whole day's limit'); on screen 'NHS: 30 g/day'.",
+  "Maersk M et al. 2012, Am J Clin Nutr 95(2):283-9, PMID 22205311: 47 overweight adults, 1 L/day for 6 months; regular cola raised liver fat 132-143% vs milk, diet cola and water. Script line 6 ('more than doubled liver fat'); on screen with citation.",
+  "Schwarz JM et al. 2017, Gastroenterology 153(3):743-752, PMID 28579536: 41 children with obesity, 9 days of fructose restriction (sugar swapped for starch, same calories); liver fat fell, and not because of weight loss. Script line 7 ('when kids cut sugar for just 9 days, their liver fat dropped, without losing weight'). The exact % isn't claimed.",
+  "Wise PM et al. 2016, Am J Clin Nutr 103(1):50-60, PMID 26607941: after a 3-month low-sugar diet, sweet foods tasted sweeter (funded partly by PepsiCo). Script line 8 ('Week 3: fruit CAN start tasting sweeter': hedged; the study ran 3 months).",
+  "Cravings in the first days (line 4) are hedged with 'can' and stated as common experience, not a withdrawal claim. Day 1 vs Day 30 bodies and livers are an illustration, labelled 'Illustration · results vary'; no kg or % promised."
+ ]
+}

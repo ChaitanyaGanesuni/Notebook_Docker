@@ -13,12 +13,12 @@ function skinMaterial(map) {
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
     xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 },
-    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 }, faK: { value: 0 }, faA: { value: new THREE.Vector3(0.42, 1.39, 0.02) }, faB: { value: new THREE.Vector3(0.6, 1.15, 0.05) }, lgK: { value: 0 }, lgA: { value: new THREE.Vector3(0.1, 0.98, 0.0) }, lgB: { value: new THREE.Vector3(0.12, 0.55, 0.03) } };
+    fatC: { value: new THREE.Vector3(0.0, 1.33, 0.08) }, fatS: { value: new THREE.Vector3(0.21, 0.27, 0.12) }, xray: { value: 0 }, faK: { value: 0 }, faA: { value: new THREE.Vector3(0.42, 1.39, 0.02) }, faB: { value: new THREE.Vector3(0.6, 1.15, 0.05) }, lgK: { value: 0 }, fatHue: { value: 0 }, lgA: { value: new THREE.Vector3(0.1, 0.98, 0.0) }, lgB: { value: new THREE.Vector3(0.12, 0.55, 0.03) } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vRest;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position;');
-    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; uniform float faK; uniform vec3 faA; uniform vec3 faB; uniform float lgK; uniform vec3 lgA; uniform vec3 lgB; varying vec3 vRest;\n' +
+    sh.fragmentShader = 'uniform float xk; uniform vec3 xc; uniform vec3 xr; uniform vec2 xa; uniform float sweat; uniform float tan; uniform float def; uniform float tk; uniform float fk; uniform float tw; uniform vec3 fatC; uniform vec3 fatS; uniform float xray; uniform float faK; uniform vec3 faA; uniform vec3 faB; uniform float lgK; uniform float fatHue; uniform vec3 lgA; uniform vec3 lgB; varying vec3 vRest;\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
           float fatAmt = 0.0; float musAmt = 0.0;
@@ -76,6 +76,7 @@ function skinMaterial(map) {
             float inF = (1.0 - smoothstep(0.75, 1.0, length(fq))) * smoothstep(-0.02, 0.06, vRest.z) * fk;
             float blob = 0.5 + 0.5 * sin(vRest.x * 140.0 + sin(vRest.y * 120.0) * 2.0) * sin(vRest.y * 130.0 + sin(vRest.x * 110.0) * 2.0);
             vec3 fat = mix(vec3(0.98, 0.7, 0.16), vec3(1.0, 0.86, 0.42), smoothstep(0.3, 0.8, blob));
+            fat = mix(fat, mix(vec3(0.62, 0.12, 0.1), vec3(0.8, 0.22, 0.16), blob), fatHue);   // fatty (yellow) -> healthy liver (red-brown)
             diffuseColor.rgb = mix(diffuseColor.rgb, fat, inF * 0.72); fatAmt = inF;
             // forearm X-ray: the grip muscles (forearm flexors) along each forearm, fibres running down the arm
             { vec3 q = vec3(abs(vRest.x), vRest.y, vRest.z); vec3 ab = faB - faA;
@@ -110,7 +111,7 @@ function skinMaterial(map) {
             vec3 glass = vec3(0.015, 0.035, 0.08) + vec3(0.2, 0.55, 1.0) * fres * 0.9;
             outgoingLight = mix(outgoingLight, glass, xray * (1.0 - max(fatAmt, musAmt) * 0.9));
             outgoingLight += vec3(1.0, 0.22, 0.28) * musAmt * xray * 0.9;
-            outgoingLight += vec3(1.0, 0.62, 0.12) * fatAmt * xray * 0.9; }
+            outgoingLight += mix(vec3(1.0, 0.62, 0.12), vec3(0.9, 0.18, 0.14), fatHue) * fatAmt * xray * 0.9; }
           #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'athlete-skin';

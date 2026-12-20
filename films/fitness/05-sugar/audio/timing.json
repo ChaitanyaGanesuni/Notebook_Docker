@@ -1,0 +1,99 @@
+{
+ "total_duration": 30.739,
+ "lead_in": 0.08,
+ "tail_out": 0.3,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "He quit sugar for 30 days. Watch his liver.",
+   "vo": "He quit sugar for thirty days. Watch his liver.",
+   "start": 0.08,
+   "end": 2.851,
+   "duration": 2.771
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "Day 1. One can of soda: about 8 teaspoons of sugar.",
+   "vo": "Day one. One can of soda: about eight teaspoons of sugar.",
+   "start": 2.95,
+   "end": 6.257,
+   "duration": 3.307
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "That's more than a whole day's limit.",
+   "vo": "That's more than a whole day's limit.",
+   "start": 6.332,
+   "end": 7.875,
+   "duration": 1.544
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Day 3. The cravings can hit hard.",
+   "vo": "Day three. The cravings can hit hard.",
+   "start": 7.931,
+   "end": 10.103,
+   "duration": 2.172
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "But look inside.",
+   "vo": "But look inside.",
+   "start": 10.158,
+   "end": 11.258,
+   "duration": 1.1
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "In one study, a litre of cola a day for 6 months more than doubled liver fat.",
+   "vo": "In one study, a litre of cola a day for six months more than doubled liver fat.",
+   "start": 11.322,
+   "end": 15.652,
+   "duration": 4.33
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Day 9. The twist: when kids cut sugar for just 9 days, their liver fat dropped, without losing weight.",
+   "vo": "Day nine. The twist: when kids cut sugar for just nine days, their liver fat dropped, without losing weight.",
+   "start": 15.722,
+   "end": 21.527,
+   "duration": 5.806
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Week 3. Fruit can start tasting sweeter.",
+   "vo": "Week three. Fruit can start tasting sweeter.",
+   "start": 21.62,
+   "end": 24.046,
+   "duration": 2.426
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "And on Day 30? Look at his liver.",
+   "vo": "And on day thirty? Look at his liver.",
+   "start": 24.116,
+   "end": 26.651,
+   "duration": 2.535
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "How many days could you last? Comment below... and remember:",
+   "vo": "How many days could you last? Comment below... and remember:",
+   "start": 26.955,
+   "end": 30.439,
+   "duration": 3.483
+  }
+ ]
+}
