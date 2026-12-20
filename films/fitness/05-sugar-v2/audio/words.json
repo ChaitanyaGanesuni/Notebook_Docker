@@ -1,0 +1,478 @@
+{
+ "words": [
+  {
+   "text": "He",
+   "disp": "He",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "text": "quit",
+   "disp": "quit",
+   "start": 0.2,
+   "end": 0.36
+  },
+  {
+   "text": "added",
+   "disp": "added",
+   "start": 0.36,
+   "end": 0.72
+  },
+  {
+   "text": "sugar",
+   "disp": "sugar",
+   "start": 0.72,
+   "end": 1.0
+  },
+  {
+   "text": "for",
+   "disp": "for",
+   "start": 1.0,
+   "end": 1.3
+  },
+  {
+   "text": "thirty",
+   "disp": "30",
+   "start": 1.3,
+   "end": 1.56
+  },
+  {
+   "text": "days.",
+   "disp": "days.",
+   "start": 1.56,
+   "end": 1.92
+  },
+  {
+   "text": "What",
+   "disp": "What",
+   "start": 2.26,
+   "end": 2.34
+  },
+  {
+   "text": "happened",
+   "disp": "happened",
+   "start": 2.34,
+   "end": 2.62
+  },
+  {
+   "text": "inside",
+   "disp": "inside",
+   "start": 2.62,
+   "end": 3.08
+  },
+  {
+   "text": "his",
+   "disp": "his",
+   "start": 3.08,
+   "end": 3.32
+  },
+  {
+   "text": "body?",
+   "disp": "body?",
+   "start": 3.32,
+   "end": 3.62
+  },
+  {
+   "text": "He",
+   "disp": "He",
+   "start": 3.96,
+   "end": 4.0
+  },
+  {
+   "text": "had",
+   "disp": "had",
+   "start": 4.0,
+   "end": 4.1
+  },
+  {
+   "text": "been",
+   "disp": "been",
+   "start": 4.1,
+   "end": 4.24
+  },
+  {
+   "text": "drinking",
+   "disp": "drinking",
+   "start": 4.24,
+   "end": 4.54
+  },
+  {
+   "text": "sugary",
+   "disp": "sugary",
+   "start": 4.54,
+   "end": 5.02
+  },
+  {
+   "text": "cola,",
+   "disp": "cola",
+   "start": 5.02,
+   "end": 5.48
+  },
+  {
+   "text": "every",
+   "disp": "every",
+   "start": 5.48,
+   "end": 5.88
+  },
+  {
+   "text": "single",
+   "disp": "single",
+   "start": 5.88,
+   "end": 6.22
+  },
+  {
+   "text": "day.",
+   "disp": "day.",
+   "start": 6.22,
+   "end": 6.6
+  },
+  {
+   "text": "The",
+   "disp": "The",
+   "start": 6.92,
+   "end": 7.0
+  },
+  {
+   "text": "first",
+   "disp": "first",
+   "start": 7.0,
+   "end": 7.18
+  },
+  {
+   "text": "few",
+   "disp": "few",
+   "start": 7.18,
+   "end": 7.46
+  },
+  {
+   "text": "days",
+   "disp": "days",
+   "start": 7.46,
+   "end": 7.7
+  },
+  {
+   "text": "weren't",
+   "disp": "weren't",
+   "start": 7.7,
+   "end": 8.02
+  },
+  {
+   "text": "easy.",
+   "disp": "easy.",
+   "start": 8.02,
+   "end": 8.34
+  },
+  {
+   "text": "The",
+   "disp": "The",
+   "start": 8.68,
+   "end": 8.78
+  },
+  {
+   "text": "cravings",
+   "disp": "cravings",
+   "start": 8.78,
+   "end": 9.1
+  },
+  {
+   "text": "were",
+   "disp": "were",
+   "start": 9.1,
+   "end": 9.38
+  },
+  {
+   "text": "real.",
+   "disp": "real.",
+   "start": 9.38,
+   "end": 9.72
+  },
+  {
+   "text": "But",
+   "disp": "But",
+   "start": 10.08,
+   "end": 10.12
+  },
+  {
+   "text": "here's",
+   "disp": "here's",
+   "start": 10.12,
+   "end": 10.44
+  },
+  {
+   "text": "the",
+   "disp": "the",
+   "start": 10.44,
+   "end": 10.58
+  },
+  {
+   "text": "interesting",
+   "disp": "interesting",
+   "start": 10.58,
+   "end": 10.98
+  },
+  {
+   "text": "part.",
+   "disp": "part.",
+   "start": 10.98,
+   "end": 11.42
+  },
+  {
+   "text": "In",
+   "disp": "In",
+   "start": 11.88,
+   "end": 11.96
+  },
+  {
+   "text": "one",
+   "disp": "one",
+   "start": 11.96,
+   "end": 12.2
+  },
+  {
+   "text": "study,",
+   "disp": "study,",
+   "start": 12.2,
+   "end": 12.6
+  },
+  {
+   "text": "forty",
+   "disp": "41",
+   "start": 12.94,
+   "end": 13.03
+  },
+  {
+   "text": "one",
+   "disp": "",
+   "start": 13.03,
+   "end": 13.12
+  },
+  {
+   "text": "kids",
+   "disp": "kids",
+   "start": 13.12,
+   "end": 13.52
+  },
+  {
+   "text": "swapped",
+   "disp": "swapped",
+   "start": 13.52,
+   "end": 13.86
+  },
+  {
+   "text": "sugar",
+   "disp": "sugar",
+   "start": 13.86,
+   "end": 14.2
+  },
+  {
+   "text": "for",
+   "disp": "for",
+   "start": 14.2,
+   "end": 14.46
+  },
+  {
+   "text": "starch.",
+   "disp": "starch.",
+   "start": 14.46,
+   "end": 14.76
+  },
+  {
+   "text": "In",
+   "disp": "In",
+   "start": 15.08,
+   "end": 15.18
+  },
+  {
+   "text": "just",
+   "disp": "just",
+   "start": 15.18,
+   "end": 15.36
+  },
+  {
+   "text": "nine",
+   "disp": "9",
+   "start": 15.36,
+   "end": 15.62
+  },
+  {
+   "text": "days,",
+   "disp": "days,",
+   "start": 15.62,
+   "end": 16.02
+  },
+  {
+   "text": "their",
+   "disp": "their",
+   "start": 16.28,
+   "end": 16.42
+  },
+  {
+   "text": "liver",
+   "disp": "liver",
+   "start": 16.42,
+   "end": 16.64
+  },
+  {
+   "text": "fat",
+   "disp": "fat",
+   "start": 16.64,
+   "end": 16.98
+  },
+  {
+   "text": "dropped.",
+   "disp": "dropped.",
+   "start": 16.98,
+   "end": 17.34
+  },
+  {
+   "text": "After",
+   "disp": "After",
+   "start": 17.72,
+   "end": 17.98
+  },
+  {
+   "text": "thirty",
+   "disp": "30",
+   "start": 17.98,
+   "end": 18.34
+  },
+  {
+   "text": "days,",
+   "disp": "days,",
+   "start": 18.34,
+   "end": 18.74
+  },
+  {
+   "text": "he",
+   "disp": "he",
+   "start": 18.96,
+   "end": 19.1
+  },
+  {
+   "text": "had",
+   "disp": "had",
+   "start": 19.1,
+   "end": 19.18
+  },
+  {
+   "text": "built",
+   "disp": "built",
+   "start": 19.18,
+   "end": 19.34
+  },
+  {
+   "text": "a",
+   "disp": "a",
+   "start": 19.34,
+   "end": 19.5
+  },
+  {
+   "text": "new",
+   "disp": "new",
+   "start": 19.5,
+   "end": 19.66
+  },
+  {
+   "text": "habit:",
+   "disp": "habit:",
+   "start": 19.66,
+   "end": 20.08
+  },
+  {
+   "text": "less",
+   "disp": "less",
+   "start": 20.44,
+   "end": 20.6
+  },
+  {
+   "text": "added",
+   "disp": "added",
+   "start": 20.6,
+   "end": 20.92
+  },
+  {
+   "text": "sugar.",
+   "disp": "sugar.",
+   "start": 20.92,
+   "end": 21.34
+  },
+  {
+   "text": "Could",
+   "disp": "Could",
+   "start": 21.94,
+   "end": 22.04
+  },
+  {
+   "text": "you",
+   "disp": "you",
+   "start": 22.04,
+   "end": 22.18
+  },
+  {
+   "text": "give",
+   "disp": "give",
+   "start": 22.18,
+   "end": 22.28
+  },
+  {
+   "text": "up",
+   "disp": "up",
+   "start": 22.28,
+   "end": 22.44
+  },
+  {
+   "text": "added",
+   "disp": "added",
+   "start": 22.44,
+   "end": 22.74
+  },
+  {
+   "text": "sugar",
+   "disp": "sugar",
+   "start": 22.74,
+   "end": 23.1
+  },
+  {
+   "text": "for",
+   "disp": "for",
+   "start": 23.1,
+   "end": 23.34
+  },
+  {
+   "text": "thirty",
+   "disp": "30",
+   "start": 23.34,
+   "end": 23.6
+  },
+  {
+   "text": "days?",
+   "disp": "days?",
+   "start": 23.6,
+   "end": 23.98
+  },
+  {
+   "text": "Comment",
+   "disp": "Comment",
+   "start": 24.38,
+   "end": 24.52
+  },
+  {
+   "text": "yes",
+   "disp": "yes",
+   "start": 24.52,
+   "end": 24.76
+  },
+  {
+   "text": "or",
+   "disp": "or",
+   "start": 24.76,
+   "end": 25.02
+  },
+  {
+   "text": "no.",
+   "disp": "no.",
+   "start": 25.02,
+   "end": 25.26
+  }
+ ]
+}

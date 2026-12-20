@@ -1,0 +1,81 @@
+{
+ "total_duration": 25.695,
+ "lead_in": 0.08,
+ "tail_out": 0.3,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "He quit added sugar for 30 days. What happened inside his body?",
+   "vo": "He quit added sugar for thirty days. What happened inside his body?",
+   "start": 0.08,
+   "end": 3.797,
+   "duration": 3.717
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "He had been drinking sugary cola every single day.",
+   "vo": "He had been drinking sugary cola, every single day.",
+   "start": 3.896,
+   "end": 6.771,
+   "duration": 2.874
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "The first few days weren't easy. The cravings were real.",
+   "vo": "The first few days weren't easy. The cravings were real.",
+   "start": 6.902,
+   "end": 9.924,
+   "duration": 3.022
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "But here's the interesting part.",
+   "vo": "But here's the interesting part.",
+   "start": 10.019,
+   "end": 11.551,
+   "duration": 1.532
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "In one study, 41 kids swapped sugar for starch.",
+   "vo": "In one study, forty-one kids swapped sugar for starch.",
+   "start": 11.849,
+   "end": 15.013,
+   "duration": 3.164
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "In just 9 days, their liver fat dropped.",
+   "vo": "In just nine days, their liver fat dropped.",
+   "start": 15.077,
+   "end": 17.614,
+   "duration": 2.537
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "After 30 days, he had built a new habit: less added sugar.",
+   "vo": "After thirty days, he had built a new habit: less added sugar.",
+   "start": 17.684,
+   "end": 21.489,
+   "duration": 3.806
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Could you give up added sugar for 30 days? Comment yes or no.",
+   "vo": "Could you give up added sugar for thirty days? Comment yes or no.",
+   "start": 21.927,
+   "end": 25.396,
+   "duration": 3.468
+  }
+ ]
+}

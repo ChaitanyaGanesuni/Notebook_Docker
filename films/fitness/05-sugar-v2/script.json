@@ -1,0 +1,56 @@
+{
+ "title": "What Happens to Your Liver When You Quit Sugar for 30 Days? 😳",
+ "series": "30DAYS CLUB · #5 v2",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "He quit added sugar for 30 days. What happened inside his body?",
+     "spoken": "He quit added sugar for thirty days. What happened inside his body?"
+    },
+    {
+     "id": 2,
+     "text": "He had been drinking sugary cola every single day.",
+     "spoken": "He had been drinking sugary cola, every single day."
+    },
+    {
+     "id": 3,
+     "text": "The first few days weren't easy. The cravings were real.",
+     "spoken": "The first few days weren't easy. The cravings were real."
+    },
+    {
+     "id": 4,
+     "text": "But here's the interesting part.",
+     "spoken": "But here's the interesting part."
+    },
+    {
+     "id": 5,
+     "text": "In one study, 41 kids swapped sugar for starch.",
+     "spoken": "In one study, forty-one kids swapped sugar for starch."
+    },
+    {
+     "id": 6,
+     "text": "In just 9 days, their liver fat dropped.",
+     "spoken": "In just nine days, their liver fat dropped."
+    },
+    {
+     "id": 7,
+     "text": "After 30 days, he had built a new habit: less added sugar.",
+     "spoken": "After thirty days, he had built a new habit: less added sugar."
+    },
+    {
+     "id": 8,
+     "text": "Could you give up added sugar for 30 days? Comment yes or no.",
+     "spoken": "Could you give up added sugar for thirty days? Comment yes or no."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Schwarz JM et al. 2017, Gastroenterology 153(3):743-752, PMID 28579536 (abstract checked on PubMed, 20 Dec 2026): 41 children aged 9-18 with obesity and high sugar intake (fructose >50 g/day); all meals provided for 9 days at the same calories, with starch substituted for sugar; liver fat fell from a median 7.2% to 3.8% (day 0 to day 10, p<.001). Paired before/after within each child; no separate control group, so the voiceover says 'one study', not 'a controlled trial'. Lines 5-6 and the on-screen '41 CHILDREN · 9 DAYS', '7.2% -> 3.8% (median)'.",
+  "The brief named the source 'Schwimmer et al.'. The paper's first author is Schwarz (Schwimmer is not an author), so the on-screen citation reads 'Schwarz et al. · Gastroenterology · 2017'.",
+  "The character's story (daily cola, cravings, a new habit) is narrative, not a medical claim. No symptoms are claimed for the cravings, and no liver result is shown for him: his Day 1 -> Day 30 change is labelled 'Illustration'.",
+  "No cola quantity is spoken. The can is a plain, unbranded 'COLA' can."
+ ]
+}
