@@ -1,0 +1,62 @@
+{
+ "title": "What Happens to Your Liver When You Quit Sugar for 30 Days? 😳",
+ "series": "30DAYS CLUB · #5 v3",
+ "takes": [
+  {
+   "lines": [
+    {
+     "id": 1,
+     "text": "He quit added sugar for 30 days. What happened inside his body?",
+     "spoken": "He quit added sugar for thirty days. What happened inside his body?"
+    },
+    {
+     "id": 2,
+     "text": "He had been drinking sugary cola, every single day.",
+     "spoken": "He had been drinking sugary cola, every single day."
+    },
+    {
+     "id": 3,
+     "text": "Day 1: he stopped.",
+     "spoken": "Day one: he stopped."
+    },
+    {
+     "id": 4,
+     "text": "The first few days weren't easy. The cravings were real.",
+     "spoken": "The first few days weren't easy. The cravings were real."
+    },
+    {
+     "id": 5,
+     "text": "But here's the interesting part.",
+     "spoken": "But here's the interesting part."
+    },
+    {
+     "id": 6,
+     "text": "In one study, 41 children swapped sugar for starch.",
+     "spoken": "In one study, forty-one children swapped sugar for starch."
+    },
+    {
+     "id": 7,
+     "text": "In just 9 days, their liver fat dropped.",
+     "spoken": "In just nine days, their liver fat dropped."
+    },
+    {
+     "id": 8,
+     "text": "After 30 days, the habit had flipped: water, not cola.",
+     "spoken": "After thirty days, the habit had flipped: water, not cola."
+    },
+    {
+     "id": 9,
+     "text": "Could you give up added sugar for 30 days? Comment yes or no.",
+     "spoken": "Could you give up added sugar for thirty days? Comment yes or no."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  "Schwarz JM et al. 2017, Gastroenterology 153(3):743-752, PMID 28579536 (abstract checked on PubMed, 20 Dec 2026): 41 children aged 9-18 with obesity and high sugar intake (fructose >50 g/day); all meals provided for 9 days at the same calories, with starch substituted for sugar; liver fat fell from a median 7.2% to 3.8% (day 0 to day 10, p<.001). Paired before/after within each child; no separate control group, so the voiceover says 'one study', not 'a controlled trial'. Lines 5-6 and the on-screen '41 CHILDREN · 9 DAYS', '7.2% -> 3.8% (median)'.",
+  "The brief named the source 'Schwimmer et al.'. The paper's first author is Schwarz (Schwimmer is not an author), so the on-screen citation reads 'Schwarz et al. · Gastroenterology · 2017'.",
+  "The character's story (daily cola, cravings, a new habit) is narrative, not a medical claim. No symptoms are claimed for the cravings, and no liver result is shown for him: his Day 1 -> Day 30 change is labelled 'Illustration'.",
+  "No cola quantity is spoken. The can is a plain, unbranded 'COLA' can.",
+  "v3: 'kids' -> 'children' (matches the on-screen '41 CHILDREN'). Line 8 'the habit had flipped: water, not cola' is the character's story, not a health claim. The study's 'after' liver is drawn improved, not perfect (fat 1.0 -> 0.25 in the shader), matching a median 7.2% -> 3.8%."
+ ]
+}

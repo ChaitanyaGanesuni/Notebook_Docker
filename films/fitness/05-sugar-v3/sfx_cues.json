@@ -1,0 +1,148 @@
+{
+ "duration": 29.539,
+ "cues": [
+  {
+   "type": "boom",
+   "t": 0.0,
+   "gain": 0.55
+  },
+  {
+   "type": "shimmer",
+   "t": 0.02,
+   "gain": 0.3
+  },
+  {
+   "type": "whoosh",
+   "t": 0.85,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 2.74,
+   "gain": 0.35
+  },
+  {
+   "type": "whoosh",
+   "t": 3.954,
+   "gain": 0.35
+  },
+  {
+   "type": "pop",
+   "t": 5.28,
+   "gain": 0.3
+  },
+  {
+   "type": "ticks",
+   "t": 4.78,
+   "gain": 0.3
+  },
+  {
+   "type": "tick",
+   "t": 7.26,
+   "gain": 0.5
+  },
+  {
+   "type": "stamp",
+   "t": 8.28,
+   "gain": 0.45
+  },
+  {
+   "type": "heartbeat",
+   "t": 11.1,
+   "gain": 0.35
+  },
+  {
+   "type": "tick",
+   "t": 9.1,
+   "gain": 0.4
+  },
+  {
+   "type": "riser",
+   "t": 12.061,
+   "dur": 0.55,
+   "gain": 0.35
+  },
+  {
+   "type": "boom",
+   "t": 12.541,
+   "gain": 0.5
+  },
+  {
+   "type": "shimmer",
+   "t": 12.561,
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "t": 15.6,
+   "gain": 0.45
+  },
+  {
+   "type": "slide",
+   "t": 16.3,
+   "gain": 0.3
+  },
+  {
+   "type": "whoosh",
+   "t": 17.849,
+   "gain": 0.3
+  },
+  {
+   "type": "stamp",
+   "t": 18.32,
+   "gain": 0.45
+  },
+  {
+   "type": "shimmer",
+   "t": 18.52,
+   "gain": 0.35
+  },
+  {
+   "type": "pop",
+   "t": 19.96,
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "t": 20.504,
+   "gain": 0.3
+  },
+  {
+   "type": "clock",
+   "t": 20.634,
+   "dur": 1.2860000000000005,
+   "gain": 0.3
+  },
+  {
+   "type": "impact",
+   "t": 21.92,
+   "gain": 0.5
+  },
+  {
+   "type": "boom",
+   "t": 21.92,
+   "gain": 0.4
+  },
+  {
+   "type": "pop",
+   "t": 24.04,
+   "gain": 0.4
+  },
+  {
+   "type": "whoosh",
+   "t": 25.354000000000003,
+   "gain": 0.25
+  },
+  {
+   "type": "pop",
+   "t": 28.14,
+   "gain": 0.4
+  },
+  {
+   "type": "riser",
+   "t": 28.789,
+   "dur": 0.7,
+   "gain": 0.3
+  }
+ ]
+}

@@ -25,10 +25,22 @@ export function makeKitchen() {
   tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(4, 1);
   const sp = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.72), std({ map: tiles, roughness: 0.25, metalness: 0 })); sp.position.set(0.2, TOP + 0.36, -1.44); g.add(sp);
   // back run of cabinets with a stone top, upper cabinets, handles
-  const navy = std({ color: 0x1c2735, roughness: 0.55 }), stone = new THREE.MeshPhysicalMaterial({ color: 0xe9e6e0, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.15 });
+  const navy = std({ color: 0x1c2735, roughness: 0.55 }), stone = new THREE.MeshPhysicalMaterial({ color: 0xbdb7ad, roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.3 });
   const steel = std({ color: 0xc8ccd2, metalness: 0.9, roughness: 0.3 });
   box(4.4, TOP - 0.04, 0.62, navy, 0.2, (TOP - 0.04) / 2, -1.13); box(4.44, 0.04, 0.66, stone, 0.2, TOP - 0.02, -1.11);
-  box(3.0, 0.75, 0.36, navy, 0.9, 2.05, -1.27);
+  box(1.9, 0.62, 0.36, navy, 1.35, 2.02, -1.27); box(1.0, 0.62, 0.36, navy, -1.6, 2.02, -1.27);
+  // open shelf behind him at head height: jars, a plant, a wall clock -> reads "kitchen" in every close shot
+  const oakM = std({ color: 0x7a5236, roughness: 0.6 });
+  box(1.3, 0.035, 0.24, oakM, -0.15, 1.72, -1.32);
+  const glassJ = new THREE.MeshPhysicalMaterial({ color: 0xd8e6e8, roughness: 0.08, transparent: true, opacity: 0.45 });
+  const fills = [0xe8d9b0, 0xc48a4a, 0x8a5a2a, 0xf0ece2, 0x5b7a3a];
+  for (let i = 0; i < 5; i++) { const h = 0.14 + 0.05 * (i % 2); const x = -0.62 + i * 0.2;
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, h, 24), glassJ); jar.position.set(x, 1.74 + h / 2, -1.32); g.add(jar);
+    const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, h * 0.65, 24), std({ color: fills[i], roughness: 0.9 })); fl.position.set(x, 1.74 + h * 0.33, -1.32); g.add(fl);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.02, 24), oakM); lid.position.set(x, 1.74 + h + 0.01, -1.32); g.add(lid); }
+  const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 48), std({ color: 0xf2efe8, roughness: 0.5 })); clock.rotation.x = Math.PI / 2; clock.position.set(0.75, 1.95, -1.42); g.add(clock);
+  const rimC = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.012, 8, 48), std({ color: 0x222222, roughness: 0.4 })); rimC.position.set(0.75, 1.95, -1.405); g.add(rimC);
+  for (const [a, l] of [[0.6, 0.09], [2.2, 0.12]]) { const hd = new THREE.Mesh(new THREE.BoxGeometry(0.008, l, 0.004), std({ color: 0x111111 })); hd.position.set(0.75 + Math.sin(a) * l / 2, 1.95 + Math.cos(a) * l / 2, -1.39); hd.rotation.z = -a; g.add(hd); }
   for (let i = 0; i < 6; i++) { box(0.012, 0.012, 0.03, steel, -1.75 + i * 0.75, TOP - 0.12, -0.8); box(0.22, 0.012, 0.012, steel, -1.75 + i * 0.75, TOP - 0.12, -0.79); }
   // a fridge (brushed steel) on the left
   box(0.9, 2.0, 0.7, std({ color: 0xaab0b8, metalness: 0.85, roughness: 0.38 }), -1.95, 1.0, -1.05);
@@ -42,7 +54,7 @@ export function makeKitchen() {
   const kettle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 28), std({ color: 0xb8bcc4, metalness: 0.9, roughness: 0.25 })); kettle.position.set(0.25, TOP + 0.11, -1.15); kettle.castShadow = true; g.add(kettle);
   // pendant lamps over the island (emissive shades; the light itself is the scene's key)
   for (const x of [-0.45, 0.45]) { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.14, 0.16, 28, 1, true), std({ color: 0x15181d, roughness: 0.5, side: THREE.DoubleSide })); sh.position.set(x, 2.25, 0.62); g.add(sh);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.4, 1.6) })); bulb.position.set(x, 2.19, 0.62); g.add(bulb);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.2, 0.85) })); bulb.position.set(x, 2.19, 0.62); g.add(bulb);
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1.2, 6), std({ color: 0x111111 })); cord.position.set(x, 2.93, 0.62); g.add(cord); }
   // the island he stands at
   box(1.7, TOP - 0.04, 0.62, navy, 0, (TOP - 0.04) / 2, 0.63);

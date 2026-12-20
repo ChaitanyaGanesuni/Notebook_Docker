@@ -9,7 +9,7 @@ const tex = (p, srgb = true) => new Promise((res) => tl.load(p, (t) => { if (srg
 // skin: physical material + a cheap subsurface look (wrap lighting that lets warm red light bleed past the
 // shadow terminator) + an X-ray muscle patch painted in rest-pose object space.
 function skinMaterial(map) {
-  const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd8c8),
+  const m = new THREE.MeshPhysicalMaterial({ map, roughness: 0.56, metalness: 0, sheen: 0.25, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffd8c8),
     clearcoat: 0.08, clearcoatRoughness: 0.45, color: new THREE.Color(0xf0d0bc), roughnessMap: null });
   const U = { xk: { value: 0 }, xc: { value: new THREE.Vector3(0.095, 1.43, 0.1) }, xr: { value: new THREE.Vector3(0.115, 0.08, 0.14) },
     xa: { value: new THREE.Vector2(0.2, 1.49) }, sweat: { value: 0 }, tan: { value: 0.0 }, def: { value: 0.0 }, tk: { value: 0 }, fk: { value: 0 }, tw: { value: 1 },
@@ -31,6 +31,9 @@ function skinMaterial(map) {
                       + exp(-pow(length(vec2(ax - 0.075, vRest.y - 1.86)) / 0.025, 2.0)) * (1.0 - smoothstep(0.02, 0.06, vRest.z)) * 0.6; // ears
             diffuseColor.rgb *= mix(vec3(1.0), vec3(1.04, 0.9, 0.86), clamp(red, 0.0, 1.0)); }
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.68, 0.52), tan);
+          { float lm = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)); diffuseColor.rgb = mix(vec3(lm), diffuseColor.rgb, 0.82) * vec3(1.0, 0.985, 0.99);
+            float bl = sin(vRest.x * 37.0 + sin(vRest.y * 23.0) * 2.0) * sin(vRest.y * 41.0 + sin(vRest.z * 29.0) * 2.0);
+            diffuseColor.rgb *= 1.0 + 0.045 * bl; }
           // muscle definition (Day 30): abs grooves, the pec underline and the delt/biceps split, as soft shading
           { float ax = abs(vRest.x), ay = vRest.y, fr = smoothstep(0.0, 0.07, vRest.z);
             float absR = smoothstep(1.12, 1.15, ay) * (1.0 - smoothstep(1.35, 1.37, ay)) * (1.0 - smoothstep(0.095, 0.11, ax));
@@ -149,9 +152,9 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
     parts[o.name] = o; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
     if (o.name === 'body') o.material = skinMaterial(skin);
     else if (o.name === 'shorts') o.material = shortsMaterial();
-    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.3, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.82, color: 0x4a3c33 });
+    else if (o.name === 'hair') o.material = new THREE.MeshStandardMaterial({ map: hairD, normalMap: hairN, alphaTest: 0.18, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.82, color: 0x4a3c33 });
     else if (o.name === 'eyebrows') o.material = new THREE.MeshStandardMaterial({ map: brow, transparent: true, depthWrite: false, roughness: 0.8, color: 0x3a2a22 });
-    else if (o.name === 'eyelashes') o.material = new THREE.MeshStandardMaterial({ map: lash, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x1a1210 });
+    else if (o.name === 'eyelashes') o.material = new THREE.MeshStandardMaterial({ map: lash, transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x0a0605, roughness: 1, opacity: 0.85 });
     else if (o.name === 'eyes') o.material = new THREE.MeshPhysicalMaterial({ map: eye, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.05, alphaTest: 0.5, envMapIntensity: 0.4 });
     else if (o.name === 'shoes') o.material = new THREE.MeshStandardMaterial({ map: shoe, roughness: 0.6, alphaTest: 0.5 });
     o.castShadow = !['eyebrows', 'eyelashes'].includes(o.name);
@@ -174,13 +177,16 @@ export async function loadAthlete(base = '../human/', file = 'athlete.glb') {
   A.reset = () => { for (const b of skel.bones) { b.quaternion.identity(); b.position.copy(pos0.get(b)); } root.updateMatrixWorld(true); };
   A.set = (o) => { for (const k in o) { const u = A.skin.userData.U[k]; if (u.value && u.value.isVector3) u.value.set(...o[k]); else u.value = o[k]; } };
   // face (call after the pose): blink 0..1, squint 0..1 (effort), brow 0..1 (furrow), lips 0..1 (parted)
-  A.face = ({ blink = 0, squint = 0, brow = 0, lips = 0 } = {}) => {
+  // smile 0..1: mouth corners out and up, cheeks lift (bone moves found by test, see 05-sugar-v3/project); open 0..1: jaw drop
+  const SMILE = [['oris07', [0.012, 0.014, -0.006]], ['oris03', [0.006, 0.004, 0]], ['risorius03', [0.016, 0.014, -0.006]], ['levator05', [0.003, 0.006, 0]]];
+  A.face = ({ blink = 0, squint = 0, brow = 0, lips = 0, smile = 0, open = 0 } = {}) => {
     for (const s of ['L', 'R']) {
-      B[K('orbicularis03.' + s)].rotation.x = 0.5 * Math.max(blink, 0.38 * squint);
-      B[K('orbicularis04.' + s)].rotation.x = -0.14 * squint;
+      B[K('orbicularis03.' + s)].rotation.x = 0.5 * Math.max(blink, 0.38 * squint, 0.22 * smile);
+      B[K('orbicularis04.' + s)].rotation.x = -0.14 * Math.max(squint, 0.6 * smile);
       B[K('oculi01.' + s)].rotation.x = 0.3 * brow;
+      if (smile) { const sg = s === 'L' ? 1 : -1; for (const [b, v] of SMILE) { const bn = B[K(b + '.' + s)]; if (bn) bn.position.add(new THREE.Vector3(v[0] * sg * smile, v[1] * smile, v[2] * smile)); } }
     }
-    B.jaw.rotation.x = 0.05 * lips;
+    B.jaw.rotation.x = 0.05 * lips + 0.2 * open;
   };
   // fist 0..1: curl fingers 2-5 into the palm, thumb across
   A.fist = (k) => {

@@ -1,0 +1,90 @@
+{
+ "total_duration": 29.539,
+ "lead_in": 0.08,
+ "tail_out": 0.3,
+ "tempo": 1.0,
+ "voice": "kokoro am_michael:0.6,am_puck:0.4",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "He quit added sugar for 30 days. What happened inside his body?",
+   "vo": "He quit added sugar for thirty days. What happened inside his body?",
+   "start": 0.08,
+   "end": 3.985,
+   "duration": 3.905
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "He had been drinking sugary cola, every single day.",
+   "vo": "He had been drinking sugary cola, every single day.",
+   "start": 4.104,
+   "end": 7.128,
+   "duration": 3.024
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Day 1: he stopped.",
+   "vo": "Day one: he stopped.",
+   "start": 7.26,
+   "end": 8.964,
+   "duration": 1.704
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "The first few days weren't easy. The cravings were real.",
+   "vo": "The first few days weren't easy. The cravings were real.",
+   "start": 9.1,
+   "end": 12.266,
+   "duration": 3.167
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "But here's the interesting part.",
+   "vo": "But here's the interesting part.",
+   "start": 12.561,
+   "end": 14.198,
+   "duration": 1.637
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "In one study, 41 children swapped sugar for starch.",
+   "vo": "In one study, forty-one children swapped sugar for starch.",
+   "start": 14.462,
+   "end": 17.909,
+   "duration": 3.447
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "In just 9 days, their liver fat dropped.",
+   "vo": "In just nine days, their liver fat dropped.",
+   "start": 17.999,
+   "end": 20.617,
+   "duration": 2.618
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "After 30 days, the habit had flipped: water, not cola.",
+   "vo": "After thirty days, the habit had flipped: water, not cola.",
+   "start": 21.254,
+   "end": 25.057,
+   "duration": 3.803
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "Could you give up added sugar for 30 days? Comment yes or no.",
+   "vo": "Could you give up added sugar for thirty days? Comment yes or no.",
+   "start": 25.504,
+   "end": 29.239,
+   "duration": 3.735
+  }
+ ]
+}

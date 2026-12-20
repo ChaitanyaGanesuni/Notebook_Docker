@@ -1,0 +1,204 @@
+{
+ "voice": "am_michael:0.6,am_puck:0.4",
+ "f0_expand": 1.45,
+ "emph_st": 1.6,
+ "emph_slow": 1.18,
+ "q_rise_st": 4.0,
+ "seed": 8,
+ "lead": 0.08,
+ "tail": 0.3,
+ "note": "Locked series voice (owner chose by ear, 16 Dec): 60/40 am_michael/am_puck blend through tools/prosody_voice.py. Every Short copies these keys and adds its own 'lines'.",
+ "lines": {
+  "1": {
+   "gap": 0.1,
+   "phrases": [
+    {
+     "text": "He quit added sugar for thirty days.",
+     "speed": 1.0,
+     "emph": [
+      "quit"
+     ],
+     "pause": 0.14
+    },
+    {
+     "text": "What happened inside his body?",
+     "speed": 1.0,
+     "emph": [
+      "inside"
+     ],
+     "pause": 0,
+     "rise": 3.0
+    }
+   ]
+  },
+  "2": {
+   "gap": 0.12,
+   "phrases": [
+    {
+     "text": "He had been drinking sugary cola,",
+     "speed": 1.04,
+     "emph": [
+      "cola"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "every single day.",
+     "speed": 1.0,
+     "emph": [
+      "single"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "3": {
+   "gap": 0.14,
+   "phrases": [
+    {
+     "text": "Day one:",
+     "speed": 0.98,
+     "emph": [
+      "one"
+     ],
+     "pause": 0.1
+    },
+    {
+     "text": "he stopped.",
+     "speed": 0.98,
+     "emph": [
+      "stopped"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "4": {
+   "gap": 0.3,
+   "phrases": [
+    {
+     "text": "The first few days weren't easy.",
+     "speed": 1.02,
+     "emph": [
+      "easy"
+     ],
+     "pause": 0.14
+    },
+    {
+     "text": "The cravings were real.",
+     "speed": 0.98,
+     "emph": [
+      "real"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "5": {
+   "gap": 0.28,
+   "phrases": [
+    {
+     "text": "But here's the interesting part.",
+     "speed": 1.0,
+     "emph": [
+      "interesting"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "6": {
+   "gap": 0.1,
+   "phrases": [
+    {
+     "text": "In one study,",
+     "speed": 1.04,
+     "emph": [
+      "study"
+     ],
+     "pause": 0.06
+    },
+    {
+     "text": "forty-one children swapped sugar for starch.",
+     "speed": 1.02,
+     "emph": [
+      "starch"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "7": {
+   "gap": 0.65,
+   "phrases": [
+    {
+     "text": "In just nine days,",
+     "speed": 0.98,
+     "emph": [
+      "nine"
+     ],
+     "pause": 0.08
+    },
+    {
+     "text": "their liver fat dropped.",
+     "speed": 0.96,
+     "emph": [
+      "dropped"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "8": {
+   "gap": 0.45,
+   "phrases": [
+    {
+     "text": "After thirty days,",
+     "speed": 1.0,
+     "emph": [
+      "thirty"
+     ],
+     "pause": 0.1
+    },
+    {
+     "text": "the habit had flipped:",
+     "speed": 1.0,
+     "emph": [
+      "flipped"
+     ],
+     "pause": 0.16
+    },
+    {
+     "text": "water, not cola.",
+     "speed": 0.96,
+     "emph": [
+      "water"
+     ],
+     "pause": 0
+    }
+   ]
+  },
+  "9": {
+   "gap": 0.0,
+   "phrases": [
+    {
+     "text": "Could you give up added sugar for thirty days?",
+     "speed": 0.98,
+     "emph": [
+      "you"
+     ],
+     "pause": 0.14,
+     "rise": 3.0
+    },
+    {
+     "text": "Comment yes or no.",
+     "speed": 0.96,
+     "emph": [
+      "yes"
+     ],
+     "pause": 0
+    }
+   ]
+  }
+ }
+}

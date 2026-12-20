@@ -1,11 +1,11 @@
-// Anatomy for X-ray shots: a sculpted liver (fatty <-> healthy shader), gallbladder, ribcage and spine.
+// Anatomy for X-ray shots: a sculpted liver (fatty <-> healthy shader) with its vessels and gallbladder, and faint
+// "ghost" organs (lungs, heart, stomach, intestines) so the liver sits in a body, not an empty mannequin.
 // All built in the athlete's rest space (metres, he faces +Z, his right is -X) and carried by a bone each frame
 // like skinning: M(t) = boneWorld(t) * boneWorldRest^-1 * M_rest.
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-// a cheap smooth 3D noise for organic surface bumps
 function vnoise(x, y, z) {
   const h = (i, j, k) => { const s = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s); };
   const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
@@ -15,40 +15,43 @@ function vnoise(x, y, z) {
            L(L(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), L(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v), w);
 }
 
-// liver: a wedge. Big domed right lobe (his right, -X), thin left lobe tapering across to his left (+X),
-// a flatter underside, a groove where the two lobes meet. Size ~22 x 14 x 15 cm.
+// liver: a wedge. Big domed right lobe (his right, -X), thin left lobe tapering to his left (+X), a flat underside
+// that meets the front in a sharp lower edge, a groove where the two lobes meet. About 22 x 14 x 15 cm.
 export function liverGeometry() {
-  const g0 = new THREE.IcosahedronGeometry(1, 6); g0.deleteAttribute('normal'); g0.deleteAttribute('uv'); const g = mergeVertices(g0), p = g.attributes.position, v = new THREE.Vector3();
+  const g0 = new THREE.IcosahedronGeometry(1, 6); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
+  const g = mergeVertices(g0), p = g.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
     let { x, y, z } = v;
-    const u = x;                                   // -1 his right ... +1 his left
-    const thick = 1.0 - 0.7 * ss(-0.55, 1.0, u);   // the left lobe is thin
+    const u = x;
+    const thick = 1.0 - 0.72 * ss(-0.55, 1.0, u);
     y *= thick; z *= 1.0 - 0.45 * ss(-0.3, 1.0, u);
-    if (y < 0) y *= 0.55;                          // flatter underside (the visceral surface)
-    y -= 0.22 * ss(0.25, 1.0, u) * (u - 0.25);     // the left lobe's tip dips down
-    y += 0.12 * ss(0.2, -1.0, u) * (1 - Math.abs(y)); // the right lobe is the tallest part
+    if (y < 0) y *= 0.42;                                  // flat underside
+    if (y < 0.05 && z > 0) y -= 0.18 * z * z * (1 - ss(0.6, 1.0, u)); // the front-lower edge comes to a sharp rim
+    if (y < 0 && z > 0.2) y *= 0.55 + 0.45 * (1 - ss(0.2, 0.9, z));
+    y -= 0.22 * ss(0.25, 1.0, u) * (u - 0.25);
+    y += 0.12 * ss(0.2, -1.0, u) * (1 - Math.abs(y));
     x *= 1.0 + 0.08 * (y > 0 ? y : 0);
-    const groove = Math.exp(-Math.pow((u - 0.2) / 0.07, 2)) * (y > 0 ? 1 : 0.4) * 0.06;
+    const groove = Math.exp(-Math.pow((u - 0.2) / 0.06, 2)) * (y > 0 ? 1 : 0.5) * 0.07;
     y -= groove * Math.sign(y || 1); z -= groove * 0.5 * Math.sign(z || 1);
     const n = vnoise(x * 3 + 7, y * 3, z * 3) - 0.5;
-    const r = 1 + n * 0.05;
+    const r = 1 + n * 0.035;
     p.setXYZ(i, x * 0.112 * r, y * 0.072 * r, z * 0.078 * r);
   }
   g.computeVertexNormals();
   return g;
 }
 
-// liver material: wet red-brown tissue, or (fat=1) pale, yellow-tan and mottled with fat droplets
+// fat 0..1 = how fatty; scan sweeps -X -> +X; left of the line the tissue is at `fatAfter` (an improvement, not "perfect")
 export function liverMaterial() {
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.38, metalness: 0, clearcoat: 0.45, clearcoatRoughness: 0.3,
-    sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xff9a7a) });
-  const U = { fat: { value: 0 }, glow: { value: 0 }, scan: { value: -9 } };
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35,
+    sheen: 0.5, sheenRoughness: 0.45, sheenColor: new THREE.Color(0xd9806a) });
+  const U = { fat: { value: 0 }, fatAfter: { value: 0.25 }, glow: { value: 0 }, scan: { value: -9 } };
   m.userData.U = U;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vObj;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
-    sh.fragmentShader = 'uniform float fat; uniform float glow; uniform float scan; varying vec3 vObj;\n' +
+    sh.fragmentShader = 'uniform float fat; uniform float fatAfter; uniform float glow; uniform float scan; varying vec3 vObj;\n' +
       `float hsh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
        float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
          return mix(mix(mix(hsh(i), hsh(i + vec3(1,0,0)), f.x), mix(hsh(i + vec3(0,1,0)), hsh(i + vec3(1,1,0)), f.x), f.y),
@@ -56,23 +59,22 @@ export function liverMaterial() {
        float fbm(vec3 p){ return 0.5 * vn(p) + 0.25 * vn(p * 2.03) + 0.125 * vn(p * 4.01) + 0.0625 * vn(p * 8.1); }\n` +
       sh.fragmentShader
         .replace('#include <color_fragment>', `#include <color_fragment>
-          float fk = clamp(fat + step(vObj.x, scan) * 0.0, 0.0, 1.0);
-          // local fat: to the left of the scan line the liver is healthy (scan sweeps from -X to +X)
-          float healthyHere = step(vObj.x, scan);
-          fk = mix(fk, 0.0, healthyHere);
-          float lob = fbm(vObj * 60.0);                         // lobules: fine mottling
-          vec3 healthy = mix(vec3(0.26, 0.045, 0.035), vec3(0.46, 0.1, 0.075), lob);
-          float drop = smoothstep(0.55, 0.72, fbm(vObj * 110.0 + 3.0));   // fat droplets
-          vec3 fatty = mix(vec3(0.4, 0.12, 0.065), vec3(0.56, 0.22, 0.1), lob);
-          fatty = mix(fatty, vec3(0.86, 0.66, 0.3), drop * 0.95);
-          diffuseColor.rgb = mix(healthy, fatty, fk);`)
+          float fk = mix(fat, min(fat, fatAfter), step(vObj.x, scan));
+          float lob = fbm(vObj * 70.0);                                   // lobule mottling
+          vec3 healthy = mix(vec3(0.3, 0.05, 0.035), vec3(0.48, 0.1, 0.07), lob);
+          // fatty liver: the same red-brown tissue under a pale yellow fat cast, in soft large patches + fine grain
+          float fpatch = smoothstep(0.35, 0.7, fbm(vObj * 22.0 + 5.0));
+          float grain = smoothstep(0.5, 0.75, fbm(vObj * 160.0 + 2.0));
+          vec3 fatC = mix(vec3(0.66, 0.42, 0.18), vec3(0.82, 0.6, 0.3), lob);
+          float cover = clamp(0.3 * fk + 0.32 * fk * fpatch + 0.12 * fk * grain, 0.0, 0.7);
+          diffuseColor.rgb = mix(healthy, fatC, cover);`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-          roughnessFactor = mix(0.36, 0.5, fk);`)
+          roughnessFactor = mix(0.38, 0.55, fk);`)
         .replace('#include <opaque_fragment>', `
           { float fres = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2);
-            vec3 gc = mix(vec3(1.0, 0.25, 0.18), vec3(1.0, 0.72, 0.25), fk);
-            outgoingLight += gc * glow * (0.03 + 0.55 * fres);
-            float sl = exp(-pow((vObj.x - scan) / 0.004, 2.0)); outgoingLight += vec3(0.5, 1.0, 0.85) * sl * 2.5; }
+            vec3 gc = mix(vec3(1.0, 0.3, 0.2), vec3(1.0, 0.72, 0.3), fk);
+            outgoingLight += gc * glow * (0.02 + 0.45 * fres);
+            float sl = exp(-pow((vObj.x - scan) / 0.004, 2.0)); outgoingLight += vec3(0.5, 1.0, 0.85) * sl * 2.0 * step(-0.2, scan) * step(scan, 0.2); }
           #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'liver';
@@ -82,40 +84,39 @@ export function liverMaterial() {
 export function makeLiver() {
   const grp = new THREE.Group();
   const mat = liverMaterial();
-  const liver = new THREE.Mesh(liverGeometry(), mat); liver.castShadow = false; grp.add(liver);
-  // gallbladder: a small green pear tucked under the right lobe
-  const gb = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.MeshPhysicalMaterial({ color: 0x4f7a2a, roughness: 0.3, clearcoat: 0.8, transmission: 0, emissive: 0x112a08 }));
-  gb.scale.set(0.017, 0.016, 0.03); gb.position.set(-0.035, -0.038, 0.035); gb.rotation.x = 0.5; grp.add(gb);
+  const liver = new THREE.Mesh(liverGeometry(), mat); grp.add(liver);
+  // gallbladder: small, matte olive, tucked under the right lobe
+  const gb = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.MeshStandardMaterial({ color: 0x5d6b2c, roughness: 0.62, emissive: 0x0d1205 }));
+  gb.scale.set(0.012, 0.011, 0.023); gb.position.set(-0.03, -0.03, 0.03); gb.rotation.x = 0.55; grp.add(gb);
+  // vessels at the underside / back: inferior vena cava (blue), portal vein (purple), hepatic artery (red)
+  const tube = (pts, r, col) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), 24, r, 10, false),
+    new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, emissive: col, emissiveIntensity: 0.12 })); grp.add(m); return m; };
+  const cap = (q, r, col) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 })); s.position.set(...q); grp.add(s); };
+  tube([[-0.012, 0.03, -0.05], [-0.014, -0.01, -0.048], [-0.015, -0.045, -0.044]], 0.008, 0x34407a); cap([-0.015, -0.045, -0.044], 0.008, 0x34407a); cap([-0.012, 0.03, -0.05], 0.008, 0x34407a);
+  tube([[0.0, -0.02, 0.0], [0.006, -0.038, 0.006]], 0.005, 0x6a3a7a); cap([0.006, -0.038, 0.006], 0.005, 0x6a3a7a);
   grp.userData = { mat, U: mat.userData.U, liver, gb };
-  grp.setFat = (k) => { mat.userData.U.fat.value = k; const s = 1 + 0.12 * k; liver.scale.set(s, s * 1.04, s); };
-  grp.setGlow = (k) => { mat.userData.U.glow.value = k; gb.material.emissiveIntensity = 1 + k; };
-  grp.setScan = (x) => { mat.userData.U.scan.value = x; };
+  grp.setFat = (k) => { mat.userData.U.fat.value = k; const s = 1 + 0.1 * k; liver.scale.set(s, s * 1.04, s); };
+  grp.setGlow = (k) => { mat.userData.U.glow.value = k; };
+  grp.setScan = (x, after = 0.25) => { mat.userData.U.scan.value = x; mat.userData.U.fatAfter.value = after; };
   return grp;
 }
 
-// ribcage + sternum + spine, faint glowing bone for the X-ray
-export function makeSkeleton() {
+// faint ghost organs: so the X-ray reads as a body; only the liver is in colour
+export function makeGhostOrgans() {
   const grp = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: 0xdfe8ff, emissive: 0x5a7fb8, emissiveIntensity: 0.25, roughness: 0.5, transparent: true, opacity: 0.22, depthWrite: false });
-  for (let i = 0; i < 10; i++) {
-    const yb = 1.6 - i * 0.032, drop = 0.07 + 0.006 * i, Rx = 0.118 + 0.028 * Math.sin(Math.min(1, (i + 1) / 6) * Math.PI / 2) - (i > 6 ? 0.008 * (i - 6) : 0);
-    const thMax = i < 7 ? Math.PI * 0.9 : Math.PI * [0.72, 0.6, 0.5][i - 7], zc = 0.035, Rz = 0.105;
-    for (const s of [-1, 1]) {
-      const pts = [];
-      for (let k = 0; k <= 24; k++) { const th = 0.12 + (thMax - 0.12) * k / 24; pts.push(new THREE.Vector3(s * Rx * Math.sin(th), yb - drop * (1 - Math.cos(th)) / 2, zc - Rz * Math.cos(th))); }
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0042, 6, false), mat); grp.add(tube);
-    }
-  }
-  const st = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.17, 0.012), mat); st.position.set(0, 1.52, 0.14); st.rotation.x = 0.18; /* sternum left out: it read as a solid box */
-  for (let y = 1.04; y < 1.66 && false; y += 0.03) { const vb = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.013, 0.018, 12), mat); vb.position.set(0, y, -0.058); grp.add(vb); }
+  const mat = new THREE.MeshStandardMaterial({ color: 0x8fb8ff, emissive: 0x3b6fd0, emissiveIntensity: 0.35, roughness: 0.6, transparent: true, opacity: 0.08, depthWrite: false });
+  const blob = (sx, sy, sz, x, y, z, rx = 0, rz = 0) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); grp.add(m); return m; };
+  blob(0.075, 0.12, 0.085, -0.085, 1.5, 0.04, 0, 0.08); blob(0.07, 0.115, 0.085, 0.085, 1.5, 0.04, 0, -0.08);   // lungs
+  blob(0.05, 0.06, 0.045, 0.025, 1.43, 0.08, 0, -0.5);                                                         // heart
+  blob(0.06, 0.035, 0.045, 0.075, 1.29, 0.08, 0, 0.5);                                                         // stomach (his left)
   grp.userData.mat = mat;
   return grp;
 }
 
-// carry an object made in rest space with a bone (call bind once at rest, then follow every frame)
 export function bindToBone(obj, bone) {
   bone.updateMatrixWorld(true); obj.updateMatrix();
   const k = new THREE.Matrix4().copy(bone.matrixWorld).invert().multiply(obj.matrix);
   obj.matrixAutoUpdate = false;
   return () => { obj.matrix.multiplyMatrices(bone.matrixWorld, k); obj.matrixWorldNeedsUpdate = true; };
 }
+export const makeSkeleton = makeGhostOrgans;   // v2 scene name
