@@ -26,7 +26,7 @@
 | On-screen statistics | several | 25 kg, 8 ft, 2 h (unsourced) | **none, except "about 1:1"** | only sourced claims |
 | Scene titles | stop labels | stop labels | **large animated beat titles** | n/a |
 | Ending | follow card | cow-dung-gas question | **LPG question card, seamless loop** | opinion question + loop |
-| Automated checks (`scripts/qa_gate.py`) | 4/16 | 16/16 | **16/16** | all pass |
+| Automated checks (`scripts/qa_gate.py`) | not run (predates the script; fails at least the duration, frame-0, first-3 s, longest-view and tail-silence checks) | 16/16 | **16/16** | all pass |
 
 **Export check (ffprobe):**
 - Video: H.264 High, 1080×1920, 30 fps, yuv420p, 835 frames, about 24 Mb/s.
@@ -36,8 +36,6 @@
 **Visual check:** I viewed a 22-frame contact sheet across every scene, plus `data/keyframes/final_v3.jpg` and the splice frames.
 
 **Note:** frames 0–166 were re-rendered after a brightness fix and joined to the main render at frame 167. The camera path is identical from that frame on, so the join is invisible (checked frame by frame).
-
-The v1 "4/16" is an estimate. v1 predates the check script, so it was counted against v1's measured metrics.
 
 ## 2. Every change implemented
 
