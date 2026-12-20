@@ -45,7 +45,7 @@ export const House3D: React.FC<{ night: number }> = ({ night }) => {
 
   const flame = clamp01((f - CUES.s4Flame + 6) / 8) + (f < sceneStart("s1") ? 1 : 0);
   const fl = Math.min(1, flame) * (1 + 0.08 * Math.sin(f * 1.7) + 0.05 * Math.sin(f * 3.1));
-  const inside = 0.6 + night * 1.4;
+  const inside = 1.6 + night * 1.4;
   const S = L3.stove;
 
   return (
@@ -143,13 +143,13 @@ export const House3D: React.FC<{ night: number }> = ({ night }) => {
       </mesh>
       {flame > 0.01 && (
         <group position={[S.x, S.y + 0.05, S.z]} scale={[fl, fl, fl]}>
-          {Array.from({ length: 12 }).map((_, i) => {
-            const a = (i / 12) * Math.PI * 2;
-            const hh = 0.07 + 0.015 * Math.sin(f * 1.3 + i * 2.1);
+          {Array.from({ length: 16 }).map((_, i) => {
+            const a = (i / 16) * Math.PI * 2;
+            const hh = 0.075 + 0.018 * Math.sin(f * 1.3 + i * 2.1);
             return (
               <mesh key={i} position={[Math.cos(a) * 0.085, hh / 2, Math.sin(a) * 0.085]} rotation={[Math.sin(a) * 0.35, 0, -Math.cos(a) * 0.35]}>
                 <coneGeometry args={[0.018, hh, 8, 1, true]} />
-                <meshBasicMaterial color="#5aa8ff" transparent opacity={0.85} toneMapped={false} blending={THREE.AdditiveBlending} depthWrite={false} />
+                <meshBasicMaterial color="#2f63ff" transparent opacity={0.5} toneMapped={false} blending={THREE.AdditiveBlending} depthWrite={false} />
               </mesh>
             );
           })}

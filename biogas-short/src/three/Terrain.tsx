@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
-import { CUES } from "../data3d/timeline";
+import { CUES , SCENES } from "../data3d/timeline";
 import { rnd, usePBR } from "./assets";
 import { FRONT, L3 } from "./layout";
 
@@ -131,8 +131,9 @@ export const Digester: React.FC = () => {
     return new THREE.ShapeGeometry(s, 40);
   }, []);
 
-  const gas = clamp01((f - CUES.s3Dome) / 60) * 0.55 + clamp01((f - CUES.s3Methane) / 30) * 0.35;
-  const bact = clamp01((f - CUES.s3Bact + 4) / 18);
+  const inHook = f < SCENES[1].startFrame;
+  const gas = inHook ? 0.75 : clamp01((f - CUES.s3Dome) / 60) * 0.55 + clamp01((f - CUES.s3Methane) / 30) * 0.35;
+  const bact = inHook ? 1 : clamp01((f - CUES.s3Bact + 4) / 18);
   const bubbles = Array.from({ length: 26 }).map((_, i) => {
     const period = 55 + (i % 7) * 9;
     const t = ((f + i * 31) % period) / period;

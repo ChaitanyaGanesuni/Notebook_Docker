@@ -20,11 +20,12 @@ export interface Light {
 }
 
 export const PRESETS: Record<string, Light> = {
-  dawn: { sunElev: 4, sunAzim: 70, sunColor: "#ffb07a", sunI: 2.2, hemiSky: "#a9bfe0", hemiGround: "#5a4636", hemiI: 0.55, fog: "#e9c3a6", fogDensity: 0.0042, env: 0.45, exposure: 0.95, turbidity: 9, rayleigh: 2.6, night: 0.15, glow: 0.8 },
-  morning: { sunElev: 24, sunAzim: 60, sunColor: "#fff0d8", sunI: 3.4, hemiSky: "#bcd7ff", hemiGround: "#6b5a3a", hemiI: 0.75, fog: "#cfe2f1", fogDensity: 0.0021, env: 0.85, exposure: 1.0, turbidity: 5, rayleigh: 1.4, night: 0, glow: 0.4 },
-  noon: { sunElev: 58, sunAzim: 30, sunColor: "#ffffff", sunI: 3.8, hemiSky: "#c7e0ff", hemiGround: "#6e5c3c", hemiI: 0.8, fog: "#d6e7f3", fogDensity: 0.0018, env: 0.95, exposure: 0.95, turbidity: 3, rayleigh: 1, night: 0, glow: 0.4 },
-  mist: { sunElev: 32, sunAzim: -20, sunColor: "#e6edf2", sunI: 1.3, hemiSky: "#d6dde2", hemiGround: "#5d5548", hemiI: 1.0, fog: "#c6d0d5", fogDensity: 0.0114, env: 0.7, exposure: 1.0, turbidity: 14, rayleigh: 0.6, night: 0, glow: 0.7 },
-  sunset: { sunElev: 3.5, sunAzim: -75, sunColor: "#ff8a3c", sunI: 3.0, hemiSky: "#f0a070", hemiGround: "#3e2a26", hemiI: 0.5, fog: "#e89a6a", fogDensity: 0.0039, env: 0.5, exposure: 1.05, turbidity: 10, rayleigh: 3, night: 0.25, glow: 1 },
+  dawn: { sunElev: 6, sunAzim: 70, sunColor: "#ffb07a", sunI: 2.6, hemiSky: "#a9bfe0", hemiGround: "#5a4636", hemiI: 0.8, fog: "#e9c3a6", fogDensity: 0.0032, env: 0.6, exposure: 1.35, turbidity: 9, rayleigh: 2.6, night: 0.15, glow: 0.8 },
+  morning: { sunElev: 24, sunAzim: 60, sunColor: "#fff0d8", sunI: 3.4, hemiSky: "#bcd7ff", hemiGround: "#6b5a3a", hemiI: 1.0, fog: "#cfe2f1", fogDensity: 0.0018, env: 1.05, exposure: 1.3, turbidity: 5, rayleigh: 1.4, night: 0, glow: 0.4 },
+  noon: { sunElev: 58, sunAzim: 30, sunColor: "#ffffff", sunI: 3.8, hemiSky: "#c7e0ff", hemiGround: "#6e5c3c", hemiI: 1.05, fog: "#d6e7f3", fogDensity: 0.0015, env: 1.1, exposure: 1.25, turbidity: 3, rayleigh: 1, night: 0, glow: 0.4 },
+  mist: { sunElev: 32, sunAzim: -20, sunColor: "#e6edf2", sunI: 1.3, hemiSky: "#d6dde2", hemiGround: "#5d5548", hemiI: 1.25, fog: "#c6d0d5", fogDensity: 0.0068, env: 0.85, exposure: 1.25, turbidity: 14, rayleigh: 0.6, night: 0, glow: 0.7 },
+  sunset: { sunElev: 3.5, sunAzim: -75, sunColor: "#ff8a3c", sunI: 3.0, hemiSky: "#f0a070", hemiGround: "#3e2a26", hemiI: 0.8, fog: "#e89a6a", fogDensity: 0.003, env: 0.7, exposure: 1.3, turbidity: 10, rayleigh: 3, night: 0.25, glow: 1 },
+  golden: { sunElev: 11, sunAzim: -70, sunColor: "#ffb265", sunI: 3.4, hemiSky: "#f4c290", hemiGround: "#4e3a2c", hemiI: 0.95, fog: "#f0b98a", fogDensity: 0.0026, env: 0.8, exposure: 1.3, turbidity: 8, rayleigh: 2.2, night: 0.05, glow: 0.9 },
   night: { sunElev: -14, sunAzim: -110, sunColor: "#9db4ff", sunI: 0.95, hemiSky: "#3a5486", hemiGround: "#1a1a26", hemiI: 0.85, fog: "#0b1526", fogDensity: 0.0048, env: 0.16, exposure: 1.3, turbidity: 2, rayleigh: 0.3, night: 1, glow: 2.2 },
 };
 

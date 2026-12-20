@@ -68,7 +68,7 @@ const RatioBars: React.FC = () => {
     </div>
   );
   return (
-    <div style={{ position: "absolute", left: 70, top: 1130, padding: "26px 40px", ...glass, opacity: vis, transform: `scale(${0.85 + 0.15 * sp})`, transformOrigin: "left bottom", display: "flex", alignItems: "center", gap: 28 }}>
+    <div style={{ position: "absolute", left: 70, top: 300, padding: "26px 40px", ...glass, opacity: vis, transform: `scale(${0.85 + 0.15 * sp})`, transformOrigin: "left bottom", display: "flex", alignItems: "center", gap: 28 }}>
       {bar("Dung", a, "linear-gradient(180deg,#9b7646,#5b4022)")}
       <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 96, color: GOLD, opacity: b, textShadow: "0 0 24px rgba(245,176,65,0.5)" }}>1:1</div>
       {bar("Water", b, "linear-gradient(180deg,#7cc4ff,#2f7fd0)")}
@@ -196,25 +196,14 @@ const RouteMap: React.FC<{ at: number; until: number; loop: number }> = ({ at, u
 
 export const Widgets3D: React.FC = () => {
   const s4 = S("s4");
+  // VIRAL_RULES: at most ONE data widget per stop, placed in the upper third (captions own the lower-middle).
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <PinLabels />
-      {/* NO.1: 25 kg/day weight gauge */}
-      <Gauge title="Dung per day" value={25} max={30} unit="KG" at={CUES.s1Kg} until={CUES.s1Fuel - 6} x={70} y={1130} />
-      <WorldChip at={CUES.s1Fuel} until={S("s1").endFrame} world={[L3.heap.x, 0.9, L3.heap.z]} text="FREE FUEL" sub="not waste" dy={-70} />
-      {/* NO.2: 1:1 ratio */}
+      <Gauge title="Dung per day" value={25} max={30} unit="KG" at={CUES.s1Kg} until={S("s1").endFrame - 4} x={70} y={300} />
       <RatioBars />
-      {/* NO.3: depth ruler + methane chip */}
       <DepthBar />
-      <WorldChip at={CUES.s3Bact} until={CUES.s3Methane - 4} world={[0.35, -2.0, FRONT + 0.1]} text="BACTERIA" sub="no oxygen" dy={-190} />
-      <WorldChip at={CUES.s3Methane} until={S("s3").endFrame - 2} world={[0, -0.9, FRONT + 0.1]} text="CH₄" sub="methane gas" dy={-170} />
-      {/* NO.4: cooking-hours gauge */}
-      <WorldChip at={CUES.s4Flame} until={CUES.s4Hours - 2} world={[L3.stove.x, L3.stove.y + 0.22, L3.stove.z]} text="BLUE FLAME" sub="clean burn" dy={-120} />
-      <Gauge title="Cooking per day" value={2} max={3} unit="HRS" at={CUES.s4Hours} until={s4.endFrame - 2} x={70} y={1130} decimals={1} ticks={6} />
-      {/* NO.5 + CTA: route map */}
-      <WorldChip at={CUES.s5Fert} until={CUES.s5Fodder - 4} world={[L3.field.x - 2, 0.3, L3.field.z + 2]} text="FERTILIZER" sub="from slurry" dy={-120} />
-      <RouteMap at={CUES.s5Loop - 30} until={S("cta").startFrame + 40} loop={CUES.s5Loop} />
+      <Gauge title="Cooking per day" value={2} max={3} unit="HRS" at={CUES.s4Hours} until={s4.endFrame - 2} x={70} y={300} decimals={1} ticks={6} />
     </AbsoluteFill>
   );
 };
-

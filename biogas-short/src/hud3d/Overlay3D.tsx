@@ -1,12 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import photos from "../data3d/photos.json";
-import { CUES, HANDLE, SCENES } from "../data3d/timeline";
-import { ease, fadeWindow, GOLD, pop, SANS, SERIF, shadow } from "./style";
+import { CUES, HANDLE } from "../data3d/timeline";
+import { fadeWindow, pop, SANS, SERIF, shadow } from "./style";
 
 type Photo = { file: string; credit: string; page?: string; title?: string };
 const PH = photos as Record<string, Photo>;
-const S = (id: string) => SCENES.find((s) => s.id === id)!;
 
 /** Tilted Polaroid "proof" card with a real photo and its attribution line. Skipped if the photo wasn't fetched. */
 const Polaroid: React.FC<{ k: string; at: number; until: number; x: number; y: number; rot: number; caption: string }> = ({ k, at, until, x, y, rot, caption }) => {
@@ -42,67 +41,47 @@ const Polaroid: React.FC<{ k: string; at: number; until: number; x: number; y: n
   );
 };
 
-/** CTA: share + follow pill buttons. */
-const CTA: React.FC = () => {
+/** Comment trigger over the loop line (no voice, no "follow me"): a polarizing yes/no question. */
+const CommentBait: React.FC = () => {
   const f = useCurrentFrame();
-  const c = S("cta");
-  if (f < c.startFrame) return null;
-  const a = pop(f, CUES.ctaSend - 2);
-  const b = pop(f, CUES.ctaFollow - 2);
-  const pulse = 1 + 0.03 * Math.sin((f - CUES.ctaFollow) / 5);
-  const pill = (txt: string, k: number, gold: boolean, extra = 1) => (
-    <div
-      style={{
-        transform: `translateY(${(1 - k) * 60}px) scale(${(0.8 + 0.2 * k) * extra})`,
-        opacity: Math.min(1, k * 1.4),
-        padding: "26px 54px",
-        borderRadius: 60,
-        background: gold ? GOLD : "rgba(14,22,36,0.75)",
-        border: gold ? "none" : `2px solid ${GOLD}`,
-        color: gold ? "#1b1408" : "#fff",
-        fontFamily: SANS,
-        fontWeight: 800,
-        fontSize: 40,
-        letterSpacing: 2,
-        boxShadow: gold ? "0 0 40px rgba(245,176,65,0.6), 0 14px 30px rgba(0,0,0,0.45)" : "0 14px 30px rgba(0,0,0,0.45)",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {txt}
-    </div>
-  );
+  const at = CUES.s5Cows - 6;
+  if (f < at) return null;
+  const k = pop(f, at, 12);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1110, display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
-      {pill("➤  SEND TO A FARMER", a, false)}
-      {pill(`FOLLOW ${HANDLE}`, b, true, b > 0.95 ? pulse : 1)}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center" }}>
+      <div
+        style={{
+          transform: `translateY(${(1 - k) * -40}px) scale(${0.85 + 0.15 * k})`,
+          opacity: Math.min(1, k * 1.4),
+          padding: "24px 40px",
+          borderRadius: 34,
+          background: "rgba(255,255,255,0.94)",
+          color: "#111",
+          fontFamily: SANS,
+          fontWeight: 800,
+          fontSize: 50,
+          lineHeight: 1.15,
+          textAlign: "center",
+          maxWidth: 860,
+          boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
+        }}
+      >
+        Would you cook on <span style={{ color: "#d9801a" }}>cow-dung gas?</span> 👇
+      </div>
     </div>
   );
-};
-
-/** Dip to black that hides the hard camera cut into NO.5, plus a thin film grain-free letterbox fade at the end. */
-const Dips: React.FC = () => {
-  const f = useCurrentFrame();
-  const s5 = S("s5").startFrame;
-  const dip = interpolate(f, [s5 - 9, s5 - 1, s5 + 1, s5 + 12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const startFade = 1 - ease(f, 0, 14);
-  const a = Math.max(dip, startFade);
-  return a > 0 ? <AbsoluteFill style={{ background: "#000", opacity: a }} /> : null;
 };
 
 export const Overlay3D: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {/* bottom gradient so widgets read over bright ground */}
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 900, background: "linear-gradient(0deg, rgba(5,9,16,0.55) 0%, rgba(5,9,16,0.2) 50%, rgba(5,9,16,0) 100%)" }} />
-      <Polaroid k="plant" at={CUES.hkPaid + 6} until={CUES.hkFive + 40} x={470} y={1080} rot={5} caption="A real home biogas plant" />
-      <Polaroid k="cows" at={CUES.s1Cows} until={CUES.s1Kg - 2} x={470} y={1100} rot={-4} caption="Zebu cattle, India" />
-      <Polaroid k="digester" at={CUES.s3Under + 4} until={CUES.s3Bact - 2} x={470} y={1120} rot={4} caption="Building the dome" />
-      <Polaroid k="gobar" at={CUES.s4Pipe - 10} until={CUES.s4Flame - 4} x={80} y={1110} rot={-4} caption="Gobar gas, in use" />
-      <CTA />
-      {/* handle watermark */}
-      <div style={{ position: "absolute", left: 0, right: 0, textAlign: "center", top: 112, fontFamily: SANS, fontWeight: 700, fontSize: 22, color: "rgba(255,255,255,0.5)", letterSpacing: 1, textShadow: shadow, opacity: f > 30 ? 1 : 0 }}>{HANDLE}</div>
-      <Dips />
+      {/* light bottom gradient so captions read over bright ground */}
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 900, background: "linear-gradient(0deg, rgba(5,9,16,0.35) 0%, rgba(5,9,16,0.1) 50%, rgba(5,9,16,0) 100%)" }} />
+      <Polaroid k="plant" at={CUES.hkFive - 4} until={CUES.hkThree + 10} x={560} y={300} rot={5} caption="A real home biogas plant" />
+      <CommentBait />
+      {HANDLE ? (
+        <div style={{ position: "absolute", left: 0, right: 0, textAlign: "center", top: 112, fontFamily: SANS, fontWeight: 700, fontSize: 22, color: "rgba(255,255,255,0.5)", letterSpacing: 1, textShadow: shadow }}>{HANDLE}</div>
+      ) : null}
     </AbsoluteFill>
   );
 };

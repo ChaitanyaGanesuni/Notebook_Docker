@@ -1,71 +1,73 @@
 {
   "meta": {
-    "title": "5 stops that turn cow dung into free cooking gas",
+    "title": "How Cow Dung Becomes Free Cooking Gas 🔥",
     "style": "STYLE_B_3D_DIORAMA",
     "language": "English",
     "tone": "calm, cinematic, curious documentary narrator",
     "targetDurationSec": [
-      55,
-      75
+      40,
+      50
     ],
     "fps": 30,
     "width": 1080,
     "height": 1920,
-    "handle": "@yourhandle",
+    "handle": "",
     "music": "cinematic",
     "tts": {
       "provider": "edge-tts",
       "voice": "en-US-AndrewMultilingualNeural",
-      "rate": "+0%",
+      "rate": "+12%",
       "pitch": "+0Hz"
     },
     "retention": {
-      "structure": "Numbered journey NO.1 -> NO.5 with escalating visual contrast: dawn -> bright morning -> misty afternoon -> golden sunset -> night lights",
-      "visualChangeRuleSec": 2
+      "structure": "H1 payoff-first hook (flame macro -> dive into digester cutaway by 2.5 s) -> numbered stops 1-5 -> loop line returning to the flame frame 0",
+      "visualChangeRuleSec": 2.5
     },
-    "defaultCueSfx": "ding"
+    "defaultCueSfx": "pop",
+    "maxPauseSec": 0.26
   },
   "_cueFormat": "Same as storyboard.json. Each scene also carries a stop number, a header label and a time-of-day key used by the 3D sky/lighting rig.",
   "scenes": [
     {
       "id": "hook",
       "stop": 0,
-      "header": "ONE VILLAGE \u00b7 ONE BIOGAS PLANT",
-      "time": "dawn",
-      "text": "This farm hasn't paid for cooking gas in years. The secret is a five-stop journey, and most people never see stop three.",
+      "header": "ONE VILLAGE · ONE BIOGAS PLANT",
+      "time": "morning",
+      "text": "This blue flame is burning yesterday's cow dung. This family hasn't bought cooking gas in years. Here's the trick, in five stops.",
       "captionKeywords": [
-        "hasnt",
-        "paid",
-        "five-stop",
-        "three"
+        "blue",
+        "flame",
+        "dung",
+        "years",
+        "five"
       ],
       "cues": [
         {
           "id": "hkPaid",
-          "word": "paid"
+          "word": "dung",
+          "sfx": "whoosh"
         },
         {
           "id": "hkFive",
-          "word": "five-stop"
+          "word": "years"
         },
         {
           "id": "hkThree",
-          "word": "three"
+          "word": "five",
+          "sfx": "ding"
         }
-      ]
+      ],
+      "tailSec": 0.14
     },
     {
       "id": "s1",
       "stop": 1,
-      "header": "NO. 1 \u00b7 THE COWSHED",
+      "header": "NO. 1 · THE COWSHED",
       "time": "morning",
-      "text": "Number one. The cowshed. Two cows drop about 25 kilos of dung, every single day. Left in a heap, it's a smelly problem. Or free fuel.",
+      "text": "One. Two cows drop 25 kilos of dung a day. That's free fuel.",
       "captionKeywords": [
-        "cowshed",
         "25",
         "kilos",
-        "every",
-        "smelly",
         "free",
         "fuel"
       ],
@@ -76,35 +78,37 @@
         },
         {
           "id": "s1Kg",
-          "word": "25"
+          "word": "25",
+          "sfx": "ding"
         },
         {
           "id": "s1Day",
-          "word": "day"
+          "word": "day",
+          "sfx": "none"
         },
         {
           "id": "s1Fuel",
           "word": "fuel"
         }
-      ]
+      ],
+      "tailSec": 0.14
     },
     {
       "id": "s2",
       "stop": 2,
-      "header": "NO. 2 \u00b7 THE MIXING TANK",
+      "header": "NO. 2 · THE MIXING TANK",
       "time": "noon",
-      "text": "Number two. The mixing tank. Dung and water, one to one, stirred into a smooth slurry. Then it slides down a pipe, into the dark.",
+      "text": "Two. Mix it with water, one to one, and it slides into the dark.",
       "captionKeywords": [
-        "mixing",
         "water",
         "one",
-        "slurry",
         "dark"
       ],
       "cues": [
         {
           "id": "s2Water",
-          "word": "water"
+          "word": "water",
+          "sfx": "bloop"
         },
         {
           "id": "s2Ratio",
@@ -113,31 +117,34 @@
         },
         {
           "id": "s2Slurry",
-          "word": "slurry"
+          "word": "slides",
+          "sfx": "whoosh"
         },
         {
           "id": "s2Dark",
-          "word": "dark"
+          "word": "dark",
+          "sfx": "none"
         }
-      ]
+      ],
+      "tailSec": 0.14
     },
     {
       "id": "s3",
       "stop": 3,
-      "header": "NO. 3 \u00b7 THE DIGESTER",
-      "time": "mist",
-      "text": "Number three is hidden eight feet underground. A sealed brick dome, where bacteria starved of oxygen slowly turn slurry into methane.",
+      "header": "NO. 3 · THE DIGESTER",
+      "time": "noon",
+      "text": "Three. Eight feet underground, in a sealed dome, bacteria with no oxygen turn it into methane.",
       "captionKeywords": [
-        "eight",
-        "feet",
         "underground",
-        "sealed",
+        "dome",
+        "bacteria",
         "methane"
       ],
       "cues": [
         {
           "id": "s3Under",
-          "word": "underground"
+          "word": "underground",
+          "sfx": "whoosh"
         },
         {
           "id": "s3Dome",
@@ -145,22 +152,24 @@
         },
         {
           "id": "s3Bact",
-          "word": "bacteria"
+          "word": "bacteria",
+          "sfx": "bloop"
         },
         {
           "id": "s3Methane",
-          "word": "methane"
+          "word": "methane",
+          "sfx": "bloop"
         }
-      ]
+      ],
+      "tailSec": 0.14
     },
     {
       "id": "s4",
       "stop": 4,
-      "header": "NO. 4 \u00b7 THE KITCHEN",
+      "header": "NO. 4 · THE KITCHEN",
       "time": "sunset",
-      "text": "Number four. The kitchen. The gas flows up a pipe, and lights a clean blue flame. About two hours of cooking, every day.",
+      "text": "Four. The gas rises up a pipe to a clean blue flame. Two hours of cooking, every day.",
       "captionKeywords": [
-        "kitchen",
         "pipe",
         "blue",
         "flame",
@@ -170,31 +179,36 @@
       "cues": [
         {
           "id": "s4Pipe",
-          "word": "pipe"
+          "word": "pipe",
+          "sfx": "whoosh"
         },
         {
           "id": "s4Flame",
-          "word": "flame"
+          "word": "flame",
+          "sfx": "whoosh"
         },
         {
           "id": "s4Hours",
-          "word": "two"
+          "word": "two",
+          "sfx": "ding"
         }
-      ]
+      ],
+      "tailSec": 0.14
     },
     {
       "id": "s5",
       "stop": 5,
-      "header": "NO. 5 \u00b7 THE FIELDS",
-      "time": "night",
-      "text": "And number five. The fields. What's left is rich fertilizer, so the farm grows its own fodder, and the loop starts again.",
+      "header": "NO. 5 · THE FIELDS",
+      "time": "golden",
+      "text": "Five. What's left is rich fertilizer, that grows the fodder, that feeds the cows, that makes tomorrow's flame.",
       "captionKeywords": [
-        "fields",
         "fertilizer",
         "fodder",
-        "loop",
-        "again"
+        "cows",
+        "tomorrows",
+        "flame"
       ],
+      "tailSec": 0.08,
       "cues": [
         {
           "id": "s5Fert",
@@ -205,36 +219,14 @@
           "word": "fodder"
         },
         {
+          "id": "s5Cows",
+          "word": "cows",
+          "sfx": "none"
+        },
+        {
           "id": "s5Loop",
-          "word": "loop"
-        }
-      ]
-    },
-    {
-      "id": "cta",
-      "stop": 6,
-      "header": "ONE VILLAGE \u00b7 ONE BIOGAS PLANT",
-      "time": "night",
-      "text": "Which stop surprised you most? Send this to someone who farms, and follow for more.",
-      "captionKeywords": [
-        "which",
-        "surprised",
-        "send",
-        "follow"
-      ],
-      "tailSec": 1.5,
-      "cues": [
-        {
-          "id": "ctaQ",
-          "word": "surprised"
-        },
-        {
-          "id": "ctaSend",
-          "word": "send"
-        },
-        {
-          "id": "ctaFollow",
-          "word": "follow"
+          "word": "flame",
+          "sfx": "whoosh"
         }
       ]
     }

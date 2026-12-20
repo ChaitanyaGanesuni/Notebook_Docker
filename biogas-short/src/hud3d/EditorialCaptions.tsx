@@ -6,7 +6,7 @@ import { GOLD, SANS, SERIF, clamp01 } from "./style";
 interface Word { display: string; punct: string; startFrame: number; endFrame: number; keyword: boolean; breakAfter: number; scene: string }
 interface Page { lines: Word[][]; start: number; end: number }
 
-/** Group words into short pages: always break at sentence ends (breakAfter 2); long sentences split at commas or every ~7 words. */
+/** Group words into short pages of at most 3 words. */
 function buildPages(words: Word[]): Page[] {
   const pages: Page[] = [];
   let cur: Word[] = [];
@@ -17,15 +17,15 @@ function buildPages(words: Word[]): Page[] {
   words.forEach((w, i) => {
     cur.push(w);
     const left = words.slice(i + 1).findIndex((x) => x.breakAfter === 2) + 1; // words until sentence end
-    if (w.breakAfter === 2) close();
-    else if (cur.length >= 4 && w.breakAfter === 1 && left > 2) close();
-    else if (cur.length >= 7 && left > 2) close();
+    // VIRAL_RULES: max 3 words on screen; break at sentence ends, commas, or every 3rd word
+    if (w.breakAfter >= 1) close();
+    else if (cur.length >= 3 || (cur.length >= 2 && left === 1)) close();
   });
   close();
   return pages;
 }
 
-/** Kinetic editorial captions: upper-middle, blur-in word reveals, gold serif-italic keywords. */
+/** Kinetic captions: lower-middle (≈62% height, above the Shorts UI), ≤3 words, gold serif-italic keywords. */
 export const EditorialCaptions: React.FC = () => {
   const f = useCurrentFrame();
   const pages = useMemo(() => buildPages(captions.words as Word[]), []);
@@ -33,12 +33,12 @@ export const EditorialCaptions: React.FC = () => {
   if (idx < 0) return null;
   const page = pages[idx];
   const next = pages[idx + 1];
-  const holdEnd = Math.min(page.end + 24, (next?.start ?? 1e9) - 3);
+  const holdEnd = Math.min(page.end + 14, (next?.start ?? 1e9) - 2);
   const out = interpolate(f, [holdEnd - 6, holdEnd], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (out <= 0) return null;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top: 300, left: 70, right: 140, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, opacity: out, transform: `translateY(${(1 - out) * -16}px)` }}>
+      <div style={{ position: "absolute", top: 1180, left: 60, right: 140, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, opacity: out, transform: `translateY(${(1 - out) * -16}px)` }}>
         {page.lines.map((line, li) => (
           <div key={li} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline" }}>
             {line.map((w, wi) => {
@@ -52,7 +52,7 @@ export const EditorialCaptions: React.FC = () => {
                     fontFamily: kw ? SERIF : SANS,
                     fontStyle: kw ? "italic" : "normal",
                     fontWeight: kw ? 700 : 800,
-                    fontSize: kw ? 90 : 76,
+                    fontSize: kw ? 96 : 86,
                     lineHeight: 1.12,
                     letterSpacing: kw ? -0.5 : -1.5,
                     color: kw ? GOLD : "#ffffff",

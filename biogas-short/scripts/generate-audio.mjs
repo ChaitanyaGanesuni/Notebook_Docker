@@ -99,13 +99,45 @@ let seed = 1337;
 const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296) * 2 - 1;
 
 // ---------------------------------------------------------------- 2. assemble VO + timing
+/** Shorten pauses between words to at most maxGap seconds (cut from the middle of the gap, 6 ms crossfade). */
+function compactPauses(pcm, words, maxGap) {
+  const out = [], nw = words.map((x) => ({ ...x }));
+  let src = 0, removed = 0;
+  const XF = Math.round(0.006 * SR);
+  for (let i = 0; i < words.length - 1; i++) {
+    const gap = words[i + 1].start - words[i].end;
+    if (gap > maxGap) {
+      const cutLen = Math.round((gap - maxGap) * SR);
+      const cutAt = Math.round((words[i].end + maxGap / 2) * SR);
+      const keep = pcm.slice(src, cutAt);
+      const after = pcm.subarray(cutAt + cutLen, cutAt + cutLen + XF);
+      for (let k = 0; k < XF && k < keep.length && k < after.length; k++) {
+        const t = k / XF, j = keep.length - XF + k;
+        keep[j] = keep[j] * (1 - t) + after[k] * t;
+      }
+      out.push(keep);
+      src = cutAt + cutLen + XF;
+      removed += (cutLen + XF) / SR;
+    }
+    nw[i + 1].start = +(words[i + 1].start - removed).toFixed(3);
+    nw[i + 1].end = +(words[i + 1].end - removed).toFixed(3);
+  }
+  out.push(pcm.slice(src));
+  const total = out.reduce((n, a) => n + a.length, 0);
+  const res = new Float32Array(total);
+  let o = 0;
+  for (const a of out) { res.set(a, o); o += a.length; }
+  return { pcm: res, w: nw };
+}
+
 function assemble() {
   console.log("• Trimming, frame-snapping and concatenating scenes");
   const parts = [], words = [], scenes = [], cues = {}, camera = [], sfx = [];
   let cursor = 0; // samples
   board.scenes.forEach((scene, si) => {
-    const pcm = decode(path.join(TMP, `${scene.id}.mp3`));
-    const w = JSON.parse(fs.readFileSync(path.join(TMP, `${scene.id}.words.json`), "utf8"));
+    const raw = decode(path.join(TMP, `${scene.id}.mp3`));
+    const w0 = JSON.parse(fs.readFileSync(path.join(TMP, `${scene.id}.words.json`), "utf8"));
+    const { pcm, w } = compactPauses(raw, w0, board.meta.maxPauseSec ?? 0.3);
     const lead = si === 0 ? 0.03 : 0.05;
     const tail = scene.tailSec ?? 0.22;
     const t0 = Math.max(0, w[0].start - lead);
