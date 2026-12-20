@@ -22,11 +22,11 @@ const FLAME_T: V = [ST.x, ST.y + 0.06, ST.z];
 export const CAM_KEYS: CamKey[] = [
   // 1 HOOK (0-2 s): lit blue-flame macro, slow push-in
   { at: 0, p: FLAME_P, t: FLAME_T, fov: 34 },
-  { at: 30, p: [ST.x + 0.25, ST.y + 0.27, ST.z + 0.72], t: FLAME_T, fov: 31 },
-  { at: E("hook"), p: [ST.x + 0.2, ST.y + 0.24, ST.z + 0.62], t: FLAME_T, fov: 27 },
+  { at: 30, p: [ST.x + 0.12, ST.y + 0.25, ST.z + 0.7], t: FLAME_T, fov: 31 },
+  { at: E("hook"), p: [ST.x - 0.05, ST.y + 0.2, ST.z + 0.6], t: FLAME_T, fov: 27 },
   // 2 SURPRISE: whip-cut to the dung heap, then pull back to reveal the cowshed
-  { at: S("s1"), p: [-6.7, 0.95, 3.9], t: [-7.6, 0.2, 2.6], fov: 34, cut: true },
-  { at: C("s1Unexp") + 6, p: [-6.2, 1.5, 5.0], t: [-7.6, 0.25, 2.6], fov: 34 },
+  { at: S("s1"), p: [-6.3, 1.55, 4.9], t: [-7.6, 0.2, 2.6], fov: 36, cut: true },
+  { at: C("s1Unexp") + 6, p: [-5.2, 2.5, 6.6], t: [-7.9, 0.3, 2.4], fov: 38 },
   { at: C("s1Dung"), p: [-9.2, 1.4, 5.0], t: [-7.8, 0.3, 2.5], fov: 34 },
   { at: C("s1Shed"), p: [-8.2, 3.0, 7.8], t: [-10.4, 1.0, -0.6], fov: 36 },
   { at: E("s1"), p: [-5.6, 2.4, 8.4], t: [L3.tank.x, 0.6, 5.0], fov: 36 },

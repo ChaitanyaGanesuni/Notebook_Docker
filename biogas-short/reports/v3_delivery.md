@@ -10,7 +10,34 @@
 
 ## 1. Original vs improved
 
-METRICS_TABLE
+| Metric | v1 (`final_3d.mp4`) | v2 (`final_v2.mp4`) | **v3 (`final_v3.mp4`)** | Top-video median / target |
+|---|---|---|---|---|
+| Duration | 60.2 s | 33.4 s | **27.8 s** | 25–30 s (brief) |
+| Opening line | "One village…" (slow, starts on black) | "This blue flame is burning yesterday's cow dung…" | **"Can cow dung actually power your kitchen?"** | question or payoff-first |
+| First word spoken | 0.5 s+ | frame 2 | **frame 1 (0.03 s)** | 0.08 s |
+| Frame-0 brightness (0–255) | 0.8 (black) | 120 | **109** (with the big title) | ≥ 90 |
+| First 3 s brightness / motion | 56 / 0.9 | 128 / 12.4 | **105 / 4.3** | 123 / 4.8 |
+| Whole-video brightness | 61 | 110 | **105** | ≥ 85 |
+| Longest time on one view | 8.2 s | 2.0 s | **1.0 s** | ≤ 3.0 s |
+| New views per 10 s | 6.3 | 9.6 | **9.7** | 8.7 |
+| Words per minute | 153 | 182 | **188** | 166 |
+| Longest pause / silence at end | — / 1.5 s | 0.26 / 0.10 s | **0.23 / 0.09 s** | < 0.35 / ≤ 0.2 s |
+| Loudness | — | −14.8 LUFS | **−14.5 LUFS** | −14 ± 1 |
+| On-screen statistics | several | 25 kg, 8 ft, 2 h (unsourced) | **none, except "about 1:1"** | only sourced claims |
+| Scene titles | stop labels | stop labels | **large animated beat titles** | n/a |
+| Ending | follow card | cow-dung-gas question | **LPG question card, seamless loop** | opinion question + loop |
+| Automated checks (`scripts/qa_gate.py`) | 4/16 | 16/16 | **16/16** | all pass |
+
+**Export check (ffprobe):**
+- Video: H.264 High, 1080×1920, 30 fps, yuv420p, 835 frames, about 24 Mb/s.
+- Audio: AAC-LC at 48 kHz, 189 kb/s.
+- Duration: 27.84 s.
+
+**Visual check:** I viewed a 22-frame contact sheet across every scene, plus `data/keyframes/final_v3.jpg` and the splice frames.
+
+**Note:** frames 0–166 were re-rendered after a brightness fix and joined to the main render at frame 167. The camera path is identical from that frame on, so the join is invisible (checked frame by frame).
+
+The v1 "4/16" is an estimate. v1 predates the check script, so it was counted against v1's measured metrics.
 
 ## 2. Every change implemented
 

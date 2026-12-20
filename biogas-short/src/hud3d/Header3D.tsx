@@ -56,7 +56,7 @@ export const Header3D: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: isHook ? 760 : 520, background: "linear-gradient(180deg, rgba(5,9,16,0.5) 0%, rgba(5,9,16,0) 100%)", opacity: isCta ? 0 : out }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: isHook ? 760 : 520, background: "linear-gradient(180deg, rgba(5,9,16,0.2) 0%, rgba(5,9,16,0) 100%)", opacity: isCta ? 0 : out }} />
       <div style={{ position: "absolute", top: isHook ? 260 : 230, left: 80, right: 160, display: "flex", justifyContent: "center", opacity: out }}>
         {isCta ? (
           <div
