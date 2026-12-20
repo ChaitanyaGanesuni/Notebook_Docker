@@ -1,0 +1,42 @@
+{
+ "video_1": {
+  "new_view_per_10s": 6.31,
+  "max_same_view_sec": 8.2,
+  "cuts": 1,
+  "cut_times": [
+   45.2
+  ],
+  "cuts_per_10s": 0.17,
+  "avg_shot_sec": 30.1,
+  "visual_changes_per_10s": 7.31,
+  "max_static_sec": 8.5,
+  "first3s": {
+   "luma": 56.28,
+   "sat": 108.75,
+   "contrast": 34.9,
+   "motion": 0.88
+  },
+  "whole": {
+   "luma": 61.1,
+   "sat": 107.38,
+   "contrast": 35.97,
+   "motion": 5.31
+  },
+  "first_frame": {
+   "luma": 0.82,
+   "sat": 44.98,
+   "contrast": 4.81,
+   "motion": 0.0
+  },
+  "duration_sec": 60.2,
+  "audio": {
+   "has_audio": true,
+   "lufs": -14.5,
+   "leading_silence_sec": 0.0,
+   "silence_gaps": 1,
+   "silence_total_sec": 0.8,
+   "mean_volume_db": -17.8
+  },
+  "keyframe_grid": "data/keyframes/video_1.jpg"
+ }
+}

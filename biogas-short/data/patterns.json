@@ -1,0 +1,902 @@
+{
+ "top50": {
+  "n": 50,
+  "median_views": 8914870.5,
+  "median_outlier": 3.1045,
+  "median_duration": 32.0,
+  "like_view": 0.0267,
+  "comment_view": 0.0003,
+  "wpm": 158,
+  "first_speech_sec": 0.08,
+  "transcripts": 45,
+  "title_emoji": 0.62,
+  "title_how_why": 0.28,
+  "title_vs": 0.2,
+  "title_story": 0.18,
+  "title_hashtag": 0.08,
+  "title_words": 7.0
+ },
+ "bottom20": {
+  "n": 20,
+  "median_views": 1925.5,
+  "median_outlier": 0.291,
+  "median_duration": 23.0,
+  "like_view": 0.0267,
+  "comment_view": 0.0011,
+  "wpm": 18,
+  "first_speech_sec": 0.52,
+  "transcripts": 13,
+  "title_emoji": 0.05,
+  "title_how_why": 0.15,
+  "title_vs": 0.65,
+  "title_story": 0.0,
+  "title_hashtag": 0.0,
+  "title_words": 4.0
+ },
+ "duration_buckets": {
+  "<15s": {
+   "n": 7,
+   "median_outlier": 1.015,
+   "share_over_2x": 0.14
+  },
+  "15-30s": {
+   "n": 63,
+   "median_outlier": 0.945,
+   "share_over_2x": 0.22
+  },
+  "30-45s": {
+   "n": 94,
+   "median_outlier": 0.988,
+   "share_over_2x": 0.16
+  },
+  "45-60s": {
+   "n": 38,
+   "median_outlier": 1.1025,
+   "share_over_2x": 0.29
+  },
+  ">60s": {
+   "n": 14,
+   "median_outlier": 0.825,
+   "share_over_2x": 0.14
+  }
+ },
+ "zack_emoji": {
+  "🤔": {
+   "n": 35,
+   "median_outlier": 1.002
+  },
+  "😮": {
+   "n": 31,
+   "median_outlier": 0.973
+  },
+  "😨": {
+   "n": 16,
+   "median_outlier": 0.9355
+  },
+  "🤨": {
+   "n": 13,
+   "median_outlier": 0.79
+  },
+  "😱": {
+   "n": 9,
+   "median_outlier": 1.076
+  },
+  "😢": {
+   "n": 7,
+   "median_outlier": 1.033
+  },
+  "😬": {
+   "n": 5,
+   "median_outlier": 1.039
+  },
+  "🤯": {
+   "n": 5,
+   "median_outlier": 1.321
+  },
+  "😥": {
+   "n": 5,
+   "median_outlier": 1.356
+  },
+  "😵": {
+   "n": 4,
+   "median_outlier": 0.652
+  }
+ },
+ "hooks_top": [
+  {
+   "id": "hqKKTIpoTn8",
+   "channel": "Dr. Paulien Moyaert",
+   "views": 2101137,
+   "outlier": 92.335,
+   "title": "Colonoscopy | Dr. Paulien Moyaert",
+   "hook": "A colonoscopy is performed using a flexible tube called a colonoscope, which",
+   "first_speech": 0.08,
+   "wpm": 197
+  },
+  {
+   "id": "D_qq1Dhj-sY",
+   "channel": "ArmadaHub",
+   "views": 158257,
+   "outlier": 23.915,
+   "title": "Epic Showdown: SU-47 vs F-22! Witness the Ultimate Air Supremacy Battle! 🔥✈️",
+   "hook": "foreign foreign",
+   "first_speech": 1.98,
+   "wpm": 5
+  },
+  {
+   "id": "ZoYipR4kVtc",
+   "channel": "ArmadaHub",
+   "views": 153915,
+   "outlier": 23.259,
+   "title": "Shahed 136: The Iranian Kamikaze Drone Shaping Future Battles  #militarytech  #drones  #iran",
+   "hook": "This is the Iranian Shahed 136, an unmanned aerial vehicle that has",
+   "first_speech": 0.08,
+   "wpm": 146
+  },
+  {
+   "id": "q56jYTVi3KQ",
+   "channel": "ArmadaHub",
+   "views": 140823,
+   "outlier": 21.28,
+   "title": "THE SU 75 CHECKMATE",
+   "hook": "the su-75 Checkmate the cutting-edge single engine light tactical aircraft developed by",
+   "first_speech": 0.6,
+   "wpm": 58
+  },
+  {
+   "id": "6rnn3-VxTSk",
+   "channel": "Dr. Paulien Moyaert",
+   "views": 463181,
+   "outlier": 20.355,
+   "title": "Colonoscopy Preparation | What (not) to eat",
+   "hook": "Proper bowel preparation is key to a successful colonoscopy. It allows your",
+   "first_speech": 0.0,
+   "wpm": 142
+  },
+  {
+   "id": "Fol0no6G41Q",
+   "channel": "ArmadaHub",
+   "views": 120332,
+   "outlier": 18.184,
+   "title": "F35 VS F22",
+   "hook": "box ES",
+   "first_speech": 0.0,
+   "wpm": 5
+  },
+  {
+   "id": "Tl4zvAtjup0",
+   "channel": "ArmadaHub",
+   "views": 90336,
+   "outlier": 13.651,
+   "title": "AK47 VS M4",
+   "hook": "sit down sit down s",
+   "first_speech": 4.34,
+   "wpm": 14
+  },
+  {
+   "id": "w15p8ymX97k",
+   "channel": "ArmadaHub",
+   "views": 59858,
+   "outlier": 9.045,
+   "title": "How a Bullet Works #shorts",
+   "hook": "First, we have the bullet itself, also known as the projectile. It's",
+   "first_speech": 0.56,
+   "wpm": 157
+  },
+  {
+   "id": "NTbG_7bHL48",
+   "channel": "ArmadaHub",
+   "views": 59384,
+   "outlier": 8.974,
+   "title": "\"SS2 Pindad vs AK-74: Which Assault Rifle Reigns Supreme?\"",
+   "hook": "tonight",
+   "first_speech": 1.58,
+   "wpm": 3
+  },
+  {
+   "id": "omT5cr5WnRQ",
+   "channel": "ArmadaHub",
+   "views": 57647,
+   "outlier": 8.711,
+   "title": "Bayraktar TB-2 vs Mq9 Reaper",
+   "hook": "I'm from the Shadows",
+   "first_speech": 2.66,
+   "wpm": 13
+  },
+  {
+   "id": "n7NdcoroUlk",
+   "channel": "ArmadaHub",
+   "views": 57599,
+   "outlier": 8.704,
+   "title": "F35 VS SU75",
+   "hook": "foreign",
+   "first_speech": 2.7,
+   "wpm": 3
+  },
+  {
+   "id": "TRJu4579fm0",
+   "channel": "ArmadaHub",
+   "views": 54293,
+   "outlier": 8.204,
+   "title": "M1 Garand vs Kar 98k - The Ultimate Rifle Showdown",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "9AXOjHwur_w",
+   "channel": "Zack D. Films",
+   "views": 33746959,
+   "outlier": 6.794,
+   "title": "The Chipotle Bowl Ordering Hack 😏",
+   "hook": "Order a bowl, but when they ask if you want rice, tell",
+   "first_speech": 0.0,
+   "wpm": 176
+  },
+  {
+   "id": "XlN1Ms4T6NU",
+   "channel": "Zack D. Films",
+   "views": 33173052,
+   "outlier": 6.679,
+   "title": "The Stray Bullet That Changed Direction 😰",
+   "hook": "He shot the pistol and as it kicked upward, a second bullet",
+   "first_speech": 0.0,
+   "wpm": 165
+  },
+  {
+   "id": "ZQnJl6rQs50",
+   "channel": "Zack D. Films",
+   "views": 32266516,
+   "outlier": 6.496,
+   "title": "The Potter And The Mug 🤔 (fable)",
+   "hook": "The teacher handed them the special clay and told them to make",
+   "first_speech": 0.0,
+   "wpm": 157
+  },
+  {
+   "id": "MZA2w8cd9KQ",
+   "channel": "Awesome3D",
+   "views": 658496,
+   "outlier": 6.128,
+   "title": "Cornball #shorts #b3d #67",
+   "hook": "67 67 67 67",
+   "first_speech": 3.28,
+   "wpm": 34
+  },
+  {
+   "id": "L8QUhUCMzbI",
+   "channel": "ArmadaHub",
+   "views": 29139,
+   "outlier": 4.403,
+   "title": "Maus vs E-100 - The Battle of Super Tanks!",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "buxxsDdLtP8",
+   "channel": "Zack D. Films",
+   "views": 20543230,
+   "outlier": 4.136,
+   "title": "The Elephant That Walked Up To A Vet 😮",
+   "hook": "The elephant was shot in the head, and the bullet missed his",
+   "first_speech": 0.0,
+   "wpm": 167
+  },
+  {
+   "id": "VXgnRHLx-Xw",
+   "channel": "ArmadaHub",
+   "views": 27129,
+   "outlier": 4.1,
+   "title": "T14 Armata Breakdown #militarytech #t14armata #tanklovers",
+   "hook": "this is the Russian T14 Armada one of the best fourth generation",
+   "first_speech": 0.08,
+   "wpm": 168
+  },
+  {
+   "id": "wavxRZZNgaQ",
+   "channel": "Zack D. Films",
+   "views": 18824902,
+   "outlier": 3.79,
+   "title": "How To Sneak Thanksgiving Into A Movie Theater 🤔",
+   "hook": "She'll need to shove an entire turkey into a fake pregnancy belly,",
+   "first_speech": 0.0,
+   "wpm": 147
+  },
+  {
+   "id": "2ll9ClpJ3x8",
+   "channel": "Zack D. Films",
+   "views": 18424836,
+   "outlier": 3.71,
+   "title": "How Mouth Breathing Can Change Your Face 😬",
+   "hook": "If you breathe through your mouth instead of your nose, as you",
+   "first_speech": 0.1,
+   "wpm": 180
+  },
+  {
+   "id": "OwT8hgZs3rs",
+   "channel": "ArmadaHub",
+   "views": 24430,
+   "outlier": 3.692,
+   "title": "Tiger II vs. Abrams M1",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "xbrrUZp1JSc",
+   "channel": "ArmadaHub",
+   "views": 24076,
+   "outlier": 3.638,
+   "title": "Glock 19 VS Desert Eagle",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "PBNaDVsJzbI",
+   "channel": "Zack D. Films",
+   "views": 15975542,
+   "outlier": 3.216,
+   "title": "Hornbill Gets A Custom 3D-Printed Casque 😮",
+   "hook": "The cancer spread through the bird's horn, growing dangerously close to her",
+   "first_speech": 0.0,
+   "wpm": 166
+  },
+  {
+   "id": "rtoOX0i36TU",
+   "channel": "Peelwick | Journeys & Big Questions",
+   "views": 1041976,
+   "outlier": 3.145,
+   "title": "Bengaluru → Mumbai on the Vande Bharat Sleeper 🚆 (27652) 5 amazing places you sleep past",
+   "hook": "Did you know the Bengaluru to Mumbai Vande Bharat sleeper passes five",
+   "first_speech": 0.18,
+   "wpm": 152
+  },
+  {
+   "id": "I7h-1dcov1Q",
+   "channel": "ArmadaHub",
+   "views": 20277,
+   "outlier": 3.064,
+   "title": "Whats Inside A Grenade",
+   "hook": "this small but powerful explosive device plays a crucial role in battlefields",
+   "first_speech": 0.0,
+   "wpm": 145
+  },
+  {
+   "id": "fhpFTshEXAc",
+   "channel": "Zack D. Films",
+   "views": 14030737,
+   "outlier": 2.825,
+   "title": "Turning Your Finger Into A Gun 😨",
+   "hook": "Insert a sealed metal chamber into your fingertip and add a special",
+   "first_speech": 0.0,
+   "wpm": 184
+  },
+  {
+   "id": "KZ3jnVo_6cE",
+   "channel": "Zack D. Films",
+   "views": 13942091,
+   "outlier": 2.807,
+   "title": "The Dog That Learned To Walk Upright 😢",
+   "hook": "The dog was hit by a car, and although he survived, vets",
+   "first_speech": 0.1,
+   "wpm": 182
+  },
+  {
+   "id": "obgIrhxv4bs",
+   "channel": "Zack D. Films",
+   "views": 13692031,
+   "outlier": 2.757,
+   "title": "The Best Way To Make Mac And Cheese 🤤",
+   "hook": "Pour in the mac and cheese, then place the crisper plate on",
+   "first_speech": 0.0,
+   "wpm": 168
+  },
+  {
+   "id": "WIJwPqxBnCc",
+   "channel": "Zack D. Films",
+   "views": 12156600,
+   "outlier": 2.448,
+   "title": "How Handshakes Transfer Bacteria 😨",
+   "hook": "He dipped his gloved hand into bacteria, then shook his colleague's hand.",
+   "first_speech": 0.0,
+   "wpm": 178
+  },
+  {
+   "id": "BoHBOOExqds",
+   "channel": "Zack D. Films",
+   "views": 12116710,
+   "outlier": 2.44,
+   "title": "How A Man In The Middle Attack Works 😨",
+   "hook": "You want to send a note to your crush, but you're nervous.",
+   "first_speech": 0.0,
+   "wpm": 171
+  },
+  {
+   "id": "QqebjGHRw7U",
+   "channel": "Zack D. Films",
+   "views": 12082152,
+   "outlier": 2.433,
+   "title": "How Street Gum Became Sneaker Soles 😮",
+   "hook": "He spat out his gum where it hardened over the next few",
+   "first_speech": 0.1,
+   "wpm": 180
+  },
+  {
+   "id": "8R9-se0PJmQ",
+   "channel": "Zack D. Films",
+   "views": 11961075,
+   "outlier": 2.408,
+   "title": "Why Revolving Doors Have Side Doors 🤔",
+   "hook": "If you go through a revolving door, you'll notice that there's always",
+   "first_speech": 0.1,
+   "wpm": 189
+  },
+  {
+   "id": "fhB5a9iUpQY",
+   "channel": "Zack D. Films",
+   "views": 11577902,
+   "outlier": 2.331,
+   "title": "Researchers Discovered Crows Can Count 😮",
+   "hook": "They flashed a three on the screen and the crow called three",
+   "first_speech": 0.1,
+   "wpm": 170
+  },
+  {
+   "id": "1iKJElCong0",
+   "channel": "Zack D. Films",
+   "views": 11278765,
+   "outlier": 2.271,
+   "title": "Rescued Dog Gets New Front Legs 😥",
+   "hook": "When he found the puppy chewing his shoes, he grabbed a sword",
+   "first_speech": 0.0,
+   "wpm": 180
+  },
+  {
+   "id": "ofLgYMeZIEQ",
+   "channel": "Zack D. Films",
+   "views": 11202277,
+   "outlier": 2.255,
+   "title": "Weird Gadgets That Got Patented 🤯",
+   "hook": "He would fix the mask over his mouth and the metal bars",
+   "first_speech": 0.1,
+   "wpm": 176
+  },
+  {
+   "id": "4_lgpy787Lc",
+   "channel": "Zack D. Films",
+   "views": 11096262,
+   "outlier": 2.234,
+   "title": "Rat Chews Off Hibernating Tortoise’s Legs 😟",
+   "hook": "The rat bit into the tortoise's leg, but since she was hibernating,",
+   "first_speech": 0.0,
+   "wpm": 182
+  },
+  {
+   "id": "hXOcVdngiDQ",
+   "channel": "Zack D. Films",
+   "views": 11061269,
+   "outlier": 2.227,
+   "title": "How This Machine Made Tiny Portraits 🤔",
+   "hook": "You would lean in while the rod is touched to your chest",
+   "first_speech": 0.0,
+   "wpm": 195
+  },
+  {
+   "id": "b5wqtWd_ckQ",
+   "channel": "ArmadaHub",
+   "views": 14537,
+   "outlier": 2.197,
+   "title": "How Flashbang is made",
+   "hook": "Attached to the fuse body, we have the explosive element. The M84",
+   "first_speech": 0.8,
+   "wpm": 140
+  },
+  {
+   "id": "a2nLHF3vF0k",
+   "channel": "Zack D. Films",
+   "views": 10892862,
+   "outlier": 2.193,
+   "title": "Trapped In A Car With No Brakes 😱",
+   "hook": "You take your foot off the gas, but your car doesn't slow",
+   "first_speech": 0.0,
+   "wpm": 148
+  },
+  {
+   "id": "r0g9NiQ9W5o",
+   "channel": "Zack D. Films",
+   "views": 10507819,
+   "outlier": 2.116,
+   "title": "How Chainsaw Protective Pants Work 🤔",
+   "hook": "As the chainsaw slips, hits your leg, and tears through the outer",
+   "first_speech": 0.0,
+   "wpm": 158
+  },
+  {
+   "id": "AMlsGz_YJD8",
+   "channel": "Zack D. Films",
+   "views": 10366225,
+   "outlier": 2.087,
+   "title": "The Tsunami Baby Claimed By Nine Families 🤨",
+   "hook": "The tsunami pulled him from his mother's arms, washing him away. All",
+   "first_speech": 0.0,
+   "wpm": 162
+  },
+  {
+   "id": "RwYfQpbhpi0",
+   "channel": "Zack D. Films",
+   "views": 10305858,
+   "outlier": 2.075,
+   "title": "How To Cut A Bagel Into Linked Halves 🤔",
+   "hook": "You would cut horizontally into the edge of the bagel, but stop",
+   "first_speech": 0.0,
+   "wpm": 145
+  },
+  {
+   "id": "ZQob0-WKtR0",
+   "channel": "Zack D. Films",
+   "views": 9543168,
+   "outlier": 1.921,
+   "title": "Creating A Lamp Using A Balloon 😮",
+   "hook": "Push the needle through a glue bottle, then pull the thread out",
+   "first_speech": 0.1,
+   "wpm": 188
+  },
+  {
+   "id": "px80c-J3WwM",
+   "channel": "Peelwick | Journeys & Big Questions",
+   "views": 620163,
+   "outlier": 1.872,
+   "title": "India’s slowest Vande Bharat stops at 5 amazing places ! | Bengaluru to Goa (26655) 🚆",
+   "hook": "Did you know India's slowest Vande Bharat stops at five amazing places",
+   "first_speech": 0.18,
+   "wpm": 144
+  },
+  {
+   "id": "zLqr2GR39bI",
+   "channel": "ArmadaHub",
+   "views": 12053,
+   "outlier": 1.821,
+   "title": "The AK12",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "TLmmiI1CiaA",
+   "channel": "Zack D. Films",
+   "views": 9033455,
+   "outlier": 1.819,
+   "title": "Orangutan Nearly Drowns Getting Food 😥",
+   "hook": "The boy threw food into a pool before the primate rushed towards",
+   "first_speech": 0.0,
+   "wpm": 157
+  },
+  {
+   "id": "9k_UeVDf-0Y",
+   "channel": "Zack D. Films",
+   "views": 8796286,
+   "outlier": 1.771,
+   "title": "Why Ducks Sleep With One Eye Open 🤨",
+   "hook": "As the ducks settle into a line to sleep, the one on",
+   "first_speech": 0.1,
+   "wpm": 143
+  },
+  {
+   "id": "zmQ88EdHdQw",
+   "channel": "Zack D. Films",
+   "views": 8710666,
+   "outlier": 1.754,
+   "title": "How To Make A Cardboard Jerboa 🤔",
+   "hook": "You would brush the glue across a piece of cardboard, then keep",
+   "first_speech": 0.1,
+   "wpm": 167
+  },
+  {
+   "id": "9vhvXAM6xEs",
+   "channel": "Zack D. Films",
+   "views": 8678506,
+   "outlier": 1.747,
+   "title": "She Pretended To Be A 9/11 Survivor 🤨",
+   "hook": "She pointed to the exact floor where she said she almost died.",
+   "first_speech": 0.0,
+   "wpm": 158
+  }
+ ],
+ "hooks_bottom": [
+  {
+   "id": "NzCqkdCp_Hs",
+   "channel": "Peelwick | Journeys & Big Questions",
+   "views": 830,
+   "outlier": 0.003,
+   "title": "29 November 2026",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "--G0PvyAXJU",
+   "channel": "Dr. Paulien Moyaert",
+   "views": 284,
+   "outlier": 0.012,
+   "title": "How does Euthanasia work? | Dr. Paulien Moyaert",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "WXTo7_SjMXo",
+   "channel": "ArmadaHub",
+   "views": 873,
+   "outlier": 0.132,
+   "title": "F35 VS SU57",
+   "hook": "foreign",
+   "first_speech": 1.98,
+   "wpm": 3
+  },
+  {
+   "id": "pGMwr4bnNZg",
+   "channel": "ArmadaHub",
+   "views": 969,
+   "outlier": 0.146,
+   "title": "Chinese J20 VS USA F22",
+   "hook": "foreign",
+   "first_speech": 0.12,
+   "wpm": 3
+  },
+  {
+   "id": "nSEvlCj1NAY",
+   "channel": "ArmadaHub",
+   "views": 1014,
+   "outlier": 0.153,
+   "title": "Leopard 2 vs M4 Sherman: Clash of Generations",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "PAh74tInWPg",
+   "channel": "ArmadaHub",
+   "views": 1478,
+   "outlier": 0.223,
+   "title": "What Flashbang Explosion Looks Like",
+   "hook": "the explosion also creates a pressure wave while this force is not",
+   "first_speech": 0.12,
+   "wpm": 127
+  },
+  {
+   "id": "drsEuSSC_pQ",
+   "channel": "ArmadaHub",
+   "views": 1531,
+   "outlier": 0.231,
+   "title": "Panzerkampfwagen E-100 VS M1 ABRAMS: Clash of Heavyweights",
+   "hook": "come on",
+   "first_speech": 0.0,
+   "wpm": 5
+  },
+  {
+   "id": "Mw3jMDwcp2c",
+   "channel": "ArmadaHub",
+   "views": 1549,
+   "outlier": 0.234,
+   "title": "F15 Eagle VS SU57",
+   "hook": "I lo up in City try to Theon I sh so understand",
+   "first_speech": 0.52,
+   "wpm": 33
+  },
+  {
+   "id": "GQuByJyZhXw",
+   "channel": "ArmadaHub",
+   "views": 1874,
+   "outlier": 0.283,
+   "title": "F22 VS SU57",
+   "hook": "thank you",
+   "first_speech": 7.04,
+   "wpm": 6
+  },
+  {
+   "id": "0KGWkQn5T1A",
+   "channel": "ArmadaHub",
+   "views": 1914,
+   "outlier": 0.289,
+   "title": "How Flashbang Works",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "RmmhIVfKV1o",
+   "channel": "ArmadaHub",
+   "views": 1937,
+   "outlier": 0.293,
+   "title": "GPCA Carabiner Pro How It Works",
+   "hook": "this exceptional tactical super tool is a vital everyday companion the Carabiner",
+   "first_speech": 0.12,
+   "wpm": 133
+  },
+  {
+   "id": "tigXOP8UJc8",
+   "channel": "ArmadaHub",
+   "views": 1982,
+   "outlier": 0.3,
+   "title": "Leopard 2 VS T90",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "nMPFO8a4knQ",
+   "channel": "ArmadaHub",
+   "views": 2064,
+   "outlier": 0.312,
+   "title": "F16 VS MIG23",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "eNvwXCSCi3k",
+   "channel": "Zack D. Films",
+   "views": 1581218,
+   "outlier": 0.318,
+   "title": "Vets Repaired An Eagle's Burned Feathers 😥",
+   "hook": "As it shot upward, it burned the eagle's wings and tail, and",
+   "first_speech": 0.0,
+   "wpm": 180
+  },
+  {
+   "id": "GlcrDGvh-Do",
+   "channel": "ArmadaHub",
+   "views": 2116,
+   "outlier": 0.32,
+   "title": "BIZON VS MP7",
+   "hook": null,
+   "first_speech": null,
+   "wpm": null
+  },
+  {
+   "id": "3hL1LpVIMw4",
+   "channel": "ArmadaHub",
+   "views": 2222,
+   "outlier": 0.336,
+   "title": "F35 QUICK VIEWS",
+   "hook": "one two three",
+   "first_speech": 1.17,
+   "wpm": 26
+  },
+  {
+   "id": "xdxExyWQ6-E",
+   "channel": "ArmadaHub",
+   "views": 2225,
+   "outlier": 0.336,
+   "title": "Typhoon T1 VS SU 57",
+   "hook": "questions",
+   "first_speech": 0.72,
+   "wpm": 3
+  },
+  {
+   "id": "54G5S-Hce88",
+   "channel": "ArmadaHub",
+   "views": 2228,
+   "outlier": 0.337,
+   "title": "Kizilelma vs. MQ-9 Reaper - Which Unmanned Aerial Predator Rules the Battlefield?",
+   "hook": "I lost my I lost my I lost my I lost I",
+   "first_speech": 2.88,
+   "wpm": 34
+  },
+  {
+   "id": "8yqFdrSSFF8",
+   "channel": "ArmadaHub",
+   "views": 2415,
+   "outlier": 0.365,
+   "title": "Millennium Falcon VS SU57",
+   "hook": "foreign",
+   "first_speech": 1.98,
+   "wpm": 3
+  },
+  {
+   "id": "Xq_P7oInzqU",
+   "channel": "ArmadaHub",
+   "views": 2654,
+   "outlier": 0.401,
+   "title": "F16 VIPER VS SU27",
+   "hook": "foreign foreign machine a little bit position",
+   "first_speech": 0.0,
+   "wpm": 18
+  }
+ ],
+ "samples": {},
+ "search_top": [
+  {
+   "channel": "Master Mind",
+   "views": 63597405,
+   "dur": 20.0,
+   "title": "Slicing A Bullet In Half?  #3danimationfact #facts #science"
+  },
+  {
+   "channel": "Tahocki Polski PL Mapper",
+   "views": 6835270,
+   "dur": 8.0,
+   "title": "WORLD MAP IN FUTURE WITH FLAGS #geographythroughmaps #map #geography #future #map #2025 #history"
+  },
+  {
+   "channel": "Geoview",
+   "views": 6807749,
+   "dur": 14.0,
+   "title": "Countries & Their Enemies (Part 3) 😡 #shorts #map-animation"
+  },
+  {
+   "channel": "Josh Toonen",
+   "views": 1175554,
+   "dur": 22.0,
+   "title": "How to Animate ANY 3D Character for Free in Unreal Engine 5"
+  },
+  {
+   "channel": "TechMystX",
+   "views": 1146052,
+   "dur": 10.0,
+   "title": "CVT vs Manual Transmission | Working Principle Explained in 3D Animation 🚗⚙️"
+  },
+  {
+   "channel": "Knowledge From The Base",
+   "views": 1059633,
+   "dur": 16.0,
+   "title": "How Muscles Grow? 💪 (3D Animation)"
+  },
+  {
+   "channel": "Wacky Farmer",
+   "views": 932432,
+   "dur": 54.0,
+   "title": "This Ancient Farming Method is Pure Genius #animation #wackyfarmer"
+  },
+  {
+   "channel": "Dmaping CB",
+   "views": 774978,
+   "dur": 26.0,
+   "title": "COUNTRIES EVOLUTION #history #shortvideo #edit #animation #countryballs #geography #map #mapping"
+  },
+  {
+   "channel": "MotionAtlas",
+   "views": 745663,
+   "dur": 9.0,
+   "title": "CHINA MAP ANIMATION WITH CAPITAL IN AFTER EFFECTS #shorts"
+  },
+  {
+   "channel": "Map Studio Lab",
+   "views": 744787,
+   "dur": 24.0,
+   "title": "How to Draw Your Own Borders on a Map (Ottoman Empire) #MapAnimation#Map#Ottoman#History#Geography"
+  },
+  {
+   "channel": "Engineering School ⚙️",
+   "views": 679946,
+   "dur": 8.0,
+   "title": "How Motorcycle Engine Works? | 3D Working Animation | Petrol Engine Explained ⚙️🔥"
+  },
+  {
+   "channel": "rammilan _vlogs",
+   "views": 565267,
+   "dur": 10.0,
+   "title": "🚛 How a Truck Clutch Works | 3D Animation"
+  },
+  {
+   "channel": "Map Studio Lab",
+   "views": 239693,
+   "dur": 25.0,
+   "title": "How to Create Your Own Countries on a Map #MapAnimation #Mapping #CustomMap #Worldbuilding #Shorts"
+  },
+  {
+   "channel": "Map Studio Lab",
+   "views": 234630,
+   "dur": 27.0,
+   "title": "How to Make a Country Expansion Animation on a Map #MapAnimation #Shorts #Geography #Tutorial"
+  },
+  {
+   "channel": "Clever Loop",
+   "views": 230754,
+   "dur": 103.0,
+   "title": "Why These 3 Seeds Share One Hole  #animation #howitwork #farming #agriculture #story #shorts"
+  }
+ ]
+}

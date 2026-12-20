@@ -10,3 +10,10 @@ public/3d/models/
 public/3d/opt/*
 !public/3d/opt/cow_white.glb
 !public/3d/opt/cow_brown.glb
+# viral-analysis: third-party media/transcripts stay local
+data/samples/
+data/transcripts/
+data/keyframes/*
+!data/keyframes/video_1.jpg
+data/apify_*_raw.json
+video_1.mp4

@@ -93,3 +93,14 @@ HUD elements that point at 3D objects use `project(frame, [x,y,z])`, which runs 
 The heavy assets (`public/3d/tex`, `hdri`, `opt/*.glb`) are gitignored. Run `npm run assets3d` to regenerate them. The cows, audio and photos are committed.
 
 If Wikimedia rate-limits the photo fetch, re-run `python3 scripts/fetch-photos.py` later. It keeps the photos it already has, and Polaroids without a photo are skipped.
+
+## Viral reverse-engineering pipeline
+
+| Step | Command | Output |
+|---|---|---|
+| Collect metadata | `python3 scripts/scrape_viral_data.py` (yt-dlp; needs a home IP) or `--import-apify data/apify_*.json` | `data/videos_raw.json` (outlier score, like/comment rate, top50/bottom20/top15) |
+| Visual/audio metrics | `python3 scripts/analyze_visuals.py data/samples_metrics.json data/samples/*.mp4` | brightness, motion, new-view rate, longest static view, LUFS, silence, keyframe grids |
+| Patterns | `python3 scripts/analyze_patterns.py > data/patterns.json` | hooks, WPM, first-speech time, title features, duration buckets |
+| Reports | — | `reports/viral_teardown.md`, `reports/video_1_fix_plan.md` |
+
+Transcripts, sample MP4s and their keyframes are gitignored (third-party content).
