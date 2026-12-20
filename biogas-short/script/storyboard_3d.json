@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "How Cow Dung Becomes Free Cooking Gas 🔥",
+    "title": "Can Cow Dung Actually Power Your Kitchen? 🔥",
     "style": "STYLE_B_3D_DIORAMA",
     "language": "English",
-    "tone": "calm, cinematic, curious documentary narrator",
+    "tone": "energetic, conversational science explainer",
     "targetDurationSec": [
-      40,
-      50
+      25,
+      30
     ],
     "fps": 30,
     "width": 1080,
@@ -16,93 +16,87 @@
     "tts": {
       "provider": "edge-tts",
       "voice": "en-US-AndrewMultilingualNeural",
-      "rate": "+12%",
+      "rate": "+10%",
       "pitch": "+0Hz"
     },
     "retention": {
-      "structure": "H1 payoff-first hook (flame macro -> dive into digester cutaway by 2.5 s) -> numbered stops 1-5 -> loop line returning to the flame frame 0",
+      "structure": "question hook on the blue flame (0-2 s) -> whip to the dung -> slurry -> digester -> gas -> stove -> LPG comment question -> loop back to the frame-0 flame",
       "visualChangeRuleSec": 2.5
     },
     "defaultCueSfx": "pop",
-    "maxPauseSec": 0.26
+    "maxPauseSec": 0.24,
+    "openSfx": [
+      {
+        "frame": 0,
+        "type": "ignite"
+      }
+    ]
   },
   "_cueFormat": "Same as storyboard.json. Each scene also carries a stop number, a header label and a time-of-day key used by the 3D sky/lighting rig.",
   "scenes": [
     {
       "id": "hook",
       "stop": 0,
-      "header": "ONE VILLAGE · ONE BIOGAS PLANT",
-      "time": "morning",
-      "text": "This blue flame is burning yesterday's cow dung. This family hasn't bought cooking gas in years. Here's the trick, in five stops.",
+      "header": "Can cow dung power your kitchen?",
+      "time": "golden",
+      "text": "Can cow dung actually power your kitchen?",
       "captionKeywords": [
-        "blue",
-        "flame",
+        "cow",
         "dung",
-        "years",
-        "five"
+        "kitchen"
       ],
       "cues": [
         {
-          "id": "hkPaid",
+          "id": "hkDung",
           "word": "dung",
           "sfx": "whoosh"
         },
         {
-          "id": "hkFive",
-          "word": "years"
-        },
-        {
-          "id": "hkThree",
-          "word": "five",
-          "sfx": "ding"
+          "id": "hkKitchen",
+          "word": "kitchen",
+          "sfx": "none"
         }
       ],
-      "tailSec": 0.14
+      "tailSec": 0.1
     },
     {
       "id": "s1",
       "stop": 1,
-      "header": "NO. 1 · THE COWSHED",
+      "header": "It starts with something unexpected!",
       "time": "morning",
-      "text": "One. Two cows drop 25 kilos of dung a day. That's free fuel.",
+      "text": "It starts with something unexpected: fresh cow dung, straight from the shed.",
       "captionKeywords": [
-        "25",
-        "kilos",
-        "free",
-        "fuel"
+        "cow",
+        "dung"
       ],
       "cues": [
         {
-          "id": "s1Cows",
-          "word": "cows"
-        },
-        {
-          "id": "s1Kg",
-          "word": "25",
+          "id": "s1Unexp",
+          "word": "unexpected",
           "sfx": "ding"
         },
         {
-          "id": "s1Day",
-          "word": "day",
+          "id": "s1Dung",
+          "word": "dung",
           "sfx": "none"
         },
         {
-          "id": "s1Fuel",
-          "word": "fuel"
+          "id": "s1Shed",
+          "word": "shed",
+          "sfx": "none"
         }
       ],
-      "tailSec": 0.14
+      "tailSec": 0.12
     },
     {
       "id": "s2",
       "stop": 2,
-      "header": "NO. 2 · THE MIXING TANK",
+      "header": "Mixed with water to create slurry",
       "time": "noon",
-      "text": "Two. Mix it with water, one to one, and it slides into the dark.",
+      "text": "Mix it with water, about one to one, into a smooth slurry.",
       "captionKeywords": [
         "water",
-        "one",
-        "dark"
+        "slurry"
       ],
       "cues": [
         {
@@ -112,33 +106,30 @@
         },
         {
           "id": "s2Ratio",
-          "word": "one",
-          "nth": 2
+          "word": "one"
         },
         {
           "id": "s2Slurry",
-          "word": "slides",
-          "sfx": "whoosh"
+          "word": "slurry",
+          "sfx": "none"
         },
         {
           "id": "s2Dark",
-          "word": "dark",
+          "word": "slurry",
           "sfx": "none"
         }
       ],
-      "tailSec": 0.14
+      "tailSec": 0.12
     },
     {
       "id": "s3",
       "stop": 3,
-      "header": "NO. 3 · THE DIGESTER",
+      "header": "Microorganisms break down organic matter without oxygen",
       "time": "noon",
-      "text": "Three. Eight feet underground, in a sealed dome, bacteria with no oxygen turn it into methane.",
+      "text": "The slurry slides into a sealed underground digester, where microorganisms break it down, without oxygen.",
       "captionKeywords": [
-        "underground",
-        "dome",
-        "bacteria",
-        "methane"
+        "digester",
+        "microorganisms"
       ],
       "cues": [
         {
@@ -148,87 +139,113 @@
         },
         {
           "id": "s3Dome",
-          "word": "dome"
+          "word": "digester",
+          "sfx": "none"
         },
         {
           "id": "s3Bact",
-          "word": "bacteria",
+          "word": "microorganisms",
           "sfx": "bloop"
         },
         {
           "id": "s3Methane",
-          "word": "methane",
-          "sfx": "bloop"
+          "word": "oxygen",
+          "sfx": "none"
         }
       ],
-      "tailSec": 0.14
+      "tailSec": 0.12
     },
     {
       "id": "s4",
       "stop": 4,
-      "header": "NO. 4 · THE KITCHEN",
-      "time": "sunset",
-      "text": "Four. The gas rises up a pipe to a clean blue flame. Two hours of cooking, every day.",
+      "header": "Biogas is produced and collected",
+      "time": "noon",
+      "text": "That makes biogas. It collects under the dome, then flows out through a pipe.",
       "captionKeywords": [
-        "pipe",
-        "blue",
-        "flame",
-        "two",
-        "hours"
+        "biogas",
+        "pipe"
       ],
       "cues": [
         {
+          "id": "s4Gas",
+          "word": "biogas",
+          "sfx": "bloop"
+        },
+        {
+          "id": "s4Dome",
+          "word": "dome",
+          "sfx": "none"
+        },
+        {
           "id": "s4Pipe",
           "word": "pipe",
-          "sfx": "whoosh"
-        },
-        {
-          "id": "s4Flame",
-          "word": "flame",
-          "sfx": "whoosh"
-        },
-        {
-          "id": "s4Hours",
-          "word": "two",
-          "sfx": "ding"
+          "sfx": "hiss"
         }
       ],
-      "tailSec": 0.14
+      "tailSec": 0.12
     },
     {
       "id": "s5",
       "stop": 5,
-      "header": "NO. 5 · THE FIELDS",
+      "header": "Waste becomes useful cooking fuel!",
       "time": "golden",
-      "text": "Five. What's left is rich fertilizer, that grows the fodder, that feeds the cows, that makes tomorrow's flame.",
+      "text": "All the way to the stove, as a clean blue flame. Waste becomes cooking fuel.",
       "captionKeywords": [
-        "fertilizer",
-        "fodder",
-        "cows",
-        "tomorrows",
-        "flame"
+        "flame",
+        "cooking",
+        "fuel"
       ],
-      "tailSec": 0.08,
       "cues": [
         {
-          "id": "s5Fert",
-          "word": "fertilizer"
-        },
-        {
-          "id": "s5Fodder",
-          "word": "fodder"
-        },
-        {
-          "id": "s5Cows",
-          "word": "cows",
+          "id": "s5Stove",
+          "word": "stove",
           "sfx": "none"
         },
         {
-          "id": "s5Loop",
+          "id": "s4Flame",
           "word": "flame",
+          "sfx": "ignite"
+        },
+        {
+          "id": "s5Waste",
+          "word": "waste",
+          "sfx": "none"
+        },
+        {
+          "id": "s5Fuel",
+          "word": "fuel",
+          "sfx": "ding"
+        }
+      ],
+      "tailSec": 0.12
+    },
+    {
+      "id": "cta",
+      "stop": 6,
+      "header": "Would you use this instead of LPG?",
+      "time": "golden",
+      "text": "Would you use this instead of LPG? Tell me in the comments.",
+      "captionKeywords": [
+        "lpg"
+      ],
+      "cues": [
+        {
+          "id": "ctaQ",
+          "word": "would",
+          "sfx": "pop"
+        },
+        {
+          "id": "ctaTell",
+          "word": "tell",
+          "sfx": "none"
+        },
+        {
+          "id": "ctaLoop",
+          "word": "comments",
           "sfx": "whoosh"
         }
-      ]
+      ],
+      "tailSec": 0.06
     }
   ]
 }

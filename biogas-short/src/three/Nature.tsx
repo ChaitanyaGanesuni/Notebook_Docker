@@ -75,7 +75,7 @@ export const FodderField: React.FC = () => {
   const f = useCurrentFrame();
   const soil = usePBR("farm_soil", [3, 3.5]);
   const { x, z, w, d } = L3.field;
-  const grow = 0.5 + 0.5 * clamp01((f - CUES.s5Fodder + 10) / 40);
+  const grow = 0.5 + 0.5 * 1 /* v3: fodder field shown fully grown */;
   const rows = useMemo(() => {
     const out: { p: [number, number, number]; r: number; s: number }[] = [];
     for (let rI = 0; rI < 8; rI++)
@@ -106,7 +106,7 @@ export const SlurryChannel: React.FC = () => {
     () => new THREE.CatmullRomCurve3([new THREE.Vector3(L3.outlet.x + 0.8, 0.02, L3.outlet.z), new THREE.Vector3(7.5, 0.02, 4.6), new THREE.Vector3(10.8, 0.02, 4.1), new THREE.Vector3(L3.field.x - L3.field.w / 2 + 0.2, 0.02, 3.4)]),
     []
   );
-  const fill = clamp01((f - CUES.s5Fert) / 45);
+  const fill = 1 /* v3: channel shown full */;
   const ribbon = (width: number, upto: number) => {
     const n = 80;
     const pos: number[] = [], uv: number[] = [], idx: number[] = [];

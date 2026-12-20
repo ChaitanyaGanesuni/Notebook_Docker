@@ -43,7 +43,7 @@ export const House3D: React.FC<{ night: number }> = ({ night }) => {
     return new THREE.ShapeGeometry(s);
   }, [d, h, ridgeY]);
 
-  const flame = clamp01((f - CUES.s4Flame + 6) / 8) + (f < sceneStart("s1") ? 1 : 0);
+  const flame = clamp01((f - CUES.s4Flame + 6) / 8) + (f < sceneStart("s1") ? clamp01(0.4 + f / 6) : 0);
   const fl = Math.min(1, flame) * (1 + 0.08 * Math.sin(f * 1.7) + 0.05 * Math.sin(f * 3.1));
   const inside = 1.6 + night * 1.4;
   const S = L3.stove;

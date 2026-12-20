@@ -68,7 +68,7 @@ const RatioBars: React.FC = () => {
     </div>
   );
   return (
-    <div style={{ position: "absolute", left: 70, top: 300, padding: "26px 40px", ...glass, opacity: vis, transform: `scale(${0.85 + 0.15 * sp})`, transformOrigin: "left bottom", display: "flex", alignItems: "center", gap: 28 }}>
+    <div style={{ position: "absolute", left: 70, top: 470, padding: "26px 40px", ...glass, opacity: vis, transform: `scale(${0.85 + 0.15 * sp})`, transformOrigin: "left bottom", display: "flex", alignItems: "center", gap: 28 }}>
       {bar("Dung", a, "linear-gradient(180deg,#9b7646,#5b4022)")}
       <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 96, color: GOLD, opacity: b, textShadow: "0 0 24px rgba(245,176,65,0.5)" }}>1:1</div>
       {bar("Water", b, "linear-gradient(180deg,#7cc4ff,#2f7fd0)")}
@@ -195,15 +195,10 @@ const RouteMap: React.FC<{ at: number; until: number; loop: number }> = ({ at, u
 };
 
 export const Widgets3D: React.FC = () => {
-  const s4 = S("s4");
-  // VIRAL_RULES: at most ONE data widget per stop, placed in the upper third (captions own the lower-middle).
+  // v3: only the 1:1 mixing guide remains (no unsourced figures on screen); the scene title owns the top.
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <PinLabels />
-      <Gauge title="Dung per day" value={25} max={30} unit="KG" at={CUES.s1Kg} until={S("s1").endFrame - 4} x={70} y={300} />
       <RatioBars />
-      <DepthBar />
-      <Gauge title="Cooking per day" value={2} max={3} unit="HRS" at={CUES.s4Hours} until={s4.endFrame - 2} x={70} y={300} decimals={1} ticks={6} />
     </AbsoluteFill>
   );
 };

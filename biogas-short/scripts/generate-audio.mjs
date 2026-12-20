@@ -195,6 +195,7 @@ function assemble() {
     if (board.meta.music === "cinematic" && si > 0) sfx.push({ frame: startFrame, type: "whoosh" });
     cursor += len;
   });
+  for (const e of board.meta.openSfx || []) sfx.push({ frame: e.frame ?? 0, type: e.type });
   const vo = new Float32Array(cursor);
   let o = 0;
   for (const p of parts) { vo.set(p, o); o += p.length; }
@@ -361,6 +362,25 @@ function sfxSample(type) {
     for (let i = 0; i < s.length; i++) { const t = i / SR; ph += 2 * Math.PI * (220 + 520 * (t / 0.2)) / SR; s[i] = Math.sin(ph) * Math.exp(-t * 16) * Math.min(1, t * 900); }
     return s;
   }
+  if (type === "hiss") {
+    // gas rushing through a pipe: band-passed noise that swells and fades
+    const d = 1.4, s = mk(d); let lp = 0, hp = 0;
+    for (let i = 0; i < s.length; i++) { const t = i / s.length; const x = rnd(); lp += 0.35 * (x - lp); hp = lp - (hp * 0.995 + lp * 0.005); s[i] = (x - lp) * 0.9 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.6)), 1.5) * (1 - 0.4 * t); }
+    return s;
+  }
+  if (type === "ignite" || type === "flame") {
+    // stove ignition: low 'whoomp' + soft burner roar that settles
+    const d = 1.8, s = mk(d); let lp = 0, lp2 = 0, ph = 0;
+    for (let i = 0; i < s.length; i++) {
+      const t = i / SR, x = rnd();
+      lp += 0.08 * (x - lp); lp2 += 0.3 * (x - lp2);
+      const roar = (lp * 2.2 + (lp2 - lp) * 0.5) * Math.min(1, t * 30) * (0.55 + 0.45 * Math.exp(-t * 3)) * Math.min(1, (d - t) * 2.5);
+      ph += 2 * Math.PI * (70 + 120 * Math.exp(-t * 18)) / SR;
+      const whoomp = type === "ignite" ? Math.sin(ph) * Math.exp(-t * 9) * Math.min(1, t * 400) * 0.9 : 0;
+      s[i] = roar + whoomp;
+    }
+    return s;
+  }
   return mk(0.01);
 }
 
@@ -377,7 +397,7 @@ for (let i = 0; i < T.vo.length; i++) T.vo[i] *= dB(-1) / vp;
 
 const [mL, mR] = board.meta.music === "cinematic" ? musicCinematic(totalSec) : music(totalSec);
 const sL = new Float32Array(T.vo.length), sR = new Float32Array(T.vo.length);
-const sfxGain = { whoosh: -6, pop: -4, click: -6, ding: -7, buzz: -8, bloop: -5 };
+const sfxGain = { whoosh: -6, pop: -4, click: -6, ding: -7, buzz: -8, bloop: -5, hiss: -4, ignite: 0, flame: -2 };
 for (const e of T.sfx) {
   const smp = sfxSample(e.type), g = dB(sfxGain[e.type] ?? -6) * (e.soft ? 0.55 : 1), at = Math.round((e.frame / FPS) * SR);
   const pan = e.type === "whoosh" ? 0.25 : 0;

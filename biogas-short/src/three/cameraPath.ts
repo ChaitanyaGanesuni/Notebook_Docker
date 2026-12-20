@@ -20,46 +20,46 @@ const FLAME_T: V = [ST.x, ST.y + 0.06, ST.z];
 /** Hermite flythrough keys, anchored to scene boundaries and spoken-word cues.
  *  Rule (VIRAL_RULES.md): a new framing at least every ~2.5 s, no holds. */
 export const CAM_KEYS: CamKey[] = [
-  // HOOK: blue-flame macro (lit from frame 0) -> back out through the window -> dive into the digester cutaway -> pull up to the farm
+  // 1 HOOK (0-2 s): lit blue-flame macro, slow push-in
   { at: 0, p: FLAME_P, t: FLAME_T, fov: 34 },
-  { at: 22, p: [ST.x + 0.16, ST.y + 0.2, ST.z + 0.52], t: FLAME_T, fov: 30 },
-  { at: 40, p: [W.x + 0.05, 1.45, wallZ - 1.1], t: [ST.x, ST.y, ST.z], fov: 40 },
-  { at: 52, p: [W.x, W.y, wallZ + 0.1], t: [2.0, -0.8, FRONT], fov: 44 },
-  { at: 64, p: [7.2, 2.4, 8.4], t: [1.4, -0.9, FRONT], fov: 42 },
-  { at: C("hkPaid") + 14, p: [3.2, 1.0, 12.2], t: [0.4, -0.9, FRONT], fov: 40 },
-  { at: C("hkFive") - 10, p: [0.4, -1.1, 9.6], t: [0, -1.45, FRONT], fov: 36 },
-  { at: C("hkFive") + 14, p: [-0.6, -0.5, 10.6], t: [0, -1.1, FRONT], fov: 36 },
-  { at: C("hkThree") - 6, p: [-2, 13, 24], t: [-1, 0, -2], fov: 36 },
-  { at: E("hook"), p: [-6.5, 6, 14], t: [-10, 1, -1], fov: 38 },
-  // NO.1 COWSHED
-  { at: S("s1") + 18, p: [-6.6, 3.8, 9.0], t: [-10.6, 1.2, -1], fov: 36 },
-  { at: C("s1Kg"), p: [-12.6, 2.6, 6.6], t: [-10.8, 1.0, -1.3], fov: 34 },
-  { at: C("s1Fuel") - 14, p: [-9.2, 1.8, 6.9], t: [-7.6, 0.35, 2.6], fov: 32 },
-  { at: E("s1"), p: [-6.2, 2.2, 9.2], t: [-5.4, 0.6, 4.6], fov: 36 },
-  // NO.2 MIXING TANK: over the tank, then follow the inlet pipe down into the dark
+  { at: 30, p: [ST.x + 0.25, ST.y + 0.27, ST.z + 0.72], t: FLAME_T, fov: 31 },
+  { at: E("hook"), p: [ST.x + 0.2, ST.y + 0.24, ST.z + 0.62], t: FLAME_T, fov: 27 },
+  // 2 SURPRISE: whip-cut to the dung heap, then pull back to reveal the cowshed
+  { at: S("s1"), p: [-6.7, 0.95, 3.9], t: [-7.6, 0.2, 2.6], fov: 34, cut: true },
+  { at: C("s1Unexp") + 6, p: [-6.2, 1.5, 5.0], t: [-7.6, 0.25, 2.6], fov: 34 },
+  { at: C("s1Dung"), p: [-9.2, 1.4, 5.0], t: [-7.8, 0.3, 2.5], fov: 34 },
+  { at: C("s1Shed"), p: [-8.2, 3.0, 7.8], t: [-10.4, 1.0, -0.6], fov: 36 },
+  { at: E("s1"), p: [-5.6, 2.4, 8.4], t: [L3.tank.x, 0.6, 5.0], fov: 36 },
+  // 3 PROCESS: over the mixing tank, then follow the inlet pipe down into the cutaway
   { at: C("s2Water"), p: [-2.8, 2.6, 8.4], t: [L3.tank.x, 0.6, 5.0], fov: 34 },
   { at: C("s2Ratio"), p: [-5.6, 1.9, 7.2], t: [L3.tank.x, 0.45, 5.0], fov: 32 },
-  { at: C("s2Dark"), p: [-3.0, 0.1, 9.6], t: [-2.4, -1.0, FRONT], fov: 38 },
+  { at: C("s2Ratio") + 30, p: [-6.2, 2.3, 7.8], t: [L3.tank.x, 0.4, 5.0], fov: 32 },
+  { at: C("s2Slurry"), p: [-3.0, 0.1, 9.6], t: [-2.4, -1.0, FRONT], fov: 38 },
   { at: E("s2"), p: [-1.0, -1.1, 10.4], t: [-0.5, -1.4, FRONT], fov: 40 },
-  // NO.3 DIGESTER (underground cutaway): push in on the bacteria, then ride the gas up
+  // 4 DIGESTER: wide cutaway, push in on the microorganisms
   { at: C("s3Under"), p: [0, -0.8, 13.4], t: [0, -1.25, FRONT], fov: 38 },
   { at: C("s3Dome"), p: [-1.0, -0.9, 11.2], t: [0, -1.1, FRONT], fov: 36 },
   { at: C("s3Bact") + 10, p: [0.5, -1.75, 10.0], t: [0, -1.9, FRONT], fov: 32 },
-  { at: C("s3Methane") - 6, p: [-0.3, -0.9, 10.8], t: [0, -0.95, FRONT], fov: 34 },
-  { at: E("s3"), p: [2.5, 0.8, 11.5], t: [3.5, 0.2, FRONT], fov: 38 },
-  // NO.4 KITCHEN: follow the gas pipe, fly through the window, settle on the flame
+  { at: C("s3Bact") + 40, p: [1.3, -1.45, 10.3], t: [0, -1.75, FRONT], fov: 32 },
+  { at: C("s3Methane"), p: [-0.4, -1.2, 10.6], t: [0, -1.4, FRONT], fov: 34 },
+  { at: E("s3"), p: [-0.2, -0.75, 10.9], t: [0, -0.95, FRONT], fov: 34 },
+  // 5 GAS: ride the gas up under the dome, then follow the pipe toward the house
+  { at: C("s4Gas") + 12, p: [0.3, -0.7, 10.2], t: [0, -0.85, FRONT], fov: 32 },
+  { at: C("s4Dome"), p: [1.6, 0.2, 10.8], t: [0.6, -0.6, FRONT], fov: 36 },
+  { at: C("s4Dome") + 34, p: [4.6, 1.5, 9.0], t: [5.6, 0.3, 3.0], fov: 38 },
   { at: C("s4Pipe"), p: [7.8, 1.9, 7.0], t: [W.x, W.y, wallZ], fov: 38 },
-  { at: C("s4Pipe") + 22, p: [W.x, W.y + 0.02, wallZ + 2.0], t: [W.x, W.y - 0.05, wallZ - 1], fov: 40 },
-  { at: C("s4Flame") - 8, p: [W.x, W.y - 0.02, wallZ], t: [W.x + 0.1, W.y - 0.2, wallZ - 2], fov: 44 },
-  { at: C("s4Flame") + 8, p: [W.x + 0.05, 1.42, wallZ - 1.0], t: [ST.x, ST.y, ST.z], fov: 40 },
-  { at: E("s4"), p: [ST.x - 0.6, 1.3, ST.z + 0.9], t: [ST.x, ST.y + 0.05, ST.z], fov: 36 },
-  // NO.5 FIELDS (golden hour) — hard cut
-  { at: S("s5"), p: [20.5, 5.8, 12.5], t: [14.5, 0.2, 0.5], fov: 38, cut: true },
-  { at: C("s5Fert"), p: [17.4, 1.5, 6.6], t: [14.2, 0.3, 1.2], fov: 32 },
-  { at: C("s5Fodder"), p: [12.2, 2.6, 6.4], t: [14.8, 0.5, 0.2], fov: 36 },
-  { at: C("s5Cows") - 4, p: [6, 10, 19], t: [-4, 0, 0], fov: 40 },
-  // LOOP: cut back into the kitchen and land on the exact frame-0 flame macro
-  { at: C("s5Loop") - 16, p: [ST.x + 0.6, ST.y + 0.5, ST.z + 1.4], t: FLAME_T, fov: 40, cut: true },
+  { at: E("s4"), p: [W.x, W.y + 0.02, wallZ + 1.6], t: [W.x, W.y - 0.05, wallZ - 1], fov: 40 },
+  // 6 RESULT: through the window onto the stove, flame ignites, orbit the pot
+  { at: C("s5Stove"), p: [W.x, W.y - 0.02, wallZ], t: [W.x + 0.1, W.y - 0.2, wallZ - 2], fov: 44 },
+  { at: C("s5Stove") + 22, p: [W.x + 0.05, 1.42, wallZ - 1.0], t: [ST.x, ST.y, ST.z], fov: 40 },
+  { at: C("s4Flame"), p: [ST.x - 0.5, 1.25, ST.z + 0.8], t: [ST.x, ST.y + 0.05, ST.z], fov: 34 },
+  { at: C("s5Waste"), p: [ST.x + 0.55, 1.35, ST.z + 0.95], t: [ST.x, ST.y + 0.05, ST.z], fov: 34 },
+  { at: E("s5"), p: [ST.x + 0.95, 1.7, ST.z + 1.6], t: [ST.x - 0.2, ST.y, ST.z], fov: 40 },
+  // 7 ENGAGEMENT: golden aerial of the whole working farm while the question is on screen
+  { at: S("cta"), p: [6, 10, 19], t: [-3, 0, 0], fov: 40, cut: true },
+  { at: C("ctaLoop") - 8, p: [1, 8.4, 16.5], t: [-2, 0, 0], fov: 38 },
+  // LOOP: whip back into the kitchen and land on the exact frame-0 flame macro
+  { at: C("ctaLoop") - 7, p: [ST.x + 0.6, ST.y + 0.5, ST.z + 1.4], t: FLAME_T, fov: 40, cut: true },
   { at: DURATION_IN_FRAMES, p: FLAME_P, t: FLAME_T, fov: 34 },
 ];
 

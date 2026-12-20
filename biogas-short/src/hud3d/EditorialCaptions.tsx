@@ -1,7 +1,9 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import captions from "../data3d/captions.json";
-import { GOLD, SANS, SERIF, clamp01 } from "./style";
+import { GOLD, clamp01 } from "./style";
+
+const CAP = "Poppins, Inter, sans-serif";
 
 interface Word { display: string; punct: string; startFrame: number; endFrame: number; keyword: boolean; breakAfter: number; scene: string }
 interface Page { lines: Word[][]; start: number; end: number }
@@ -28,7 +30,8 @@ function buildPages(words: Word[]): Page[] {
 /** Kinetic captions: lower-middle (≈62% height, above the Shorts UI), ≤3 words, gold serif-italic keywords. */
 export const EditorialCaptions: React.FC = () => {
   const f = useCurrentFrame();
-  const pages = useMemo(() => buildPages(captions.words as Word[]), []);
+  // the hook question is shown as the big title instead, so captions start with scene 2
+  const pages = useMemo(() => buildPages((captions.words as Word[]).filter((w) => w.scene !== "hook")), []);
   const idx = pages.findIndex((p, i) => f >= p.start - 3 && f < (pages[i + 1]?.start ?? 1e9) - 3);
   if (idx < 0) return null;
   const page = pages[idx];
@@ -49,12 +52,13 @@ export const EditorialCaptions: React.FC = () => {
                 <span
                   key={wi}
                   style={{
-                    fontFamily: kw ? SERIF : SANS,
-                    fontStyle: kw ? "italic" : "normal",
-                    fontWeight: kw ? 700 : 800,
-                    fontSize: kw ? 96 : 86,
+                    fontFamily: CAP,
+                    fontWeight: kw ? 900 : 800,
+                    fontSize: kw ? 92 : 82,
+                    textTransform: kw ? "uppercase" : "none",
+                    WebkitTextStroke: "2px rgba(0,0,0,0.3)",
                     lineHeight: 1.12,
-                    letterSpacing: kw ? -0.5 : -1.5,
+                    letterSpacing: kw ? -1 : -1.5,
                     color: kw ? GOLD : "#ffffff",
                     margin: "0 13px",
                     opacity: t,

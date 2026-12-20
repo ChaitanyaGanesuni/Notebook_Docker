@@ -169,7 +169,7 @@ export const OutletChamber: React.FC = () => {
   const brick = usePBR("brick_wall_001", [2, 0.5]);
   const slurry = usePBR("brown_mud", [1, 1], { color: "#6a5534" });
   const { x, z, w, d, h } = L3.outlet;
-  const level = 0.25 + 0.25 * clamp01((f - CUES.s5Fert) / 40);
+  const level = 0.25 + 0.25 * 1 /* v3: steady state */;
   return (
     <group position={[x, 0, z]}>
       {[
@@ -251,7 +251,7 @@ export const CutPipes: React.FC = () => {
   return (
     <group>
       <CutPipe from={[L3.tank.x + 0.4, 0.02]} to={[D.x - D.r - 0.05, D.wellBottom + 0.45]} flow={inFlow} />
-      <CutPipe from={[D.x + D.r + 0.05, D.wellBottom + 0.45]} to={[L3.outlet.x - 0.5, 0.02]} flow={clamp01((f - CUES.s5Fert) / 15)} flowColor="#6a5534" />
+      <CutPipe from={[D.x + D.r + 0.05, D.wellBottom + 0.45]} to={[L3.outlet.x - 0.5, 0.02]} flow={1} flowColor="#6a5534" />
     </group>
   );
 };
