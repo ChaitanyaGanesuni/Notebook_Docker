@@ -17,3 +17,4 @@ data/keyframes/*
 !data/keyframes/video_1.jpg
 data/apify_*_raw.json
 video_1.mp4
+__pycache__/
