@@ -8,7 +8,8 @@
     "start": "npx --yes serve@14 out -l 3000",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:universe": "UPDATE_UNIVERSE=1 vitest run tests/universe.test.ts"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

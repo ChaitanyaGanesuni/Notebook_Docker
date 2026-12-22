@@ -67,7 +67,7 @@ function Stage() {
   const feed = useMarket((s) => s.feed);
   const market = useMarket((s) => s.market);
   if (board?.signals.length) return <Board board={board} />;
-  if (feed.loading) return <Skeleton />;
+  if (feed.loading || feed.mode !== "UNAVAILABLE") return <Skeleton note={feed.loading ? "Connecting" : feed.reason} />;
   return (
     <div className="flex h-full min-h-[420px] items-center justify-center p-6">
       <div className="max-w-[420px] text-center">
@@ -89,9 +89,10 @@ function Stage() {
   );
 }
 
-function Skeleton() {
+function Skeleton({ note = "Loading market data" }: { note?: string }) {
   return (
-    <div className="grid h-full min-h-[420px] animate-pulse gap-4 p-6 md:grid-cols-[1.6fr_1fr]" role="status" aria-label="Loading market data">
+    <div className="relative grid h-full min-h-[420px] gap-4 p-6 *:animate-pulse md:grid-cols-[1.6fr_1fr]" role="status">
+      <p className="absolute inset-x-0 top-1/2 z-10 animate-none! px-6 text-center text-[13px] text-muted">{note}</p>
       <div className="rounded-lg bg-raised" />
       <div className="hidden grid-rows-3 gap-4 md:grid">
         <div className="rounded-lg bg-raised" />
@@ -103,7 +104,8 @@ function Skeleton() {
 }
 
 function StaleBar() {
-  const stale = useMarket((s) => s.feed.stale);
+  const lost = useMarket((s) => s.board !== null && s.feed.mode === "UNAVAILABLE");
+  const stale = useMarket((s) => s.feed.stale) || lost;
   const reason = useMarket((s) => s.feed.reason);
   if (!stale) return null;
   return (

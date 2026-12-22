@@ -1,0 +1,18 @@
+services:
+  dashboard:
+    build: .
+    restart: unless-stopped
+    # Must be the user who runs scripts/kite-token.sh, because the token file is readable by its owner only.
+    user: "${DASHBOARD_UID:-1000}"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      KITE_ACCESS_TOKEN_FILE: /run/kite/kite_access_token
+    volumes:
+      - ./secrets:/run/kite:ro
+    ports:
+      # Reachable from this computer only. The dashboard has no login, so read "Putting it online" in the
+      # README before opening it to a network.
+      - "127.0.0.1:${DASHBOARD_PORT:-8080}:8080"
+    mem_limit: 512m

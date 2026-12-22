@@ -6,6 +6,7 @@ const config: NextConfig = {
   output: "export",
   reactStrictMode: true,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   images: { unoptimized: true },
   assetPrefix: process.env.ASSET_PREFIX || undefined,
 };

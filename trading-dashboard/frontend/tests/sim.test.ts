@@ -87,3 +87,12 @@ describe("structure and history invariants", () => {
     }
   });
 });
+
+it("a session with only its first bars still builds a finite board", () => {
+  const session = buildSession("NSE");
+  for (const bars of [1, 2, 3]) {
+    const board = buildBoard("NSE", session.map((s) => ({ ...s, candles: s.candles.slice(0, bars) })));
+    expect(board.signals).toHaveLength(session.length);
+    for (const s of board.signals) for (const v of [s.raw, s.conv, s.vwap, s.pct, s.activity, s.profile.max]) expect(Number.isFinite(v)).toBe(true);
+  }
+});

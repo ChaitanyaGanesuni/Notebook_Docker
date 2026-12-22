@@ -71,6 +71,8 @@ export const fetchIndices = (signal?: AbortSignal) => get<{ indices: IndexQuote[
 
 export interface StreamHandlers {
   onTicks: (rows: TickRow[]) => void;
+  /** The gateway has new history: fetch the board again. */
+  onReload: () => void;
   onMode: (mode: DataMode, reason: string | null) => void;
   /** Called with true once connected, false when the socket drops. */
   onLink: (up: boolean) => void;
@@ -107,6 +109,7 @@ export function openStream(market: MarketId, h: StreamHandlers): () => void {
       feed();
       const m = JSON.parse(e.data as string);
       if (m.type === "ticks") h.onTicks(m.ticks);
+      else if (m.type === "reload") h.onReload();
       else if (m.type === "status") h.onMode(m.mode, m.reason ?? null);
     };
     ws.onclose = () => {

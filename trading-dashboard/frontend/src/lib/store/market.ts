@@ -92,7 +92,21 @@ function startSim(market: MarketId, reason: string, gen: number, abort: AbortCon
     push();
     if (++n % 4 === 0) useMarket.setState({ indices: simIndices(n) });
   }, 1000);
-  abort.signal.addEventListener("abort", () => clearInterval(timer));
+  // Move to real data by itself once a gateway can serve this market.
+  const probe = GATEWAY_OFF
+    ? undefined
+    : setInterval(() => {
+        void fetchStatus(abort.signal).then(
+          (s) => {
+            if (gen === generation && s.markets[market] && s.markets[market].mode !== "UNAVAILABLE") void startMarket(market);
+          },
+          () => undefined,
+        );
+      }, 60_000);
+  abort.signal.addEventListener("abort", () => {
+    clearInterval(timer);
+    clearInterval(probe);
+  });
 }
 
 function simIndices(n = 0): IndexQuote[] {
@@ -108,6 +122,8 @@ async function startLive(market: MarketId, provider: string, gen: number, abort:
   let lastTick = Date.now();
   let dirty = false;
   let linked = false;
+  let loading = false;
+  let wanted: ReturnType<typeof setTimeout> | undefined;
 
   const load = async () => {
     const b = await fetchBoard(market, abort.signal);
@@ -117,7 +133,16 @@ async function startLive(market: MarketId, provider: string, gen: number, abort:
     dirty = true;
     const reason = b.pending > 0 ? `Loading ${b.pending} more instruments within the provider's rate limit` : `Data from ${provider}`;
     useMarket.setState({ feed: { mode: b.mode, provider, reason, stale: false, loading: false } });
-    if (b.pending > 0) setTimeout(() => gen === generation && void load().catch(() => undefined), 6000);
+    if (b.pending > 0) reload(6000);
+  };
+  /** Several reasons to refresh can come together, so they share one request. */
+  const reload = (delay: number) => {
+    if (loading || gen !== generation) return;
+    loading = true;
+    wanted = setTimeout(() => {
+      loading = false;
+      load().catch(() => reload(10_000));
+    }, delay);
   };
   const publish = () => {
     if (!series.length) return;
@@ -131,6 +156,7 @@ async function startLive(market: MarketId, provider: string, gen: number, abort:
   } catch {
     if (gen !== generation) return;
     useMarket.setState({ feed: { mode: "UNAVAILABLE", provider, reason: "The gateway could not load this market. Retrying.", stale: false, loading: false } });
+    reload(10_000);
   }
   if (gen !== generation) return;
   publish();
@@ -141,16 +167,18 @@ async function startLive(market: MarketId, provider: string, gen: number, abort:
       series = foldTicks(series, rows);
       dirty = true;
     },
+    onReload: () => reload(1500),
     onMode: (mode, reason) => useMarket.setState((s) => ({ feed: { ...s.feed, mode, reason: reason ?? s.feed.reason } })),
     onLink: (up) => {
-      if (up && !linked && series.length) void load().catch(() => undefined); // backfill the gap
+      if (up && !linked && series.length) reload(500); // fill the gap left while disconnected
       linked = up;
     },
   });
   const timer = setInterval(() => {
     if (gen !== generation || document.hidden) return;
     if (dirty) publish();
-    const quiet = Date.now() - lastTick > 30_000;
+    // Polled markets change in batches, so a longer silence is normal there.
+    const quiet = Date.now() - lastTick > (useMarket.getState().feed.mode === "LIVE" ? 30_000 : 300_000);
     const stale = !linked || (quiet && isMarketOpen(def));
     if (stale !== useMarket.getState().feed.stale) useMarket.setState((s) => ({ feed: { ...s.feed, stale } }));
   }, 1000);
@@ -159,6 +187,7 @@ async function startLive(market: MarketId, provider: string, gen: number, abort:
   const idxTimer = setInterval(idx, 30_000);
   abort.signal.addEventListener("abort", () => {
     close();
+    clearTimeout(wanted);
     clearInterval(timer);
     clearInterval(idxTimer);
   });

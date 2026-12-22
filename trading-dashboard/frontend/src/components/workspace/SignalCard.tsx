@@ -28,7 +28,7 @@ export function SignalCard({ s }: { s: Signal }) {
     ["EMA 9 vs 21", Number.isFinite(e21) ? (e9 > e21 ? "Rising" : "Falling") : "Not enough bars", Number.isFinite(e21) ? e9 - e21 : 0],
     ["RSI 14", Number.isFinite(r) ? `${r.toFixed(0)}${r >= 70 ? " overbought" : r <= 30 ? " oversold" : ""}` : "Not enough bars", Number.isFinite(r) ? r - 50 : 0],
     ["MACD histogram", Number.isFinite(hist) ? (hist > 0 ? "Above zero" : "Below zero") : "Not enough bars", Number.isFinite(hist) ? hist : 0],
-    ["Net volume delta", deltaText(s), s.delta],
+    [s.volume > 0 ? "Net volume delta" : "Net price pressure", deltaText(s), s.volume > 0 ? s.delta : s.deltaRatio],
   ];
   if (s.oiPct !== null) reads.push(["Open interest", `${signed(s.oiPct, 1)}%`, 0]);
   const z = s.zone;
@@ -42,7 +42,7 @@ export function SignalCard({ s }: { s: Signal }) {
         <span className="num ml-auto text-right text-[12px] text-muted">#{s.rank} of {s.sideCount}<span className="block text-faint">p{s.pctile.toFixed(1)}</span></span>
       </div>
       <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">
-        <b className="text-ink">{s.tag[0] + s.tag.slice(1).toLowerCase()}.</b> {describe(s.tag)} {s.pick ? "It is one of the 20 strongest on its side." : "It is below the pick cut-off."}
+        <b className="text-ink">{s.tag[0] + s.tag.slice(1).toLowerCase()}.</b> {describe(s.tag, s.volume > 0)} {s.pick ? "It is one of the 20 strongest on its side." : "It is below the pick cut-off."}
       </p>
       {z && (
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12px]">
@@ -78,13 +78,13 @@ function DayRange({ lo, hi, s }: { lo: number; hi: number; s: Signal }) {
   );
 }
 
-function describe(tag: string): string {
+function describe(tag: string, volume: boolean): string {
   switch (tag) {
     case "LONG BUILD-UP": return "Price is firm while open interest rises, so new longs are being added.";
     case "SHORT COVERING": return "Price is firm while open interest falls, so shorts are closing.";
     case "SHORT BUILD-UP": return "Price is weak while open interest rises, so new shorts are being added.";
     case "LONG UNWINDING": return "Price is weak while open interest falls, so longs are closing.";
-    case "BUY PRESSURE": return "More volume traded on rising than falling prices. This market has no open interest.";
-    default: return "More volume traded on falling than rising prices. This market has no open interest.";
+    case "BUY PRESSURE": return volume ? "More volume traded on rising than falling prices. This market has no open interest." : "Bars closed near their highs more than their lows. This feed has no volume or open interest.";
+    default: return volume ? "More volume traded on falling than rising prices. This market has no open interest." : "Bars closed near their lows more than their highs. This feed has no volume or open interest.";
   }
 }
