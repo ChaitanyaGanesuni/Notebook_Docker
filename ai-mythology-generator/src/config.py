@@ -203,7 +203,8 @@ def load_settings(data_root: Path | None = None, env: dict[str, str] | None = No
         for key in parents:
             target = target[key]
         target[leaf] = value
-    if data_root is not None:
+    data_root = data_root or merged_env.get("MYTHOLOGY_DATA_ROOT")
+    if data_root:
         data["data_root"] = data_root
     try:
         return Settings.model_validate(data)

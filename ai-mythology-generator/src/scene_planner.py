@@ -91,6 +91,11 @@ class ScenePlanner:
         rounded = [round(d, 2) for d in durations[:-1]]
         return [*rounded, round(total - sum(rounded), 2)]
 
+    def retime(self, plan: ScenePlan, story: Story, config: JobConfig) -> None:
+        """Share the duration again after narration changed."""
+        for scene, duration in zip(plan.scenes, self._durations(story, config), strict=True):
+            scene.duration = duration
+
     def validate(self, plan: ScenePlan, config: JobConfig, characters: dict[str, CharacterProfile]) -> list[str]:
         """Raise on plans that cannot be rendered; return warnings on ones that could be better."""
         warnings = []

@@ -38,6 +38,8 @@ class ImageRequest:
     positive_prompt: str
     negative_prompt: str
     seed: int
+    width: int
+    height: int
     environment: str = ""
     lighting: str = ""
     camera_angle: str = "medium shot"
@@ -64,6 +66,10 @@ class ImageProvider(ABC):
     @abstractmethod
     def settings_key(self) -> dict:
         """Everything besides the request that changes the output; part of the cache fingerprint."""
+
+    def output_size(self, target: tuple[int, int]) -> tuple[int, int]:
+        """The size this provider renders at when the video needs `target`."""
+        return target
 
     @abstractmethod
     def generate(self, request: ImageRequest) -> ImageResult: ...

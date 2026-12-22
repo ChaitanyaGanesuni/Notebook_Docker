@@ -42,9 +42,9 @@ audio:
 subtitles:
   font_file: assets/fonts/Mukta-Bold.ttf
   font_name: Mukta
-  font_size: 74               # at 1080x1920
-  margin_bottom: 430          # clears the YouTube Shorts buttons and caption
-  margin_side: 100
+  font_size: 112              # at 1080x1920; Mukta letters are about 60% of this height
+  margin_bottom: 400          # clears the YouTube Shorts buttons and caption
+  margin_side: 80
   max_chars_per_line: 22
   max_lines: 2
 

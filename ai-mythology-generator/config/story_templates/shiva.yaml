@@ -81,7 +81,7 @@
       motion: "shoulders tremble, faint smoke"
       sfx: [thunder, wind]
     - role: climax
-      hi: ["तभी ख़ाली दीया अपने आप जल उठा, और सामने स्वयं महादेव खड़े थे।", "उनके पास वही बैल था, नंदी, तेजस्वी और शांत।"]
+      hi: ["तभी ख़ाली दीया अपने आप जल उठा, और सामने स्वयं महादेव थे।", "उनके पास वही बैल था, नंदी, तेजस्वी और शांत।"]
       en: ["Then the empty lamp burst into flame, and before him stood Mahadev himself.", "Beside him was the same bull. Nandi, radiant and calm."]
       visual: "Lord Shiva appearing in golden divine light with Nandi before a kneeling devotee, hundreds of lamps glowing"
       env: temple_sanctum

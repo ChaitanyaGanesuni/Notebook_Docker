@@ -1,0 +1,417 @@
+"""Runs a job through every stage, saving after each step so it can stop and resume anywhere."""
+
+import json
+import logging
+import shutil
+import threading
+import time
+import uuid
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from datetime import datetime
+from typing import TypeVar
+
+from src.animation_engine import AnimationEngine
+from src.assets import AssetStore
+from src.character_engine import CharacterEngine
+from src.config import Settings
+from src.database import Database
+from src.errors import (
+    AppError,
+    InputError,
+    JobBusyError,
+    JobCancelledError,
+    MediaError,
+    TransientError,
+)
+from src.image_engine import ImageEngine
+from src.metadata_engine import MetadataEngine
+from src.models import (
+    STAGE_WEIGHTS,
+    STAGES,
+    Asset,
+    AssetKind,
+    Job,
+    JobConfig,
+    JobStatus,
+    NarrationSegment,
+    Scene,
+    ScenePlan,
+    Story,
+)
+from src.music_engine import MusicEngine
+from src.quality_checker import QualityChecker
+from src.scene_planner import ScenePlanner, save_plan
+from src.story_engine import StoryEngine
+from src.subtitle_engine import SubtitleEngine
+from src.timeline import build_timeline, clip_frames, planned_frames
+from src.video_editor import VideoEditor
+from src.voice_engine import VoiceEngine
+
+logger = logging.getLogger(__name__)
+T = TypeVar("T")
+
+# Changing one of these after the story exists would need a new story.
+STORY_FIELDS = {"topic", "language", "duration_seconds", "scene_count", "category", "audience", "tone", "story_provider", "seed"}
+
+
+class Orchestrator:
+    def __init__(self, settings: Settings, db: Database, store: AssetStore, stories: StoryEngine, planner: ScenePlanner,
+                 characters: CharacterEngine, images: ImageEngine, animation: AnimationEngine, voice: VoiceEngine,
+                 music: MusicEngine, subtitles: SubtitleEngine, editor: VideoEditor, quality: QualityChecker,
+                 metadata: MetadataEngine):
+        self.settings = settings
+        self.db = db
+        self.store = store
+        self.stories = stories
+        self.planner = planner
+        self.characters = characters
+        self.images = images
+        self.animation = animation
+        self.voice = voice
+        self.music = music
+        self.subtitles = subtitles
+        self.editor = editor
+        self.quality = quality
+        self.metadata = metadata
+
+    # --- job editing -----------------------------------------------------------------------------------
+
+    def job(self, job_id: str) -> Job:
+        job = self.db.get_job(job_id)
+        if job is None:
+            raise InputError(f"There is no job called '{job_id}'.")
+        return job
+
+    def is_running(self, job: Job) -> bool:
+        return job.heartbeat is not None and time.time() - job.heartbeat < self.settings.jobs.stale_after_seconds
+
+    def _editable(self, job_id: str) -> Job:
+        job = self.job(job_id)
+        if self.is_running(job):
+            raise JobBusyError("This video is being produced right now. Stop it before making changes.")
+        return job
+
+    def create_job(self, config: JobConfig) -> Job:
+        if config.render_profile not in self.settings.video.profiles:
+            raise InputError(f"Unknown render profile '{config.render_profile}'.")
+        if config.visual_style not in self.planner.style.visual_styles:
+            raise InputError(f"Unknown visual style '{config.visual_style}'.")
+        job = Job(job_id=f"{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}", config=config)
+        self.db.create_job(job)
+        self.db.add_event(job.job_id, JobStatus.PENDING, f"Created: {config.topic}")
+        return job
+
+    def generate_story(self, job_id: str, template_id: str | None = None, new_version: bool = False) -> Job:
+        job = self._editable(job_id)
+        config = job.config
+        if new_version:
+            config = config.model_copy(update={"seed": config.seed + 1})
+        self.db.update_job(job_id, status=JobStatus.STORY_GENERATION, config=config, error=None, failed_stage=None)
+        story = self.stories.generate(config, template_id)
+        self._store_story(job_id, story)
+        self.db.add_event(job_id, JobStatus.STORY_GENERATION, f"Story ready: {story.title} ({story.provider})")
+        return self.job(job_id)
+
+    def update_story(self, job_id: str, story: Story) -> Job:
+        """Save an edited story. It has to be approved again."""
+        job = self._editable(job_id)
+        self.stories.check(story, job.config)
+        self._store_story(job_id, story)
+        return self.job(job_id)
+
+    def _store_story(self, job_id: str, story: Story) -> None:
+        self.db.update_job(job_id, story=story, plan=None, timeline=None, approved=False, message="Waiting for approval",
+                           status=JobStatus.STORY_GENERATION, progress=float(STAGE_WEIGHTS[JobStatus.STORY_GENERATION]))
+        self._write_json(job_id, "story.json", story.model_dump(mode="json"))
+
+    def approve_story(self, job_id: str) -> Job:
+        job = self._editable(job_id)
+        if job.story is None:
+            raise InputError("Generate a story first.")
+        self.subtitles.check_text(f"{job.story.title}{job.story.narration}{job.story.call_to_action}")
+        self.db.update_job(job_id, approved=True, message="Story approved")
+        self.db.add_event(job_id, JobStatus.STORY_GENERATION, "Story approved")
+        return self.job(job_id)
+
+    def update_config(self, job_id: str, **changes) -> Job:
+        """Change production options (voice, images, music, ...) without touching the story."""
+        job = self._editable(job_id)
+        blocked = {k for k in STORY_FIELDS & set(changes) if changes[k] != getattr(job.config, k)}
+        if blocked and job.story:
+            raise InputError(f"Changing {', '.join(sorted(blocked))} needs a new video.")
+        config = JobConfig(**{**job.config.model_dump(), **changes})
+        plan = job.plan
+        if plan and config.visual_style != job.config.visual_style:
+            cast = self.characters.all()
+            for scene in plan.scenes:
+                scene.positive_prompt = self.planner.build_prompt(scene, config.visual_style, cast)
+        self.db.update_job(job_id, config=config, plan=plan)
+        return self.job(job_id)
+
+    def update_scene(self, job_id: str, scene: Scene, rebuild_prompt: bool = True) -> Job:
+        """Save an edited scene. Only the files that depend on the change are made again."""
+        job = self._editable(job_id)
+        if job.plan is None or job.story is None:
+            raise InputError("Generate scenes first.")
+        cast = self.characters.all()
+        index = [s.scene_id for s in job.plan.scenes].index(scene.scene_id)
+        if rebuild_prompt:
+            scene = scene.model_copy(update={"positive_prompt": self.planner.build_prompt(scene, job.config.visual_style, cast)})
+        beat = job.story.beats[index]
+        for field in ("narration", "visual_description", "environment", "character_ids", "camera_angle", "camera_movement",
+                      "lighting", "animation_instructions", "sound_effects"):
+            setattr(beat, field, getattr(scene, field))
+        self.stories.check(job.story, job.config)
+        self.subtitles.check_text(scene.narration)
+        job.plan.scenes[index] = scene
+        self.planner.retime(job.plan, job.story, job.config)
+        job.plan.warnings = self.planner.validate(job.plan, job.config, cast)
+        self.db.update_job(job_id, story=job.story, plan=job.plan)
+        self._save_scenes(job_id, job.plan)
+        return self.job(job_id)
+
+    def regenerate_scene(self, job_id: str, scene_id: str) -> Job:
+        """Give a scene a new image seed; the next run replaces its picture and clip only."""
+        job = self._editable(job_id)
+        if job.plan is None:
+            raise InputError("Generate scenes first.")
+        job.plan.scene(scene_id)
+        job.plan.seeds[scene_id] = (job.plan.seeds[scene_id] + 7919) % 2**31
+        self.images.remove_uploaded(job_id, scene_id)
+        self.db.update_job(job_id, plan=job.plan)
+        self.db.add_event(job_id, JobStatus.IMAGE_GENERATION, f"New version requested for {scene_id}")
+        return self.job(job_id)
+
+    def delete_job(self, job_id: str) -> None:
+        """Remove a job together with the files it produced."""
+        self._editable(job_id)
+        for kind in ("scripts", "images", "clips", "audio", "subtitles", "final"):
+            shutil.rmtree(self.store.directory(kind, job_id), ignore_errors=True)
+        (self.settings.reports_dir / f"{job_id}.json").unlink(missing_ok=True)
+        self.db.delete_job(job_id)
+
+    # --- running ----------------------------------------------------------------------------------------
+
+    def cancel(self, job_id: str) -> None:
+        self.db.request_cancel(job_id)
+
+    def run(self, job_id: str, until: JobStatus = JobStatus.QUALITY_CHECK) -> Job:
+        """Run the remaining stages. Finished work is detected and skipped, so this is also how to resume."""
+        job = self.job(job_id)
+        worker = uuid.uuid4().hex
+        if not self.db.claim_job(job_id, worker, self.settings.jobs.stale_after_seconds):
+            raise JobBusyError("This video is already being produced.")
+        current = JobStatus.STORY_GENERATION
+        with self._heartbeat(job_id, worker):
+            try:
+                self.db.update_job(job_id, error=None, failed_stage=None)
+                if job.story is None:
+                    self.db.update_job(job_id, status=current)
+                    self._store_story(job_id, self._attempt(job_id, current, lambda: self.stories.generate(job.config)))
+                if until != JobStatus.STORY_GENERATION:
+                    if not self.job(job_id).approved:
+                        raise InputError("Approve the story before starting production.")
+                    for current in STAGES[1:STAGES.index(until) + 1]:
+                        self._check_cancel(job_id)
+                        self._start_stage(job_id, current)
+                        getattr(self, f"_stage_{current.lower()}")(self.job(job_id))
+                        self._progress(job_id, current, 1.0)
+                if until == JobStatus.QUALITY_CHECK:
+                    self.db.update_job(job_id, status=JobStatus.COMPLETED, progress=100.0, message="Video ready")
+                    self.db.add_event(job_id, JobStatus.COMPLETED, "Video ready")
+            except JobCancelledError:
+                self.db.update_job(job_id, message="Stopped. Resume to continue from here.")
+                self.db.add_event(job_id, current, "Stopped by the user")
+            except AppError as exc:
+                self._fail(job_id, current, str(exc))
+            except Exception as exc:
+                logger.exception("Unexpected failure in %s", current)
+                self._fail(job_id, current, f"Unexpected error: {type(exc).__name__}: {exc}")
+        return self.job(job_id)
+
+    def _fail(self, job_id: str, stage: JobStatus, message: str) -> None:
+        logger.error("%s failed in %s: %s", job_id, stage, message)
+        self.db.update_job(job_id, status=JobStatus.FAILED, failed_stage=stage, error=message, message="Failed")
+        self.db.add_event(job_id, stage, message, "ERROR")
+
+    @contextmanager
+    def _heartbeat(self, job_id: str, worker: str) -> Iterator[None]:
+        stop = threading.Event()
+
+        def beat() -> None:
+            while not stop.wait(self.settings.jobs.heartbeat_seconds):
+                self.db.beat(job_id, worker)
+
+        thread = threading.Thread(target=beat, daemon=True)
+        thread.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            thread.join()
+            self.db.release_job(job_id, worker)
+
+    def _attempt(self, job_id: str, stage: JobStatus, operation: Callable[[], T]) -> T:
+        """Run an operation, retrying only failures that may go away by themselves."""
+        retries = self.settings.jobs.max_retries
+        for attempt in range(retries + 1):
+            self._check_cancel(job_id)
+            try:
+                return operation()
+            except TransientError as exc:
+                if attempt == retries:
+                    raise
+                self.db.add_event(job_id, stage, f"Retry {attempt + 1} of {retries}: {exc}", "WARNING")
+                time.sleep(self.settings.jobs.retry_delay_seconds * (attempt + 1))
+        raise AssertionError("unreachable")
+
+    def _check_cancel(self, job_id: str) -> None:
+        if self.db.cancel_requested(job_id):
+            raise JobCancelledError
+
+    def _start_stage(self, job_id: str, stage: JobStatus) -> None:
+        label = stage.value.replace("_", " ").capitalize()
+        self.db.update_job(job_id, status=stage, message=label)
+        self.db.add_event(job_id, stage, "Started")
+        logger.info("%s: %s", job_id, label)
+        self._progress(job_id, stage, 0.0)
+
+    def _progress(self, job_id: str, stage: JobStatus, share: float, message: str | None = None) -> None:
+        before = sum(w for s, w in STAGE_WEIGHTS.items() if STAGES.index(s) < STAGES.index(stage))
+        fields = {"progress": before + STAGE_WEIGHTS[stage] * min(1.0, share)}
+        if message:
+            fields["message"] = message
+        self.db.update_job(job_id, **fields)
+
+    def _set_warnings(self, job_id: str, stage: JobStatus, messages: list[str]) -> None:
+        """Replace the warnings a stage left on an earlier run."""
+        prefix = f"[{stage.value}] "
+        kept = [w for w in self.job(job_id).warnings if not w.startswith(prefix)]
+        self.db.update_job(job_id, warnings=kept + [prefix + m for m in messages])
+
+    def _write_json(self, job_id: str, name: str, data: dict) -> None:
+        path = self.store.directory("scripts", job_id) / name
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _save_scenes(self, job_id: str, plan: ScenePlan) -> None:
+        save_plan(plan, self.store.directory("scripts", job_id) / "scenes.json")
+
+    def frame_size(self, config: JobConfig) -> tuple[int, int]:
+        profile = self.settings.video.profiles[config.render_profile]
+        return profile.width, profile.height
+
+    # --- stages (named after JobStatus) ------------------------------------------------------------------
+
+    def _stage_scene_planning(self, job: Job) -> None:
+        if job.plan is None:
+            plan = self.planner.plan(job.story, job.config, self.characters.all())
+            self.db.update_job(job.job_id, plan=plan)
+            self._save_scenes(job.job_id, plan)
+            job.plan = plan
+        self._set_warnings(job.job_id, JobStatus.SCENE_PLANNING, job.plan.warnings)
+
+    def _stage_character_generation(self, job: Job) -> None:
+        stage = JobStatus.CHARACTER_GENERATION
+        # Fail now rather than after minutes of rendering.
+        provider = self.images.provider(job.config)
+        provider.check_available()
+        self.voice.preflight(job.config, job.plan, job.job_id)
+        cast = self.characters.all()
+        needed = list(dict.fromkeys(c for scene in job.plan.scenes for c in scene.character_ids))
+        for index, character_id in enumerate(needed):
+            self._progress(job.job_id, stage, index / len(needed), f"Character: {cast[character_id].name}")
+            _, created = self._attempt(job.job_id, stage,
+                                       lambda c=character_id: self.characters.ensure_reference(cast[c], provider))
+            self.db.add_event(job.job_id, stage, f"{character_id}: {'created' if created else 'reused'} reference image")
+
+    def _stage_image_generation(self, job: Job) -> None:
+        stage = JobStatus.IMAGE_GENERATION
+        provider = self.images.provider(job.config)
+        cast = self.characters.all()
+        total = len(job.plan.scenes)
+        placeholders = 0
+        try:
+            for index, scene in enumerate(job.plan.scenes):
+                self._progress(job.job_id, stage, index / total, f"Image {index + 1} of {total}")
+                people = [cast[c] for c in scene.character_ids]
+                references = [r for p in people if (r := self.characters.existing_reference(p, provider.name))]
+                asset, created = self._attempt(job.job_id, stage, lambda s=scene, p=people, r=references: self.images.generate_scene(
+                    job.job_id, s, job.plan.seeds[s.scene_id], job.config, self.frame_size(job.config), p, r))
+                placeholders += asset.is_placeholder
+                self.db.add_event(job.job_id, stage, f"{scene.scene_id}: {'created' if created else 'reused'} ({asset.provider})")
+        finally:
+            provider.release()
+        notes = [f"{placeholders} of {total} images are drawn placeholders, not AI-generated."] if placeholders else []
+        self._set_warnings(job.job_id, stage, notes)
+
+    def _stage_animation(self, job: Job) -> None:
+        stage = JobStatus.ANIMATION
+        provider, reason = self.animation.choose_provider(job.config)
+        notes = [f"Wan 2.1 was not used: {reason}"] if reason else []
+        video = self.settings.video
+        total = len(job.plan.scenes)
+        for index, (scene, planned) in enumerate(zip(job.plan.scenes, planned_frames(job.plan, video.fps), strict=True)):
+            self._progress(job.job_id, stage, index / total, f"Clip {index + 1} of {total}")
+
+            def progress(share: float, index: int = index) -> None:
+                self._check_cancel(job.job_id)
+                self._progress(job.job_id, stage, (index + share) / total)
+
+            _, failure = self._attempt(job.job_id, stage, lambda s=scene, p=planned, cb=progress, pr=provider: self.animation.animate_scene(
+                job.job_id, s, self._image(job, s), clip_frames(p, video), self.frame_size(job.config), video.fps,
+                job.plan.seeds[s.scene_id], pr, cb))
+            if failure:  # do not spend minutes failing the same way on every scene
+                notes.append(f"Wan 2.1 stopped working at {scene.scene_id}, FFmpeg was used instead: {failure}")
+                provider = self.animation.default
+        self._set_warnings(job.job_id, stage, notes)
+
+    def _image(self, job: Job, scene: Scene) -> Asset:
+        image = self.store.get(job.job_id, AssetKind.IMAGE, scene.scene_id)
+        if image is None:
+            raise MediaError(f"The image for {scene.scene_id} is missing. Run image generation again.")
+        return image
+
+    def _stage_voice_generation(self, job: Job) -> None:
+        stage = JobStatus.VOICE_GENERATION
+        voices = self.voice.generate(job.job_id, job.plan, job.config, lambda share: self._progress(job.job_id, stage, share * 0.95))
+        speech = {v.scene_id: (v.meta["duration"], [NarrationSegment(**s) for s in v.meta["segments"]]) for v in voices}
+        timeline = build_timeline(job.plan, speech, self.settings.video, self.settings.narration)
+        self.db.update_job(job.job_id, timeline=timeline)
+        self._write_json(job.job_id, "timeline.json", timeline.model_dump())
+        placeholder = any(v.is_placeholder for v in voices)
+        self._set_warnings(job.job_id, stage, ["The narration is a placeholder guide tone, not speech."] if placeholder else [])
+
+    def _voices(self, job: Job) -> list[Asset]:
+        voices = [self.store.get(job.job_id, AssetKind.VOICE, s.scene_id) for s in job.plan.scenes]
+        if not all(voices):
+            raise MediaError("Some narration files are missing. Run voice generation again.")
+        return voices
+
+    def _stage_audio_mixing(self, job: Job) -> None:
+        self.music.build(job.job_id, job.plan, job.timeline, self._voices(job), job.config)
+
+    def _stage_subtitle_generation(self, job: Job) -> None:
+        self.subtitles.build(job.job_id, job.timeline, job.story, job.config)
+
+    def _stage_video_assembly(self, job: Job) -> None:
+        stage, clips = JobStatus.VIDEO_ASSEMBLY, []
+        for scene, entry in zip(job.plan.scenes, job.timeline.entries, strict=True):
+            needed = entry.frames + job.timeline.crossfade_frames
+            clip = self.store.get(job.job_id, AssetKind.CLIP, scene.scene_id)
+            if clip is None or clip.meta.get("frames", 0) < needed:  # narration ran longer than the handle allowed
+                clip, _ = self.animation.animate_scene(
+                    job.job_id, scene, self._image(job, scene), needed, self.frame_size(job.config), self.settings.video.fps,
+                    job.plan.seeds[scene.scene_id], self.animation.default)
+                self.db.add_event(job.job_id, stage, f"{scene.scene_id}: clip extended to fit the narration")
+            clips.append(clip)
+        self._progress(job.job_id, stage, 0.2, "Rendering the final video")
+        self.editor.assemble(job.job_id, job.timeline, clips, self.store.get(job.job_id, AssetKind.MIX),
+                             self.store.get(job.job_id, AssetKind.SUBTITLES_ASS), job.config)
+
+    def _stage_quality_check(self, job: Job) -> None:
+        report, _ = self.quality.check(job, job.plan, job.timeline)
+        if not report.passed:
+            raise MediaError("Quality check failed: " + "; ".join(f"{c.name} ({c.detail})" for c in report.failures))
+        self._progress(job.job_id, JobStatus.QUALITY_CHECK, 0.7, "Writing title, description and thumbnail")
+        self.metadata.build(job, job.plan, report.provenance)

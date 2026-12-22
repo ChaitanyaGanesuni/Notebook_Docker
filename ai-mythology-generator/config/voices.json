@@ -1,0 +1,13 @@
+{
+  "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main",
+  "note": "Licences are copied from each voice's MODEL_CARD. commercial: yes / no / check. YouTube monetisation counts as commercial use.",
+  "voices": [
+    {"voice_id": "hi_IN-rohan-medium", "language": "hi", "description": "Hindi, male (Rohan)", "path": "hi/hi_IN/rohan/medium", "size_mb": 63, "commercial": "check", "licence": "IIT Madras IndicTTS licence; read https://www.iitm.ac.in/donlab/indictts/downloads/license.pdf"},
+    {"voice_id": "hi_IN-pratham-medium", "language": "hi", "description": "Hindi, male (Pratham)", "path": "hi/hi_IN/pratham/medium", "size_mb": 64, "commercial": "no", "licence": "CC BY-NC-SA 4.0 (non-commercial)"},
+    {"voice_id": "hi_IN-priyamvada-medium", "language": "hi", "description": "Hindi, female (Priyamvada)", "path": "hi/hi_IN/priyamvada/medium", "size_mb": 64, "commercial": "no", "licence": "CC BY-NC-SA 4.0 (non-commercial)"},
+    {"voice_id": "en_US-john-medium", "language": "en", "description": "English, US male (John)", "path": "en/en_US/john/medium", "size_mb": 64, "commercial": "yes", "licence": "Public domain recordings"},
+    {"voice_id": "en_US-joe-medium", "language": "en", "description": "English, US male (Joe)", "path": "en/en_US/joe/medium", "size_mb": 63, "commercial": "yes", "licence": "CC0"},
+    {"voice_id": "en_US-ljspeech-medium", "language": "en", "description": "English, US female (LJ)", "path": "en/en_US/ljspeech/medium", "size_mb": 64, "commercial": "yes", "licence": "Public domain recordings"},
+    {"voice_id": "en_GB-alba-medium", "language": "en", "description": "English, Scottish female (Alba)", "path": "en/en_GB/alba/medium", "size_mb": 63, "commercial": "yes", "licence": "CC BY 4.0 (credit required)"}
+  ]
+}
