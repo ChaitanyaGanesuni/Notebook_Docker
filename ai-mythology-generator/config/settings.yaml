@@ -1,0 +1,99 @@
+# Defaults for every machine. Override per machine with .env (see .env.example).
+log_level: INFO
+
+defaults:
+  language: hi
+  duration_seconds: 45
+  scene_count: 8
+  image_provider: mock        # mock | comfyui
+  animation_mode: ffmpeg      # ffmpeg | wan
+  voice_provider: piper       # piper | placeholder | imported
+  render_profile: final
+
+video:
+  fps: 30
+  crossfade_seconds: 0.5
+  # Extra footage rendered on each clip so cuts can move to match the real narration.
+  handle_seconds: 1.0
+  crf: 19
+  preset: medium
+  audio_bitrate: 192k
+  profiles:
+    draft: {width: 360, height: 640}
+    preview: {width: 540, height: 960}
+    final: {width: 1080, height: 1920}
+
+narration:
+  lead_seconds: 0.25          # silence before a scene's narration starts
+  tail_seconds: 0.30          # silence after it ends
+  sentence_gap_seconds: 0.18
+  max_speedup: 1.30           # beyond this the script must be shortened instead
+
+audio:
+  sample_rate: 48000
+  loudness_lufs: -14.0
+  true_peak_db: -1.5
+  music_db: -17.0
+  ducking_db: -8.0
+  sfx_db: -11.0
+  fade_in_seconds: 0.4
+  fade_out_seconds: 1.2
+
+subtitles:
+  font_file: assets/fonts/Mukta-Bold.ttf
+  font_name: Mukta
+  font_size: 74               # at 1080x1920
+  margin_bottom: 430          # clears the YouTube Shorts buttons and caption
+  margin_side: 100
+  max_chars_per_line: 22
+  max_lines: 2
+
+comfyui:
+  url: http://127.0.0.1:8188
+  checkpoint: v1-5-pruned-emaonly-fp16.safetensors
+  width: 512
+  height: 768
+  steps: 20
+  cfg: 7.0
+  sampler: dpmpp_2m
+  scheduler: karras
+  timeout_seconds: 900
+  poll_seconds: 1.5
+  reference_weight: 0.6
+
+wan:
+  enabled: false
+  min_vram_mb: 3800
+  min_ram_mb: 15000
+  unet: wan2.1_fun_inp_1.3B_bf16.safetensors
+  unet_gguf: ""               # set to a .gguf file name to use the ComfyUI-GGUF loader
+  text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+  vae: wan_2.1_vae.safetensors
+  clip_vision: clip_vision_h.safetensors
+  width: 320
+  height: 576
+  frames: 33                  # must be 4n+1
+  source_fps: 16
+  steps: 20
+  cfg: 5.0
+  timeout_seconds: 3600
+
+local_llm:
+  url: ""
+  model: ""
+  timeout_seconds: 300
+
+jobs:
+  max_retries: 2
+  retry_delay_seconds: 2.0
+  heartbeat_seconds: 3.0
+  stale_after_seconds: 30.0
+
+paths:
+  database: data/jobs.sqlite3
+  output: output
+  reports: reports
+  character_refs: assets/characters
+  music: assets/music
+  sound_effects: assets/sound_effects
+  piper_models: models/piper

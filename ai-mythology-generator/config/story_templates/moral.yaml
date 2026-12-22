@@ -1,0 +1,104 @@
+- id: moral_richest_person
+  category: moral
+  source_type: original_fiction
+  source_note:
+    hi: "यह एक मौलिक काल्पनिक नीति-कथा है।"
+    en: "This is an original fictional moral tale."
+  keywords: [moral, king, rich, wealth, money, generosity, sharing, kindness, honesty, child, bread, lesson, greed, नीति, राजा, अमीर, धन, दौलत, दान, बाँटना, ईमानदारी, बच्चा, रोटी, लालच, सीख]
+  title:
+    hi: ["राज्य का सबसे अमीर इंसान", "आधी रोटी की क़ीमत"]
+    en: ["The Richest Person in the Kingdom", "The Price of Half a Roti"]
+  story:
+    hi: "राजा घोषणा करता है कि राज्य का सबसे अमीर इंसान उसके मुकुट का रत्न ले जाए। सब अपनी दौलत गिनाते हैं, पर रत्न उस ग़रीब बच्चे को मिलता है जिसने अपनी आधी रोटी एक भूखे को दे दी थी।"
+    en: "A king offers the jewel of his crown to the richest person in the land. Everyone counts their wealth, but the jewel goes to a poor child who gave half his only roti to someone hungry."
+  beats:
+    - role: hook
+      hi: ["राजा ने कहा, सबसे अमीर इंसान मेरे मुकुट का रत्न ले जाए।", "और पूरे राज्य में होड़ मच गई।"]
+      en: ["The king declared, let the richest person take the jewel from my crown.", "And the whole kingdom raced to claim it."]
+      visual: "a grand king holding out a glowing jewel in a royal court"
+      env: palace_court
+      light: lamp_glow
+      who: [king]
+      angle: "low angle"
+      move: zoom_in
+      motion: "the jewel sparkles"
+      sfx: [drum, conch]
+    - role: setup
+      hi: ["कोई सोना लाया, कोई ज़मीन के काग़ज़, सब अपनी दौलत गिनाने लगे।", "दरबार चमक से भर गया।"]
+      en: ["Some brought gold, some brought deeds of land, all counting their riches.", "The court glittered from wall to wall."]
+      visual: "wealthy merchants presenting chests of gold in a palace court"
+      env: palace_court
+      light: golden_hour
+      who: [villager, king]
+      angle: "wide shot"
+      move: pan_right
+      motion: "gold glitters, banners sway"
+      sfx: [temple_ambience]
+    - role: question
+      drop: 2
+      hi: ["राजा हर किसी से पूछते, आज तुमने किसे क्या दिया?", "और हर बार सन्नाटा छा जाता।"]
+      en: ["The king asked each of them, what did you give today, and to whom?", "And each time, silence fell."]
+      visual: "a thoughtful king questioning a silent merchant"
+      env: palace_court
+      light: lamp_glow
+      who: [king, villager]
+      angle: "medium shot"
+      move: drift
+      motion: "lamps flicker in silence"
+      sfx: [wind]
+    - role: trial
+      hi: ["तभी एक नंगे पाँव बच्चा आया, हाथ में आधी रोटी लिए।", "पहरेदार उसे रोकने दौड़े।"]
+      en: ["Then a barefoot child walked in, holding half a roti.", "The guards rushed to stop him."]
+      visual: "a barefoot poor child standing small in a vast palace hall"
+      env: palace_court
+      light: dawn_rays
+      who: [child]
+      angle: "high angle"
+      move: zoom_in
+      motion: "a sunbeam falls on the child"
+      sfx: [drum]
+    - role: answer
+      hi: ["सब हँसे। बच्चा बोला, पूरी थी, आधी एक भूखे को दे दी।", "हँसी वहीं रुक गई।"]
+      en: ["They all laughed. He said, it was whole, I gave half to someone hungry.", "The laughter stopped right there."]
+      visual: "a poor child offering half a roti with an innocent smile"
+      env: palace_court
+      light: golden_hour
+      who: [child, villager]
+      angle: "close-up"
+      move: zoom_in
+      motion: "the child holds out bread"
+      sfx: [flute]
+    - role: climax
+      hi: ["राजा सिंहासन से उतरे, और रत्न उसकी हथेली पर रख दिया।", "पूरा दरबार खड़ा हो गया।"]
+      en: ["The king came down from his throne and placed the jewel in his palm.", "The entire court rose to its feet."]
+      visual: "a king kneeling to give a glowing jewel to a poor child, divine light"
+      env: palace_court
+      light: divine_light
+      who: [king, child]
+      angle: "low angle"
+      move: tilt_up
+      motion: "jewel light fills the hall"
+      sfx: [conch, bell]
+    - role: resolution
+      drop: 1
+      hi: ["वे बोले, इनके पास बहुत है, फिर भी कम है। तेरे पास कम, फिर भी बहुत।", "धनवानों की नज़रें झुक गईं।"]
+      en: ["He said, they have much and it is never enough. You have little, and it is plenty.", "The wealthy lowered their eyes."]
+      visual: "a king with his hand on a child's shoulder, ashamed merchants"
+      env: palace_court
+      light: golden_hour
+      who: [king, child]
+      angle: "medium shot"
+      move: pan_left
+      motion: "slow warm light"
+      sfx: [bell]
+    - role: ending
+      hi: ["अमीर वह नहीं जिसके पास सब है, अमीर वह है जो बाँट सकता है।", "आज तुमने किसे क्या दिया?"]
+      en: ["The rich are not those who have everything, but those who can share.", "What did you give today?"]
+      visual: "a smiling child sharing bread with others in a sunlit village"
+      env: village
+      light: golden_hour
+      who: [child, old_woman]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "sunset glow, dust motes"
+      sfx: [flute, birds]

@@ -1,0 +1,104 @@
+- id: ramayana_squirrel
+  category: ramayana
+  source_type: traditional_retelling
+  source_note:
+    hi: "राम सेतु और गिलहरी की लोक-परंपरा की कथा का रूपांतर। यह प्रसंग वाल्मीकि रामायण में नहीं मिलता।"
+    en: "Adapted from the popular folk tradition of the squirrel at Ram Setu. This episode is not found in the Valmiki Ramayana."
+  keywords: [ram, rama, ramayana, sita, hanuman, lanka, setu, bridge, squirrel, service, small, contribution, sea, राम, रामायण, सीता, हनुमान, लंका, सेतु, गिलहरी, सेवा, योगदान, सागर]
+  title:
+    hi: ["नन्ही गिलहरी और राम सेतु", "श्रीराम की सबसे छोटी सेवक"]
+    en: ["The Squirrel Who Built Ram Setu", "Rama's Smallest Helper"]
+  story:
+    hi: "राम सेतु बनते समय एक नन्ही गिलहरी रेत के कण लाकर पत्थरों के बीच डालती है। वानर उस पर हँसते हैं, पर श्रीराम उसके प्रेम को पहचानते हैं और उसकी पीठ सहलाते हैं।"
+    en: "While the bridge to Lanka is being built, a tiny squirrel carries grains of sand to fill the gaps between the stones. The monkeys laugh, but Rama sees her love and strokes her back."
+  beats:
+    - role: hook
+      hi: ["विशाल पत्थरों के बीच एक नन्ही गिलहरी, और उसका असंभव सपना।", "वह सागर पर पुल बनाना चाहती थी।"]
+      en: ["Among giant boulders, one tiny squirrel with an impossible dream.", "She wanted to build a bridge across the sea."]
+      visual: "a tiny squirrel among giant boulders at the edge of the sea"
+      env: ocean_shore
+      light: golden_hour
+      who: [squirrel]
+      angle: "close-up"
+      move: zoom_in
+      motion: "whiskers twitch, waves roll behind"
+      sfx: [ocean]
+    - role: setup
+      hi: ["श्रीराम की सेना लंका जाने के लिए सागर पर सेतु बना रही थी।", "वानर बड़े बड़े पहाड़ उठाकर ला रहे थे।"]
+      en: ["Rama's army was building a bridge over the sea to reach Lanka.", "The monkeys carried whole hills on their shoulders."]
+      visual: "Lord Rama overlooking a stone bridge being built over the sea"
+      env: ocean_shore
+      light: golden_hour
+      who: [rama]
+      angle: "wide shot"
+      move: pan_right
+      motion: "waves crash on stones"
+      sfx: [ocean, drum]
+    - role: trial
+      hi: ["गिलहरी रेत में लोटती, और वही रेत सेतु पर झाड़ आती।", "बार बार, बिना रुके, बिना थके।"]
+      en: ["The squirrel rolled in the sand, then shook it out between the stones.", "Again and again, never stopping, never tired."]
+      visual: "a little squirrel covered in sand running along a stone bridge"
+      env: ocean_shore
+      light: dawn_rays
+      who: [squirrel]
+      angle: "low angle"
+      move: pan_left
+      motion: "sand sparkles, quick little steps"
+      sfx: [ocean, birds]
+    - role: mockery
+      drop: 2
+      hi: ["एक वानर हँसा, तेरी इस मुट्ठी भर रेत से क्या होगा?", "बाक़ी सब भी हँस पड़े।"]
+      en: ["A monkey laughed. What use is your pinch of sand?", "And the others laughed along."]
+      visual: "a monkey warrior laughing at a small squirrel near boulders"
+      env: ocean_shore
+      light: golden_hour
+      who: [vanara, squirrel]
+      angle: "high angle"
+      move: drift
+      motion: "the monkey points, the squirrel looks up"
+      sfx: [ocean]
+    - role: answer
+      hi: ["वह बोली, मेरी शक्ति छोटी है, पर मेरा प्रेम छोटा नहीं।", "और फिर से अपने काम में लग गई।"]
+      en: ["She said, my strength is small, but my love is not.", "And she went straight back to work."]
+      visual: "a brave little squirrel standing upright, glowing sunlight behind her"
+      env: ocean_shore
+      light: golden_hour
+      who: [squirrel]
+      angle: "close-up"
+      move: zoom_in
+      motion: "fur ruffles in the sea breeze"
+      sfx: [flute, ocean]
+    - role: climax
+      hi: ["श्रीराम ने यह सुना, और उसे अपनी हथेली पर उठा लिया।", "उनकी आँखों में स्नेह भर आया।"]
+      en: ["Rama heard her, and lifted her gently into his palm.", "His eyes filled with affection."]
+      visual: "Lord Rama tenderly holding a tiny squirrel in his palm, divine light"
+      env: ocean_shore
+      light: divine_light
+      who: [rama, squirrel]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "soft glow grows around them"
+      sfx: [bell, flute]
+    - role: blessing
+      drop: 1
+      hi: ["उनकी उँगलियाँ उसकी पीठ पर फिरीं, और तीन धारियाँ बन गईं।", "वही धारियाँ आज भी उस प्रेम की याद हैं।"]
+      en: ["His fingers brushed her back and left three stripes.", "Those stripes still remember that love."]
+      visual: "three glowing stripes on the back of a small squirrel"
+      env: ocean_shore
+      light: divine_light
+      who: [squirrel]
+      angle: "close-up"
+      move: drift
+      motion: "stripes shimmer with light"
+      sfx: [bell]
+    - role: ending
+      hi: ["काम छोटा या बड़ा नहीं होता, बस मन सच्चा होना चाहिए।", "जय श्री राम।"]
+      en: ["No effort is too small when the heart behind it is true.", "Jai Shri Ram."]
+      visual: "Lord Rama at sunset beside the finished stone bridge over a golden sea"
+      env: ocean_shore
+      light: golden_hour
+      who: [rama]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "golden waves, drifting clouds"
+      sfx: [ocean, bell]

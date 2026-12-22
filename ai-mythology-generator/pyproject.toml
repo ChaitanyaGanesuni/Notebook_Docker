@@ -1,0 +1,24 @@
+[project]
+name = "ai-mythology-generator"
+version = "0.1.0"
+description = "Topic in, narrated 9:16 Indian mythology short out. Runs on a CPU; AI image and video models are optional."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "render: runs FFmpeg to produce real media (slower)",
+    "piper: needs an installed Piper voice model; skipped when none is found",
+    "comfyui: needs a running ComfyUI server; skipped when none is reachable",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF100"]
+ignore = ["E501"]

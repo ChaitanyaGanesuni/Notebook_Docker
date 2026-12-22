@@ -1,0 +1,209 @@
+- id: shiva_last_lamp
+  category: shiva
+  source_type: original_fiction
+  source_note:
+    hi: "यह एक मौलिक काल्पनिक कथा है, किसी शास्त्र का प्रसंग नहीं।"
+    en: "This is an original fictional story, not an episode from scripture."
+  keywords: [shiva, shiv, mahadev, bholenath, nandi, devotion, devotee, bhakti, faith, power, lamp, temple, compassion, kindness, शिव, महादेव, भोलेनाथ, नंदी, भक्ति, भक्त, श्रद्धा, शक्ति, दीपक, मंदिर, करुणा]
+  title:
+    hi: ["महादेव का आख़िरी दीपक", "जब ख़ाली दीया जल उठा"]
+    en: ["Mahadev's Last Lamp", "The Lamp That Lit Itself"]
+  story:
+    hi: "बूढ़ा माधो बरसों से एक टूटे शिव मंदिर में हर शाम दीपक जलाता है। एक तूफ़ानी रात वह दीपक का बचा हुआ तेल एक घायल बैल के घावों पर लगा देता है। ख़ाली दीया लेकर वह महादेव से क्षमा माँगता है, और तभी दीया अपने आप जल उठता है। वह बैल नंदी था।"
+    en: "Old Madho has lit a lamp in a ruined Shiva temple every evening for years. One stormy night he uses the last of his oil to soothe a wounded bull. He asks Mahadev's forgiveness for the empty lamp, and it lights by itself. The bull was Nandi."
+  beats:
+    - role: hook
+      hi: ["तूफ़ानी रात। बस एक चम्मच तेल, और महादेव का आख़िरी दीपक।", "क्या आज मंदिर में सचमुच अंधेरा छा जाएगा?"]
+      en: ["A storm. One last spoon of oil. And a lamp that must not go out.", "Would Mahadev's temple fall dark tonight?"]
+      visual: "old devotee shielding a tiny clay lamp from storm wind at the door of a ruined stone temple"
+      env: ruined_temple
+      light: storm_night
+      who: [devotee]
+      angle: "close-up"
+      move: zoom_in
+      motion: "flame flickers, rain streaks past, cloth whips in the wind"
+      sfx: [thunder, wind]
+    - role: setup
+      hi: ["बूढ़ा माधो बरसों से हर शाम इस टूटे शिव मंदिर में दीपक जलाता था।", "न कोई पुजारी था, न कोई भीड़। बस वह और उसके महादेव।"]
+      en: ["For years, old Madho had lit one lamp every evening in this broken Shiva temple.", "No priest, no crowd. Only him and his Mahadev."]
+      visual: "old devotee walking towards an ancient overgrown temple carrying a small brass lamp"
+      env: ruined_temple
+      light: golden_hour
+      who: [devotee]
+      angle: "wide shot"
+      move: pan_right
+      motion: "incense smoke drifts, leaves fall slowly"
+      sfx: [temple_ambience, bell]
+    - role: doubt
+      drop: 2
+      hi: ["गाँव वाले हँसते थे, इस खंडहर में भगवान नहीं रहते, माधो।", "माधो मुस्कुराकर कहता, जहाँ याद है, वहीं महादेव हैं।"]
+      en: ["The villagers laughed. No god lives in that ruin, Madho.", "He only smiled. Where he is remembered, he is there."]
+      visual: "villagers mocking an old smiling devotee in a village lane"
+      env: village
+      light: golden_hour
+      who: [villager, devotee]
+      angle: "medium shot"
+      move: drift
+      motion: "villagers gesture, dust floats in sunlight"
+      sfx: [wind]
+    - role: trial
+      hi: ["उस रात रास्ते में उसे एक घायल बैल मिला, ठंड से काँपता हुआ।", "उसकी आँखों में दर्द था, और चारों ओर कोई नहीं।"]
+      en: ["That night, on the forest path, he found a wounded bull shivering in the rain.", "There was pain in its eyes, and no one else around."]
+      visual: "old devotee discovering a wounded white bull lying on a forest path in the rain"
+      env: forest
+      light: storm_night
+      who: [nandi, devotee]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "rain falls, the bull breathes heavily"
+      sfx: [rain, thunder]
+    - role: sacrifice
+      hi: ["माधो ने दीपक का सारा तेल उसके घावों पर लगा दिया।", "अब दीपक के लिए कुछ भी नहीं बचा था।"]
+      en: ["Madho poured all of his lamp oil onto its wounds.", "Now there was nothing left for the lamp."]
+      visual: "kind old devotee gently applying oil to the wounds of a white bull"
+      env: forest
+      light: moonlit_night
+      who: [devotee, nandi]
+      angle: "medium shot"
+      move: pan_left
+      motion: "gentle hand movement, the bull calms"
+      sfx: [rain]
+    - role: despair
+      drop: 1
+      hi: ["ख़ाली दीया लेकर वह रो पड़ा, क्षमा करना प्रभु, आज अंधेरा है।", "बाहर बिजली कड़क रही थी, भीतर सन्नाटा था।"]
+      en: ["Holding the empty lamp, he wept. Forgive me, Lord, tonight there is only darkness.", "Outside, lightning cracked. Inside, silence."]
+      visual: "old devotee kneeling with an unlit clay lamp before a dark Shiva shrine"
+      env: temple_sanctum
+      light: moonlit_night
+      who: [devotee]
+      angle: "high angle"
+      move: zoom_out
+      motion: "shoulders tremble, faint smoke"
+      sfx: [thunder, wind]
+    - role: climax
+      hi: ["तभी ख़ाली दीया अपने आप जल उठा, और सामने स्वयं महादेव खड़े थे।", "उनके पास वही बैल था, नंदी, तेजस्वी और शांत।"]
+      en: ["Then the empty lamp burst into flame, and before him stood Mahadev himself.", "Beside him was the same bull. Nandi, radiant and calm."]
+      visual: "Lord Shiva appearing in golden divine light with Nandi before a kneeling devotee, hundreds of lamps glowing"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva, nandi, devotee]
+      angle: "low angle"
+      move: tilt_up
+      motion: "light rays expand, embers rise"
+      sfx: [conch, bell, fire]
+    - role: ending
+      hi: ["महादेव बोले, जो पीड़ा में साथ दे, वही सच्ची भक्ति है।", "उस रात के बाद माधो का दीपक कभी नहीं बुझा।"]
+      en: ["Mahadev said, to stand with those in pain is true devotion.", "After that night, Madho's lamp never went out again."]
+      visual: "Lord Shiva blessing the old devotee, the temple restored and shining with lamps"
+      env: temple_sanctum
+      light: lamp_glow
+      who: [shiva, devotee]
+      angle: "medium shot"
+      move: zoom_out
+      motion: "lamps flicker, incense smoke curls"
+      sfx: [bell, temple_ambience]
+
+- id: shiva_neelkanth
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "समुद्र मंथन की पारंपरिक कथा का संक्षिप्त रूपांतर (भागवत पुराण, अष्टम स्कंध)। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional churning-of-the-ocean story (Bhagavata Purana, Book 8). Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, neelkanth, nilkanth, poison, halahala, ocean, churning, samudra, manthan, sacrifice, kailash, throat, शिव, महादेव, नीलकंठ, विष, हलाहल, समुद्र, मंथन, त्याग, कैलाश]
+  title:
+    hi: ["महादेव नीलकंठ क्यों कहलाए?", "जब शिव ने विष पी लिया"]
+    en: ["Why Is Shiva's Throat Blue?", "The Night Shiva Drank the Poison"]
+  story:
+    hi: "देवता और असुर अमृत के लिए क्षीरसागर मथते हैं, पर पहले हलाहल विष निकलता है जो तीनों लोकों को जलाने लगता है। महादेव सृष्टि को बचाने के लिए विष पीकर उसे अपने कंठ में रोक लेते हैं और नीलकंठ कहलाते हैं।"
+    en: "Gods and asuras churn the ocean of milk for nectar, but the halahala poison rises first and begins to burn the three worlds. To save creation Shiva drinks it and holds it in his throat, which turns blue: Neelkanth."
+  beats:
+    - role: hook
+      hi: ["अमृत से पहले विष निकला, इतना भयंकर कि सृष्टि काँप उठी।", "और उसे रोकने वाला कोई नहीं था।"]
+      en: ["Before the nectar came the poison, so terrible that all creation shook.", "And there was no one who could stop it."]
+      visual: "dark poison cloud erupting from a churning cosmic ocean"
+      env: ocean_shore
+      light: storm_night
+      who: []
+      angle: "wide shot"
+      move: zoom_in
+      motion: "waves surge, dark smoke billows"
+      sfx: [thunder, ocean]
+    - role: setup
+      hi: ["देवता और असुर मिलकर क्षीरसागर मथ रहे थे, अमृत की चाह में।", "मंदराचल मथनी बना, और वासुकि नाग बने रस्सी।"]
+      en: ["Gods and asuras were churning the ocean of milk together, hungry for the nectar.", "Mount Mandara was the rod, and the serpent Vasuki the rope."]
+      visual: "a great mountain rising from the ocean of milk as gods and asuras churn it"
+      env: ocean_shore
+      light: golden_hour
+      who: []
+      angle: "wide shot"
+      move: pan_right
+      motion: "waves circle the mountain"
+      sfx: [ocean]
+    - role: trial
+      hi: ["तभी निकला हलाहल विष, और तीनों लोक जलने लगे।", "न देवता उसे छू सके, न असुर।"]
+      en: ["Then the halahala rose, and the three worlds began to burn.", "Neither god nor asura could touch it."]
+      visual: "a sage-like god recoiling from glowing blue poison fumes over the sea"
+      env: ocean_shore
+      light: storm_night
+      who: [sage]
+      angle: "low angle"
+      move: tilt_up
+      motion: "poison fumes swirl upward"
+      sfx: [fire, thunder]
+    - role: plea
+      drop: 2
+      hi: ["घबराए हुए देवता कैलाश पहुँचे और महादेव को पुकारा।", "उनके पास और कोई आशा नहीं बची थी।"]
+      en: ["The frightened gods ran to Kailash and called out to Mahadev.", "They had no other hope left."]
+      visual: "gods pleading on snowy Mount Kailash before meditating Shiva and Nandi"
+      env: himalaya
+      light: moonlit_night
+      who: [shiva, nandi]
+      angle: "wide shot"
+      move: drift
+      motion: "snow drifts slowly"
+      sfx: [wind]
+    - role: decision
+      hi: ["महादेव ने आँखें खोलीं, और विष को हथेली में भर लिया।", "एक पल भी नहीं सोचा कि उनका क्या होगा।"]
+      en: ["Mahadev opened his eyes and gathered the poison into his palm.", "Not for one moment did he ask what would become of him."]
+      visual: "Lord Shiva holding glowing blue poison in his cupped palm, calm and resolute"
+      env: himalaya
+      light: moonlit_night
+      who: [shiva]
+      angle: "close-up"
+      move: zoom_in
+      motion: "blue glow pulses in his palm"
+      sfx: [wind, drum]
+    - role: climax
+      hi: ["सबके लिए वे सारा विष पी गए, और उसे कंठ में ही रोक लिया।", "उनका गला नीला पड़ गया, पर चेहरा शांत रहा।"]
+      en: ["For everyone else, he drank it all, and held it in his throat.", "His neck turned blue, yet his face stayed calm."]
+      visual: "Lord Shiva with a glowing blue throat, radiant divine light behind him"
+      env: himalaya
+      light: divine_light
+      who: [shiva]
+      angle: "low angle"
+      move: tilt_up
+      motion: "blue light settles in his throat, rays spread"
+      sfx: [conch, thunder]
+    - role: resolution
+      drop: 1
+      hi: ["अंधेरा छँट गया, और सृष्टि ने फिर से साँस ली।", "देवता झुके, असुर भी झुके।"]
+      en: ["The darkness lifted, and creation breathed again.", "The gods bowed. So did the asuras."]
+      visual: "sunrise over a calm ocean, dark clouds clearing"
+      env: ocean_shore
+      light: dawn_rays
+      who: []
+      angle: "wide shot"
+      move: pan_left
+      motion: "clouds part, calm waves"
+      sfx: [ocean, bell]
+    - role: ending
+      hi: ["जो दूसरों का विष पीकर भी शांत रहे, वही नीलकंठ है।", "हर हर महादेव।"]
+      en: ["The one who drinks the world's poison and stays at peace, that is Neelkanth.", "Har Har Mahadev."]
+      visual: "Lord Shiva meditating peacefully on a snowy peak with Nandi beside him"
+      env: himalaya
+      light: dawn_rays
+      who: [shiva, nandi]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "slow breathing, drifting mist"
+      sfx: [bell, wind]

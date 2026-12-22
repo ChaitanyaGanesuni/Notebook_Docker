@@ -1,0 +1,104 @@
+- id: mahabharata_birds_eye
+  category: mahabharata
+  source_type: traditional_retelling
+  source_note:
+    hi: "महाभारत के आदि पर्व के प्रसंग का संक्षिप्त रूपांतर। 'चिड़िया की आँख' इस कथा का लोकप्रिय रूप है; संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of an episode from the Adi Parva of the Mahabharata. The 'eye of the bird' is the popular form of the story; dialogue and staging are imagined."
+  keywords: [mahabharata, arjun, arjuna, drona, dronacharya, pandava, focus, concentration, bird, eye, archery, archer, aim, goal, महाभारत, अर्जुन, द्रोण, द्रोणाचार्य, पांडव, एकाग्रता, चिड़िया, आँख, धनुष, लक्ष्य]
+  title:
+    hi: ["अर्जुन को क्या दिखा?", "बस चिड़िया की आँख"]
+    en: ["What Did Arjuna See?", "Only the Eye of the Bird"]
+  story:
+    hi: "गुरु द्रोण पेड़ पर लकड़ी की चिड़िया रखकर शिष्यों से पूछते हैं कि उन्हें क्या दिखता है। सब पेड़, आकाश और लोग गिनाते हैं। अर्जुन को केवल चिड़िया की आँख दिखती है, और वही लक्ष्य भेदता है।"
+    en: "Drona sets a wooden bird in a tree and asks each student what he sees. Others list the tree, the sky and the people. Arjuna sees only the bird's eye, and he alone hits the mark."
+  beats:
+    - role: hook
+      hi: ["निशाना एक था, धनुर्धर अनेक, पर जीता केवल एक।", "क्योंकि उसने वह देखा, जो किसी ने नहीं देखा।"]
+      en: ["One target, many archers, and only one who truly saw it.", "He noticed what no one else did."]
+      visual: "a young archer drawing his bow, intense focused eyes"
+      env: forest
+      light: golden_hour
+      who: [arjuna]
+      angle: "close-up"
+      move: zoom_in
+      motion: "bowstring tightens, dust floats"
+      sfx: [drum, wind]
+    - role: setup
+      hi: ["गुरु द्रोण ने ऊँचे पेड़ पर लकड़ी की एक चिड़िया रखी।", "शिष्यों को बस उसकी आँख भेदनी थी।"]
+      en: ["Guru Drona placed a wooden bird high up in a tree.", "His students had only to strike its eye."]
+      visual: "an old warrior teacher pointing at a wooden bird in a tall tree"
+      env: forest
+      light: dawn_rays
+      who: [sage]
+      angle: "low angle"
+      move: tilt_up
+      motion: "leaves rustle, sun rays shift"
+      sfx: [birds, wind]
+    - role: trial
+      hi: ["उन्होंने युधिष्ठिर से पूछा, क्या दिखता है? पेड़, चिड़िया, और आप।", "द्रोण बोले, धनुष रख दो।"]
+      en: ["What do you see? he asked Yudhishthira. The tree, the bird, and you, sir.", "Drona said, put down your bow."]
+      visual: "a teacher questioning a young prince holding a bow"
+      env: forest
+      light: golden_hour
+      who: [sage, arjuna]
+      angle: "medium shot"
+      move: pan_right
+      motion: "the teacher shakes his head"
+      sfx: [wind]
+    - role: failure
+      drop: 2
+      hi: ["एक एक करके सब आए, और बाण चलाने से पहले ही चूक गए।", "आँखें खुली थीं, पर ध्यान बिखरा हुआ था।"]
+      en: ["One by one they came, and missed before they even shot.", "Their eyes were open, but their minds were scattered."]
+      visual: "disappointed students lowering their bows in a forest clearing"
+      env: forest
+      light: golden_hour
+      who: [villager, sage]
+      angle: "wide shot"
+      move: pan_left
+      motion: "bows lower, leaves fall"
+      sfx: [wind]
+    - role: tension
+      hi: ["फिर अर्जुन आगे बढ़े। हवा थम गई, सबकी साँसें रुक गईं।", "द्रोण ने वही प्रश्न दोहराया।"]
+      en: ["Then Arjuna stepped forward. The wind fell still. No one breathed.", "Drona asked the very same question."]
+      visual: "Arjuna stepping forward with his bow, sunbeam falling on him"
+      env: forest
+      light: dawn_rays
+      who: [arjuna]
+      angle: "low angle"
+      move: zoom_in
+      motion: "dust hangs still in a sunbeam"
+      sfx: [drum]
+    - role: climax
+      hi: ["अर्जुन बोले, गुरुदेव, मुझे सिर्फ़ चिड़िया की आँख दिखती है।", "न पेड़, न आकाश, न कोई और।"]
+      en: ["Arjuna said, Gurudev, I see only the eye of the bird.", "Not the tree, not the sky, nothing else."]
+      visual: "extreme focus on Arjuna's face with bow drawn, light converging on the target"
+      env: forest
+      light: divine_light
+      who: [arjuna]
+      angle: "close-up"
+      move: zoom_in
+      motion: "the world blurs, light converges"
+      sfx: [conch, drum]
+    - role: resolution
+      drop: 1
+      hi: ["द्रोण ने कहा, छोड़ो। बाण निकला, और लक्ष्य बिंध गया।", "गुरु की आँखों में गर्व चमक उठा।"]
+      en: ["Release, said Drona. The arrow flew, and the mark was struck.", "Pride shone in the teacher's eyes."]
+      visual: "an arrow striking a wooden bird, proud teacher watching"
+      env: forest
+      light: golden_hour
+      who: [arjuna, sage]
+      angle: "wide shot"
+      move: pan_right
+      motion: "the arrow streaks, feathers drift"
+      sfx: [bell, wind]
+    - role: ending
+      hi: ["दुनिया शोर करती रहेगी, तुम बस अपनी चिड़िया की आँख देखो।", "जो एक को देखता है, वही जीतता है।"]
+      en: ["The world will stay noisy. Look only at the eye of your bird.", "The one who sees one thing wins."]
+      visual: "Arjuna standing with his bow against a glowing sunrise"
+      env: forest
+      light: dawn_rays
+      who: [arjuna]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "sun rises behind him"
+      sfx: [bell, birds]

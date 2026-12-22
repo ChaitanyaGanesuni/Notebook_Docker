@@ -1,0 +1,42 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local configuration
+.env
+.streamlit/secrets.toml
+
+# Generated work: videos, images, audio, databases, reports
+output/**
+!output/
+!output/*/
+!output/**/.gitkeep
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+assets/characters/*
+!assets/characters/.gitkeep
+assets/backgrounds/*
+!assets/backgrounds/.gitkeep
+
+# Private or licensed media the user adds
+assets/music/*
+!assets/music/.gitkeep
+assets/sound_effects/*
+!assets/sound_effects/.gitkeep
+
+# Model weights
+models/**
+!models/
+!models/piper/
+!models/piper/.gitkeep
+*.onnx
+*.onnx.json
+*.safetensors
+*.ckpt
+*.gguf
+*.pth

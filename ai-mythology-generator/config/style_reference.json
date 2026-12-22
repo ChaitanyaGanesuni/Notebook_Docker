@@ -1,0 +1,43 @@
+{
+  "name": "Stylized cinematic 3D Indian mythology",
+  "source": "Written from the project brief. The reference video itself was not available, so compare the first AI renders with it and adjust these values.",
+  "base_prompt": "stylized 3d animation render, cinematic film still, indian mythology, volumetric light, atmospheric incense smoke, depth of field, rich balanced colours, highly detailed",
+  "negative_prompt": "flat cartoon, 2d illustration, line art, photorealistic, documentary photo, deformed face, distorted face, extra limbs, extra arms, extra fingers, fused fingers, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality, oversaturated",
+  "character_reference_prompt": "full body character reference sheet pose, front view, standing, plain warm grey studio background, soft key light",
+  "visual_styles": {
+    "golden_temple": {
+      "label": "Golden temple (default)",
+      "prompt": "warm orange and golden key light, deep blue cinematic shadows",
+      "grade": "eq=contrast=1.05:saturation=1.08:gamma_r=1.03:gamma_b=0.98"
+    },
+    "moonlit_mystic": {
+      "label": "Moonlit mystic",
+      "prompt": "cool blue moonlight with small golden lamp accents, mystical haze",
+      "grade": "eq=contrast=1.06:saturation=0.98:gamma_r=0.97:gamma_b=1.06"
+    },
+    "sacred_dawn": {
+      "label": "Sacred dawn",
+      "prompt": "soft peach and rose dawn light, pale blue haze, gentle shadows",
+      "grade": "eq=contrast=1.02:saturation=1.04:brightness=0.015:gamma_r=1.04"
+    }
+  },
+  "lighting": {
+    "golden_hour": "warm golden hour sunlight, long shadows, glowing dust",
+    "dawn_rays": "sunrise god rays through mist, soft golden light",
+    "moonlit_night": "deep blue moonlit night, silver rim light",
+    "storm_night": "stormy night, dramatic lightning, dark blue clouds, heavy rain",
+    "lamp_glow": "dark interior lit by oil lamps, warm orange glow, deep blue shadows",
+    "divine_light": "radiant divine golden light, volumetric rays, floating embers"
+  },
+  "environments": {
+    "ruined_temple": "ancient ruined stone temple overgrown with vines, carved pillars",
+    "temple_sanctum": "inner sanctum of an ancient indian stone temple, brass oil lamps, carved pillars",
+    "temple_courtyard": "courtyard of an ancient indian temple with tall carved shikhara towers and stone steps",
+    "himalaya": "snowy himalayan peaks above the clouds, rocky ledge",
+    "forest": "dense ancient indian forest, giant banyan trees, hanging roots",
+    "village": "ancient indian village with mud huts and thatched roofs, distant hills",
+    "ocean_shore": "vast ocean shore with giant boulders and rolling waves",
+    "lotus_lake": "calm lake covered in pink lotus flowers, misty hills",
+    "palace_court": "grand ancient indian palace hall, carved sandstone pillars, silk banners"
+  }
+}

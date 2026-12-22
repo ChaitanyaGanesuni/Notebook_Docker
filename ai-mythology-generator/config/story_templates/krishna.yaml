@@ -1,0 +1,104 @@
+- id: krishna_govardhan
+  category: krishna
+  source_type: traditional_retelling
+  source_note:
+    hi: "गोवर्धन लीला की पारंपरिक कथा का संक्षिप्त रूपांतर (भागवत पुराण, दशम स्कंध)। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional Govardhan story (Bhagavata Purana, Book 10). Dialogue and staging are imagined."
+  keywords: [krishna, kanha, govind, gopal, govardhan, indra, mountain, vrindavan, braj, rain, pride, flute, love, protection, कृष्ण, कान्हा, गोविंद, गोपाल, गोवर्धन, इंद्र, पर्वत, वृंदावन, ब्रज, अहंकार, प्रेम]
+  title:
+    hi: ["एक उँगली पर पूरा पर्वत", "जब कान्हा ने गोवर्धन उठाया"]
+    en: ["A Mountain on One Finger", "The Day Krishna Lifted Govardhan"]
+  story:
+    hi: "कृष्ण के कहने पर ब्रजवासी इंद्र की जगह गोवर्धन पर्वत की पूजा करते हैं। क्रोधित इंद्र प्रलय जैसी वर्षा भेजते हैं। कृष्ण पर्वत को अपनी छोटी उँगली पर उठाकर सात दिन तक सबकी रक्षा करते हैं।"
+    en: "At Krishna's word the people of Braj honour Mount Govardhan instead of Indra. Furious, Indra sends a deluge. Krishna lifts the mountain on his little finger and shelters everyone for seven days."
+  beats:
+    - role: hook
+      hi: ["सात दिन, सात रातें, और एक बालक की उँगली पर पूरा पर्वत।", "यह शक्ति की नहीं, प्रेम की कथा है।"]
+      en: ["Seven days, seven nights, and a whole mountain on a boy's finger.", "This is not a story of strength, but of love."]
+      visual: "young Krishna holding up a huge mountain on one finger in a storm"
+      env: village
+      light: storm_night
+      who: [krishna]
+      angle: "low angle"
+      move: tilt_up
+      motion: "rain pours around the mountain edge"
+      sfx: [thunder, rain]
+    - role: setup
+      hi: ["कृष्ण के कहने पर ब्रज ने इंद्र की जगह गोवर्धन को पूजा।", "जो घास, जल और छाया देता है, वही तो पूजनीय है।"]
+      en: ["At Krishna's word, Braj worshipped Mount Govardhan instead of Indra.", "The one who gives grass, water and shade deserves our thanks."]
+      visual: "young Krishna and villagers worshipping a green mountain with garlands and lamps"
+      env: village
+      light: golden_hour
+      who: [krishna, villager]
+      angle: "wide shot"
+      move: pan_right
+      motion: "garlands sway, lamps flicker"
+      sfx: [flute, bell]
+    - role: anger
+      drop: 2
+      hi: ["इंद्र का अहंकार जल उठा, एक बालक की इतनी हिम्मत!", "उसने प्रलय के बादलों को बुला लिया।"]
+      en: ["Indra's pride caught fire. How dare a mere child!", "He summoned the clouds of destruction."]
+      visual: "enormous dark thunderclouds gathering over snowy mountains"
+      env: himalaya
+      light: storm_night
+      who: []
+      angle: "wide shot"
+      move: zoom_in
+      motion: "clouds roll, lightning flashes"
+      sfx: [thunder, wind]
+    - role: trial
+      hi: ["क्रोधित इंद्र ने ब्रज पर प्रलय जैसी वर्षा छोड़ दी।", "घर बहने लगे, गायें काँपने लगीं।"]
+      en: ["Furious, Indra let loose a flood of rain upon Braj.", "Homes washed away. The cows shivered."]
+      visual: "village lashed by torrential rain, frightened villagers sheltering"
+      env: village
+      light: storm_night
+      who: [villager]
+      angle: "high angle"
+      move: pan_left
+      motion: "rain sheets down, trees bend"
+      sfx: [rain, thunder]
+    - role: plea
+      hi: ["डरे हुए लोग दौड़े, कान्हा, अब तुम ही बचाओ!", "कृष्ण ने बस मुस्कुराकर पर्वत की ओर देखा।"]
+      en: ["Terrified, they ran to him. Kanha, only you can save us now!", "Krishna just smiled and looked at the mountain."]
+      visual: "villagers pleading with calm young Krishna in the rain"
+      env: village
+      light: storm_night
+      who: [villager, krishna]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "rain, reaching hands"
+      sfx: [rain, drum]
+    - role: climax
+      hi: ["और उन्होंने गोवर्धन को अपनी छोटी उँगली पर उठा लिया।", "पूरा ब्रज उस पर्वत की छाया में आ गया।"]
+      en: ["And he raised Govardhan on the tip of his little finger.", "All of Braj came to stand beneath its shade."]
+      visual: "young Krishna lifting a mountain, divine light around him, villagers amazed"
+      env: village
+      light: divine_light
+      who: [krishna, villager]
+      angle: "low angle"
+      move: tilt_up
+      motion: "the mountain rises, light rays spread"
+      sfx: [conch, thunder]
+    - role: resolution
+      drop: 1
+      hi: ["सात दिन बाद इंद्र का घमंड टूटा, और बादल लौट गए।", "वे स्वयं आकर कृष्ण के आगे झुक गए।"]
+      en: ["After seven days Indra's pride broke, and the clouds went home.", "He came himself and bowed before Krishna."]
+      visual: "storm clouds clearing over a green valley with sun rays"
+      env: himalaya
+      light: dawn_rays
+      who: []
+      angle: "wide shot"
+      move: pan_right
+      motion: "clouds part, sun rays sweep"
+      sfx: [birds, bell]
+    - role: ending
+      hi: ["अहंकार बरसकर थक जाता है, पर प्रेम पर्वत उठा लेता है।", "जय श्री कृष्ण।"]
+      en: ["Pride pours itself empty, but love can lift a mountain.", "Jai Shri Krishna."]
+      visual: "young Krishna playing the flute at sunrise near the village"
+      env: village
+      light: dawn_rays
+      who: [krishna]
+      angle: "medium shot"
+      move: zoom_out
+      motion: "peacock feather sways, soft light"
+      sfx: [flute, birds]
