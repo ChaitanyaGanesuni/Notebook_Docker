@@ -1,0 +1,599 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #06060e;
+  --rail: #0a0a14;
+  --panel: #0c0d18;
+  --raised: #131522;
+  --hover: #1a1d2c;
+  --line: rgba(196, 204, 255, 0.12);
+  --line-strong: rgba(196, 204, 255, 0.24);
+  --ink: #f4f5fb;
+  --muted: #a3a8bd;
+  --faint: #7d8299;
+  --green: #4ade70;
+  --green-hi: #a8ffbc;
+  --red: #ff4467;
+  --red-hi: #ff96a6;
+  --amber: #fab020;
+  --blue: #7f90ff;
+  --card: #070b0d;
+  --card-up: linear-gradient(180deg, #05090b 0%, #0a1a17 60%, #060d0e 100%);
+  --card-dn: linear-gradient(180deg, #08060a 0%, #170a12 60%, #0b0609 100%);
+  --plate: #03050a;
+  --brk: rgba(255, 255, 255, 0.92);
+  --hero-up: linear-gradient(172deg, #2f9e4f 0%, #27824b 42%, #1f5f4b 78%, #1c4c48 100%);
+  --hero-dn: linear-gradient(172deg, #a71a34 0%, #861a35 40%, #5a1733 78%, #35142f 100%);
+  --hero-ink: #ffffff;
+  --hero-soft: rgba(255, 255, 255, 0.68);
+  --hero-up-tint: #a9ffbd;
+  --hero-dn-tint: #ffa3b1;
+  --hero-amber: #ffb62e;
+  --pill-up: #3fe364;
+  --pill-up-ink: #06270f;
+  --pill-dn: #f8234c;
+  --pill-dn-ink: #2b0210;
+  --flow-bg: rgba(4, 9, 11, 0.86);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f5f9;
+  --rail: #fbfbfd;
+  --panel: #ffffff;
+  --raised: #f0f1f6;
+  --hover: #e6e8f0;
+  --line: rgba(24, 30, 66, 0.13);
+  --line-strong: rgba(24, 30, 66, 0.28);
+  --ink: #12141f;
+  --muted: #4d5368;
+  --faint: #686e84;
+  --green: #117a3b;
+  --green-hi: #0b6a32;
+  --red: #c4163c;
+  --red-hi: #a40c2e;
+  --amber: #8f5400;
+  --blue: #3c4fd8;
+  --card: #ffffff;
+  --card-up: #f6fcf8;
+  --card-dn: #fef6f8;
+  --plate: #ffffff;
+  --brk: rgba(18, 20, 32, 0.7);
+  --hero-up: linear-gradient(172deg, #c4f1d1 0%, #d5f3e0 60%, #e2f5ee 100%);
+  --hero-dn: linear-gradient(172deg, #ffd0d9 0%, #fbdce4 60%, #f7e6ef 100%);
+  --hero-ink: #10131d;
+  --hero-soft: rgba(16, 19, 29, 0.72);
+  --hero-up-tint: #0b6a32;
+  --hero-dn-tint: #a40c2e;
+  --hero-amber: #8f5400;
+  --pill-up: #17984c;
+  --pill-up-ink: #ffffff;
+  --pill-dn: #d01c42;
+  --pill-dn-ink: #ffffff;
+  --flow-bg: rgba(255, 255, 255, 0.9);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-rail: var(--rail);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-up: var(--green);
+  --color-down: var(--red);
+  --color-amber: var(--amber);
+  --color-blue: var(--blue);
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label:has(input) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.tk {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  letter-spacing: 0.012em;
+}
+.lbl {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+}
+.is-bull .up-dn {
+  color: var(--green-hi);
+}
+.is-bear .up-dn {
+  color: var(--red-hi);
+}
+.amber {
+  color: var(--hero-amber);
+}
+
+/* Pick cards */
+.pick {
+  position: absolute;
+  overflow: visible;
+  text-align: left;
+  background: var(--card);
+  transition: opacity 0.16s, filter 0.16s;
+}
+.pick.is-bull {
+  background: var(--card-up);
+  --edge: 74, 222, 112;
+}
+.pick.is-bear {
+  background: var(--card-dn);
+  --edge: 226, 44, 82;
+}
+:root[data-theme="light"] .pick.is-bull {
+  --edge: 40, 150, 84;
+}
+:root[data-theme="light"] .pick.is-bear {
+  --edge: 206, 40, 76;
+}
+.pick::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid rgba(var(--edge), 0.62);
+  box-shadow: 0 0 7px rgba(var(--edge), 0.22), inset 0 0 9px rgba(var(--edge), 0.1);
+}
+.pick::after {
+  --c: rgba(var(--edge), 0.95);
+  --n: 6px;
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--n) 1.5px, linear-gradient(var(--c) 0 0) 0 0 / 1.5px var(--n),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--n) 1.5px, linear-gradient(var(--c) 0 0) 100% 0 / 1.5px var(--n),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--n) 1.5px, linear-gradient(var(--c) 0 0) 0 100% / 1.5px var(--n),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--n) 1.5px, linear-gradient(var(--c) 0 0) 100% 100% / 1.5px var(--n);
+  background-repeat: no-repeat;
+}
+.pick.is-big::after {
+  --c: var(--brk);
+  --n: 9px;
+  inset: -2.5px;
+}
+.plate {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  background: var(--plate);
+  color: var(--ink);
+}
+.tagrow {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  background: var(--plate);
+  color: var(--ink);
+}
+.flowtag {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.15;
+  white-space: nowrap;
+  border: 1px solid;
+  border-radius: 1.5px;
+}
+.is-bull .flowtag {
+  color: color-mix(in srgb, var(--green-hi) 62%, var(--ink));
+  border-color: color-mix(in srgb, var(--green) 46%, transparent);
+}
+.is-bear .flowtag {
+  color: color-mix(in srgb, var(--red-hi) 40%, var(--ink));
+  border-color: color-mix(in srgb, var(--red) 46%, transparent);
+}
+.rank {
+  position: absolute;
+  z-index: 1;
+  background: var(--plate);
+  border: 1px solid rgba(var(--edge), 0.62);
+  border-radius: 1.5px;
+  font-weight: 700;
+  color: color-mix(in srgb, rgb(var(--edge)) 45%, var(--ink));
+}
+.dots {
+  display: inline-flex;
+}
+.dots i {
+  display: block;
+  border-radius: 9px;
+  background: currentColor;
+}
+.mono-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Hero cards */
+.hero {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  text-align: left;
+  color: var(--hero-ink);
+  border: 1px solid;
+  transition: opacity 0.16s, filter 0.16s, box-shadow 0.16s;
+}
+.hero.is-static {
+  position: relative;
+}
+.hero.is-bull {
+  background: var(--hero-up);
+  border-color: color-mix(in srgb, var(--green-hi) 42%, transparent);
+  --tint: var(--hero-up-tint);
+  --pill: var(--pill-up);
+  --pill-ink: var(--pill-up-ink);
+}
+.hero.is-bear {
+  background: var(--hero-dn);
+  border-color: color-mix(in srgb, var(--red-hi) 40%, transparent);
+  --tint: var(--hero-dn-tint);
+  --pill: var(--pill-dn);
+  --pill-ink: var(--pill-dn-ink);
+}
+.hero .tint {
+  color: var(--tint);
+}
+.hero .sub {
+  color: var(--hero-soft);
+}
+.hero .ruler {
+  position: absolute;
+  left: 0;
+  top: 8%;
+  bottom: 4%;
+  opacity: 0.8;
+  background: repeating-linear-gradient(to bottom, var(--tint) 0 1px, transparent 1px 9.4px) 3px 0 / 8px 100% no-repeat;
+}
+.hero-main,
+.hero-chart,
+.hero-pct,
+.hero-px,
+.levels,
+.lvlbar,
+.minirow {
+  position: absolute;
+}
+.hero-pct,
+.hero-pct2 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: color-mix(in srgb, var(--tint) 70%, var(--hero-ink));
+  white-space: nowrap;
+}
+.hero-px {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.hero-px b {
+  font-weight: 700;
+}
+.pbox {
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 40%, transparent);
+  border-radius: 2px;
+  color: var(--hero-soft);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pill);
+  color: var(--pill-ink);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+}
+.conv-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.conv-ring svg {
+  position: absolute;
+  inset: 0;
+}
+.conv-ring .num {
+  font-weight: 700;
+}
+.conv-ring circle {
+  fill: none;
+  stroke-width: 3.4;
+}
+.ring-bg {
+  stroke: color-mix(in srgb, currentColor 22%, transparent);
+}
+.ring-fg {
+  stroke: var(--pill, currentColor);
+  stroke-linecap: round;
+}
+.levels {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+.levels .lbl {
+  color: color-mix(in srgb, var(--hero-ink) 86%, transparent);
+}
+.levels .amber,
+.levels .amber .lbl {
+  color: var(--hero-amber);
+}
+.lvlbar {
+  background: color-mix(in srgb, var(--hero-ink) 14%, transparent);
+}
+.lvlbar i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+.lvlbar .stop {
+  background: var(--hero-amber);
+}
+.lvlbar .zone {
+  background: color-mix(in srgb, var(--hero-ink) 78%, transparent);
+}
+.lvlbar .reach {
+  background: color-mix(in srgb, var(--tint) 72%, transparent);
+}
+.lvlbar .mark {
+  width: 1.5px;
+  background: var(--hero-ink);
+}
+.lvlbar .tick {
+  width: 1px;
+  background: var(--tint);
+}
+.minirow {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.minirow i {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  opacity: 0.78;
+}
+.flowbox {
+  position: absolute;
+  z-index: 2;
+  background: var(--flow-bg);
+  border-radius: 2px;
+  color: var(--hero-ink);
+}
+
+/* Sector rail */
+.sector {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5px 3px 2px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  text-align: left;
+  transition: border-color 0.12s, background 0.12s;
+}
+.sector:hover {
+  border-color: var(--line-strong);
+  background: var(--raised);
+}
+.sector.is-up .v {
+  color: var(--green);
+}
+.sector.is-dn .v {
+  color: var(--red);
+}
+.sector .v {
+  font-weight: 700;
+}
+.sector .bar {
+  display: flex;
+  gap: 1px;
+}
+.sector .bar i {
+  flex: 1;
+}
+.sector .bar .a {
+  background: color-mix(in srgb, var(--green) 82%, transparent);
+}
+.sector .bar .d {
+  background: color-mix(in srgb, var(--red) 78%, transparent);
+}
+
+/* Hover: everything but the hovered instrument steps back */
+.board[data-dim="1"] .board-base,
+.board[data-dim="1"] .board-dim {
+  opacity: 0.42;
+  filter: saturate(0.55);
+}
+.board-base,
+.board-dim {
+  transition: opacity 0.16s, filter 0.16s;
+}
+.board[data-dim="1"] .pick:not(.is-hot),
+.board[data-dim="1"] .hero:not(.is-hot) {
+  opacity: 0.34;
+  filter: saturate(0.5);
+}
+.pick.is-hot {
+  z-index: 25;
+}
+.pick.is-hot::before {
+  border-color: var(--brk);
+  box-shadow: 0 0 16px rgba(var(--edge), 0.75), inset 0 0 12px rgba(var(--edge), 0.3);
+}
+.hero.is-hot {
+  border-color: var(--brk);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--pill) 55%, transparent);
+}
+.hovercard {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 97%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+  animation: pop 0.12s ease-out;
+}
+.hovercard.is-bull {
+  --tint: var(--green);
+}
+.hovercard.is-bear {
+  --tint: var(--red);
+}
+.hovercard .tint {
+  color: var(--tint);
+}
+.hovercard .amber {
+  color: var(--amber);
+}
+.hovercard .sub2 {
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.hovercard .rule {
+  height: 1px;
+  background: var(--line);
+}
+.hovercard .grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hovercard .colA {
+  border-right: 1px solid var(--line);
+}
+.rk {
+  color: var(--faint);
+}
+.simchip {
+  color: var(--amber);
+  font-weight: 600;
+}
+.spark-up {
+  color: var(--green);
+}
+.spark-dn {
+  color: var(--red);
+}
+.spark-up .line,
+.spark-dn .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.spark-up .fill,
+.spark-dn .fill {
+  fill: currentColor;
+  opacity: 0.18;
+}
+
+/* Opening sequence */
+.intro-fade {
+  animation: fade 0.4s ease-out both;
+}
+.intro-card {
+  animation: card-in 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.intro-hero {
+  animation: hero-in 0.46s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes card-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(-4px); }
+}
+@keyframes hero-in {
+  from { opacity: 0; filter: blur(9px); transform: translateX(16px); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(3px); }
+}
+@keyframes drawer {
+  from { transform: translateX(-14px); opacity: 0; }
+}
+@keyframes sheet {
+  from { transform: translateY(18px); opacity: 0; }
+}
+.anim-pop { animation: pop 0.14s ease-out; }
+.anim-drawer { animation: drawer 0.16s ease-out; }
+.anim-sheet { animation: sheet 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

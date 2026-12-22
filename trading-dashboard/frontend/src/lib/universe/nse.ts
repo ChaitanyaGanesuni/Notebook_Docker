@@ -1,0 +1,218 @@
+/**
+ * NSE equity-derivatives universe: SYMBOL|Name|seed price.
+ * The seed price only gives the simulator a plausible price level. It is never shown as a quote.
+ */
+export const NSE_UNIVERSE: Record<string, string> = {
+  "NEW-AGE": `SWIGGY|Swiggy|192.80
+ETERNAL|Eternal|268
+NYKAA|FSN E-Commerce|252
+PAYTM|One 97|1284
+POLICYBZR|PB Fintech|1742
+NAUKRI|Info Edge|1312`,
+  AUTO: `TMPV|Tata Motors PV|258.00
+MARUTI|Maruti Suzuki|14820
+M&M|Mahindra & Mahindra|3560
+BAJAJ-AUTO|Bajaj Auto|9120
+EICHERMOT|Eicher Motors|7240
+HEROMOTOCO|Hero MotoCorp|5630
+TVSMOTOR|TVS Motor|3610
+ASHOKLEY|Ashok Leyland|168
+FORCEMOT|Force Motors|24215
+MOTHERSON|Samvardhana Motherson|118
+SONACOMS|Sona BLW|498
+TIINDIA|Tube Investments|2790
+UNOMINDA|Uno Minda|1295
+EXIDEIND|Exide Industries|372
+BHARATFORG|Bharat Forge|1420`,
+  PHARMA: `AUROPHARMA|Aurobindo Pharma|1206
+BIOCON|Biocon|384
+CIPLA|Cipla|1514
+APOLLOHOSP|Apollo Hospitals|7185
+SUNPHARMA|Sun Pharma|1790
+DRREDDY|Dr Reddy's|1268
+DIVISLAB|Divi's Labs|6410
+LUPIN|Lupin|2072
+TORNTPHARM|Torrent Pharma|3760
+ZYDUSLIFE|Zydus Lifesciences|932
+MANKIND|Mankind Pharma|2210
+ALKEM|Alkem Labs|5640
+GLENMARK|Glenmark|1948
+LAURUSLABS|Laurus Labs|1016
+FORTIS|Fortis Healthcare|902
+MAXHEALTH|Max Healthcare|1084`,
+  "OIL & GAS": `RELIANCE|Reliance Industries|1548
+ONGC|ONGC|241
+IOC|Indian Oil|163
+BPCL|BPCL|356
+HINDPETRO|HPCL|462
+OIL|Oil India|408
+GAIL|GAIL India|171.4
+PETRONET|Petronet LNG|276
+ATGL|Adani Total Gas|612`,
+  BANK: `HDFCBANK|HDFC Bank|1002
+ICICIBANK|ICICI Bank|1372
+AXISBANK|Axis Bank|1268
+KOTAKBANK|Kotak Bank|2140
+INDUSINDBK|IndusInd Bank|846
+FEDERALBNK|Federal Bank|262
+IDFCFIRSTB|IDFC First Bank|82
+AUBANK|AU Small Finance|948
+RBLBANK|RBL Bank|312
+YESBANK|Yes Bank|22.8
+BANDHANBNK|Bandhan Bank|149
+UJJIVANSFB|Ujjivan SFB|52.22`,
+  DEFENCE: `HAL|Hindustan Aeronautics|4410
+BEL|Bharat Electronics|398
+BDL|Bharat Dynamics|1476
+MAZDOCK|Mazagon Dock|2560
+SOLARINDS|Solar Industries|13120
+COCHINSHIP|Cochin Shipyard|1628`,
+  CONSUMER: `TITAN|Titan|3890
+TRENT|Trent|4120
+DMART|Avenue Supermarts|3840
+JUBLFOOD|Jubilant FoodWorks|405
+KALYANKJIL|Kalyan Jewellers|486
+CROMPTON|Crompton Greaves|262
+HAVELLS|Havells|1430
+VOLTAS|Voltas|1366
+BLUESTARCO|Blue Star|1782
+PGEL|PG Electroplast|566
+DIXON|Dixon Technologies|13640
+AMBER|Amber Enterprises|6980
+KAYNES|Kaynes Technology|4130
+PAGEIND|Page Industries|37600
+VBL|Varun Beverages|482
+INDHOTEL|Indian Hotels|736
+ASIANPAINT|Asian Paints|2920`,
+  CEMENT: `ULTRACEMCO|UltraTech Cement|11640
+AMBUJACEM|Ambuja Cements|542
+ACC|ACC|1790
+SHREECEM|Shree Cement|26300
+DALBHARAT|Dalmia Bharat|2060
+GRASIM|Grasim|2780`,
+  INSURANCE: `SBILIFE|SBI Life|2030
+HDFCLIFE|HDFC Life|764
+ICICIPRULI|ICICI Prudential Life|628
+ICICIGI|ICICI Lombard|1978
+LICI|LIC|872
+MFSL|Max Financial|1690`,
+  POWER: `NTPC|NTPC|313.60
+JSWENERGY|JSW Energy|478.30
+COALINDIA|Coal India|386
+POWERGRID|Power Grid|268
+TATAPOWER|Tata Power|386
+ADANIGREEN|Adani Green|1046
+ADANIENSOL|Adani Energy Solutions|1012
+NHPC|NHPC|78.2
+SJVN|SJVN|76.4
+TORNTPOWER|Torrent Power|1310
+IEX|Indian Energy Exchange|142
+PREMIERENE|Premier Energies|912
+WAAREEENER|Waaree Energies|2890
+INOXWIND|Inox Wind|128
+SUZLON|Suzlon Energy|53.4`,
+  FMCG: `PATANJALI|Patanjali|394.55
+HINDUNILVR|Hindustan Unilever|2310
+ITC|ITC|402
+NESTLEIND|Nestle India|1236
+BRITANNIA|Britannia|5994
+DABUR|Dabur|508
+MARICO|Marico|738
+GODREJCP|Godrej Consumer|1138
+COLPAL|Colgate-Palmolive|2160
+TATACONSUM|Tata Consumer|1152
+UNITDSPR|United Spirits|1444
+GODFRYPHLP|Godfrey Phillips|2830`,
+  NBFC: `BAJFINANCE|Bajaj Finance|1012
+BAJAJFINSV|Bajaj Finserv|2046
+BAJAJHLDNG|Bajaj Holdings|11180
+CHOLAFIN|Cholamandalam|1712
+SHRIRAMFIN|Shriram Finance|864
+MUTHOOTFIN|Muthoot Finance|3780
+MANAPPURAM|Manappuram|282
+SBICARD|SBI Cards|856
+LTF|L&T Finance|302
+PFC|Power Finance|352
+RECLTD|REC|344
+LICHSGFIN|LIC Housing|542
+PNBHOUSING|PNB Housing|912
+SAMMAANCAP|Sammaan Capital|148
+JIOFIN|Jio Financial|298
+HUDCO|HUDCO|216
+IREDA|IREDA|136
+ABCAPITAL|Aditya Birla Capital|356`,
+  REALTY: `DLF|DLF|702
+LODHA|Lodha Developers|1096
+GODREJPROP|Godrej Properties|2010
+OBEROIRLTY|Oberoi Realty|1642
+PHOENIXLTD|Phoenix Mills|1846
+PRESTIGE|Prestige Estates|1598`,
+  LOGISTICS: `CONCOR|Container Corp|512
+DELHIVERY|Delhivery|408
+ADANIPORTS|Adani Ports|1498
+INDIGO|InterGlobe Aviation|4870`,
+  TELECOM: `BHARTIARTL|Bharti Airtel|2088
+IDEA|Vodafone Idea|11.4
+INDUSTOWER|Indus Towers|412
+TATACOMM|Tata Communications|1786`,
+  OTHERS: `ADANIENT|Adani Enterprises|2240
+IRCTC|IRCTC|684
+SAGILITY|Sagility|51.20
+RVNL|RVNL|316
+IRFC|IRFC|112
+NBCC|NBCC|114
+ASTRAL|Astral|1412`,
+  "CAP MKTS": `BSE|BSE|4039.00
+CDSL|CDSL|1433.90
+MCX|MCX|10140
+ANGELONE|Angel One|2560
+CAMS|CAMS|748
+KFINTECH|KFin Technologies|1062
+HDFCAMC|HDFC AMC|2610
+NUVAMA|Nuvama Wealth|7320
+360ONE|360 ONE|1140
+NAM-INDIA|Nippon Life AMC|872`,
+  METAL: `TATASTEEL|Tata Steel|172
+JSWSTEEL|JSW Steel|1168
+HINDALCO|Hindalco|856
+VEDL|Vedanta|542
+NATIONALUM|National Aluminium|276
+JINDALSTEL|Jindal Steel|1012
+SAIL|SAIL|134
+NMDC|NMDC|77.6
+HINDZINC|Hindustan Zinc|512
+APLAPOLLO|APL Apollo Tubes|1722`,
+  IT: `TCS|TCS|3190
+INFY|Infosys|1586
+HCLTECH|HCL Tech|1642
+WIPRO|Wipro|258
+TECHM|Tech Mahindra|1548
+LTIM|LTIMindtree|6120
+PERSISTENT|Persistent Systems|6260
+COFORGE|Coforge|1842
+MPHASIS|Mphasis|2870
+TATAELXSI|Tata Elxsi|5160
+KPITTECH|KPIT Technologies|1236
+OFSS|Oracle Financial|8190`,
+  "PSU BANK": `SBIN|State Bank of India|968
+BANKBARODA|Bank of Baroda|288
+PNB|Punjab National Bank|121.60
+CANBK|Canara Bank|135.81
+UNIONBANK|Union Bank|152
+INDIANB|Indian Bank|838
+BANKINDIA|Bank of India|142
+MAHABANK|Bank of Maharashtra|58.4`,
+  "CAP GOODS": `LT|Larsen & Toubro|4020
+SIEMENS|Siemens|3140
+ABB|ABB India|5180
+CGPOWER|CG Power|672
+BHEL|BHEL|278
+CUMMINSIND|Cummins India|4460
+POWERINDIA|Hitachi Energy|19600
+KEI|KEI Industries|4120
+POLYCAB|Polycab|7360`,
+  CHEM: `PIDILITIND|Pidilite|1482
+PIIND|PI Industries|1591.00
+UPL|UPL|756
+SRF|SRF|2890`,
+};
