@@ -429,7 +429,8 @@
 /* Sector rail */
 .sector {
   position: absolute;
-  z-index: 5;
+  /* Above the pulse and highlight layer, so nothing runs through the names. */
+  z-index: 21;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

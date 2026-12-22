@@ -152,14 +152,18 @@ function ProfileCanvas({ sig, w, h, k, pal, col }: { sig: Signal; w: number; h: 
     ctx.setLineDash([]);
     if (showTag) {
       const th2 = 10.5 * k;
+      // The name plate covers the top of the card. A price up there gets its tag just below the plate.
+      const big = col === 4;
+      const plate = (h > (big ? 76 : 62) * k && w > 70 ? (big ? 52 : 43) : big ? 40 : 31) * k;
+      const ty = Math.max(ly, Math.min(h - 6 * k, plate + th2 / 2));
       ctx.fillStyle = rgba(pal.tagBg, 0.96);
       ctx.beginPath();
-      ctx.roundRect(w - tw - 3, ly - th2 / 2, tw, th2, 1.6);
+      ctx.roundRect(w - tw - 3, ty - th2 / 2, tw, th2, 1.6);
       ctx.fill();
       ctx.fillStyle = rgba(pal.tagInk);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(text, w - 3 - tw / 2, ly + 0.6);
+      ctx.fillText(text, w - 3 - tw / 2, ty + 0.6);
     } else {
       ctx.fillStyle = rgba(pal.ink, 0.95);
       ctx.beginPath();
