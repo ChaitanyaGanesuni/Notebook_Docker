@@ -47,7 +47,7 @@ Put keys in `.env`, which git ignores. Only the gateway reads them.
 
 The script asks for the request token and API secret, writes `secrets/kite_access_token` and forgets the secret. A running gateway picks the new token up within seconds. If your user id is not 1000, set `DASHBOARD_UID` to the output of `id -u` so that the container can read the file. Outside Docker, set `KITE_ACCESS_TOKEN_FILE` to the file's full path.
 
-**Twelve Data.** Set `TWELVE_DATA_API_KEY`, then match the two credit limits to your plan. One price costs one credit. On the free plan (8 a minute, 800 a day) the 55 US stocks take about 7 minutes to load and refresh in turn while you are watching. Set `TWELVE_DATA_STREAMING=true` only if your plan includes WebSocket prices.
+**Twelve Data.** Set `TWELVE_DATA_API_KEY`, then match the two credit limits to your plan. One price costs one credit. On the free plan (8 a minute, 800 a day) the 52 US stocks take about 7 minutes to load and refresh in turn while you are watching. Set `TWELVE_DATA_STREAMING=true` only if your plan includes WebSocket prices.
 
 | Badge | Meaning |
 |---|---|
