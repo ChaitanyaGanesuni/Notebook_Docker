@@ -134,11 +134,11 @@ export function FlowCanvas({ model, now, introAt, strip, particles, fontsReady }
       if (t - last < 30) return; // about 30 fps is plenty for ambient motion
       last = t;
       drawnHover = key;
-      if (introAt !== null && performance.now() - introAt < INTRO.links[1]) return;
       const m = latest.current.model;
       const ctx = fit(c, m.geo.w, m.geo.h);
       if (!ctx) return;
       ctx.clearRect(0, 0, m.geo.w, m.geo.h);
+      if (introAt !== null && performance.now() - introAt < INTRO.heroes) return;
       if (animate) drawParticles(ctx, m, t, hover !== null);
       const s = hover ? m.board.byId.get(hover) : undefined;
       if (s) drawHighlight(ctx, m, s, still ? 0 : t);

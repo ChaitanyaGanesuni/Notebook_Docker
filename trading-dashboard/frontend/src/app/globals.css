@@ -17,6 +17,7 @@
   --red-hi: #ff96a6;
   --amber: #fab020;
   --blue: #7f90ff;
+  --vwap: #74beff;
   --card: #070b0d;
   --card-up: linear-gradient(180deg, #05090b 0%, #0a1a17 60%, #060d0e 100%);
   --card-dn: linear-gradient(180deg, #08060a 0%, #170a12 60%, #0b0609 100%);
@@ -53,6 +54,7 @@
   --red-hi: #a40c2e;
   --amber: #8f5400;
   --blue: #3c4fd8;
+  --vwap: #1468c4;
   --card: #ffffff;
   --card-up: #f6fcf8;
   --card-dn: #fef6f8;

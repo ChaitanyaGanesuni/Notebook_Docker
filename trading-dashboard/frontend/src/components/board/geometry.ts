@@ -121,7 +121,7 @@ export function computeGeo(board: Board, w: number, h: number, mode: BoardMode, 
     cols = [[0, 0], [0, 0], [0, 0], [(REF.hero - 142) * kx, 125 * kx]];
   } else if (mode === "tablet") {
     // Heroes drop below the board, so the flow chart and cards share the full width.
-    sx = w / (REF.cols[3][0] + REF.cols[3][1] + 8);
+    sx = w / (REF.cols[3][0] + REF.cols[3][1] + 14);
     cols = REF.cols.map(([x, cw]) => [x * sx, cw * sx]);
     chart0 = REF.chart0 * sx;
     spine0 = REF.spine0 * sx;
@@ -162,8 +162,10 @@ export function computeGeo(board: Board, w: number, h: number, mode: BoardMode, 
       let at = 0;
       // Small markets fill the wide columns first and leave the narrow ones out.
       for (let c = 0; c < used; c++) {
-        const list = picks.slice(at, at + SPLIT[c]);
-        at += SPLIT[c];
+        // A lone leftover joins this column instead of filling the next one by itself.
+        const take = SPLIT[c] + (used > 1 && picks.length - at - SPLIT[c] === 1 ? 1 : 0);
+        const list = picks.slice(at, at + take);
+        at += take;
         if (!list.length) break;
         const [x, cw] = cols[3 - c];
         const wts = c === 0 ? heroWeights(list.length) : list.map(weight);
@@ -181,7 +183,7 @@ export function computeGeo(board: Board, w: number, h: number, mode: BoardMode, 
   const bullsN = Math.max(1, bulls);
   const picksUp = board.bulls.filter((s) => s.pick).length;
   const picksDn = board.bears.filter((s) => s.pick).length;
-  const gaugeX = mode === "mobile" ? 6 : REF.gauge * sx;
+  const gaugeX = mode === "mobile" ? 6 : mode === "tablet" ? 12 : REF.gauge * sx;
   return {
     mode, w, h, k, hasFlow,
     strip: { x0: gaugeX, x1: spine0 + (spine1 - spine0) * (mode === "mobile" ? -0.35 : 0.3), y: mode === "mobile" ? 40 : 34 * Math.max(0.9, k), labelY: mode === "mobile" ? 12 : 10 * k },

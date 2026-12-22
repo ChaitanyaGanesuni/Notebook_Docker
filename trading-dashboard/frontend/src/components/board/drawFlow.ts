@@ -276,7 +276,7 @@ export function drawFrame(ctx: Ctx, m: FlowModel, now: number, counts: boolean) 
   if (counts) {
     label(ctx, String(board.signals.length), g.spine.x0 - 4 * g.k, g.zeroY - 7 * g.k, "right", m);
     const picks = g.cards.length;
-    if (picks && r.curve) label(ctx, String(picks), g.spine.x1 + 6 * g.k, g.zeroY - 8 * g.k, "left", m);
+    if (picks && r.curve) label(ctx, String(picks), g.spine.x1 + 6 * g.k, g.zeroY + (r.curve[3][1] < g.zeroY ? (r.curve[3][0] - r.curve[0][0] < 60 * g.k ? 9 : -8) : -8) * g.k, "left", m);
   }
   ctx.restore();
 }

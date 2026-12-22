@@ -1,7 +1,7 @@
 "use client";
 import { memo, useEffect, useState } from "react";
 import type { Signal } from "@/lib/types";
-import { compact, money, pct, price, signed } from "@/lib/format";
+import { deltaText, money, pct, price, signed } from "@/lib/format";
 import { useUi } from "@/lib/store/ui";
 import { Monogram } from "./Monogram";
 import { MiniChart } from "./MiniChart";
@@ -51,7 +51,7 @@ export const HeroCard = memo(function HeroCard({ sig, w, h, k, primary, pal, cha
           <span className="flowbox" style={{ left: f(20), top: f(3), padding: f(2.5), fontSize: f(7.4) }}>
             <span className="flowtag" style={{ fontSize: f(6.9), padding: `${f(1.2)} ${f(3)}` }}>{sig.tag}</span>
             <span className="num block whitespace-nowrap" style={{ marginTop: f(1.5) }}>
-              {sig.oiPct !== null && <>OI {signed(sig.oiPct, 1)}% · </>}Δ {compact(sig.delta, sig.inst.currency, true)}
+              {sig.oiPct !== null && <>OI {signed(sig.oiPct, 1)}% · </>}Δ {deltaText(sig)}
             </span>
           </span>
         </span>

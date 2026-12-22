@@ -55,7 +55,8 @@ export async function startMarket(market: MarketId): Promise<void> {
   stop?.();
   stop = null;
   series = [];
-  useMarket.setState({ market, board: null, feed: BOOT, clock: 0 });
+  // Everything from the previous source goes, so no old or simulated figure outlives it.
+  useMarket.setState({ market, board: null, feed: BOOT, clock: 0, indices: [] });
   const abort = new AbortController();
   stop = () => abort.abort();
 

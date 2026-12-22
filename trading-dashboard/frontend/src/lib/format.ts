@@ -32,6 +32,9 @@ export function compact(value: number, ccy: string, withSign = false): string {
   for (const [n, u] of steps) if (a >= n) return s + trim(a / n) + u;
   return s + (a >= 100 || a === 0 ? a.toFixed(0) : a.toFixed(1));
 }
+/** Net delta as a quantity, or as a share of ticks when the market reports no volume. */
+export const deltaText = (s: { volume: number; delta: number; deltaRatio: number; inst: { currency: string } }) =>
+  s.volume > 0 ? compact(s.delta, s.inst.currency, true) : `${signed(s.deltaRatio * 100, 0)}%`;
 const trim = (n: number) => (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2).replace(/0$/, ""));
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");

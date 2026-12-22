@@ -153,8 +153,8 @@ function makeCandles(s: Spec, t0: number, n: number): Candle[] {
     const u = i / Math.max(1, n - 1);
     const shape = 1.7 * Math.exp(-u * 9) + 0.55 + 0.25 * u;
     // Trade clusters where price pauses just before the late swing.
-    const near = 1 + 3.6 * Math.exp(-Math.pow((u - 0.69) / 0.07, 2));
-    const v = noVolume ? 0 : Math.max(1, Math.round(perBar * shape * near * (0.45 + (0.9 * Math.abs(c - o)) / mean) * r.range(0.7, 1.35)));
+    const near = 1 + 2.6 * Math.exp(-Math.pow((u - 0.69) / 0.07, 2));
+    const v = noVolume ? 0 : Math.max(1, Math.round(perBar * shape * near * (0.45 + 0.9 * Math.min(2.2, Math.abs(c - o) / mean)) * r.range(0.7, 1.35)));
     return { t: t0 + i * BAR, o: round(o), h: round(Math.max(o, c) + wick()), l: round(Math.min(o, c) - wick()), c: round(c), v };
   });
 }

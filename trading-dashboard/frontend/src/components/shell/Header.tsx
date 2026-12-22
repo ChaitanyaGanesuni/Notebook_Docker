@@ -1,6 +1,7 @@
 "use client";
 import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useNow } from "@/lib/useNow";
 import { INDICES, MARKETS, MARKET_IDS, UNIVERSE, hhmm, isMarketOpen, marketClock } from "@/lib/markets";
 import { pct, price } from "@/lib/format";
 import { useMarket } from "@/lib/store/market";
@@ -32,9 +33,7 @@ export function Header() {
 }
 
 function useMac() {
-  const [mac, setMac] = useState(true);
-  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.userAgent)), []);
-  return mac;
+  return useState(() => /Mac|iPhone|iPad/.test(navigator.userAgent))[0];
 }
 
 export function MarketTabs() {
@@ -89,15 +88,11 @@ export function DataBadge() {
 function Clock() {
   const market = usePrefs((s) => s.market);
   const def = MARKETS[market];
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 5000);
-    return () => clearInterval(t);
-  }, []);
+  const now = useNow();
   const open = isMarketOpen(def, now);
   const c = marketClock(def.tz, now);
   return (
-    <span className="hidden flex-none items-center gap-2 text-[11px] whitespace-nowrap text-faint sm:flex" title={`${def.label} regular hours, ${def.tz}. Exchange holidays are not checked.`} suppressHydrationWarning>
+    <span className="hidden flex-none items-center gap-2 text-[11px] whitespace-nowrap text-faint sm:flex" title={`${def.label} regular hours, ${def.tz}. Exchange holidays are not checked.`}>
       <span className={open ? "text-up" : ""}>{def.label} {open ? "open" : "closed"}</span>
       <span className="num text-muted">{hhmm(now / 1000, def.tz)}</span>
       <span className="sr-only">{c.date}</span>

@@ -11,7 +11,7 @@ export const SECONDS: Record<Timeframe, number> = { "1m": 60, "5m": 300, "15m": 
 function daily(s: Series, count: number): Candle[] {
   const def = MARKETS[s.inst.market];
   const r = rng(`${s.inst.id}:daily`);
-  const vol = s.inst.market === "FOREX" ? 0.0045 : s.inst.market === "CRYPTO" ? 0.028 : 0.0145;
+  const vol = s.inst.market === "FOREX" ? 0.0045 : s.inst.market === "CRYPTO" ? 0.022 : 0.0145;
   const drift = r.gauss() * vol * 0.05;
   const out: Candle[] = [];
   const base = s.quote.volume || 0;
@@ -21,7 +21,8 @@ function daily(s: Series, count: number): Candle[] {
     at -= DAY;
     const c = marketClock(def.tz, at);
     if (!def.days.includes(c.weekday)) continue;
-    const ret = r.gauss() * vol + drift;
+    // A weak pull towards the seed price keeps long histories in a believable range.
+    const ret = r.gauss() * vol + drift + 0.012 * Math.log(close / s.inst.seedPrice);
     const open = close / (1 + ret);
     const body = Math.abs(close - open);
     const hi = Math.max(open, close) + Math.abs(r.gauss()) * (body * 0.35 + close * vol * 0.25);

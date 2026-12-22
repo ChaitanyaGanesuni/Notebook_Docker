@@ -18,6 +18,9 @@ interface Props {
   intro: boolean;
 }
 
+/** When the first column appears in the opening sequence, ms. */
+const INTRO_CARDS = 2220;
+
 const NAME = { 1: 12.4, 2: 14.2, 3: 14.6, 4: 16.6 } as const;
 const PCT = { 1: 8, 2: 8.4, 3: 9, 4: 12 } as const;
 
@@ -35,7 +38,7 @@ export const PickCard = memo(function PickCard({ sig, x, y, w, h, col, k, pal, i
       type="button"
       data-id={sig.id}
       className={`pick ${up ? "is-bull" : "is-bear"} ${big ? "is-big" : ""} ${intro ? "intro-card" : ""}`}
-      style={{ left: x, top: y, width: w, height: h, animationDelay: intro ? `${(col - 1) * 150 + (sig.rank % 5) * 40}ms` : undefined }}
+      style={{ left: x, top: y, width: w, height: h, animationDelay: intro ? `${INTRO_CARDS + (col - 1) * 170 + (sig.rank % 5) * 40}ms` : undefined }}
       onPointerEnter={(e) => e.pointerType !== "touch" && useUi.getState().set({ hover: sig.id })}
       onPointerLeave={() => useUi.getState().set({ hover: null })}
       onFocus={(e) => e.currentTarget.matches(":focus-visible") && useUi.getState().set({ hover: sig.id })}

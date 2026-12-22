@@ -35,8 +35,9 @@ export const MARKETS: Record<MarketId, MarketDef> = {
 export const MARKET_IDS = Object.keys(MARKETS) as MarketId[];
 
 export function decimalsFor(price: number, market: MarketId): number {
-  if (market === "FOREX") return price > 20 ? 2 : 4;
-  if (market === "CRYPTO" || market === "COMMODITY") return price < 0.01 ? 7 : price < 5 ? 4 : 2;
+  if (market === "FOREX") return price > 20 ? 3 : 5;
+  // About five significant digits, so small coins still show their moves.
+  if (market === "CRYPTO" || market === "COMMODITY") return price >= 10 ? 2 : Math.min(8, 4 - Math.floor(Math.log10(price)));
   return 2;
 }
 

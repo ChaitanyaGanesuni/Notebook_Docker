@@ -1,6 +1,6 @@
 "use client";
 import type { Signal } from "@/lib/types";
-import { compact, money, pct, price, signed } from "@/lib/format";
+import { deltaText, money, pct, price, signed } from "@/lib/format";
 import { MiniChart } from "./MiniChart";
 import { Monogram } from "./Monogram";
 import { Dots } from "./PickCard";
@@ -66,7 +66,7 @@ export function HoverCard({ sig, geo, pal, simulated }: { sig: Signal; geo: Geo;
             </div>
             <div style={{ paddingLeft: f(7) }}>
               <Row k="CONV" v={<span className="inline-flex items-center" style={{ gap: f(4) }}>{sig.conv} <Dots n={sig.dots} k={k * 1.3} /></span>} />
-              <Row k="Δ" v={`${compact(sig.delta, sig.inst.currency, true)} · ${vwapSide}`} />
+              <Row k="Δ" v={`${deltaText(sig)} · ${vwapSide}`} />
               <Row k="OB" v={`${lv(z.lo)}–${lv(z.hi)}`} />
               <Row k={`${tgt}1/${tgt}2`} v={<span className="tint">{lv(z.t1)} · {lv(z.t2)}</span>} />
               <Row k="RULE" v={<b>PICK · {side} #{sig.rank}</b>} />
@@ -80,7 +80,7 @@ export function HoverCard({ sig, geo, pal, simulated }: { sig: Signal; geo: Geo;
         <div className="num" style={{ fontSize: f(8.3), lineHeight: f(13.4), marginTop: f(1) }}>
           <Row k="RANK" v={`p${sig.pctile.toFixed(1)} · #${sig.rank}/${sig.sideCount}`} />
           {sig.oiPct !== null ? <Row k="OI" v={`${signed(sig.oiPct, 1)}% · ${sig.tag}`} /> : <Row k="FLOW" v={sig.tag} />}
-          <Row k="Δ" v={`${compact(sig.delta, sig.inst.currency, true)} · ${vwapSide} ${lv(sig.vwap)}`} />
+          <Row k="Δ" v={`${deltaText(sig)} · ${vwapSide} ${lv(sig.vwap)}`} />
           <Row k="RULE" v={sig.pick ? `PICK · ${side} #${sig.rank}` : "below cut · no signal"} />
         </div>
       )}

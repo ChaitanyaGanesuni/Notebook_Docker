@@ -119,10 +119,10 @@ function HoverLayer({ board, geo, pal }: { board: BoardData; geo: Geo; pal: Pale
 }
 
 /** Marks hovered cards straight on the DOM, so moving the pointer never re-renders the board. */
-function useHighlight(root: React.RefObject<HTMLDivElement | null>, board: BoardData) {
+function useHighlight(rootRef: React.RefObject<HTMLDivElement | null>, board: BoardData) {
   useEffect(() => {
     const apply = () => {
-      const el = root.current;
+      const el = rootRef.current;
       if (!el) return;
       const { hover, hoverSector } = useUi.getState();
       el.dataset.dim = hover || hoverSector ? "1" : "0";
@@ -135,7 +135,7 @@ function useHighlight(root: React.RefObject<HTMLDivElement | null>, board: Board
     return useUi.subscribe((s, p) => {
       if (s.hover !== p.hover || s.hoverSector !== p.hoverSector) apply();
     });
-  }, [root, board]);
+  }, [rootRef, board]);
 }
 
 function useFonts(): boolean {
@@ -159,10 +159,20 @@ function useIntro(market: string): number | null {
   const first = useRef(true);
   useEffect(() => {
     if (reduced()) return;
-    if (!first.current) setAt(performance.now());
+    let raf = 0;
+    if (!first.current) {
+      // Drop the animation classes for a frame, or pressing replay midway would not restart them.
+      raf = requestAnimationFrame(() => {
+        setAt(null);
+        raf = requestAnimationFrame(() => setAt(performance.now()));
+      });
+    }
     first.current = false;
-    const t = setTimeout(() => setAt(null), INTRO.end);
-    return () => clearTimeout(t);
+    const t = setTimeout(() => setAt(null), INTRO.end + 60);
+    return () => {
+      clearTimeout(t);
+      cancelAnimationFrame(raf);
+    };
   }, [replay, market]);
   return at;
 }
