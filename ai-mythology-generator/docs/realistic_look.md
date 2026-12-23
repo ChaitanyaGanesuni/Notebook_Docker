@@ -38,7 +38,7 @@ The app never downloads these files by itself.
 ## Make a video
 
 ```
-python -m src.main make "Lord Shiva and Markandeya" --images film --voice studio --duration 42 --scenes 11
+python -m src.main make "Lord Shiva and Markandeya" --images film --voice studio --duration 52 --scenes 11
 ```
 
 In the dashboard, choose "Realistic film" under Pictures. Make the pictures first and look at each one; "Regenerate" draws another version.

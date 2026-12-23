@@ -116,9 +116,9 @@
         - "close-up | zoom_in | | a big smooth polished black shivling, a tall egg-shaped stone with three white ash lines painted on its front, standing upright on a round stone base and splitting open from top to bottom, a jagged crack with blinding golden light bursting out of the inside of the stone, light rays, stone chips and sparks flying toward the camera, a torn burning rope around it | | the glowing crack spreads quickly across the black stone, blinding golden light bursts out, stone chips and sparks fly toward the camera, the rope burns away"
     - role: climax
       say: shiva
-      hi: ["यम! मेरे भक्त को छूने का साहस?", "वह मेरी शरण में है।"]
-      en: ["Yama! You dare to touch my devotee?", "He is under my protection."]
-      tone: ["furious, roaring", "deep, commanding"]
+      hi: ["यम! मेरे भक्त को छूने का साहस?\nवह मेरी शरण में है।", ""]
+      en: ["Yama! You dare to touch my devotee?\nHe is under my protection.", ""]
+      tone: ["furious, roaring\ndeep, commanding", ""]
       visual: "Lord Shiva, furious, emerging from an explosion of golden light and shattered black stone in a dark granite temple, dreadlocks flying, gripping a tall iron trident, sparks and broken stone flying toward the camera"
       env: temple_sanctum
       light: divine_light

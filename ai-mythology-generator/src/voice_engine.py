@@ -125,12 +125,13 @@ class VoiceEngine:
 
         speed = base_speed
         speech = speak(speed)
-        # Piper's pace is not proportional to the requested speed, so measure and correct.
+        # Piper's pace is not proportional to the requested speed, so measure and correct. Recorded lines are exact.
+        push = 1.0 if directed else 1.4
         for _ in range(4):
             total = sum(s.duration for s in speech.values())
             if total <= budget or all(imported.values()):
                 break
-            speed = min(speed * (total / budget) ** 1.4, base_speed * narration.max_speedup)
+            speed = min(speed * (total / budget) ** push * 1.001, base_speed * narration.max_speedup)
             speech = speak(speed)
             if speed >= base_speed * narration.max_speedup:
                 break
