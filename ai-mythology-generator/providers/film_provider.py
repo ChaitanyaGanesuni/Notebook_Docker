@@ -31,6 +31,8 @@ from src.subprocess_tools import run_tool
 logger = logging.getLogger(__name__)
 SCRIPT = PROJECT_ROOT / "studio" / "realistic.py"
 SOURCE_FPS = 24
+BACKWARDS = "backwards: "  # a movement that starts like this is filmed as described and then played in reverse
+OPPOSITE = {a: b for pair in (("zoom_in", "zoom_out"), ("pan_left", "pan_right"), ("tilt_up", "tilt_down")) for a, b in (pair, pair[::-1])}
 MAX_SLOWDOWN = 1.6
 Progress = Callable[[float], None]
 # (share of the time, program phase)
@@ -158,9 +160,12 @@ class FilmAnimationProvider(AnimationProvider):
         return (*picture, shot.animation_instructions, shot.camera_movement)
 
     def _item(self, request: AnimationRequest) -> dict:
-        camera = "The camera " + {"zoom_in": "pushes in", "zoom_out": "pulls back", "pan_left": "pans left", "pan_right": "pans right",
-                                  "tilt_up": "rises", "tilt_down": "tilts down", "drift": "is handheld and drifts slightly"}[request.movement]
         moves = request.shot.animation_instructions or "lively natural movements, wind in hair and cloth, drifting dust"
+        movement = request.movement
+        if moves.startswith(BACKWARDS):  # the camera, too, has to move the other way so that it is right in the end
+            moves, movement = moves.removeprefix(BACKWARDS), OPPOSITE.get(movement, movement)
+        camera = "The camera " + {"zoom_in": "pushes in", "zoom_out": "pulls back", "pan_left": "pans left", "pan_right": "pans right",
+                                  "tilt_up": "rises", "tilt_down": "tilts down", "drift": "is handheld and drifts slightly"}[movement]
         text = f"{moves[0].upper()}{moves[1:]}. {camera}. {self.motion_style}".strip()
         frames = self._source_frames(request.frames / request.fps)
         name = fingerprint(self.settings_key(), text, request.seed, frames, hashlib.sha256(request.image_path.read_bytes()).hexdigest())
@@ -180,8 +185,9 @@ class FilmAnimationProvider(AnimationProvider):
         frames = item["frames"]
         slowdown = min(MAX_SLOWDOWN, max(1.0, request.frames / request.fps * SOURCE_FPS / (frames - 1)))
         size = f"{request.width}:{request.height}"
+        reverse = "reverse," if request.shot.animation_instructions.startswith(BACKWARDS) else ""
         run_ffmpeg(["-i", item["output"], "-vf",
-                    f"setpts={slowdown:.5f}*PTS,minterpolate=fps={request.fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none,"
+                    f"{reverse}setpts={slowdown:.5f}*PTS,minterpolate=fps={request.fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none,"
                     f"scale={size}:force_original_aspect_ratio=increase:flags=lanczos,crop={size},unsharp=5:5:0.7:3:3:0,"
                     "tpad=stop_mode=clone:stop_duration=3,format=yuv420p",
                     "-frames:v", request.frames, "-r", request.fps, "-an", "-c:v", "libx264", "-crf", request.crf, "-preset", "veryfast", request.output_path])

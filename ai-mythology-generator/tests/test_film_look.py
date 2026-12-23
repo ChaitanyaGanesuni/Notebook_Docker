@@ -3,18 +3,20 @@
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from PIL import Image
 
-from providers.base import Direction
-from providers.film_provider import FilmStudio
+from providers.base import AnimationRequest, Direction
+from providers.film_provider import FilmAnimationProvider, FilmStudio
 from src import music_engine
 from src.audio_fx import compress, echo, shape_tone
 from src.config import PROJECT_ROOT
 from src.container import build_app
 from src.errors import MediaError, MissingVoiceModelError, ProviderUnavailableError
-from src.ffmpeg_utils import probe
+from src.ffmpeg_utils import probe, run_ffmpeg
 from src.models import AssetKind, Cut, JobConfig, JobStatus, NarrationSegment, Timeline, TimelineEntry
 from src.music_engine import SOUND_LIBRARY, MusicEngine, recordings
 from src.speech_timing import tighten_pauses, word_times
@@ -121,6 +123,27 @@ def test_broken_motion_falls_back_to_camera_moves_and_says_so(studio, monkeypatc
     assert job.error is None and any("FFmpeg was used instead" in w and "out of paint" in w for w in job.warnings)
     with pytest.raises(MediaError, match="out of paint"):
         app.film.make(False, [{"text": "x", "seed": 1, "output": str(app.film.cache / "new.png")}], lambda share: None)
+
+
+def test_a_backwards_shot_is_filmed_forwards_and_played_in_reverse(studio, tmp_path):
+    app, jobs = studio
+    run_ffmpeg(["-f", "lavfi", "-i", "color=gray:s=288x512", "-frames:v", 1, tmp_path / "start.png"])
+
+    def film(name, words):
+        """Make the shot and return an early and a late frame of it."""
+        clip, frames = tmp_path / f"{name}.mp4", []
+        FilmAnimationProvider(app.film, "").animate(AnimationRequest(tmp_path / "start.png", clip, 30, 30, 160, 288, "zoom_out",
+                                                                     shot=SimpleNamespace(animation_instructions=words)))
+        for number in (1, 28):
+            picture = tmp_path / f"{name}{number}.png"
+            run_ffmpeg(["-i", clip, "-vf", f"select=eq(n\\,{number})", "-frames:v", 1, picture])
+            frames.append(np.asarray(Image.open(picture).convert("L"), float))
+        return frames
+
+    (start, end), (first, last) = film("forwards", "the giant flies away"), film("reversed", "backwards: the giant flies closer")
+    assert np.abs(first - end).mean() < np.abs(first - start).mean() / 2 and np.abs(last - start).mean() < np.abs(last - end).mean() / 2
+    away, closer = [job["items"][0]["text"] for job in jobs() if job["phase"] == "motion-draw"]
+    assert away.startswith("The giant flies away. The camera pulls back.") and closer.startswith("The giant flies closer. The camera pushes in.")
 
 
 def test_realistic_prompts_are_sentences_and_close_ups_leave_clothes_out(app, characters):

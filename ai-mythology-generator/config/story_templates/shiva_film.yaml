@@ -1,5 +1,6 @@
 # Stories written for the realistic film look. `look` keeps them away from the 3D scenes, which cannot show these shots.
 # A new line inside a text starts a new breath with its own `tone`; the second text of a pair is only used when there is time.
+# A motion that starts with "backwards: " is filmed as described and played in reverse, so its picture is the last moment of the shot.
 # A cutaway is "angle | camera | characters | what we see | 3D scene | what moves". A sound can start on a later shot: boom@2.
 - id: shiva_markandeya_film
   look: realistic
@@ -140,7 +141,7 @@
       who: [yama]
       angle: "medium shot"
       move: zoom_out
-      motion: "a wave of golden light blows the god of death backwards away from the camera, he flies back into the depth of the temple hall and becomes smaller and smaller, his arms and legs flail, his robe flaps wildly, he screams in terror, dust and sparks fly"
+      motion: "backwards: the god of death flies fast through the air toward the camera with outstretched arms, he comes closer and closer, he screams in terror, his robe and long hair flap wildly, golden light, dust and sparks whirl around him"
       sfx: [boom, wind]
     - role: blessing
       say: shiva
