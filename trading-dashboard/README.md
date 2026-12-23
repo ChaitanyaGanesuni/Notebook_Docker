@@ -68,7 +68,8 @@ Twelve Data has no US index levels, so the header shows the funds that track the
 
 ## Put it online
 
-- **Demo with simulated data.** Build with `NEXT_PUBLIC_GATEWAY_URL=off npm run build` and upload `frontend/out` to any static host. On Vercel, Netlify or Cloudflare Pages set the root to `trading-dashboard/frontend`, the build command to `npm run build`, the output folder to `out`, and add that variable.
+- **Demo with simulated data, on Vercel.** Import the repository and set the root directory to `trading-dashboard/frontend`. `vercel.json` holds the rest, so leave the build settings alone. Or run `npx vercel --prod` in that folder.
+- **Demo on any other static host.** Build with `NEXT_PUBLIC_GATEWAY_URL=off npm run build` and upload `frontend/out`. On Netlify or Cloudflare Pages set the root to `trading-dashboard/frontend`, the build command to `npm run build`, the output folder to `out`, and add that variable.
 - **With market data.** Run the container on a server. It listens on `127.0.0.1` only. Reach it through a VPN such as Tailscale or WireGuard, or a tunnel or reverse proxy that limits who can connect.
 - **Site and gateway on different addresses.** Build the site with `NEXT_PUBLIC_GATEWAY_URL=https://your-gateway` and set `ALLOWED_ORIGINS` to the site's address.
 
