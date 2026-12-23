@@ -154,7 +154,7 @@
       who: [shiva, markandeya]
       angle: "medium shot"
       move: drift
-      motion: "Lord Shiva strokes the boy's head with his hand and speaks to him with a gentle smile, his lips move. The boy looks up at him, smiles with joy, and bows his head. Golden dust floats in the light"
+      motion: "Lord Shiva stands calmly beside the boy, keeps his large hand on the boy's head and gently strokes his hair, he speaks softly to him, his lips move. The boy looks up at him with folded hands and smiles with joy, a tear rolls down his cheek. Golden dust floats in the light"
       sfx: [bowl, chimes]
     - role: ending
       hi: ["कहते हैं, मार्कंडेय आज भी जीवित हैं।\nशायद... इस वक़्त भी, वह आपको देख रहे हैं।", ""]
@@ -169,4 +169,4 @@
       motion: "the boy turns away from the camera and walks up the stone steps toward the mountains, step by step, his saffron shawl flies in the strong wind, clouds rush past the snow peaks, sunlight breaks through"
       sfx: [wind, bowl, heartbeat@2]
       cuts:
-        - "extreme close-up | zoom_in | markandeya | the eyes of the boy looking straight into the camera, calm, timeless and fearless, the golden sunrise reflected in his eyes, soft wind in his hair, a saffron shawl around his neck | | the boy looks straight into the camera with calm, knowing eyes, he blinks slowly, takes a deep breath and raises his chin a little, his lips stay closed, his hair and shawl move in the wind, golden sunlight wanders over his face"
+        - "extreme close-up | zoom_in | markandeya | the eyes of the boy looking straight into the camera, calm, timeless and fearless, the golden sunrise reflected in his eyes, soft wind in his hair, a saffron shawl around his neck | | the boy looks straight into the camera the whole time, his calm, piercing eyes stay wide open, he breathes deeply, a faint knowing smile appears on his closed lips, his hair and shawl move in the wind, golden sunlight wanders over his face"
