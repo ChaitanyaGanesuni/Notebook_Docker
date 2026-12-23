@@ -173,6 +173,7 @@ def portrait(s):
 def vigil(s):
     """Wide: a tiny boy before the Shivling in a vast dark temple."""
     boy = s.actor("markandeya", (0.0, -0.86, 0.0), 180)
+    s.light(warm_fill=105, moon=640, cool_fill=26)
     dust = warm_dust(40, ((-2.2, -3.2, 0.3), (2.6, 1.8, 3.4)))
 
     def play(t, p):
@@ -201,10 +202,10 @@ def boy_eyes(s):
         boy.turn("head", 2, 2, mix(0, 8, ramp(t, 0.5, 1.0)))
         boy.apply()
         gaze = ramp(t, 0.45, 0.62)
-        boy.face(look=(mix(-14, 24, gaze) + 0.6 * math.sin(t * 17), mix(0, 3, gaze)), blink=blinks(t, (0.35,)), mouth=0.18, brows=0.9, frown=-0.7, sad=0.5)
+        boy.face(look=(mix(-14, 24, gaze) + 0.6 * math.sin(t * 17), mix(0, 3, gaze)), blink=blinks(t, (0.35,)), mouth=0.10, brows=0.9, frown=-0.7, sad=0.6)
         s.fire.update(t, 0.3)
         eyes = boy.point("head", (0, -0.13, 1.628))
-        s.shoot(eyes + Vector((mix(-0.30, -0.27, p), mix(-0.60, -0.52, p), 0.02)), eyes, 50, 0.0012, t)
+        s.shoot(eyes + Vector((mix(-0.30, -0.27, p), mix(-0.60, -0.52, p), 0.02)), eyes - Vector((0, 0, 0.012)), 74, 0.0012, t)
     return play
 
 
@@ -461,7 +462,7 @@ def noose_flies(s):
         k = min(1.0, t / 1.25)
         centre = Vector((mix(2.1, 0.0, k), mix(0.2, -0.05, k), 1.35 + 1.0 * math.sin(math.pi * min(1, k * 0.9 + 0.1)) - 0.25 * k))
         spin, size = -t * 13, 0.36 + 0.05 * math.sin(t * 9)
-        tilt = 1.15 - 0.85 * k
+        tilt = 1.25 - 0.60 * k
         loop = []
         for i in range(11):
             a = spin + 2 * math.pi * i / 10
@@ -552,7 +553,7 @@ def shiva_appears(s):
         shine(t, 0.25 + 0.75 * rise)
         s.fire.update(t, 0.4)
         k = ease(p)
-        s.shoot((mix(-0.65, -0.35, k), mix(-2.55, -2.05, k), mix(0.85, 1.10, k)), (-0.03, 0.1, mix(1.62, 1.86, k)), 33)
+        s.shoot((mix(-0.65, -0.35, k), mix(-2.55, -2.05, k), mix(0.85, 1.10, k)), (-0.03, 0.1, mix(1.66, 1.90, k)), 39)
     return play
 
 
@@ -671,7 +672,7 @@ def lamps_light_up(s):
 @stage
 def blessing(s):
     """Shiva rests his hand on the boy's head."""
-    shiva = s.actor("shiva", (0.36, 0.05, 0.0), -72)
+    shiva = s.actor("shiva", (0.20, 0.10, 0.0), -72)
     boy = s.actor("markandeya", (-0.42, -0.10, 0.0), 80)
     s.hide("shivling", "mark_", "stand", "spout", "bud", "platform", "diya", "small")
     shine = divine(s, (0.1, 1.5, 1.6), (-0.2, -2.8, 1.3), 2.5, 1.5, 380, 60)
@@ -695,7 +696,7 @@ def blessing(s):
         shiva.turn("head", 24 + breath, 0, 8)
         touch = ramp(t, 0.15, 0.8)
         crown = boy.point("head", (0.0, 0.0, 1.85))
-        shiva.reach("arm", "R", crown + Vector((mix(0.32, 0.17, touch), -0.02, mix(0.22, 0.075, touch))), crown + Vector((0.6, -0.7, -0.2)), direction=(-1, 0.02, -0.22), normal=(-0.1, 0, -1), curl=14)
+        shiva.reach("arm", "R", crown + Vector((mix(0.30, 0.15, touch), 0.0, mix(0.20, 0.045, touch))), crown + Vector((0.6, -0.7, -0.2)), direction=(-1, 0.02, -0.22), normal=(-0.1, 0, -1), curl=14)
         shiva.apply()
         shiva.face(look=(0, -22), blink=max(0.25, blinks(t, (1.7,))), smile=0.9, mouth=0.6 * s.talk(t))
         shine(t, 0.9)

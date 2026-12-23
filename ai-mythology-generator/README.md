@@ -4,8 +4,10 @@ Type a topic, approve the story, and get a narrated vertical short: 1080x1920, 3
 music, sound effects, subtitles, a YouTube title, description, hashtags and a thumbnail. Everything runs on your own computer with free
 tools.
 
-**What to expect.** The app works on any computer, but good pictures need an AI image model and an NVIDIA graphics card. Without one,
-pictures are simple drawn placeholders, and the app labels them as such. You can also upload your own picture for any shot.
+**What to expect.** The story of Markandeya, Yama and Shiva comes as a real 3D animation, rendered by the free program Blender. It needs
+no graphics card, but time: about half an hour for 30 seconds of video on a 4-core computer. The other stories have no 3D models yet.
+They use simple drawn placeholders, which the app labels as such, or AI pictures if you have an NVIDIA graphics card. You can also upload
+your own picture for any shot.
 
 ## Install
 
@@ -34,13 +36,18 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then add a voice and check the result:
+Then add Blender and a voice, and check the result:
 
 ```
+python scripts/install_blender.py
 python -m src.main voices
 python -m src.main voices --install hi_IN-rohan-medium
 python -m src.main doctor
 ```
+
+`install_blender.py` downloads the official Blender 4.5 (about 350 MB) into `tools/`. If you already have Blender 4.2 to 4.5, skip it; the
+app finds it, or you can set `BLENDER_PATH` in `.env`. On an Ubuntu server without a desktop, Blender also needs
+`sudo apt install libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6`.
 
 `voices` shows the licence of each voice. Two of the three Hindi voices are for non-commercial use only, which rules out monetised
 YouTube videos.
@@ -67,19 +74,40 @@ python -m src.main make "Lord Shiva and the Power of Devotion" --language hi --d
 
 If something stops, fix the reason it shows and run it again. Finished pictures, clips and audio are kept.
 
-## Connect an NVIDIA graphics card
+## 3D animation
+
+`blender/` builds everything in code: the characters with their skeletons, faces and clothes, the temple with its lamps, and 24 staged
+shots. Blender runs in the background; you never have to open it.
+
+- **Pictures** "3D scenes" shows one frame of every shot, so you can check the video in about three minutes.
+- **Animation mode** "3D animation" renders the movement. Mouths follow the recorded voice.
+- In the Scene Manager you can choose another 3D scene for any shot.
+- On a computer with a graphics card, set `BLENDER_DEVICE=gpu` in `.env`. You can then raise `width`, `height`, `fps` and `samples`
+  under `blender:` in `config/settings.yaml`. This has not been tested on a graphics card yet.
+
+A shot always looks the same when it is rendered again, because it is a scene and not a guess by an AI model. That is also why the
+characters stay identical in every shot.
+
+Other 3D tools, and why the app does not use them: Hunyuan3D and UniRig create and rig models but need a graphics card with more than
+4 GB of memory; MapAnything rebuilds real places from photos; Blender MCP lets Claude operate a Blender window on your own computer, which
+is useful if you want to design new characters or temples by hand. [Poly Haven](https://polyhaven.com) has free (CC0) props and textures
+for that.
+
+## AI pictures with an NVIDIA graphics card
 
 AI pictures come from [ComfyUI](https://github.com/comfyanonymous/ComfyUI), a separate free program.
 
 1. Install ComfyUI and start it. With 4 GB of video memory, add `--lowvram`.
-2. Put an image model in `ComfyUI/models/checkpoints`. The app never downloads models by itself.
-3. Copy `.env.example` to `.env` and set the model's file name.
+2. Copy `.env.example` to `.env` and choose a model with `COMFYUI_MODEL`: `sd15` for 4 GB of video memory, `sdxl_lightning` for 8 GB, or
+   `z_image` for 16 GB.
+3. Put that model's files, named in `config/settings.yaml`, into ComfyUI's `models` folders. The app never downloads models by itself.
 4. Run `python -m src.main doctor`. "AI images (ComfyUI)" should say Ready.
-5. In the dashboard, choose "AI images with ComfyUI".
+5. In the dashboard, choose "AI images".
 
-Which image model comes closest to the intended look is still being tested; this section will name it.
+In tests without a graphics card, SD 1.5 missed the look, and SDXL-Lightning gave beautiful light but ignored details such as the shape of
+the Shivling. Z-Image follows descriptions best according to its makers; its workflow is included but has not been run here.
 
-**Animation.** By default the camera moves over each picture and people stay still. Wan 2.1 can move the people, but 4 GB of video memory
+**Animation.** With AI pictures, the camera moves over each picture and people stay still. Wan 2.1 can move the people, but 4 GB of video memory
 is at the edge of what it needs. It stays off until you set `ENABLE_WAN_ANIMATION=true`, install its models and pass
 `python -m src.main wan-test`. If it fails during a video, FFmpeg takes over and the video says so.
 
@@ -87,8 +115,8 @@ is at the edge of what it needs. It stays off until you set `ENABLE_WAN_ANIMATIO
 
 - **Stories.** The built-in writer picks the closest of its hand-written stories and fits it to the length. It is not a language model and
   does not invent stories. For free topics, run [Ollama](https://ollama.com) and set `LOCAL_LLM_URL` and `LOCAL_LLM_MODEL` in `.env`.
-- **Characters.** The same description is used in every shot, but text prompts alone do not keep a face identical. A reference picture
-  helps when the ComfyUI IPAdapter nodes are installed.
+- **3D.** There are models of Markandeya, Yama and Shiva and one temple. Other characters and places have to be built first.
+- **Characters in AI pictures.** Text prompts alone do not keep a face identical. In 3D it is always the same model.
 - **Voices.** One voice reads everything. Characters sound different because the app changes its pitch and echo.
 - **Music.** The built-in music is generated by this app and free to use. If you add your own track, you state its licence and the app
   puts it in the video description.
@@ -98,8 +126,8 @@ is at the edge of what it needs. It stays off until you set `ENABLE_WAN_ANIMATIO
 
 Nothing here needs a paid service. GitHub Actions runs the tests, and is free for public repositories. The "Make a mythology video"
 workflow can also produce a video on GitHub's computers, from a phone: Actions, Make a mythology video, Run workflow. The button appears
-once the workflow file is on the default branch. Those computers have no graphics card, so the pictures are placeholders. Videos are
-kept for 7 days.
+once the workflow file is on the default branch. Videos are kept
+for 7 days.
 
 ## For developers
 
@@ -114,5 +142,6 @@ python scripts/validate_project.py
 
 ## Licences
 
-The bundled Mukta font is under the SIL Open Font License (`assets/fonts/OFL.txt`). Piper is GPL-3.0. Voices and AI models have their own
+The body mesh in `blender/human_base_mesh.blend` comes from Blender Studio's Human Base Meshes and is CC0, so videos made with it may be
+monetised. Blender itself is GPL; that does not affect the videos. The bundled Mukta font is under the SIL Open Font License (`assets/fonts/OFL.txt`). Piper is GPL-3.0. Voices and AI models have their own
 licences; check them before you monetise a video.

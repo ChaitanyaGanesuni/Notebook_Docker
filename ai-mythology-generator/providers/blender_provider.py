@@ -172,7 +172,7 @@ class Blender:
 
 # A soft glow round bright things, a little more contrast, darker edges.
 FINISH = ("split[a][b];[b]curves=all='0/0 0.62/0 1/0.75',gblur=sigma={blur}[g];[a][g]blend=all_mode=screen,"
-          "eq=contrast=1.10:saturation=1.10:gamma=1.04,vignette=PI/5.5")
+          "eq=contrast=1.10:saturation=1.10:gamma=1.12,vignette=PI/5.5")
 
 
 def finishing(width: int) -> str:
