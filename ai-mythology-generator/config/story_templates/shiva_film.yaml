@@ -26,10 +26,10 @@
       who: [markandeya]
       angle: "extreme close-up"
       move: zoom_in
-      motion: "the boy's terrified eyes widen and dart to the side, he breathes fast, a tear gathers and falls, the lamp flame flickers in his pupils"
+      motion: "the boy gasps for breath, his wide eyes dart to the left and to the right, he blinks, his lips tremble, a big tear runs down his cheek, the lamp light flickers on his face"
       sfx: [heartbeat, boom@2, wind@2]
       cuts:
-        - "wide shot | zoom_in | markandeya | a huge bare temple wall lit by orange firelight, and on it the flat, sharp, gigantic black shadow of a man with a crown and two long curved buffalo horns, three times as tall as a person. Below, seen small from behind, the boy kneels on the stone floor and looks up at the shadow | | the gigantic horned shadow slowly grows and creeps up the wall over the kneeling boy, lamp flames bend in the wind, dust drifts through the light"
+        - "wide shot | zoom_in | markandeya | a huge bare temple wall lit by orange firelight, and on it the flat, sharp, gigantic black shadow of a man with a crown and two long curved buffalo horns, three times as tall as a person. Below, seen small from behind, the boy kneels on the stone floor and looks up at the shadow | | the huge horned shadow on the wall comes closer and grows bigger and bigger, it raises its arm and reaches down for the boy. The kneeling boy shrinks back and lifts his arms in fear. The lamp flames flicker wildly in the wind"
     - role: refuge
       drop: 1
       hi: ["बचने का एक ही रास्ता था... महादेव।", ""]
@@ -41,7 +41,7 @@
       who: [markandeya]
       angle: "medium shot"
       move: zoom_in
-      motion: "the boy clings tighter to the black stone, his shoulders tremble, he looks back in fear, a tear rolls down his cheek, lamp flames flicker"
+      motion: "the boy pulls himself tighter to the black stone and presses his face against it, then he quickly turns his head and looks back over his shoulder in fear, breathing hard, his lips move as he prays"
       sfx: [bowl, riser]
     - role: arrival
       drop: 5
@@ -54,10 +54,10 @@
       who: []
       angle: "low angle"
       move: zoom_in
-      motion: "the giant's heavy foot slams down onto the stone, dust and water burst outward, the thick rope drags forward, red silk sways, blue mist rolls"
+      motion: "the giant foot lifts up and stamps down on the stone step, then the other foot steps forward, dust and water splash up with every step, the red robe swings and the rope drags along behind"
       sfx: [step, thunder@2, wind]
       cuts:
-        - "low angle | tilt_up | yama | Yama striding toward the camera through a tall carved stone temple doorway at night, carrying a thick coiled rope at his side in his lowered hand, a huge moon and cold blue mist behind him, his face half in shadow | | the towering god slowly walks forward through the doorway toward the camera, red silk robes billow in the wind, blue mist rolls across the floor, the rope swings from his hand"
+        - "low angle | tilt_up | yama | Yama striding toward the camera through a tall carved stone temple doorway at night, carrying a thick coiled rope at his side in his lowered hand, a huge moon and cold blue mist behind him, his face half in shadow | | the god of death walks straight toward the camera with long heavy steps, he comes closer and closer until he fills the picture, his arms and his red robe swing, mist swirls around his legs"
     - role: demand
       say: yama
       hi: ["मार्कंडेय! तुम्हारा समय समाप्त हुआ।", ""]
@@ -69,7 +69,7 @@
       who: [yama]
       angle: "extreme close-up"
       move: zoom_in
-      motion: "the god of death speaks slowly and threateningly, his lips and moustache move, his amber eyes glow brighter, his brow lowers, embers drift past"
+      motion: "the god of death speaks to the camera in cold anger, his lips and jaw move with every word, his moustache moves, he draws his eyebrows together, leans closer and tilts his head. His eyes glow"
       sfx: [boom]
     - role: refusal
       drop: 4
@@ -83,7 +83,7 @@
       who: [markandeya]
       angle: "close-up"
       move: drift
-      motion: "the boy shouts with all his strength and shakes his head, tears fly, his hair whips in the wind, he holds the stone tighter, handheld camera"
+      motion: "the boy is screaming, his mouth opens wide and closes again with every word, he shakes his head from side to side, his hair flies, tears run down his cheeks, he pulls himself closer to the stone"
       sfx: [wind]
     - role: throw
       drop: 2
@@ -96,10 +96,10 @@
       who: [yama]
       angle: "medium shot"
       move: drift
-      motion: "the god of death swings his arm and hurls the rope lasso toward the camera, robes and jewellery whip around, embers and dust swirl, fast powerful motion"
+      motion: "the god of death swings his arm in a wide circle and throws the rope with all his strength, the rope shoots past the camera, he steps forward with the swing, his robe and long hair whip around him, dust flies up"
       sfx: [whip, riser@2]
       cuts:
-        - "medium shot | zoom_in | | a thick rope lasso in full flight, thrown from the left edge of the picture and stretched out sideways through the air, its wide loop just about to land over the top of a big smooth black shivling, a tall egg-shaped plain polished stone twice as high as it is wide, standing upright on a round stone base, motion blur, dust and sparks | | the rope lasso flies sideways through the air and its loop drops over the black stone and snaps tight, dust and sparks burst"
+        - "medium shot | zoom_in | | a thick rope lasso in full flight, thrown from the left edge of the picture and stretched out sideways through the air, its wide loop just about to land over the top of a big smooth black shivling, a tall egg-shaped plain polished stone twice as high as it is wide, standing upright on a round stone base, motion blur, dust and sparks | | the rope loop flies through the air, drops down over the top of the black stone and pulls tight around it with a jerk, the stone shakes, dust and sparks burst up"
     - role: trial
       hi: ["फंदा शिवलिंग पर जा गिरा।\nऔर शिवलिंग... फट गया।", ""]
       en: ["The noose fell on the Shivling.\nAnd the Shivling burst open.", ""]
@@ -110,10 +110,10 @@
       who: [markandeya]
       angle: "medium shot"
       move: zoom_in
-      motion: "the rope snaps tight around the black stone, dust falls from the ceiling, the ground trembles, the boy looks up in shock, lamp flames shake"
+      motion: "the rope around the black stone is pulled tight with a hard jerk, the stone and the boy are shaken, the boy looks up in shock with his mouth open, dust and small stones rain down from the ceiling"
       sfx: [boom, rumble, stone_break@2]
       cuts:
-        - "close-up | zoom_in | | a big smooth polished black shivling, a tall egg-shaped stone with three white ash lines painted on its front, standing upright on a round stone base and splitting open from top to bottom, a jagged crack with blinding golden light bursting out of the inside of the stone, light rays, stone chips and sparks flying toward the camera, a torn burning rope around it | | the glowing crack spreads quickly across the black stone, blinding golden light bursts out, stone chips and sparks fly toward the camera, the rope burns away"
+        - "close-up | zoom_in | | a big smooth polished black shivling, a tall egg-shaped stone with three white ash lines painted on its front, standing upright on a round stone base and splitting open from top to bottom, a jagged crack with blinding golden light bursting out of the inside of the stone, light rays, stone chips and sparks flying toward the camera, a torn burning rope around it | | the black stone cracks wide open, its two halves break apart, golden fire and blinding light burst out of the inside, pieces of stone fly toward the camera"
     - role: climax
       say: shiva
       hi: ["यम! मेरे भक्त को छूने का साहस?\nवह मेरी शरण में है।", ""]
@@ -125,10 +125,10 @@
       who: [shiva]
       angle: "low angle"
       move: zoom_in
-      motion: "Lord Shiva rises and strides forward out of the exploding golden light, his long dreadlocks whip in the wind, sparks and broken stone fly past the camera, light rays sweep through the smoke"
+      motion: "Lord Shiva walks forward out of the golden light toward the camera with powerful steps and raises his trident, his long hair whips in the wind, broken stones and sparks fly past the camera"
       sfx: [explosion, choir, fire]
       cuts:
-        - "extreme close-up | zoom_in | shiva | the furious face of Lord Shiva, eyes blazing, the third eye on his forehead opening with orange fire, his mouth open in a roar, golden backlight, embers flying | | Lord Shiva roars, his lips move, the third eye on his forehead opens and blazes with fire, his dreadlocks blow, embers fly past"
+        - "extreme close-up | zoom_in | shiva | the furious face of Lord Shiva, eyes blazing, the third eye on his forehead opening with orange fire, his mouth open in a roar, golden backlight, embers flying | | Lord Shiva shouts in anger, his lips and jaw move with every word, his head moves forward, the third eye on his forehead flares up with fire, his hair blows in the wind, embers fly past"
     - role: defeat
       drop: 3
       hi: ["उस रात, पहली बार... मृत्यु ख़ुद डर गई।", ""]
@@ -140,7 +140,7 @@
       who: [yama]
       angle: "medium shot"
       move: zoom_out
-      motion: "a shockwave of golden light hits the god of death, he is thrown backwards with his arms stretched out, his eyes widen in terror, robes and dust blow backwards"
+      motion: "the god of death is hurled backwards through the air by the blast, he flies away from the camera, his arms and legs flail, his robe flaps wildly, he screams in terror, golden light and dust explode around him"
       sfx: [boom, wind]
     - role: blessing
       say: shiva
@@ -153,7 +153,7 @@
       who: [shiva, markandeya]
       angle: "medium shot"
       move: drift
-      motion: "Lord Shiva gently strokes the boy's hair and smiles, the boy closes his eyes, a tear of joy rolls down, golden dust floats around them"
+      motion: "Lord Shiva strokes the boy's head with his hand and speaks to him with a gentle smile, his lips move. The boy looks up at him, smiles with joy, and bows his head. Golden dust floats in the light"
       sfx: [bowl, chimes]
     - role: ending
       hi: ["कहते हैं, मार्कंडेय आज भी जीवित हैं।\nशायद... इस वक़्त भी, वह आपको देख रहे हैं।", ""]
@@ -165,7 +165,7 @@
       who: [markandeya]
       angle: "wide shot"
       move: tilt_up
-      motion: "the boy walks slowly up the stone steps toward the temple, his saffron shawl waves in the wind, clouds drift past the snow peaks, sunlight breaks through"
+      motion: "the boy turns away from the camera and walks up the stone steps toward the mountains, step by step, his saffron shawl flies in the strong wind, clouds rush past the snow peaks, sunlight breaks through"
       sfx: [wind, bowl, heartbeat@2]
       cuts:
-        - "extreme close-up | zoom_in | markandeya | the eyes of the boy looking straight into the camera, calm, timeless and fearless, the golden sunrise reflected in his eyes, soft wind in his hair, a saffron shawl around his neck | | the boy slowly opens his eyes and looks straight into the camera, a faint golden light glows in his pupils, his hair moves in the wind"
+        - "extreme close-up | zoom_in | markandeya | the eyes of the boy looking straight into the camera, calm, timeless and fearless, the golden sunrise reflected in his eyes, soft wind in his hair, a saffron shawl around his neck | | the boy looks down, then he slowly lifts his face, opens his eyes wide and looks straight into the camera, he blinks, a small knowing smile appears on his lips, his hair moves in the wind"

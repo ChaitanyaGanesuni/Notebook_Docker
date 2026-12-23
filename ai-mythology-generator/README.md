@@ -7,7 +7,7 @@ tools.
 **What to expect.** There are three looks:
 
 - **Realistic film.** People, temples and fire look filmed and really move, and every character has an acted voice. Works without a
-  graphics card, but needs 16 GB of memory, about 40 GB of model files and 3 to 4 hours for 42 seconds of video.
+  graphics card, but needs 16 GB of memory, about 40 GB of model files and about 5 hours for 52 seconds of video.
   See [docs/realistic_look.md](docs/realistic_look.md) and [docs/studio_voices.md](docs/studio_voices.md).
 - **3D animation**, rendered by the free program Blender: Markandeya and Yama, and Nandanar and the stone Nandi. About half an hour for 30
   seconds of video on a 4-core computer.

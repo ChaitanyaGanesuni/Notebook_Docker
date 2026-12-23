@@ -31,7 +31,6 @@ from src.subprocess_tools import run_tool
 logger = logging.getLogger(__name__)
 SCRIPT = PROJECT_ROOT / "studio" / "realistic.py"
 SOURCE_FPS = 24
-PLANNED_SLOWDOWN = 1.25
 MAX_SLOWDOWN = 1.6
 Progress = Callable[[float], None]
 # (share of the time, program phase)
@@ -159,17 +158,17 @@ class FilmAnimationProvider(AnimationProvider):
         return (*picture, shot.animation_instructions, shot.camera_movement)
 
     def _item(self, request: AnimationRequest) -> dict:
-        camera = "The camera " + {"zoom_in": "slowly pushes in", "zoom_out": "slowly pulls back", "pan_left": "slowly pans left", "pan_right": "slowly pans right",
-                                  "tilt_up": "slowly rises", "tilt_down": "slowly tilts down", "drift": "drifts slightly, handheld"}[request.movement]
-        moves = request.shot.animation_instructions or "natural small movements, wind, drifting dust"
+        camera = "The camera " + {"zoom_in": "pushes in", "zoom_out": "pulls back", "pan_left": "pans left", "pan_right": "pans right",
+                                  "tilt_up": "rises", "tilt_down": "tilts down", "drift": "is handheld and drifts slightly"}[request.movement]
+        moves = request.shot.animation_instructions or "lively natural movements, wind in hair and cloth, drifting dust"
         text = f"{moves[0].upper()}{moves[1:]}. {camera}. {self.motion_style}".strip()
         frames = self._source_frames(request.frames / request.fps)
         name = fingerprint(self.settings_key(), text, request.seed, frames, hashlib.sha256(request.image_path.read_bytes()).hexdigest())
         return {"text": text, "seed": request.seed, "image": str(request.image_path), "frames": frames, "output": str(self.studio.cache / f"{name}.mp4")}
 
     def _source_frames(self, seconds: float) -> int:
-        """Frames to draw for a shot, in the 4n+1 steps the model works in; a slight slow motion saves a fifth of the work."""
-        steps = max(4, -(-round(seconds * SOURCE_FPS / PLANNED_SLOWDOWN) // 4))
+        """Frames to draw for a shot, in the 4n+1 steps the model works in: enough to play at natural speed, up to the longest clip."""
+        steps = max(4, -(-round(seconds * SOURCE_FPS) // 4))
         return min(4 * steps + 1, self.studio.settings.motion.frames)
 
     def prepare(self, requests: list[AnimationRequest], on_progress: Progress) -> None:

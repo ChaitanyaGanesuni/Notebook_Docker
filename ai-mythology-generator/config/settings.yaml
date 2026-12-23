@@ -84,7 +84,7 @@ film:                         # realistic film look, made on this computer witho
     steps: 4
     width: 480
     height: 832
-    frames: 65                # the longest clip (24 per second); a shot gets what it needs, slowed down a little
+    frames: 97                # the longest clip (24 per second, so 4 seconds); longer shots play a little slower
 
 studio_voice:                 # acted voices with VoxCPM2 (Apache-2.0); see docs/studio_voices.md
   python: ""                  # Python of the environment VoxCPM is installed in; STUDIO_VOICE_PYTHON in .env overrides it

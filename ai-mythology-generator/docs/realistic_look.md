@@ -11,9 +11,9 @@ then brings it to life with **Wan 2.2 TI2V 5B Turbo**. Both are free (Apache-2.0
   | Step | Time |
   | --- | --- |
   | Pictures | about 4 minutes each |
-  | Motion | about 8 minutes per shot |
+  | Motion | about 7 to 12 minutes per shot, and 6 more to turn it into a picture sequence |
 
-  So plan about 3 to 4 hours, for example overnight. Computers without AVX-512 or AMX instructions (most laptops) take several times
+  So plan about 5 hours, for example overnight. Computers without AVX-512 or AMX instructions (most laptops) take several times
   longer. `FILM_DEVICE=gpu` uses a graphics card; this has not been tested.
 
 ## Install
