@@ -11,7 +11,7 @@ import { dashboard } from '../services/dashboard';
 import { preferenceFor } from '../services/learner';
 import { toMe, toVocabulary } from '../services/mappers';
 import { currentPlan, lessonDto, openLesson, planOverview, restartPlan } from '../services/plan';
-import { deleteAudio, deleteTranscripts, exportCsv, exportJson } from '../services/privacy';
+import { deleteAllTranscripts, deleteAudio, exportCsv, exportJson } from '../services/privacy';
 
 const timezone = z.string().max(64).refine((tz) => {
   try {
@@ -181,6 +181,6 @@ export function learnerRoutes(deps: Deps): Router {
     res.attachment('speakup-history.json').json(await exportJson(db, userId));
   });
   r.delete('/privacy/audio', async (req, res) => void res.json({ deleted: await deleteAudio(db, audio, learnerOf(req).id) }));
-  r.delete('/privacy/transcripts', async (req, res) => void res.json({ deleted: await deleteTranscripts(db, learnerOf(req).id) }));
+  r.delete('/privacy/transcripts', async (req, res) => void res.json({ deleted: await deleteAllTranscripts(db, audio, learnerOf(req).id) }));
   return r;
 }

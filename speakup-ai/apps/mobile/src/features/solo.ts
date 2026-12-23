@@ -1,6 +1,7 @@
 import type { ActivityKind, FinishDto, SessionDto } from '@speakup/shared';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { AppState } from 'react-native';
 import { api, ApiError, isOffline } from '@/lib/api';
 import { localStore } from '@/lib/localStore';
 import type { AudioClip, PendingRecording } from '@/lib/localStore.types';
@@ -30,13 +31,7 @@ export async function submitSolo(item: PendingRecording, clip: AudioClip | null,
 /** Errors after which sending the same recording again cannot succeed. */
 const HOPELESS = new Set(['NO_SPEECH', 'AUDIO_UNREADABLE', 'BAD_REQUEST', 'NOT_FOUND', 'TOO_LARGE']);
 
-export interface SyncState {
-  waiting: number;
-  syncing: boolean;
-  syncNow: () => Promise<void>;
-}
-
-let running: Promise<void> | null = null;
+let running: Promise<number> | null = null;
 export async function sendWaiting(owner: string): Promise<{ sent: number; left: number }> {
   let sent = 0;
   for (const item of await localStore.pending(owner)) {
@@ -55,38 +50,62 @@ export async function sendWaiting(owner: string): Promise<{ sent: number; left: 
   return { sent, left: (await localStore.pending(owner)).length };
 }
 
-/** Sends recordings made offline as soon as the server answers again. */
-export function useOfflineSync(): SyncState {
+interface SyncState {
+  waiting: number;
+  syncing: boolean;
+}
+let sync: SyncState = { waiting: 0, syncing: false };
+const watchers = new Set<() => void>();
+const setSync = (patch: Partial<SyncState>) => {
+  sync = { ...sync, ...patch };
+  watchers.forEach((fn) => fn());
+};
+const watch = (fn: () => void) => {
+  watchers.add(fn);
+  return () => void watchers.delete(fn);
+};
+const current = () => sync;
+/** How many recordings are still waiting on this device. */
+export const useSyncState = () => useSyncExternalStore(watch, current, current);
+
+/** One more recording was just kept for later. */
+export const noteWaiting = () => setSync({ waiting: sync.waiting + 1 });
+
+export function syncNow(owner: string): Promise<number> {
+  running ??= (async () => {
+    setSync({ waiting: (await localStore.pending(owner)).length });
+    if (!sync.waiting) return 0;
+    setSync({ syncing: true });
+    const { sent, left } = await sendWaiting(owner);
+    setSync({ waiting: left });
+    return sent;
+  })().finally(() => {
+    running = null;
+    setSync({ syncing: false });
+  });
+  return running;
+}
+
+/** While the server cannot be reached, look for it this often. */
+const LOOK_EVERY_MS = 10_000;
+
+/** Keeps looking for a lost server, and sends recordings made meanwhile as soon as it answers. Mounted once. */
+export function OfflineSync(): null {
   const { id } = useMe();
   const online = useOnline();
   const client = useQueryClient();
-  const [waiting, setWaiting] = useState(0);
-  const [syncing, setSyncing] = useState(false);
-  const live = useRef(true);
   useEffect(() => {
-    live.current = true;
-    return () => void (live.current = false);
-  }, []);
-
-  const syncNow = useCallback(async () => {
-    const before = (await localStore.pending(id)).length;
-    if (live.current) setWaiting(before);
-    if (!before || running) return;
-    setSyncing(true);
-    running = sendWaiting(id)
-      .then(({ sent, left }) => {
-        if (live.current) setWaiting(left);
-        if (sent) void client.invalidateQueries();
-      })
-      .finally(() => {
-        running = null;
-        if (live.current) setSyncing(false);
-      });
-    await running;
-  }, [client, id]);
-
-  useEffect(() => {
-    if (online) void syncNow();
-  }, [online, syncNow]);
-  return { waiting, syncing, syncNow };
+    if (online) {
+      void syncNow(id).then((sent) => (sent ? client.invalidateQueries() : undefined));
+      return;
+    }
+    const look = () => void api.get('/status').catch(() => undefined);
+    const timer = setInterval(look, LOOK_EVERY_MS);
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && look());
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, [client, id, online]);
+  return null;
 }

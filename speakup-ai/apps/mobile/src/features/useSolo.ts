@@ -9,7 +9,7 @@ import { useMe } from '@/lib/session';
 import { deviceSettings } from '@/lib/settings';
 import { discardClip } from '@/lib/upload';
 import { MicError, useMicrophone, type Recording } from '@/voice/useMicrophone';
-import { submitSolo, type SoloStage } from './solo';
+import { noteWaiting, submitSolo, type SoloStage } from './solo';
 
 /** The server accepts recordings up to eleven minutes. */
 const LONGEST_MS = 660_000;
@@ -65,6 +65,7 @@ export function useSolo(params: Params, onFinished: (r: FinishDto) => void) {
   const keepForLater = useCallback(async () => {
     const { item, recording } = kept.current!;
     await localStore.addPending(item, recording.clip!);
+    noteWaiting();
     setPhase('saved');
   }, []);
 

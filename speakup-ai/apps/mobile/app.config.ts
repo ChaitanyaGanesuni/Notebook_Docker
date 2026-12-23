@@ -21,7 +21,8 @@ const config: ExpoConfig = {
   ios: { bundleIdentifier: 'com.speakupai.app', supportsTablet: true, infoPlist: { ITSAppUsesNonExemptEncryption: false } },
   web: { bundler: 'metro', output: 'single', favicon: './assets/images/favicon.png', name: 'SpeakUp AI', themeColor: '#F4F6F8' },
   plugins: [
-    'expo-router',
+    // One bundle: a screen must open without a connection too.
+    ['expo-router', { asyncRoutes: false }],
     ['expo-splash-screen', { image: './assets/images/splash-icon.png', imageWidth: 120, backgroundColor: '#F4F6F8', dark: { image: './assets/images/splash-icon.png', backgroundColor: '#0C151C' } }],
     ['expo-audio', { microphonePermission: MIC, recordAudioAndroid: true }],
     ['expo-speech-recognition', { microphonePermission: MIC, speechRecognitionPermission: CAPTIONS }],

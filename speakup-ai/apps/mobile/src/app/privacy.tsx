@@ -63,7 +63,7 @@ export default function Privacy() {
       <Section title="Delete">
         <List>
           <Row icon="mic-off" title="Delete all recordings" chevron={false} onPress={() => void confirmed('Delete all recordings?', 'Transcripts and scores stay.', 'Delete recordings', wipeAudio)} />
-          <Row icon="file-minus" title="Delete all transcripts" detail="Scores and numbers stay" chevron={false} onPress={() => void confirmed('Delete all transcripts?', 'Everything you said is removed, with its quotes in the feedback. Scores and numbers stay.', 'Delete transcripts', wipeTranscripts)} />
+          <Row icon="file-minus" title="Delete all transcripts" detail="Scores and numbers stay" chevron={false} onPress={() => void confirmed('Delete all transcripts?', 'Everything you said is removed, with its quotes in the feedback, your pronunciation attempts and any unfinished conversation. Scores and numbers stay.', 'Delete transcripts', wipeTranscripts)} />
           <Row icon="trash-2" title={isPersonal ? 'Delete everything' : 'Delete my account'} titleTone="bad" detail="Profile, plan, sessions, recordings and words" chevron={false} last onPress={() => void confirmed('Delete everything?', 'Your profile, plan, sessions, recordings and words are removed from the server for good. Export first if you want a copy.', 'Delete everything', () => attempt(deleteAccount))} />
         </List>
       </Section>

@@ -11,8 +11,8 @@ export interface Utterance {
   cancel(): void;
 }
 
-/** Set once the app knows whether the server has a voice. */
-let serverHasVoice = false;
+/** Until the server has said whether it has a voice, assume so: each sentence it cannot speak goes to the device anyway. */
+let serverHasVoice = true;
 export const setServerVoice = (available: boolean) => void (serverHasVoice = available);
 export const usesServerVoice = () => {
   const { voice } = deviceSettings();

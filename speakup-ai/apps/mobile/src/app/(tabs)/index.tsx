@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { SessionList } from '@/features/SessionList';
-import { useOfflineSync } from '@/features/solo';
+import { syncNow, useSyncState } from '@/features/solo';
 import { useDashboard, useOnline, useProviders } from '@/lib/queries';
 import { useMe } from '@/lib/session';
 import { Button, Card, Failed, IconButton, Loading, Meter, Notice, Screen, Section, T } from '@/ui';
@@ -16,11 +16,11 @@ const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
 export default function Home() {
   const router = useRouter();
-  const { profile } = useMe();
+  const { id, profile } = useMe();
   const dash = useDashboard(7);
   const providers = useProviders();
   const online = useOnline();
-  const sync = useOfflineSync();
+  const sync = useSyncState();
   const quiet = useSharedValue(0);
   const d = dash.data;
 
@@ -44,7 +44,7 @@ export default function Home() {
       </View>
 
       {!online ? <Notice kind="warn" action={{ label: 'Try again', onPress: () => void dash.refetch() }}>Your server cannot be reached. Solo exercises still work: recordings are kept on this device and sent later.</Notice> : null}
-      {sync.waiting ? <Notice action={online && !sync.syncing ? { label: 'Send now', onPress: () => void sync.syncNow() } : undefined}>{`${sync.waiting} ${sync.waiting === 1 ? 'recording is' : 'recordings are'} waiting on this device${sync.syncing ? ' and being sent now.' : '.'}`}</Notice> : null}
+      {sync.waiting ? <Notice action={online && !sync.syncing ? { label: 'Send now', onPress: () => void syncNow(id).then(() => dash.refetch()) } : undefined}>{`${sync.waiting} ${sync.waiting === 1 ? 'recording is' : 'recordings are'} waiting on this device${sync.syncing ? ' and being sent now.' : '.'}`}</Notice> : null}
 
       <Card style={{ alignItems: 'center', paddingVertical: 24, gap: 6 }}>
         <Orb testID="start-speaking" mode="idle" level={quiet} label="Start speaking" hint={partner ? `Talk about ${topic.title}` : 'Think aloud for a minute'} onPress={begin} />

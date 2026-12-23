@@ -25,6 +25,30 @@ const scrubFeedback = (f: SessionFeedback): SessionFeedback => ({
   metrics: scrubMetrics(f.metrics),
 });
 
+/** A conversation left by closing the app is never finished, so it is not in the history and has nothing worth keeping. */
+const ABANDONED_AFTER_MS = 24 * 3_600_000;
+
+export async function removeUnfinished(db: Db, audio: AudioStore, where: { userId: string } | { before: Date }): Promise<number> {
+  const found = await db.speakingSession.findMany({
+    where: { status: 'ACTIVE', ...('userId' in where ? { userId: where.userId } : { startedAt: { lt: where.before } }) },
+    select: { id: true, messages: { select: { audioFile: true } } },
+  });
+  if (!found.length) return 0;
+  await audio.remove(found.flatMap((s) => s.messages.map((m) => m.audioFile)));
+  await db.speakingSession.deleteMany({ where: { id: { in: found.map((s) => s.id) } } });
+  return found.length;
+}
+export const removeAbandoned = (db: Db, audio: AudioStore, now = Date.now()) => removeUnfinished(db, audio, { before: new Date(now - ABANDONED_AFTER_MS) });
+
+/** Removes every word the learner said, wherever it was stored, and keeps the numbers. */
+export async function deleteAllTranscripts(db: Db, audio: AudioStore, userId: string): Promise<number> {
+  const unfinished = await removeUnfinished(db, audio, { userId });
+  await db.pronunciationAssessment.updateMany({ where: { userId }, data: { heardText: '', words: [] } });
+  // Their own practice sentences are their words too; the built-in ones are not.
+  await db.pronunciationAssessment.updateMany({ where: { userId, setKey: null }, data: { targetText: '' } });
+  return unfinished + (await deleteTranscripts(db, userId));
+}
+
 export async function deleteTranscripts(db: Db, userId: string, sessionId?: string): Promise<number> {
   const sessions = await db.speakingSession.findMany({ where: { userId, ...(sessionId ? { id: sessionId } : {}), status: 'COMPLETED' }, select: { id: true, metrics: { select: { id: true, detail: true } }, evaluation: { select: { id: true, feedback: true } } } });
   for (const s of sessions) {

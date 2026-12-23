@@ -4,6 +4,7 @@ import { loadConfig } from './config';
 import { createDb } from './db';
 import { LocalKokoro, LocalWhisper } from './providers/local';
 import { buildProviders } from './providers/registry';
+import { removeAbandoned } from './services/privacy';
 
 const config = loadConfig();
 const db = createDb(config.DATABASE_URL);
@@ -28,7 +29,16 @@ for (const p of [...providers.stt, ...providers.tts]) {
   if (p instanceof LocalWhisper || p instanceof LocalKokoro) p.warmUp().then(() => console.log(`  ${p.label}: ready`), (err: unknown) => console.error(`  ${p.label} could not load: ${(err as Error).message}`));
 }
 
-const sweep = () => audio.sweep(db).then((n) => n && console.log(`Deleted ${n} recordings past their retention date.`), (err: unknown) => console.error('Recording clean-up failed:', err));
+const sweep = async () => {
+  try {
+    const recordings = await audio.sweep(db);
+    if (recordings) console.log(`Deleted ${recordings} recordings past their retention date.`);
+    const sessions = await removeAbandoned(db, audio);
+    if (sessions) console.log(`Deleted ${sessions} conversations that were never finished.`);
+  } catch (err) {
+    console.error('Clean-up failed:', err);
+  }
+};
 void sweep();
 const timer = setInterval(sweep, 6 * 3_600_000);
 

@@ -5,6 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config';
 import { quiet, voice, wav } from './audio';
 import { chat } from './fakeUpstream';
+import { removeAbandoned } from '../src/services/privacy';
 import { Client, EVALUATION, harness, SPOKEN, transcription, type Harness } from './harness';
 
 const spoken = () => wav(quiet(300), voice(3000), quiet(700), voice(3500));
@@ -149,6 +150,26 @@ describe('consent, privacy and export', () => {
     // Asking for feedback again must not bring anything back.
     await c.finish(id);
     expect((await c.get(`/sessions/${id}`)).body.feedback.mistakes).toEqual([]);
+  });
+
+  it('also removes what was said in unfinished conversations and pronunciation practice', async () => {
+    await c.patch('/me', { storeAudio: true });
+    const open = await c.start();
+    await c.turn(open.id, {}, spoken());
+    await c.upload('/pronunciation/assess', { text: 'My salary review is tomorrow' }, spoken()).expect(200);
+    await c.del('/privacy/transcripts').expect(200);
+    expect(await h.db.conversationMessage.count({ where: { text: { not: '' } } })).toBe(0);
+    expect(await h.db.speakingSession.count({ where: { status: 'ACTIVE' } })).toBe(0);
+    expect(JSON.stringify(await h.db.pronunciationAssessment.findMany())).not.toMatch(/salary|office/);
+    expect(await h.deps.audio.count((await c.get('/me')).body.id)).toBe(0);
+  });
+
+  it('clears conversations that were left open for more than a day', async () => {
+    const left = await c.start();
+    await c.turn(left.id, {}, spoken());
+    expect(await removeAbandoned(h.db, h.deps.audio)).toBe(0);
+    expect(await removeAbandoned(h.db, h.deps.audio, Date.now() + 25 * 3_600_000)).toBe(1);
+    expect(await h.db.speakingSession.count()).toBe(0);
   });
 
   it('exports history as JSON and spreadsheet-safe CSV', async () => {

@@ -39,6 +39,7 @@ class ApiClient {
   authHeaders = (): Record<string, string> => (this.token ? { Authorization: `Bearer ${this.token}` } : {});
 
   private async send(method: string, path: string, o: { json?: unknown; form?: FormData; signal?: AbortSignal; timeoutMs?: number } = {}): Promise<Response> {
+    const token = this.token;
     const limit = new AbortController();
     const timer = setTimeout(() => limit.abort(), o.timeoutMs ?? 20_000);
     const stop = () => limit.abort();
@@ -63,7 +64,8 @@ class ApiClient {
     if (res.ok) return res;
     const body = (await res.json().catch(() => null)) as ApiErrorBody | null;
     const error = new ApiError(body?.error?.code ?? 'INTERNAL', body?.error?.message ?? `The server answered with an error (${res.status}).`, res.status);
-    if (res.status === 401 && this.token) this.onSignedOut();
+    // A late answer to a request from before the last sign-in must not end the new one.
+    if (res.status === 401 && token && token === this.token) this.onSignedOut();
     throw error;
   }
 

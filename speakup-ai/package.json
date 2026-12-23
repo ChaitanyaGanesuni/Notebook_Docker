@@ -15,6 +15,6 @@
     "db:migrate": "npm run db:deploy -w @speakup/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "test:e2e": "node e2e/run.mjs"
+    "test:e2e": "tsx e2e/run.mts"
   }
 }

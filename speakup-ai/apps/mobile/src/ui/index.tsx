@@ -27,7 +27,8 @@ export function T({ v = 'body', tone = 'ink', style, ...rest }: TextProps & { v?
 
 export const Icon = ({ name, size = 20, tone = 'ink', color }: { name: IconName; size?: number; tone?: Tone; color?: string }) => {
   const c = useColors();
-  return <Feather name={name} size={size} color={color ?? c[tone]} />;
+  // Drawn with a font, so without this a screen reader would try to read the symbol.
+  return <Feather name={name} size={size} color={color ?? c[tone]} aria-hidden accessible={false} importantForAccessibility="no" />;
 };
 
 type Kind = 'primary' | 'secondary' | 'quiet' | 'danger';

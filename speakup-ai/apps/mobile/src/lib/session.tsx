@@ -66,18 +66,30 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [accept],
   );
 
-  const signOut = useCallback(async () => {
+  const forget = useCallback(async () => {
     api.token = null;
     await secret.remove('token');
     await clearCache();
     queries.clear();
-    const status = await api.get<StatusDto>('/status').catch(() => null);
-    setState(status ? { phase: 'signIn', status } : { phase: 'connect' });
   }, [queries]);
 
+  /** Signing out on purpose must not sign straight back in, which a server without a code would do. */
+  const signOut = useCallback(async () => {
+    await forget();
+    const status = await api.get<StatusDto>('/status').catch(() => null);
+    const nothingToType = status?.authMode === 'personal' && !status.needsAccessCode;
+    setState(status && !nothingToType ? { phase: 'signIn', status } : { phase: 'connect' });
+  }, [forget]);
+
+  /** After an expired sign-in or a deleted account: back in where nothing needs typing, otherwise the sign-in form. */
+  const startOver = useCallback(async () => {
+    await forget();
+    await connect(api.baseUrl).catch((err: unknown) => setState({ phase: 'connect', problem: isOffline(err) ? undefined : (err as Error).message }));
+  }, [forget, connect]);
+
   useEffect(() => {
-    api.onSignedOut = () => void signOut();
-  }, [signOut]);
+    api.onSignedOut = () => void startOver();
+  }, [startOver]);
 
   useEffect(() => {
     let live = true;
@@ -121,10 +133,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       },
       async deleteAccount() {
         await api.json('DELETE', '/me');
-        await signOut();
+        await startOver();
       },
     }),
-    [state, serverUrl, connect, accept, signOut],
+    [state, serverUrl, connect, accept, signOut, startOver],
   );
   return <Context value={value}>{children}</Context>;
 }

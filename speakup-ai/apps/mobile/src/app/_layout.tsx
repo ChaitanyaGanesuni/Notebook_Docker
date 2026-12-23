@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { OfflineSync } from '@/features/solo';
 import { isOffline } from '@/lib/api';
 import { useProviders } from '@/lib/queries';
 import { SessionProvider, useSession } from '@/lib/session';
@@ -59,6 +60,7 @@ function Navigation() {
     <>
       <StatusBar style={c.scheme === 'dark' ? 'light' : 'dark'} />
       {agreed ? <VoiceSetup /> : null}
+      {agreed ? <OfflineSync /> : null}
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
         <Stack.Protected guard={agreed}>
           <Stack.Screen name="(tabs)" />
@@ -87,7 +89,10 @@ function Navigation() {
 
 function VoiceSetup() {
   const { data } = useProviders();
-  const available = !!data?.available.tts.length;
-  useEffect(() => setServerVoice(available), [available]);
+  // Undefined means the server has not answered yet, which is not the same as having no voice.
+  const available = data && data.available.tts.length > 0;
+  useEffect(() => {
+    if (available !== undefined) setServerVoice(available);
+  }, [available]);
   return null;
 }
