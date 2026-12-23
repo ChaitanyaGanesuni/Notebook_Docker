@@ -16,7 +16,6 @@ from dashboard.common import (
 from providers.tts_provider import install_voice, voice_catalogue
 from src.errors import AppError
 from src.models import AssetKind, JobStatus
-from src.music_engine import SCORE
 
 title("Voiceover")
 app = get_app()
@@ -72,7 +71,7 @@ if source == "studio":
     except AppError as exc:
         st.error(str(exc))
 
-tracks = [*(["cinematic"] if SCORE.exists() else []), "procedural", "none", *(p.name for p in app.music.list_music())]
+tracks = ["cinematic", "procedural", "none", *(p.name for p in app.music.list_music())]
 music = st.selectbox("Music", tracks, index=tracks.index(config.music) if config.music in tracks else 0, disabled=busy,
                      format_func=lambda m: {"cinematic": "Film score: tension, climax, calm (free to use)",
                                             "procedural": "Quiet generated ambience (free to use)", "none": "No music"}.get(m, m))

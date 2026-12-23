@@ -114,7 +114,7 @@ class JobConfig(BaseModel):
     voice_id: str | None = None  # None: first installed voice for the language
     speaking_speed: float = Field(1.0, ge=0.7, le=1.4)
     shots_per_scene: int = Field(3, ge=1, le=MAX_SHOTS_PER_SCENE)  # 3 cuts about every two seconds
-    music: str = "procedural"  # "cinematic", "procedural", "none" or a file name in assets/music
+    music: str = "cinematic"  # "cinematic", "procedural", "none" or a file name in assets/music
     burn_subtitles: bool = True
     caption_style: Literal["moving", "sentence"] = "moving"  # moving: the spoken word lights up
     show_title: bool = False

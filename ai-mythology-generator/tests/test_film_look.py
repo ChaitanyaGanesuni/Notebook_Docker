@@ -225,6 +225,15 @@ def test_music_peaks_when_the_story_does(app, tmp_path):
     assert credits == [{"use": "music", "title": "Epic", "licence": "CC0"}]
 
 
+def test_the_built_in_score_is_the_default_and_free_to_use(app):
+    config, credits = film_config(), []
+    assert config.music == "cinematic"
+    music = app.music._music(config, 50, 50 * RATE, credits, climax=33.0)
+    loudness = [float(np.sqrt((music[int(a * RATE):int(b * RATE)] ** 2).mean())) for a, b in ((5, 30), (33, 38), (45, 50))]
+    assert loudness[1] > 2.5 * loudness[0] and loudness[1] > loudness[2], "tension, climax, calm"
+    assert credits[0]["licence"].startswith("Original") and "climax_at" not in credits[0]
+
+
 # --- captions ------------------------------------------------------------------------------------------------------------
 
 
