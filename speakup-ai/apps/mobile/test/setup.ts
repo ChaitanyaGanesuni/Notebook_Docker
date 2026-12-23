@@ -1,7 +1,11 @@
-import 'react-native-gesture-handler/jestSetup';
-
-jest.mock('react-native-reanimated', () => {
-  const mock = jest.requireActual('react-native-reanimated/mock');
-  return { ...mock, useReducedMotion: () => true, useFrameCallback: () => ({ setActive: () => undefined, isActive: false }) };
-});
+jest.mock('react-native-reanimated', () => require('./fakes/reanimated'));
 jest.mock('@expo/vector-icons/Feather', () => ({ __esModule: true, default: () => null }));
+jest.mock('expo/fetch', () => ({ fetch: (url: string, init: never) => require('./fakes/server').server.fetch(url, init) }));
+jest.mock('expo-audio', () => require('./fakes/device').expoAudio);
+jest.mock('expo-speech', () => require('./fakes/device').expoSpeech);
+jest.mock('expo-speech-recognition', () => require('./fakes/device').speechRecognition);
+jest.mock('expo-file-system', () => require('./fakes/device').fileSystem);
+jest.mock('expo-sqlite', () => require('./fakes/device').sqlite);
+jest.mock('expo-secure-store', () => require('./fakes/device').secureStore);
+jest.mock('expo-crypto', () => ({ randomUUID: () => require('node:crypto').randomUUID() }));
+jest.mock('expo-keep-awake', () => ({ activateKeepAwakeAsync: async () => undefined, deactivateKeepAwake: async () => undefined }));

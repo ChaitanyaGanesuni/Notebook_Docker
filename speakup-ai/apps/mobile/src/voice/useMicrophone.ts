@@ -56,6 +56,7 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
   const poll = useRef<ReturnType<typeof setInterval> | null>(null);
   const startedAt = useRef(0);
   const run = useRef(0);
+  const wanted = useRef(false);
   const reading = useRef(onReading);
   useEffect(() => {
     reading.current = onReading;
@@ -81,6 +82,7 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
     recorder.record();
     startedAt.current = Date.now();
     const gate = createVoiceGate();
+    if (poll.current) clearInterval(poll.current);
     poll.current = setInterval(() => {
       const s = recorder.getStatus();
       if (s.isRecording && s.metering !== undefined) listen(s.metering, gate);
@@ -90,12 +92,18 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
   const start = useCallback(
     async (o: { captions: boolean }) => {
       const mine = ++run.current;
+      wanted.current = true;
       setCaptions('');
       setState('starting');
       try {
         await askForMicrophone();
-        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
         if (mine !== run.current) return;
+        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+        if (mine !== run.current) {
+          // Cancelled meanwhile: hand the audio back unless a newer recording needs it.
+          if (!wanted.current) await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
+          return;
+        }
         const wantsCaptions = o.captions && canCaption() && (await captionPermission());
         const callbacks = (onFailure: () => void) => ({ onCaption: (t: string) => mine === run.current && setCaptions(t), onLevel: () => undefined as void, onFailure });
 
@@ -128,6 +136,7 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
         }
         if (mine !== run.current) {
           // Cancelled while the microphone was still opening.
+          if (!wanted.current) stopPolling();
           if (!recognizer.current?.records) await recorder.stop().catch(() => undefined);
           return;
         }
@@ -137,10 +146,11 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
         throw err instanceof MicError ? err : new MicError('UNAVAILABLE', 'The microphone could not be started. Another app may be using it.');
       }
     },
-    [listen, recorder, startRecorder],
+    [listen, recorder, startRecorder, stopPolling],
   );
 
   const release = useCallback(async () => {
+    wanted.current = false;
     stopPolling();
     await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => undefined);
   }, [stopPolling]);
@@ -200,6 +210,8 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
       recognizer.current?.abort();
       recognizer.current = null;
       if (poll.current) clearInterval(poll.current);
+      if (wanted.current) void setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true }).catch(() => undefined);
+      wanted.current = false;
       // Leaving the screen must always close the microphone, in browsers too.
       try {
         if (recorder.getStatus().isRecording) void recorder.stop().catch(() => undefined);
