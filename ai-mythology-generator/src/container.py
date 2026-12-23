@@ -5,20 +5,21 @@ from dataclasses import dataclass
 from providers.blender_provider import Blender, BlenderAnimationProvider, BlenderImageProvider
 from providers.comfyui_provider import ComfyUIImageProvider
 from providers.ffmpeg_provider import FFmpegAnimationProvider
+from providers.film_provider import FilmAnimationProvider, FilmImageProvider, FilmStudio
 from providers.mock_provider import MockImageProvider, PlaceholderTTSProvider
 from providers.story_provider import LocalLLMStoryProvider, TemplateStoryProvider
+from providers.studio_voice import StudioVoiceProvider
 from providers.tts_provider import PiperTTSProvider
 from providers.wan_provider import WanAnimationProvider
 from src.animation_engine import AnimationEngine
 from src.assets import AssetStore
-from src.audio_synth import SOUND_EFFECTS
 from src.character_engine import CharacterEngine
-from src.config import Settings, load_settings
+from src.config import PROJECT_ROOT, Settings, load_settings
 from src.database import Database
 from src.errors import AppError
 from src.image_engine import ImageEngine
 from src.metadata_engine import MetadataEngine
-from src.music_engine import MusicEngine
+from src.music_engine import MusicEngine, sound_names
 from src.orchestrator import Orchestrator
 from src.quality_checker import QualityChecker
 from src.scene_planner import ScenePlanner
@@ -43,8 +44,10 @@ class App:
     templates: TemplateStoryProvider
     local_llm: LocalLLMStoryProvider
     piper: PiperTTSProvider
+    studio_voice: StudioVoiceProvider
     blender: Blender
     comfyui: ComfyUIImageProvider
+    film: FilmStudio
     wan: WanAnimationProvider
     orchestrator: Orchestrator
 
@@ -69,19 +72,22 @@ def build_app(settings: Settings | None = None) -> App:
     store = AssetStore(settings, db)
     characters = CharacterEngine(settings, style)
     templates = TemplateStoryProvider()
-    local_llm = LocalLLMStoryProvider(settings.local_llm, style, list(characters.all()), list(SOUND_EFFECTS))
+    local_llm = LocalLLMStoryProvider(settings.local_llm, style, list(characters.all()), sound_names())
     piper = PiperTTSProvider(settings.data_path(settings.paths.piper_models))
+    studio_voice = StudioVoiceProvider(settings.studio_voice, settings.data_path(settings.paths.voice_cache), PROJECT_ROOT / settings.paths.voice_references)
     blender = Blender(settings.blender)
     comfyui = ComfyUIImageProvider(settings.comfyui)
     wan = WanAnimationProvider(settings.wan, comfyui.client, settings.reports_dir)
-    images = ImageEngine(store, {"mock": MockImageProvider(), "blender": BlenderImageProvider(blender), "comfyui": comfyui})
-    animation = AnimationEngine(store, FFmpegAnimationProvider(), {"blender": BlenderAnimationProvider(blender), "wan": wan})
-    voice = VoiceEngine(settings, store, {"piper": piper, "placeholder": PlaceholderTTSProvider()})
+    film = FilmStudio(settings.film, settings.data_path(settings.paths.film_cache))
+    images = ImageEngine(store, {"mock": MockImageProvider(), "blender": BlenderImageProvider(blender), "comfyui": comfyui, "film": FilmImageProvider(film)})
+    animation = AnimationEngine(store, FFmpegAnimationProvider(), {
+        "blender": BlenderAnimationProvider(blender), "wan": wan, "film": FilmAnimationProvider(film, style.visual_styles["realistic"]["motion"])})
+    voice = VoiceEngine(settings, store, {"piper": piper, "studio": studio_voice, "placeholder": PlaceholderTTSProvider()})
     music = MusicEngine(settings, store)
     orchestrator = Orchestrator(
         settings, db, store, StoryEngine({"template": templates, "local_llm": local_llm}, settings.narration),
         ScenePlanner(style, settings.narration), characters, images, animation, voice, music,
         SubtitleEngine(settings, store), VideoEditor(settings, store, style), QualityChecker(settings, store),
         MetadataEngine(settings, store, style))
-    return App(settings, style, db, store, characters, images, animation, voice, music, templates, local_llm, piper, blender, comfyui, wan,
+    return App(settings, style, db, store, characters, images, animation, voice, music, templates, local_llm, piper, studio_voice, blender, comfyui, film, wan,
                orchestrator)

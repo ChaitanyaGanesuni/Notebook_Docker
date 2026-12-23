@@ -56,7 +56,8 @@ T = TypeVar("T")
 STORY_FIELDS = {"topic", "language", "duration_seconds", "scene_count", "category", "audience", "tone", "story_provider", "seed"}
 
 
-ANIMATION_LABELS = {"ffmpeg": "FFmpeg", "blender": "3D animation", "wan": "Wan 2.1"}
+ANIMATION_LABELS = {"ffmpeg": "FFmpeg", "blender": "3D animation", "wan": "Wan 2.1", "film": "Realistic motion"}
+BATCH_SHARE = 0.95  # of a stage, when the provider makes all shots together
 
 
 class Orchestrator:
@@ -355,7 +356,7 @@ class Orchestrator:
         provider.check_available()
         self.voice.preflight(job.config, job.plan, job.job_id)
         cast = self.characters.all()
-        needed = list(dict.fromkeys(c for shot in job.plan.shots for c in shot.character_ids))
+        needed = list(dict.fromkeys(c for shot in job.plan.shots for c in shot.character_ids)) if provider.uses_character_pictures else []
         for index, character_id in enumerate(needed):
             self._progress(job.job_id, stage, index / len(needed), f"Character: {cast[character_id].name}")
             source = provider if provider.supports_character(character_id) else self.images.providers["mock"]
@@ -369,11 +370,15 @@ class Orchestrator:
         cast = self.characters.all()
         total = len(job.plan.shots)
         placeholders, missing = 0, [s.scene_id for s in job.plan.shots if not provider.supports(s)]
+        shots = []
+        for scene in job.plan.shots:
+            people = [cast[c] for c in scene.character_ids]
+            shots.append((scene, job.plan.seeds[scene.scene_id], people, [r for p in people if (r := self.characters.existing_reference(p, provider.name))]))
         try:
-            for index, scene in enumerate(job.plan.shots):
-                self._progress(job.job_id, stage, index / total, f"Image {index + 1} of {total}")
-                people = [cast[c] for c in scene.character_ids]
-                references = [r for p in people if (r := self.characters.existing_reference(p, provider.name))]
+            begin = self._batch(job.job_id, stage, f"Making {total} pictures",
+                                lambda report: self.images.prepare(job.job_id, shots, job.config, self.frame_size(job.config), report))
+            for index, (scene, _, people, references) in enumerate(shots):
+                self._progress(job.job_id, stage, begin + (1 - begin) * index / total, f"Image {index + 1} of {total}")
                 asset, created = self._attempt(job.job_id, stage, lambda s=scene, p=people, r=references: self.images.generate_scene(
                     job.job_id, s, job.plan.seeds[s.scene_id], job.config, self.frame_size(job.config), p, r))
                 placeholders += asset.is_placeholder
@@ -393,22 +398,48 @@ class Orchestrator:
         fps, total = self.settings.video.fps, len(job.plan.shots)
         voices = {v.scene_id: v for v in self._voices(job)}
         entries = [entry for entry, scene in zip(job.timeline.entries, job.plan.scenes, strict=True) for _ in scene.shots]
-        for index, (scene, cut, entry) in enumerate(zip(job.plan.shots, job.timeline.cuts, entries, strict=True)):
-            self._progress(job.job_id, stage, index / total, f"Clip {index + 1} of {total}")
-
-            def progress(share: float, index: int = index) -> None:
-                self._check_cancel(job.job_id)
-                self._progress(job.job_id, stage, (index + share) / total)
-
+        shots = []
+        for scene, cut, entry in zip(job.plan.shots, job.timeline.cuts, entries, strict=True):
             frames, mouth = job.timeline.footage(cut), []
             if scene.speaker in scene.character_ids:  # the mouth on screen follows the recording
                 mouth = loudness(self.store.absolute(voices[entry.scene_id]), fps, cut.start_frame / fps - entry.narration_start, frames)
-            _, failure = self._attempt(job.job_id, stage, lambda s=scene, f=frames, cb=progress, pr=provider, m=mouth: self.animation.animate_scene(
-                job.job_id, s, self._image(job, s), f, self.frame_size(job.config), fps, job.plan.seeds[s.scene_id], pr, cb, m))
+            shots.append((scene, self._image(job, scene), frames, job.plan.seeds[scene.scene_id], mouth))
+        begin = 0.0
+        try:
+            begin = self._batch(job.job_id, stage, f"Making {total} clips",
+                                lambda report: self.animation.prepare(job.job_id, shots, self.frame_size(job.config), fps, provider, report))
+        except JobCancelledError:
+            raise
+        except AppError as exc:
+            notes.append(f"{label} stopped working, FFmpeg was used instead: {exc}")
+            provider = self.animation.default
+        for index, (scene, image, frames, seed, mouth) in enumerate(shots):
+            start = begin + (1 - begin) * index / total
+            self._progress(job.job_id, stage, start, f"Clip {index + 1} of {total}")
+
+            def progress(share: float, start: float = start) -> None:
+                self._check_cancel(job.job_id)
+                self._progress(job.job_id, stage, start + (1 - begin) * share / total)
+
+            _, failure = self._attempt(job.job_id, stage, lambda s=scene, i=image, f=frames, n=seed, cb=progress, pr=provider, m=mouth: self.animation.animate_scene(
+                job.job_id, s, i, f, self.frame_size(job.config), fps, n, pr, cb, m))
             if failure:  # do not spend minutes failing the same way on every scene
                 notes.append(f"{label} stopped working at {scene.scene_id}, FFmpeg was used instead: {failure}")
                 provider = self.animation.default
         self._set_warnings(job.job_id, stage, notes)
+
+    def _batch(self, job_id: str, stage: JobStatus, message: str, work: Callable[[Callable[[float], None]], None]) -> float:
+        """Run a provider's batch step, if it has one. Returns the share of the stage that is done afterwards."""
+        used = False
+
+        def report(share: float) -> None:
+            nonlocal used
+            self._check_cancel(job_id)
+            self._progress(job_id, stage, BATCH_SHARE * share, None if used else message)
+            used = True
+
+        self._attempt(job_id, stage, lambda: work(report))
+        return BATCH_SHARE if used else 0.0
 
     def _image(self, job: Job, scene: Scene) -> Asset:
         image = self.store.get(job.job_id, AssetKind.IMAGE, scene.scene_id)
@@ -445,7 +476,7 @@ class Orchestrator:
             raise MediaError("Some clips are missing. Run the animation again.")
         self._progress(job.job_id, JobStatus.VIDEO_ASSEMBLY, 0.2, "Rendering the final video")
         self.editor.assemble(job.job_id, job.timeline, clips, self.store.get(job.job_id, AssetKind.MIX),
-                             self.store.get(job.job_id, AssetKind.SUBTITLES_ASS), job.config)
+                             self.store.get(job.job_id, AssetKind.SUBTITLES_ASS), job.config, self.music.hits(job.plan))
 
     def _stage_quality_check(self, job: Job) -> None:
         report, _ = self.quality.check(job, job.plan, job.timeline)

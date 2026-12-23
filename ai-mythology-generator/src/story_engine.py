@@ -11,7 +11,7 @@ from src.speech import estimate_seconds, split_sentences
 
 logger = logging.getLogger(__name__)
 
-MIN_SECONDS_PER_SCENE = 4.5
+MIN_SECONDS_PER_SCENE = 3.6
 _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _LATIN = re.compile(r"[A-Za-z]")
 
@@ -38,7 +38,7 @@ class StoryEngine:
         request = StoryRequest(
             topic=config.topic, language=config.language, duration_seconds=config.duration_seconds,
             scene_count=config.scene_count, category=config.category, audience=config.audience, tone=config.tone,
-            seed=config.seed, template_id=template_id, speaking_speed=config.speaking_speed,
+            seed=config.seed, template_id=template_id, speaking_speed=config.speaking_speed, visual_style=config.visual_style,
             speech_seconds=speech_budget(config.duration_seconds, config.scene_count, self.narration),
         )
         name = "template" if template_id else config.story_provider

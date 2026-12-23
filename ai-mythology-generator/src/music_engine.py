@@ -3,23 +3,40 @@
 import json
 import logging
 import re
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
 
 from src.assets import AssetStore, fingerprint
+from src.audio_fx import compress, echo, shape_tone
 from src.audio_synth import SOUND_EFFECTS, background_music, sound_effect
-from src.config import Settings
+from src.config import PROJECT_ROOT, Settings
 from src.errors import InputError, MediaError
 from src.ffmpeg_utils import read_audio, run_ffmpeg, write_wav
-from src.models import Asset, AssetKind, JobConfig, ScenePlan, Timeline
+from src.models import Asset, AssetKind, JobConfig, ScenePlan, Timeline, TimelineEntry
 
 logger = logging.getLogger(__name__)
 
 AUDIO_SUFFIXES = (".wav", ".mp3", ".ogg", ".flac", ".m4a")
 ORIGINAL = "Original: synthesised by this app, no third-party material"
 # Ambience runs through the whole scene; the others are accents near its start.
-AMBIENCE = {"rain", "wind", "river", "ocean", "fire", "birds", "temple_ambience"}
+AMBIENCE = {"rain", "wind", "river", "ocean", "fire", "birds", "temple_ambience", "heartbeat"}
+SOUND_LIBRARY = PROJECT_ROOT / "assets" / "sound_library"
+# A voice that is easy to follow on a phone speaker: less rumble, a warm chest, clear consonants, softer hiss.
+VOICE_TONE = ((20, -30), (60, -12), (90, 0), (170, 1.5), (320, -1.0), (700, 0), (3000, 2.5), (5500, 2.0), (9000, 0), (20000, -4))
+HITS = {"boom": 0.45, "step": 0.6, "stone_break": 0.8, "explosion": 1.0}
+NARRATOR_ECHO, TEMPLE_ECHO = (0.9, 0.07), (2.4, 0.30)  # (seconds, how much)
+
+
+def recordings() -> dict[str, dict]:
+    """The recorded sounds that come with the app: {name: {"kind", "lead", "licence", "title", "source"}}."""
+    path = SOUND_LIBRARY / "library.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def sound_names() -> list[str]:
+    return sorted({*SOUND_EFFECTS, *recordings()})
 
 
 def db(value: float) -> float:
@@ -51,6 +68,10 @@ class MusicEngine:
         self.store = store
         self.music_dir = settings.data_path(settings.paths.music)
         self.effects_dir = settings.data_path(settings.paths.sound_effects)
+
+    @cached_property
+    def recordings(self) -> dict[str, dict]:
+        return recordings()
 
     # --- library -------------------------------------------------------------------------------------
 
@@ -109,9 +130,10 @@ class MusicEngine:
         self.store.register(job_id, AssetKind.NARRATION, narration_path, key, voices[0].provider,
                             is_placeholder=any(v.is_placeholder for v in voices))
 
-        mix = np.repeat(narration[:, None], 2, axis=1)
+        mix = np.repeat(narration[:, None], 2, axis=1) + self._echo(narration, plan, timeline, voices)
         duck = self._ducking(narration, rate, db(audio.ducking_db))[:, None]
-        music = self._music(config, timeline.duration, length, credits)
+        climax = next((e.start_frame / timeline.fps for s, e in zip(plan.scenes, timeline.entries, strict=True) if s.role == "climax"), None)
+        music = self._music(config, timeline.duration, length, credits, climax)
         if music is not None:
             music *= db(audio.music_db) / max(_rms(music), 1e-6)
             mix += _fade(music, rate, audio.fade_in_seconds, audio.fade_out_seconds) * duck
@@ -130,7 +152,7 @@ class MusicEngine:
 
     def _files_key(self, plan: ScenePlan, config: JobConfig) -> list:
         files = [self.music_dir / config.music] if config.music not in ("procedural", "none") else []
-        files += [p for s in plan.scenes for name in s.sound_effects if (p := self._custom_effect(name))]
+        files += [p for s in plan.scenes for name in s.sound_effects if (p := self._recording(name.split("@")[0])[0])]
         return [(p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in files if p.exists()]
 
     def _narration(self, timeline: Timeline, voices: list[Asset], length: int) -> np.ndarray:
@@ -139,12 +161,30 @@ class MusicEngine:
         clips = {v.scene_id: read_audio(self.store.absolute(v), rate)[:, 0] for v in voices}
         level = _rms(np.concatenate(list(clips.values())))
         for entry in timeline.entries:
-            clip = _fade(clips[entry.scene_id], rate, 0.008, 0.02) * (db(-18) / level)
+            clip = compress(shape_tone(clips[entry.scene_id] * (db(-18) / level), rate, VOICE_TONE), rate)
+            clip = _fade(clip * (db(-18) / max(_rms(clip), 1e-6)) ** 0.7, rate, 0.008, 0.02)  # most of the way to one loudness
             start = round(entry.narration_start * rate)
             clip = clip[:length - start]
             track[start:start + len(clip)] += clip
         # Tame isolated peaks so the voice can sit well above the music without clipping.
         return np.tanh(track * 1.1) / 1.1
+
+    def _echo(self, narration: np.ndarray, plan: ScenePlan, timeline: Timeline, voices: list[Asset]) -> np.ndarray:
+        """The hall around the voices: hardly any for the narrator, a lot for the gods."""
+        rate, wet = self.settings.audio.sample_rate, np.zeros((len(narration), 2), np.float32)
+        if any(v.is_placeholder for v in voices):
+            return wet
+        divine = {v.scene_id for v in voices if v.meta.get("echo")}
+        for (seconds, amount), wanted in ((NARRATOR_ECHO, False), (TEMPLE_ECHO, True)):
+            send = np.zeros_like(narration)
+            for entry in timeline.entries:
+                if (entry.scene_id in divine) == wanted:
+                    start = round(entry.narration_start * rate)
+                    stop = start + round(entry.narration_duration * rate)
+                    send[start:stop] = narration[start:stop]
+            if send.any():
+                wet += amount * echo(send, rate, seconds)
+        return wet
 
     @staticmethod
     def _ducking(narration: np.ndarray, rate: int, depth: float) -> np.ndarray:
@@ -160,7 +200,7 @@ class MusicEngine:
             gain[i] = current
         return np.interp(np.arange(len(narration)) / hop, np.arange(frames), gain).astype(np.float32)
 
-    def _music(self, config: JobConfig, seconds: float, length: int, credits: list[dict]) -> np.ndarray | None:
+    def _music(self, config: JobConfig, seconds: float, length: int, credits: list[dict], climax: float | None = None) -> np.ndarray | None:
         rate = self.settings.audio.sample_rate
         if config.music == "none":
             return None
@@ -174,9 +214,12 @@ class MusicEngine:
             licence = self.licence_of(path)
             if licence is None:
                 raise InputError(f"'{path.name}' has no licence information. Add it in Settings before using this track.")
-            credits.append({"use": "music", **licence})
+            credits.append({"use": "music", **{k: v for k, v in licence.items() if k != "climax_at"}})
             track = read_audio(path, rate, 2)
-            track = np.tile(track, (length // len(track) + 1, 1))
+            start = 0
+            if climax is not None and "climax_at" in licence:  # let the music burst out exactly when the story does
+                start = max(0, round((float(licence["climax_at"]) - climax) * rate))
+            track = np.tile(track, ((start + length) // len(track) + 1, 1))[start:]
         if len(track) < length:
             track = np.pad(track, ((0, length - len(track)), (0, 0)))
         return track[:length].copy()
@@ -189,30 +232,69 @@ class MusicEngine:
                 return path
         return None
 
+    def _recording(self, name: str) -> tuple[Path | None, dict]:
+        """(file, details) of a sound: the user's own recording first, then the one that comes with the app."""
+        custom = self._custom_effect(name)
+        if custom:
+            return custom, self.licence_of(custom)
+        if name in self.recordings:
+            return SOUND_LIBRARY / f"{name}.ogg", self.recordings[name]
+        return None, {"title": name, "licence": ORIGINAL}
+
+    @staticmethod
+    def _span(entry: TimelineEntry, shots: list, fps: int, number: str) -> tuple[float, float]:
+        """(start, end) in seconds of the whole scene, or from its shot `number` on."""
+        end = (entry.start_frame + entry.frames) / fps
+        first = min(int(number or 1), len(shots)) - 1
+        return (entry.start_frame if not first else shots[first].start_frame) / fps, end
+
+    @staticmethod
+    def hits(plan: ScenePlan) -> dict[str, float]:
+        """Shots that begin with a blow the picture should feel, and how hard it is."""
+        found: dict[str, float] = {}
+        for scene in plan.scenes:
+            for wanted in scene.sound_effects:
+                name, _, number = wanted.partition("@")
+                shot = scene.shots[min(int(number or 1), len(scene.shots)) - 1].scene_id
+                if name in HITS:
+                    found[shot] = max(found.get(shot, 0), HITS[name])
+        return found
+
     def _effects(self, plan: ScenePlan, timeline: Timeline, seed: int, length: int, credits: list[dict]) -> np.ndarray:
+        """Place every sound. "boom" starts with its scene, "boom@2" with the second shot; a riser ends where the scene ends."""
         rate, bus = self.settings.audio.sample_rate, np.zeros((length, 2), np.float32)
         credited = set()
         for index, (scene, entry) in enumerate(zip(plan.scenes, timeline.entries, strict=True)):
-            seconds = entry.frames / timeline.fps + 0.4  # let effects ring past the cut
-            for slot, name in enumerate(scene.sound_effects):
-                custom = self._custom_effect(name)
-                if custom:
-                    clip = read_audio(custom, rate)[:int(seconds * rate), 0]
-                    info = self.licence_of(custom)
+            shots = [c for c in timeline.cuts if c.shot_id.startswith(scene.scene_id)]
+            for slot, wanted in enumerate(scene.sound_effects):
+                name, _, number = wanted.partition("@")
+                begin, end = self._span(entry, shots, timeline.fps, number)
+                path, info = self._recording(name)
+                kind = info.get("kind") or ("ambience" if name in AMBIENCE else "accent")
+                seconds = end - begin + (0.4 if kind == "ambience" or not path else 3.0)  # let sounds ring past the cut
+                if path:
+                    clip = read_audio(path, rate)[:, 0]
+                    if kind == "riser":
+                        clip = clip[-round((end - begin) * rate):]
+                        begin = end - len(clip) / rate
+                    elif kind == "ambience":
+                        clip = np.tile(clip, int(seconds * rate) // len(clip) + 1)
+                    begin -= float(info.get("lead", 0))
+                    clip = clip[:int(seconds * rate)]
                 elif name in SOUND_EFFECTS:
                     clip = sound_effect(name, seconds, rate, seed * 100 + index * 10 + slot)
-                    info = {"title": name, "licence": ORIGINAL}
                 else:
                     logger.warning("Unknown sound effect '%s' skipped", name)
                     continue
                 if name not in credited:
                     credited.add(name)
-                    credits.append({"use": "sound effect", **info})
-                gain = db(self.settings.audio.sfx_db - (6 if name in AMBIENCE else 0) - 2 * slot)
-                clip = _fade(clip / max(np.abs(clip).max(), 1e-6), rate, 0.35 if name in AMBIENCE else 0.005, 0.5) * gain
-                start = round(entry.start_frame / timeline.fps * rate)
+                    credits.append({"use": "sound effect", **{k: v for k, v in info.items() if k not in ("kind", "lead")}})
+                gain = db(self.settings.audio.sfx_db - (6 if kind == "ambience" else 0) - (0 if path else 2 * slot))
+                fades = {"ambience": (0.35, 0.5), "riser": (0.2, 0.01), "accent": (0.005, 0.5)}[kind]
+                clip = _fade(clip / max(np.abs(clip).max(), 1e-6), rate, *fades) * gain
+                start = max(0, round(begin * rate))
                 clip = clip[:length - start]
-                pan = 0.5 + (0.12 if slot % 2 else -0.12)
+                pan = 0.5 + (0.12 if slot % 2 else -0.12) * (kind == "ambience" or not path)
                 bus[start:start + len(clip)] += np.stack([clip * (1 - pan) * 2, clip * pan * 2], axis=1)
         return bus
 

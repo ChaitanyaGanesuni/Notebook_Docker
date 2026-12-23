@@ -1,0 +1,114 @@
+{
+  "boom": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Boom",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/255111 (CinematicBoom_Re-created_Rhapsodize.wav by rhapsodize), freesound.org/s/430977 (Big impact.wav by AudioPapkin)"
+  },
+  "step": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Step",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/369075 (VSH-02-fist-slam-concrete wall-long.wav by newagesoup), freesound.org/s/132929 (Explosion and Rubble/Debris by CkSned)"
+  },
+  "rumble": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Rumble",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/431390 (Short Increasing Rumble by epicdude959), freesound.org/s/361592 (Explosion drop.mp3 by Dasgoat), freesound.org/s/132929 (Explosion and Rubble/Debris by CkSned)"
+  },
+  "whoosh": {
+    "kind": "accent",
+    "lead": 0.12,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Whoosh",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/402238 (Simple Swoosh_04.wav by s-cheremisinov), freesound.org/s/402204 (Simple Swoosh_27.wav by s-cheremisinov)"
+  },
+  "whip": {
+    "kind": "accent",
+    "lead": 0.1,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Whip",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/402238 (Simple Swoosh_04.wav by s-cheremisinov), freesound.org/s/394099 (Whip Crack Swish by deleted_user_6479820), freesound.org/s/395342 (Woosh 7 by ihitokage)"
+  },
+  "stone_break": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Stone break",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/367622 (Explosion with Debris.wav by FxKid2), freesound.org/s/132929 (Explosion and Rubble/Debris by CkSned), freesound.org/s/435414 (explosion11.wav by V-ktor)"
+  },
+  "explosion": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Explosion",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/366086 (Huge Explosion Part 3 - Long Crash by benjaminharveydesign), freesound.org/s/401609 (Air Explosion.wav by 1histori), freesound.org/s/255111 (CinematicBoom_Re-created_Rhapsodize.wav by rhapsodize)"
+  },
+  "riser": {
+    "kind": "riser",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Riser",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/430977 (Big impact.wav by AudioPapkin), freesound.org/s/378174 (windexplode reverse.wav by ghettovan), freesound.org/s/399234 (Bar chimes 01.wav by ubik83)"
+  },
+  "heartbeat": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Heartbeat",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/130408 (ghe_7.wav by mmiron)"
+  },
+  "wind": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Wind",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/256862 (Howling Wind by Kodack), freesound.org/s/422863 (WindWhistleReverb2.wav by ciaranm758)"
+  },
+  "thunder": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Thunder",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/240791 (thunder 3 by greenvwbeetle), freesound.org/s/399327 (thunder - thunder roll 01.wav by Anthousai)"
+  },
+  "choir": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Choir",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/392172 (AHHHH by random_intruder), freesound.org/s/394226 (Haaaa Epiphany Choir by daalvinz)"
+  },
+  "bowl": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Bowl",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/421829 (Tibetan bowl_center hit.wav by dersinnsspace)"
+  },
+  "gong": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Gong",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/411370 (Gong_01.wav by penetrermind)"
+  },
+  "chimes": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Chimes",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/399234 (Bar chimes 01.wav by ubik83)"
+  },
+  "fire": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Fire",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/422742 (Fire_Crackle_1.wav by KieranKeegan), freesound.org/s/422851 (Fire_Crackle_01.wav by IPaddeh), freesound.org/s/386379 (Torch - Ignite flame on by ldezem)"
+  }
+}

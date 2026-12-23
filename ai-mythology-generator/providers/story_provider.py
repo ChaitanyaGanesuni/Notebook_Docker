@@ -31,10 +31,11 @@ _ALTERNATE_MOVE = {"zoom_in": "pan_right", "zoom_out": "zoom_in", "pan_left": "z
 
 
 def _insert(text: str) -> Insert:
-    """Templates write a cutaway as "angle | movement | characters | what we see | 3D scene"; the last part is optional."""
-    angle, movement, who, description, *stage = (part.strip() for part in text.split("|"))
+    """Templates write a cutaway as "angle | movement | characters | what we see | 3D scene | what moves"; the last two are optional."""
+    angle, movement, who, description, *rest = (part.strip() for part in text.split("|"))
+    stage, motion = [*rest, "", ""][:2]
     return Insert(visual_description=description, camera_angle=angle, camera_movement=movement,
-                  character_ids=[c.strip() for c in who.split(",") if c.strip()], stage=stage[0] if stage else "")
+                  character_ids=[c.strip() for c in who.split(",") if c.strip()], stage=stage, animation_instructions=motion)
 
 
 @dataclass
@@ -70,9 +71,9 @@ class TemplateStoryProvider(StoryProvider):
         return list(dict.fromkeys(w for w in words if w not in ignored and len(w) > 1 and not w.isdigit()))
 
     def match(self, topic: str, category: StoryCategory | None, template_id: str | None = None,
-              seed: int = 0) -> TopicMatch:
+              seed: int = 0, visual_style: str = "") -> TopicMatch:
         words = self.topic_words(topic)
-        candidates = [t for t in self.templates if category is None or t["category"] == category]
+        candidates = [t for t in self.templates if (category is None or t["category"] == category) and t.get("look") in (None, visual_style)]
         if template_id:
             candidates = [t for t in self.templates if t["id"] == template_id]
             if not candidates:
@@ -87,16 +88,19 @@ class TemplateStoryProvider(StoryProvider):
         scored = [(matched_by(t), t) for t in candidates]
         best = max(len(m) for m, _ in scored)
         tied = [(m, t) for m, t in scored if len(m) == best]
+        tied = [(m, t) for m, t in tied if best and t.get("look")] or tied  # written for this very look
         matched, template = tied[seed % len(tied)]
         return TopicMatch(template, matched, [w for w in words if w not in matched])
 
     def generate(self, request: StoryRequest) -> Story:
-        match = self.match(request.topic, request.category, request.template_id, request.seed)
+        match = self.match(request.topic, request.category, request.template_id, request.seed, request.visual_style)
         template, language = match.template, request.language
         title_options = template["title"][language]
         ctas = self.shared["call_to_action"][language]
         cta = ctas[request.seed % len(ctas)]
         beats = self._fit(template["beats"], request, cta)
+        for beat in beats:
+            beat.complete = "look" in template
         story = Story(
             title=title_options[request.seed % len(title_options)], story=template["story"][language], beats=beats,
             call_to_action=cta, language=language, category=template["category"],
@@ -108,7 +112,7 @@ class TemplateStoryProvider(StoryProvider):
 
     def _fit(self, raw_beats: list[dict], request: StoryRequest, cta: str) -> list[StoryBeat]:
         language = request.language
-        beats = [dict(beat, lines=[beat[language][0]], extra=beat[language][1]) for beat in raw_beats]
+        beats = [dict(beat, lines=[beat[language][0]], extra=beat[language][1], tones=list(beat.get("tone", []))) for beat in raw_beats]
 
         for order in sorted({b["drop"] for b in beats if "drop" in b}):
             if len(beats) > request.scene_count:
@@ -116,10 +120,12 @@ class TemplateStoryProvider(StoryProvider):
 
         while len(beats) < request.scene_count:
             splittable = [i for i, b in enumerate(beats) if b["extra"] and b["role"] != "hook"]
+            if not splittable:
+                raise InputError(f"This story has {len(beats)} scenes at most. Choose fewer scenes.")
             index = max(splittable, key=lambda i: len(beats[i]["extra"]))
             beat = beats[index]
             own = [_insert(text) for text in beat.get("detail", [])]  # what the story shows with its second line
-            second = dict(beat, lines=[beat["extra"]], extra="", role=f"{beat['role']}_detail",
+            second = dict(beat, lines=[beat["extra"]], extra="", role=f"{beat['role']}_detail", tones=beat["tones"][1:],
                           angle=_ALTERNATE_ANGLE.get(beat["angle"], "medium shot"),
                           move=_ALTERNATE_MOVE.get(beat["move"], "zoom_in"), sfx=[],
                           cuts=beat.get("cuts", [])[1:], stage="")
@@ -145,7 +151,7 @@ class TemplateStoryProvider(StoryProvider):
             beats[-1]["lines"].append(cta)
 
         return [
-            StoryBeat(role=b["role"], narration=" ".join(b["lines"]), visual_description=b["visual"],
+            StoryBeat(role=b["role"], narration=("\n" if b["tones"] else " ").join(b["lines"]), delivery="\n".join(b["tones"][:len(b["lines"])]), visual_description=b["visual"],
                       environment=b["env"], character_ids=b["who"], camera_angle=b["angle"],
                       camera_movement=b["move"], lighting=b["light"], animation_instructions=b["motion"],
                       sound_effects=b["sfx"], stage=b.get("stage", ""), speaker=b.get("say"), inserts=[_insert(c) for c in b.get("cuts", [])])

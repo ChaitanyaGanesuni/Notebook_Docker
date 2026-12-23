@@ -30,7 +30,8 @@ def environment_checks(app: App) -> list[tuple[str, bool | None, str]]:
         voices = app.piper.list_voices(language)
         checks.append((f"{language.label} voice", True if voices else None,
                        ", ".join(v.voice_id for v in voices) or "None installed. See: python -m src.main voices"))
-    optional = (("3D scenes (Blender)", app.blender.check_available), ("AI images (ComfyUI)", app.comfyui.check_available), ("AI video (Wan 2.1)", app.wan.check_available),
+    optional = (("3D scenes (Blender)", app.blender.check_available), ("Realistic film", lambda: app.film.check(motion=True)),
+                ("Acted voices", lambda: app.studio_voice.resolve_voice(Language.HINDI, None)), ("AI images (ComfyUI)", app.comfyui.check_available), ("AI video (Wan 2.1)", app.wan.check_available),
                 ("Local language model", app.local_llm.check_available))
     for label, check in optional:
         try:
@@ -75,7 +76,7 @@ def _make(app: App, args: argparse.Namespace) -> int:
     defaults = app.settings.defaults
     images, animation = app.default_look()
     if args.images:  # a chosen picture source also decides the matching animation, unless that was chosen too
-        images, animation = args.images, "blender" if args.images == "blender" else "ffmpeg"
+        images, animation = args.images, args.images if args.images in ("blender", "film") else "ffmpeg"
     config = JobConfig(
         topic=args.topic, language=args.language or defaults.language, duration_seconds=args.duration or defaults.duration_seconds,
         scene_count=args.scenes or defaults.scene_count, category=args.category, shots_per_scene=args.shots,
@@ -129,15 +130,15 @@ def _parser() -> argparse.ArgumentParser:
     make.add_argument("--approve", action="store_true", help="accept the story without reviewing it")
     make.add_argument("--language", choices=list(Language))
     make.add_argument("--duration", type=int, help="30 to 90 seconds")
-    make.add_argument("--scenes", type=int, help="6 to 10")
+    make.add_argument("--scenes", type=int, help="6 to 12")
     make.add_argument("--shots", type=int, default=JobConfig.model_fields["shots_per_scene"].default, help="shots per scene, 1 to 3")
     make.add_argument("--category", type=StoryCategory, choices=list(StoryCategory))
     make.add_argument("--template", help="use this built-in story")
     make.add_argument("--style", default="golden_temple")
     make.add_argument("--narration", default="storyteller")
-    make.add_argument("--images", choices=["mock", "blender", "comfyui"])
-    make.add_argument("--animation", choices=["ffmpeg", "blender", "wan"])
-    make.add_argument("--voice", choices=["piper", "placeholder"])
+    make.add_argument("--images", choices=["mock", "blender", "comfyui", "film"], help="film: realistic pictures and motion")
+    make.add_argument("--animation", choices=["ffmpeg", "blender", "wan", "film"])
+    make.add_argument("--voice", choices=["piper", "studio", "placeholder"], help="studio: acted voices, one for every character")
     make.add_argument("--voice-id")
     make.add_argument("--music", default="procedural")
     make.add_argument("--quality", choices=["draft", "preview", "final"])

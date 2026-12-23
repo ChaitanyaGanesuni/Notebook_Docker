@@ -19,10 +19,12 @@ STAGE_NAMES = {
 }
 START_TIMEOUT = 25  # seconds to wait for the worker process before reporting that it did not start
 
-IMAGE_CHOICES = {"blender": "3D scenes (Blender)", "mock": "Drawn placeholders", "comfyui": "AI images (ComfyUI, needs a GPU)"}
-ANIMATION_CHOICES = {"blender": "3D animation (Blender)", "ffmpeg": "Camera movement over still pictures", "wan": "AI video (Wan 2.1, needs a tested GPU)"}
-IMAGE_SOURCES = {"blender": "3D scene", "mock": "Drawn placeholder", "comfyui": "AI image", "user": "Your picture"}
-CLIP_SOURCES = {"blender": "3D animation", "ffmpeg": "Camera movement", "wan": "AI video"}
+IMAGE_CHOICES = {"blender": "3D scenes (Blender)", "mock": "Drawn placeholders", "comfyui": "AI images (ComfyUI, needs a GPU)",
+                 "film": "Realistic film (hours without a GPU)"}
+ANIMATION_CHOICES = {"blender": "3D animation (Blender)", "ffmpeg": "Camera movement over still pictures", "wan": "AI video (Wan 2.1, needs a tested GPU)",
+                     "film": "Realistic motion (Wan 2.2, hours without a GPU)"}
+IMAGE_SOURCES = {"blender": "3D scene", "mock": "Drawn placeholder", "comfyui": "AI image", "film": "Realistic AI picture", "user": "Your picture"}
+CLIP_SOURCES = {"blender": "3D animation", "ffmpeg": "Camera movement", "wan": "AI video", "film": "Realistic AI motion"}
 
 
 @st.cache_resource

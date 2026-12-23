@@ -48,13 +48,13 @@ class ScenePlanner:
                 raise InputError(f"Scene {index} uses unknown characters: {', '.join(missing)}. "
                                  "Add them in the Character Library or remove them.")
             scene = Scene(
-                scene_id=f"scene_{index:02d}", duration=duration, narration=beat.narration,
+                scene_id=f"scene_{index:02d}", role=beat.role, duration=duration, narration=beat.narration,
                 visual_description=beat.visual_description, positive_prompt="",
-                negative_prompt=self.style.negative_prompt, character_ids=beat.character_ids,
+                negative_prompt=self.style.visual_styles.get(config.visual_style, {}).get("negative") or self.style.negative_prompt, character_ids=beat.character_ids,
                 environment=beat.environment, camera_angle=beat.camera_angle,
                 camera_movement=beat.camera_movement if beat.camera_movement in CAMERA_MOVEMENTS else "zoom_in",
                 lighting=beat.lighting or "golden_hour",
-                animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects, speaker=beat.speaker,
+                animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects, speaker=beat.speaker, delivery=beat.delivery,
                 stage=beat.stage,
                 inserts=[i.model_copy() for i in (beat.inserts or self._default_inserts(beat, characters))[:self._insert_count(duration, config)]],
             )
@@ -68,7 +68,7 @@ class ScenePlanner:
     @staticmethod
     def _default_inserts(beat: StoryBeat, characters: dict[str, CharacterProfile]) -> list[Insert]:
         """Cutaways for beats that have none: the first character's face, then a moving detail."""
-        if beat.stage:  # a staged 3D shot is complete; an invented cutaway would have no 3D scene
+        if beat.stage or beat.complete:  # a staged 3D shot is complete; an invented cutaway would have no 3D scene
             return []
         inserts = []
         if beat.character_ids:
@@ -96,6 +96,8 @@ class ScenePlanner:
         style = self.style.visual_styles.get(visual_style)
         if style is None:
             raise InputError(f"Unknown visual style '{visual_style}'.")
+        if style.get("realistic"):
+            return self._realistic_prompt(scene, style["prompt"], [characters[c] for c in scene.character_ids])
         return _join_prompt(self.prompt.substitute(
             camera_angle=scene.camera_angle, visual_description=scene.visual_description,
             characters=", ".join(characters[c].prompt_tag for c in scene.character_ids),
@@ -103,6 +105,17 @@ class ScenePlanner:
             lighting=self.style.lighting.get(scene.lighting, scene.lighting),
             visual_style=style["prompt"], base_prompt=self.style.base_prompt,
         ))
+
+    def _realistic_prompt(self, scene: Scene, look: str, cast: list[CharacterProfile]) -> str:
+        """Whole sentences, which newer picture models follow far better than lists of words."""
+        people = []
+        for person in cast:
+            people.append(person.realistic_face or f"{person.name}: {person.appearance}, {person.facial_features}, {person.hairstyle}.")
+            if "close-up" not in scene.camera_angle:  # naming clothes in a close-up makes the camera step back
+                people.append(person.realistic_clothes or f"Clothing: {person.clothing}, {person.accessories}.")
+        place = self.style.environments.get(scene.environment, scene.environment)
+        light = self.style.lighting.get(scene.lighting, scene.lighting)
+        return " ".join([f"{scene.camera_angle.capitalize()} of {scene.visual_description}.", *people, f"The place: {place}.", f"The light: {light}.", look])
 
     def _durations(self, story: Story, config: JobConfig) -> list[float]:
         """Share the requested duration in proportion to how long each narration takes to speak."""

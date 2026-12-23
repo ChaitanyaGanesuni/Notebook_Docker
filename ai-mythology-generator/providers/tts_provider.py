@@ -13,6 +13,7 @@ from src.config import PROJECT_ROOT
 from src.errors import InputError, MissingVoiceModelError, ProviderUnavailableError, TransientError
 from src.models import Language, NarrationSegment
 from src.speech import split_sentences
+from src.speech_timing import word_times
 
 logger = logging.getLogger(__name__)
 
@@ -132,6 +133,7 @@ class PiperTTSProvider(TTSProvider):
                 clock += len(pieces[-1]) / rate
             samples = np.concatenate(chunks).astype(np.float32)
             pieces.append(samples)
-            segments.append(NarrationSegment(text=sentence, start=clock, end=clock + len(samples) / rate))
+            words = [(clock + a, clock + b) for a, b in word_times(samples, rate, sentence)]
+            segments.append(NarrationSegment(text=sentence, start=clock, end=clock + len(samples) / rate, words=words))
             clock = segments[-1].end
         return SpeechResult(np.concatenate(pieces), rate, segments)

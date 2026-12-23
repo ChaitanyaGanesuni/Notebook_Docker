@@ -77,7 +77,7 @@ class CharacterEngine:
     @staticmethod
     def profile_key(profile: CharacterProfile) -> dict:
         """The parts of a profile that change how it is drawn."""
-        return profile.model_dump(exclude={"reference_image_path", "name"})
+        return profile.model_dump(exclude={"reference_image_path", "name", "realistic_face", "realistic_clothes", "voice_style"})
 
     def reference_prompt(self, profile: CharacterProfile) -> str:
         text = self.prompt.substitute(profile.model_dump(), reference_style=self.style.character_reference_prompt,

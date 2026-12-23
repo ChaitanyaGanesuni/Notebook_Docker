@@ -1,0 +1,171 @@
+# Stories written for the realistic film look. `look` keeps them away from the 3D scenes, which cannot show these shots.
+# A new line inside a text starts a new breath with its own `tone`; the second text of a pair is only used when there is time.
+# A cutaway is "angle | camera | characters | what we see | 3D scene | what moves". A sound can start on a later shot: boom@2.
+- id: shiva_markandeya_film
+  look: realistic
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "पुराणों में मिलने वाली मार्कंडेय की पारंपरिक कथा का संक्षिप्त रूपांतर। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional story of Markandeya found in the Puranas. Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, markandeya, markandey, yama, yamraj, death, noose, boy, devotion, devotee, bhakti, faith, power, protection, immortal, शिव, महादेव, मार्कंडेय, यम, यमराज, मृत्यु, काल, भक्ति, भक्त, श्रद्धा, शक्ति, शरण, अमर]
+  title:
+    hi: ["जब मृत्यु ख़ुद डर गई", "वह लड़का जो कभी नहीं मरा"]
+    en: ["The Night Death Was Afraid", "The Boy Who Never Died"]
+  story:
+    hi: "सोलह साल के मार्कंडेय को पता है कि आज रात उसकी मृत्यु तय है। यमराज उसे लेने आते हैं, पर वह महादेव को नहीं छोड़ता। यम का पाश शिवलिंग पर गिरता है, और महादेव स्वयं प्रकट होते हैं। उस रात मृत्यु को लौटना पड़ता है।"
+    en: "Sixteen-year-old Markandeya knows that he is destined to die tonight. Yama comes for him, but the boy will not let go of Mahadev. The noose falls on the Shivling, and Mahadev himself appears. That night, Death has to turn back."
+  beats:
+    - role: hook
+      hi: ["उसे पता था... आज रात वह मर जाएगा।\nउम्र? सिर्फ़ सोलह साल।", ""]
+      en: ["He knew it. Tonight, he would die.\nHis age? Only sixteen.", ""]
+      tone: ["whispering, full of suspense\nshocked, heavy", ""]
+      visual: "the terrified eyes of the boy, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [markandeya]
+      angle: "extreme close-up"
+      move: zoom_in
+      motion: "the boy's terrified eyes widen and dart to the side, he breathes fast, a tear gathers and falls, the lamp flame flickers in his pupils"
+      sfx: [heartbeat, boom@2, wind@2]
+      cuts:
+        - "wide shot | zoom_in | markandeya | the boy seen small from behind, kneeling on the stone floor in front of a tall smooth black shivling stone, while the gigantic black shadow of a horned and crowned figure falls on the huge wall above him | | the gigantic horned shadow slowly grows and creeps up the wall over the kneeling boy, lamp flames bend in the wind, dust drifts through the light"
+    - role: refuge
+      drop: 1
+      hi: ["बचने का एक ही रास्ता था... महादेव।", ""]
+      en: ["There was only one hope left. Mahadev.", ""]
+      tone: ["urgent, hopeful", ""]
+      visual: "the boy hugging a tall smooth black shivling stone tightly with both arms, his cheek pressed against the stone, looking back over his shoulder in fear, a tear on his cheek"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [markandeya]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "the boy clings tighter to the black stone, his shoulders tremble, he looks back in fear, a tear rolls down his cheek, lamp flames flicker"
+      sfx: [bowl, riser]
+    - role: arrival
+      drop: 5
+      hi: ["तभी... मृत्यु के देवता यमराज आ पहुँचे।", ""]
+      en: ["And then came Yama, the god of death.", ""]
+      tone: ["ominous, slow", ""]
+      visual: "the huge dark bare feet of a giant with thick gold anklets stepping onto old wet stone steps at night, blood-red silk robes trailing, a thick rope dragging on the stone, dust and water bursting from the impact, blue mist behind"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: []
+      angle: "low angle"
+      move: zoom_in
+      motion: "the giant's heavy foot slams down onto the stone, dust and water burst outward, the thick rope drags forward, red silk sways, blue mist rolls"
+      sfx: [step, thunder@2, wind]
+      cuts:
+        - "low angle | tilt_up | yama | Yama standing in a tall carved stone temple doorway at night with a coiled rope noose in his hand, cold blue moonlight and mist pouring in behind him, his face half in shadow | | the towering god slowly walks forward through the doorway toward the camera, red silk robes billow in the wind, blue mist rolls across the floor, the rope swings from his hand"
+    - role: demand
+      say: yama
+      hi: ["मार्कंडेय! तुम्हारा समय समाप्त हुआ।", ""]
+      en: ["Markandeya! Your time is over.", ""]
+      tone: ["cold, threatening", ""]
+      visual: "the face of Yama looking down at the camera with cold contempt, his mouth slightly open as he speaks, one half of his face lit by amber lamplight and the other by blue moonlight, sharp glowing amber eyes"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [yama]
+      angle: "close-up"
+      move: zoom_in
+      motion: "the god of death speaks slowly and threateningly, his lips and moustache move, his amber eyes glow brighter, his brow lowers, embers drift past"
+      sfx: [boom]
+    - role: refusal
+      drop: 4
+      say: markandeya
+      hi: ["नहीं! मैं महादेव को नहीं छोड़ूँगा!", ""]
+      en: ["No! I will not let go of Mahadev!", ""]
+      tone: ["shouting, desperate and brave", ""]
+      visual: "the boy holding on to a black shivling stone with both arms and shouting with all his strength, mouth open, eyes full of tears and courage, hair blown by the wind"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [markandeya]
+      angle: "close-up"
+      move: drift
+      motion: "the boy shouts with all his strength and shakes his head, tears fly, his hair whips in the wind, he holds the stone tighter, handheld camera"
+      sfx: [wind]
+    - role: throw
+      drop: 2
+      hi: ["यम ने अपना पाश फेंका।\nऔर यहीं... उनसे एक भूल हो गई।", ""]
+      en: ["Yama threw his noose.\nAnd right there, he made one mistake.", ""]
+      tone: ["fast, excited\nslow, suspenseful", ""]
+      visual: "Yama throwing a thick rope noose toward the camera with a mighty swing of his right arm, robes and jewellery flying, teeth clenched in anger, dust and embers around him, a dark temple hall behind him"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [yama]
+      angle: "medium shot"
+      move: drift
+      motion: "the god of death swings his arm and hurls the rope noose toward the camera, robes and jewellery whip around, embers and dust swirl, fast powerful motion"
+      sfx: [whip, riser@2]
+      cuts:
+        - "medium shot | zoom_in | | a thick rough rope noose flying through the dark air of an ancient temple hall, its loop open wide toward a tall black rounded shivling stone in the background lit by small oil lamps, dust and sparks trailing behind the rope | | the rope noose flies fast through the dark air toward the black stone, the loop spins open, dust and sparks trail behind it, the camera follows the rope"
+    - role: trial
+      hi: ["फंदा शिवलिंग पर जा गिरा।\nऔर शिवलिंग... फट गया।", ""]
+      en: ["The noose fell on the Shivling.\nAnd the Shivling burst open.", ""]
+      tone: ["intense\nawestruck, slow", ""]
+      visual: "a thick rough rope noose pulled tight around a tall smooth black shivling stone with three white ash lines, the boy crouching beside it and holding it with both arms, looking up at the rope in shock, dust falling from the ceiling"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [markandeya]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "the rope snaps tight around the black stone, dust falls from the ceiling, the ground trembles, the boy looks up in shock, lamp flames shake"
+      sfx: [boom, rumble, stone_break@2]
+      cuts:
+        - "extreme close-up | zoom_in | | a smooth black granite stone surface with three horizontal white ash lines, a jagged glowing crack opening in it with blinding golden light bursting out, tiny stone chips and sparks flying, a rough rope around it starting to burn | | the glowing crack spreads quickly across the black stone, blinding golden light bursts out, stone chips and sparks fly toward the camera, the rope burns away"
+    - role: climax
+      say: shiva
+      hi: ["यम! मेरे भक्त को छूने का साहस?", "वह मेरी शरण में है।"]
+      en: ["Yama! You dare to touch my devotee?", "He is under my protection."]
+      tone: ["furious, roaring", "deep, commanding"]
+      visual: "Lord Shiva, furious, emerging from an explosion of golden light and shattered black stone in a dark granite temple, dreadlocks flying, gripping a tall iron trident, sparks and broken stone flying toward the camera"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva]
+      angle: "low angle"
+      move: zoom_in
+      motion: "Lord Shiva rises and strides forward out of the exploding golden light, his long dreadlocks whip in the wind, sparks and broken stone fly past the camera, light rays sweep through the smoke"
+      sfx: [explosion, choir, fire]
+      cuts:
+        - "extreme close-up | zoom_in | shiva | the furious face of Lord Shiva, eyes blazing, the third eye on his forehead opening with orange fire, his mouth open in a roar, golden backlight, embers flying | | Lord Shiva roars, his lips move, the third eye on his forehead opens and blazes with fire, his dreadlocks blow, embers fly past"
+    - role: defeat
+      drop: 3
+      hi: ["उस रात, पहली बार... मृत्यु ख़ुद डर गई।", ""]
+      en: ["That night, for the first time, Death was afraid.", ""]
+      tone: ["awestruck, slow", ""]
+      visual: "Yama staggering backwards in shock and fear, eyes wide, one hand raised to shield his face from blinding golden light in front of him, robes blown back by a shockwave, a dark temple behind him"
+      env: temple_sanctum
+      light: divine_light
+      who: [yama]
+      angle: "medium shot"
+      move: zoom_out
+      motion: "a shockwave of golden light hits the god of death, he staggers backwards and raises his hand to shield his face, his eyes widen in fear, robes and dust blow backwards"
+      sfx: [boom, wind]
+    - role: blessing
+      say: shiva
+      hi: ["उठो पुत्र। तुम सदा सोलह के रहोगे।", ""]
+      en: ["Rise, my child. You will be sixteen forever.", ""]
+      tone: ["gentle, loving, calm", ""]
+      visual: "Lord Shiva smiling gently and laying his large blue hand on the head of the boy, who kneels before him with folded hands and looks up with tears of joy, soft golden light, floating dust, peaceful"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva, markandeya]
+      angle: "medium shot"
+      move: drift
+      motion: "Lord Shiva gently strokes the boy's hair and smiles, the boy closes his eyes, a tear of joy rolls down, golden dust floats around them"
+      sfx: [bowl, chimes]
+    - role: ending
+      hi: ["कहते हैं, मार्कंडेय आज भी जीवित हैं।\nशायद... इस वक़्त भी, वह आपको देख रहे हैं।", ""]
+      en: ["They say Markandeya is still alive today.\nPerhaps he is watching you, even now.", ""]
+      tone: ["mysterious, soft\nwhispering, mysterious", ""]
+      visual: "the boy, barefoot, standing alone on the stone steps of an old stone temple among snow peaks and drifting clouds at sunrise, seen from behind, golden sunlight on the mountains, mist"
+      env: himalaya
+      light: dawn_rays
+      who: [markandeya]
+      angle: "wide shot"
+      move: tilt_up
+      motion: "the boy walks slowly up the stone steps toward the temple, his saffron shawl waves in the wind, clouds drift past the snow peaks, sunlight breaks through"
+      sfx: [wind, bowl, heartbeat@2]
+      cuts:
+        - "extreme close-up | zoom_in | markandeya | the eyes of the boy looking straight into the camera, calm, timeless and fearless, the golden sunrise reflected in his eyes, soft wind in his hair | | the boy slowly opens his eyes and looks straight into the camera, a faint golden light glows in his pupils, his hair moves in the wind"

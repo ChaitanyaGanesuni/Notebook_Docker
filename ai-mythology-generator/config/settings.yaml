@@ -45,6 +45,11 @@ subtitles:
   margin_side: 80
   max_chars_per_line: 26
   max_lines: 2
+  moving_font_size: 118       # captions that light up word by word
+  moving_margin_bottom: 520
+  moving_words: 4             # at most this many words on screen at once
+  moving_chars_per_line: 15
+  moving_colour: "&H0030D2FF" # the spoken word: golden yellow
 
 blender:                      # real 3D scenes; about 4 s per frame on a 4-core computer without a GPU
   executable: ""              # empty: look in tools/, PATH and Program Files; BLENDER_PATH in .env overrides it
@@ -56,6 +61,40 @@ blender:                      # real 3D scenes; about 4 s per frame on a 4-core 
   device: cpu                 # cpu | gpu; BLENDER_DEVICE in .env overrides it
   threads: 0                  # 0 = every core
   timeout_seconds: 300        # without a finished frame for this long, Blender is stopped
+
+film:                         # realistic film look, made on this computer without a server; see docs/realistic_look.md
+  comfyui_dir: ""             # folder of a ComfyUI installation; FILM_COMFYUI_DIR in .env overrides it
+  python: ""                  # its Python; empty: look for .venv, venv or python_embeded beside it
+  device: cpu                 # cpu | gpu
+  min_ram_mb: 15500
+  timeout_seconds: 1200       # the longest wait for one drawing step
+  picture:                    # Z-Image Turbo, Apache-2.0
+    model: z_image_turbo_bf16.safetensors
+    text_encoder: qwen_3_4b_fp8_mixed.safetensors
+    vae: ae.safetensors
+    shift: 3.0
+    steps: 8
+    width: 480                # the same size as the clips, so nothing is lost when they start moving
+    height: 832
+  motion:                     # Wan 2.2 TI2V 5B Turbo, Apache-2.0
+    model: Wan2_2-TI2V-5B-Turbo_fp16.safetensors
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan2.2_vae.safetensors
+    shift: 5.0
+    steps: 4
+    width: 480
+    height: 832
+    frames: 65                # the longest clip (24 per second); a shot gets what it needs, slowed down a little
+
+studio_voice:                 # acted voices with VoxCPM2 (Apache-2.0); see docs/studio_voices.md
+  python: ""                  # Python of the environment VoxCPM is installed in; STUDIO_VOICE_PYTHON in .env overrides it
+  model_dir: models/voxcpm2   # STUDIO_VOICE_MODEL in .env overrides it
+  steps: 12
+  cfg: 2.0                    # higher follows the directions more, lower sounds more relaxed
+  seed: 1
+  longest_pause_seconds: 0.42 # longer pauses inside a line are shortened to this
+  threads: 0                  # 0 = every core
+  timeout_seconds: 600
 
 comfyui:
   url: http://127.0.0.1:8188
@@ -130,3 +169,6 @@ paths:
   music: assets/music
   sound_effects: assets/sound_effects
   piper_models: models/piper
+  film_cache: data/film_cache
+  voice_cache: data/voice_cache
+  voice_references: assets/voices

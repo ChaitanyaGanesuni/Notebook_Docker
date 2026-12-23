@@ -28,6 +28,15 @@ class Cue:
     lines: list[str]
 
 
+@dataclass
+class MovingCue:
+    """A few words that appear together; each lights up while it is spoken."""
+
+    start: float
+    end: float
+    lines: list[list[tuple[str, float]]]  # (word, when it is spoken)
+
+
 @lru_cache(maxsize=4)
 def _font_characters(path: Path) -> frozenset[int]:
     if not path.exists():
@@ -99,6 +108,39 @@ class SubtitleEngine:
             cue.end = min(max(cue.end + 0.12, cue.start + MIN_CUE_SECONDS), limit)
         return cues
 
+    def moving_cues(self, timeline: Timeline) -> list[MovingCue]:
+        """Captions for the picture: at most a few words at a time, split where the speaker pauses."""
+        style, cues = self.settings.subtitles, []
+        for entry in timeline.entries:
+            for segment in entry.segments:
+                words = clean_text(segment.text).split()
+                times = segment.words
+                if len(times) != len(words):  # no word timing: share the sentence out by length
+                    weights = [max(1, visible_length(w)) for w in words]
+                    edges = [segment.start + (segment.end - segment.start) * sum(weights[:i]) / sum(weights) for i in range(len(words) + 1)]
+                    times = list(zip(edges, edges[1:], strict=False))
+                group: list[tuple[str, float, float]] = []
+                for index, (word, (begin, end)) in enumerate(zip(words, times, strict=True)):
+                    group.append((word, entry.narration_start + begin, entry.narration_start + end))
+                    following = words[index + 1] if index + 1 < len(words) else ""
+                    length = visible_length(" ".join(w for w, _, _ in group))
+                    if not following or word[-1] in ".…,;:!?।॥" or len(group) >= style.moving_words \
+                            or length + 1 + visible_length(following) > 2 * style.moving_chars_per_line:
+                        cues.append(self._moving_cue(group))
+                        group = []
+        for cue, following in zip(cues, [*cues[1:], None], strict=True):
+            limit = following.start if following else timeline.duration
+            cue.end = min(max(cue.end + 0.25, cue.start + MIN_CUE_SECONDS), limit)
+        return cues
+
+    def _moving_cue(self, group: list[tuple[str, float, float]]) -> MovingCue:
+        lines, position = [], 0
+        for line in balance(" ".join(w for w, _, _ in group), self.settings.subtitles.moving_chars_per_line):
+            count = len(line.split())
+            lines.append([(w, begin) for w, begin, _ in group[position:position + count]])
+            position += count
+        return MovingCue(group[0][1], group[-1][2], lines)
+
     @staticmethod
     def _chunks(text: str, width: int, max_lines: int) -> list[str]:
         """Split a sentence into cues of at most `max_lines` lines, preferring to break at commas."""
@@ -132,10 +174,11 @@ class SubtitleEngine:
         self.check_text("".join(line for cue in cues for line in cue.lines) + story.title + story.call_to_action)
         directory = self.store.directory("subtitles", job_id)
         key = fingerprint(timeline.model_dump(), story.title, story.call_to_action, config.show_title, config.show_cta,
-                          config.burn_subtitles, self.settings.subtitles.model_dump())
+                          config.burn_subtitles, config.caption_style, self.settings.subtitles.model_dump())
         srt, ass = directory / "subtitles.srt", directory / "subtitles.ass"
         srt.write_text(self.srt(cues), encoding="utf-8")
-        ass.write_text(self.ass(cues if config.burn_subtitles else [], timeline, story, config), encoding="utf-8")
+        moving = self.moving_cues(timeline) if config.burn_subtitles and config.caption_style == "moving" else []
+        ass.write_text(self.ass(cues if config.burn_subtitles and not moving else [], timeline, story, config, moving), encoding="utf-8")
         meta = {"cues": len(cues), "language": story.language}
         return (self.store.register(job_id, AssetKind.SUBTITLES_SRT, srt, key, "subtitles", meta=meta),
                 self.store.register(job_id, AssetKind.SUBTITLES_ASS, ass, key, "subtitles", meta=meta))
@@ -149,7 +192,7 @@ class SubtitleEngine:
         return "\n".join(f"{i}\n{stamp(c.start)} --> {stamp(c.end)}\n" + "\n".join(c.lines) + "\n"
                          for i, c in enumerate(cues, 1))
 
-    def ass(self, cues: list[Cue], timeline: Timeline, story: Story, config: JobConfig) -> str:
+    def ass(self, cues: list[Cue], timeline: Timeline, story: Story, config: JobConfig, moving: list[MovingCue] | None = None) -> str:
         s = self.settings.subtitles
         title_size, cta_size = round(s.font_size * 1.35), round(s.font_size * 1.05)
         header = f"""[Script Info]
@@ -163,6 +206,7 @@ Language: {story.language}
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Narration,{s.font_name},{s.font_size},&H00FFFFFF,&H00FFFFFF,&H00141018,&H96000000,-1,0,0,0,100,100,0,0,1,6,3,2,{s.margin_side},{s.margin_side},{s.margin_bottom},1
+Style: Moving,{s.font_name},{s.moving_font_size},&H00FFFFFF,&H00FFFFFF,&H00100C10,&H90000000,-1,0,0,0,100,100,0,0,1,7,4,2,{s.margin_side},{s.margin_side},{s.moving_margin_bottom},1
 Style: Title,{s.font_name},{title_size},&H0078D2FF,&H0078D2FF,&H00141430,&H96000000,-1,0,0,0,100,100,0,0,1,7,4,8,{s.margin_side},{s.margin_side},250,1
 Style: Cta,{s.font_name},{cta_size},&H0078D2FF,&H0078D2FF,&H00141430,&H96000000,-1,0,0,0,100,100,0,0,1,6,3,8,{s.margin_side},{s.margin_side},270,1
 
@@ -178,6 +222,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             return f"Dialogue: {layer},{stamp(start)},{stamp(end)},{style},,0,0,0,,{effect}" + r"\N".join(lines)
 
         events = [event("Narration", c.start, c.end, c.lines, r"{\fad(80,60)}") for c in cues]
+        for cue in moving or []:
+            marks = [begin for line in cue.lines for _, begin in line]
+            for number, begin in enumerate(marks):
+                until = marks[number + 1] if number + 1 < len(marks) else cue.end
+                seen, lines = 0, []
+                for line in cue.lines:
+                    shown = []
+                    for word, _ in line:
+                        shown.append(rf"{{\c{s.moving_colour}\fscx108\fscy108}}{word}{{\r}}" if seen == number else word)
+                        seen += 1
+                    lines.append(" ".join(shown))
+                pop = r"{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}" if number == 0 and len(marks) > 1 else ""
+                events.append(event("Moving", cue.start if number == 0 else begin, until, lines, pop))
         if config.show_title:  # visible from the very first frame: the hook has to land immediately
             events.append(event("Title", 0, TITLE_SECONDS, balance(clean_text(story.title), 15), r"{\fad(0,350)}", 1))
         if config.show_cta:

@@ -92,7 +92,7 @@ def test_problems_are_shown_as_messages(app, monkeypatch):
     at.slider[0].set_value(30)
     at.slider[1].set_value(10)
     press(at, "Generate Story")
-    assert "Use at most 6 scenes" in at.error[0].value and not app.db.list_jobs()
+    assert "Use at most 8 scenes" in at.error[0].value and not app.db.list_jobs()
 
 
 def test_worker_runs_in_its_own_process(tmp_path, monkeypatch, shiva_config):

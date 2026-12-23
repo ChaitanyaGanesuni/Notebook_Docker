@@ -12,8 +12,8 @@ from dashboard.common import (
     title,
 )
 from providers.blender_provider import STAGES
-from src.audio_synth import SOUND_EFFECTS
 from src.models import CAMERA_ANGLES, CAMERA_MOVEMENTS, MAX_SHOTS_PER_SCENE, AssetKind, Insert, Scene
+from src.music_engine import sound_names
 
 title("Scene Manager")
 app = get_app()
@@ -28,6 +28,11 @@ environments, lighting = list(app.style.environments), list(app.style.lighting)
 
 def words(value: str) -> str:
     return value.replace("_", " ").capitalize()
+
+
+def sound_label(name: str) -> str:
+    sound, _, shot = name.partition("@")
+    return f"{words(sound)}, from close-up {int(shot) - 1}" if shot.isdigit() and int(shot) > 1 else words(sound)
 
 
 def pick(label: str, options: list, value, **kwargs):
@@ -57,7 +62,7 @@ def edit(scene: Scene) -> None:
         angle = pick("Camera angle", list(CAMERA_ANGLES), scene.camera_angle, format_func=str.capitalize)
         movement = pick("Camera movement", list(CAMERA_MOVEMENTS), scene.camera_movement, format_func=words)
         action = st.text_input("Movement in the scene", scene.animation_instructions)
-        effects = st.multiselect("Sound effects", list(SOUND_EFFECTS), scene.sound_effects, format_func=words)
+        effects = st.multiselect("Sound effects", sorted({*sound_names(), *scene.sound_effects}), scene.sound_effects, format_func=sound_label)
         inserts = []
         for number in range(MAX_SHOTS_PER_SCENE - 1):
             old = scene.inserts[number] if number < len(scene.inserts) else None
@@ -74,9 +79,11 @@ def edit(scene: Scene) -> None:
             faces = st.multiselect("Characters", list(cast), [c for c in old.character_ids if c in cast] if old else [], format_func=names.get,
                                    key=f"{key}_c{number}")
             cut_stage = pick_3d(old.stage if old else "", f"{key}_3d{number}")
+            motion = st.text_input("Movement in the close-up", old.animation_instructions if old else "", key=f"{key}_w{number}",
+                                   help="What moves, for realistic motion. Leave empty to use the movement of the scene.")
             if text.strip():
                 inserts.append(Insert(visual_description=text, camera_angle=cut_angle, camera_movement=cut_move, character_ids=faces,
-                                      stage=cut_stage))
+                                      stage=cut_stage, animation_instructions=motion))
         if st.form_submit_button("Save Scene", width="stretch", disabled=busy):
             with errors():
                 app.orchestrator.update_scene(job.job_id, Scene(**{

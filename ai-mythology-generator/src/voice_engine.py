@@ -8,13 +8,14 @@ from pathlib import Path
 
 import numpy as np
 
-from providers.base import SpeechResult, TTSProvider
+from providers.base import Direction, SpeechResult, TTSProvider
 from src.assets import AssetStore, fingerprint
 from src.config import Settings
 from src.errors import InputError, MediaError, NarrationTooLongError, ProviderUnavailableError
 from src.ffmpeg_utils import probe, read_audio, run_ffmpeg, write_wav
 from src.models import Asset, AssetKind, CharacterProfile, JobConfig, NarrationSegment, Scene, ScenePlan
 from src.speech import split_sentences
+from src.speech_timing import trim_silence, word_times
 from src.timeline import ENDING_HOLD_SECONDS
 
 logger = logging.getLogger(__name__)
@@ -25,20 +26,14 @@ MAX_IMPORT_STRETCH = 1.15
 MAX_IMPORT_SECONDS = 60
 
 
-def trim_silence(samples: np.ndarray, rate: int, threshold: float = 0.01, keep: float = 0.05) -> np.ndarray:
-    loud = np.flatnonzero(np.abs(samples) > threshold)
-    if not len(loud):
-        return samples[:0]
-    pad = int(keep * rate)
-    return samples[max(0, loud[0] - pad):loud[-1] + pad]
-
-
-def share_segments(text: str, seconds: float) -> list[NarrationSegment]:
-    """Estimate sentence timing in a recording from sentence lengths."""
-    sentences = split_sentences(text)
-    weights = np.array([max(1, len(s.replace(" ", ""))) for s in sentences], float)
-    edges = np.concatenate([[0], np.cumsum(weights) / weights.sum()]) * seconds
-    return [NarrationSegment(text=s, start=a, end=b) for s, a, b in zip(sentences, edges, edges[1:], strict=False)]
+def share_segments(text: str, samples: np.ndarray, rate: int) -> list[NarrationSegment]:
+    """Sentence and word timing in a recording of `text`."""
+    segments, words = [], word_times(samples, rate, text)
+    for sentence in split_sentences(text):
+        count = len(sentence.split())
+        mine, words = words[:count], words[count:]
+        segments.append(NarrationSegment(text=sentence, start=mine[0][0], end=mine[-1][1], words=mine))
+    return segments
 
 
 def loudness(path: Path, fps: int, start: float, frames: int) -> list[float]:
@@ -99,16 +94,22 @@ class VoiceEngine:
         imported = {s.scene_id: self.store.get(job_id, AssetKind.IMPORTED_VOICE, s.scene_id) for s in plan.scenes}
 
         speakers = {s.scene_id: (cast or {}).get(s.speaker or "") for s in plan.scenes}
+        directed = provider is not None and provider.follows_directions
+        directions = {s.scene_id: Direction(s.delivery, speakers[s.scene_id]) for s in plan.scenes}
 
         key = fingerprint(config.voice_provider, voice_id, base_speed, gap, plan.total_duration, narration.model_dump(),
                           [s.narration for s in plan.scenes], [a.fingerprint if a else None for a in imported.values()],
-                          [(c.voice_pitch, c.voice_echo) if c else None for c in speakers.values()])
+                          [(c.voice_pitch, c.voice_echo, c.voice_style) if c else None for c in speakers.values()],
+                          [s.delivery for s in plan.scenes] if directed else None)
         cached = [self.store.reusable(job_id, AssetKind.VOICE, s.scene_id, key) for s in plan.scenes]
         if all(cached):
             return cached
 
         budget = (plan.total_duration - ENDING_HOLD_SECONDS
                   - len(plan.scenes) * (narration.lead_seconds + narration.tail_seconds + 1 / self.settings.video.fps))
+
+        if directed:
+            provider.prepare([(s.narration, directions[s.scene_id]) for s in plan.scenes if not imported[s.scene_id]], on_progress)
 
         def speak(speed: float) -> dict[str, SpeechResult]:
             spoken = {}
@@ -117,7 +118,8 @@ class VoiceEngine:
                 if recording:
                     spoken[scene.scene_id] = self._recording(scene, recording)
                 else:
-                    spoken[scene.scene_id] = provider.synthesize(scene.narration, config.language, voice_id, speed, gap)
+                    direction = {"direction": directions[scene.scene_id]} if directed else {}
+                    spoken[scene.scene_id] = provider.synthesize(scene.narration, config.language, voice_id, speed, gap, **direction)
                 on_progress(index / len(plan.scenes))
             return spoken
 
@@ -142,7 +144,7 @@ class VoiceEngine:
         for scene in plan.scenes:
             result, speaker = speech[scene.scene_id], speakers[scene.scene_id]
             self._validate(scene, result)
-            if speaker and not imported[scene.scene_id]:
+            if speaker and not directed and not imported[scene.scene_id]:
                 result = self._in_character(result, speaker)
             path = directory / f"{scene.scene_id}_voice.wav"
             write_wav(path, result.samples, result.sample_rate)
@@ -151,13 +153,14 @@ class VoiceEngine:
                 job_id, AssetKind.VOICE, path, key, "user" if recording else provider.name, scene.scene_id,
                 is_placeholder=not recording and provider.is_placeholder,
                 meta={"duration": result.duration, "segments": [s.model_dump() for s in result.segments],
-                      "voice_id": None if recording else voice_id, "speed": round(speed, 3), "speaker": scene.speaker}))
+                      "voice_id": None if recording else voice_id, "speed": round(speed, 3), "speaker": scene.speaker,
+                      "echo": bool(directed and speaker and speaker.voice_echo)}))
         return assets
 
     def _recording(self, scene: Scene, asset: Asset) -> SpeechResult:
         rate = self.settings.audio.sample_rate
         samples = read_audio(self.store.absolute(asset), rate)[:, 0]
-        return SpeechResult(samples, rate, share_segments(scene.narration, len(samples) / rate))
+        return SpeechResult(samples, rate, share_segments(scene.narration, samples, rate))
 
     @staticmethod
     def _in_character(result: SpeechResult, speaker: CharacterProfile) -> SpeechResult:
@@ -199,7 +202,8 @@ class VoiceEngine:
             run_ffmpeg(["-i", source, "-af", f"atempo={ratio:.5f}", target])
             samples = read_audio(target, result.sample_rate)[:, 0]
         scale = len(samples) / len(result.samples)
-        segments = [s.model_copy(update={"start": s.start * scale, "end": s.end * scale}) for s in result.segments]
+        segments = [s.model_copy(update={"start": s.start * scale, "end": s.end * scale, "words": [(a * scale, b * scale) for a, b in s.words]})
+                    for s in result.segments]
         return SpeechResult(samples, result.sample_rate, segments)
 
     @staticmethod

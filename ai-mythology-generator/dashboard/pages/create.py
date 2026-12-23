@@ -26,6 +26,8 @@ with st.form("create"):
         images = st.selectbox("Pictures", list(IMAGE_CHOICES), index=list(IMAGE_CHOICES).index(look[0]), format_func=IMAGE_CHOICES.get)
         animation = st.selectbox("Animation mode", list(ANIMATION_CHOICES), index=list(ANIMATION_CHOICES).index(look[1]), format_func=ANIMATION_CHOICES.get,
                                  help="3D animation takes about half an hour for a 30-second video on a computer without a GPU.")
+        speakers = {"piper": "Computer voice (Piper)", "studio": "Acted voices, one per character (VoxCPM2)", "placeholder": "Guide tone, no speech"}
+        voice = st.selectbox("Voices", list(speakers), index=list(speakers).index(defaults.voice_provider), format_func=speakers.get)
         writer = st.selectbox("Story writer", ["template", "local_llm"],
                               format_func={"template": "Built-in story library", "local_llm": "Local language model"}.get)
         audience = st.text_input("Audience", "general")
@@ -37,7 +39,7 @@ if submitted:
         config = JobConfig(
             topic=topic, language=language, duration_seconds=duration, scene_count=scenes, category=category, audience=audience,
             tone=tone, shots_per_scene=pace, visual_style=visual_style, narration_style=narration_style, story_provider=writer,
-            image_provider=images, animation_mode=animation, voice_provider=defaults.voice_provider,
+            image_provider=images, animation_mode=animation, voice_provider=voice,
             render_profile=defaults.render_profile)
         app.orchestrator.stories.check_length(config)
         job = app.orchestrator.create_job(config)

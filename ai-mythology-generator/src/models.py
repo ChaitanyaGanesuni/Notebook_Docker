@@ -6,7 +6,7 @@ from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
-MIN_SCENES, MAX_SCENES = 6, 10
+MIN_SCENES, MAX_SCENES = 6, 12
 MIN_DURATION, MAX_DURATION = 30, 90
 SHOT_ID_PATTERN = r"^scene_\d{2}(_[bc])?$"
 MAX_SHOTS_PER_SCENE = 3
@@ -108,14 +108,15 @@ class JobConfig(BaseModel):
     visual_style: str = "golden_temple"
     narration_style: Literal["storyteller", "devotional", "energetic"] = "storyteller"
     story_provider: Literal["template", "local_llm"] = "template"
-    image_provider: Literal["mock", "blender", "comfyui"] = "mock"
-    animation_mode: Literal["ffmpeg", "blender", "wan"] = "ffmpeg"
-    voice_provider: Literal["piper", "placeholder", "imported"] = "piper"
+    image_provider: Literal["mock", "blender", "comfyui", "film"] = "mock"
+    animation_mode: Literal["ffmpeg", "blender", "wan", "film"] = "ffmpeg"
+    voice_provider: Literal["piper", "studio", "placeholder", "imported"] = "piper"
     voice_id: str | None = None  # None: first installed voice for the language
     speaking_speed: float = Field(1.0, ge=0.7, le=1.4)
     shots_per_scene: int = Field(3, ge=1, le=MAX_SHOTS_PER_SCENE)  # 3 cuts about every two seconds
     music: str = "procedural"  # "procedural", "none" or a file name in assets/music
     burn_subtitles: bool = True
+    caption_style: Literal["moving", "sentence"] = "moving"  # moving: the spoken word lights up
     show_title: bool = False
     show_cta: bool = False
     render_profile: str = "final"
@@ -125,6 +126,8 @@ class JobConfig(BaseModel):
     def _pictures_match_animation(self) -> "JobConfig":
         if self.animation_mode == "blender" and self.image_provider == "mock":
             self.image_provider = "blender"  # the same 3D scenes, as stills
+        if self.image_provider == "film":  # this model needs whole sentences about real people, not a list of 3D words
+            self.visual_style = "realistic"
         return self
 
 
@@ -139,6 +142,7 @@ class Insert(BaseModel):
     character_ids: list[str] = Field(default_factory=list)
     positive_prompt: str = ""  # filled in by the scene planner
     stage: str = ""  # which 3D scene shows this; empty lets the app choose
+    animation_instructions: str = ""  # empty: the same movement as the main shot
 
 
 class StoryBeat(BaseModel):
@@ -147,6 +151,7 @@ class StoryBeat(BaseModel):
     role: str
     narration: str = Field(min_length=1)
     speaker: str | None = None  # a character who says the line aloud; None is the narrator
+    delivery: str = ""  # how each line of the narration is said, one per line; only studio voices can follow it
     visual_description: str = Field(min_length=1)
     environment: str = "ancient_temple"
     character_ids: list[str] = Field(default_factory=list)
@@ -157,6 +162,7 @@ class StoryBeat(BaseModel):
     sound_effects: list[str] = Field(default_factory=list)
     stage: str = ""
     inserts: list[Insert] = Field(default_factory=list, max_length=MAX_SHOTS_PER_SCENE - 1)
+    complete: bool = False  # True: these are all the shots; no cutaways are invented
 
 
 class Story(BaseModel):
@@ -202,9 +208,11 @@ class Scene(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     scene_id: str = Field(pattern=SHOT_ID_PATTERN)
+    role: str = ""  # hook, climax, ending, ...
     duration: float = Field(gt=0, le=30)
     narration: str = Field(min_length=1)
     speaker: str | None = None
+    delivery: str = ""
     visual_description: str = Field(min_length=1)
     positive_prompt: str
     negative_prompt: str
@@ -222,8 +230,11 @@ class Scene(BaseModel):
     def shots(self) -> list["Scene"]:
         """Every picture this scene needs, each as a scene of its own: scene_01, scene_01_b, scene_01_c."""
         main = self.model_copy(update={"inserts": []})
-        return [main, *(main.model_copy(update={**dict(insert), "scene_id": f"{self.scene_id}_{letter}"})
-                        for letter, insert in zip("bc", self.inserts, strict=False))]
+        cutaways = []
+        for letter, insert in zip("bc", self.inserts, strict=False):
+            own = {k: v for k, v in dict(insert).items() if v or k != "animation_instructions"}
+            cutaways.append(main.model_copy(update={**own, "scene_id": f"{self.scene_id}_{letter}"}))
+        return [main, *cutaways]
 
 
 class ScenePlan(BaseModel):
@@ -258,6 +269,11 @@ class CharacterProfile(BaseModel):
     colour_palette: list[str]
     # Short form used inside scene prompts, where SD 1.5 has little room.
     prompt_tag: str = Field(min_length=1)
+    # Full sentences for realistic pictures, clothes left out of close-ups; empty: put together from the fields above.
+    realistic_face: str = ""
+    realistic_clothes: str = ""
+    # How the character sounds when the voice can be described in words (studio voices), for example "old, rough, slow".
+    voice_style: str = ""
     # How this character sounds when speaking a line, relative to the narrator.
     voice_pitch: float = Field(1.0, ge=0.7, le=1.5)
     voice_echo: bool = False
@@ -272,6 +288,7 @@ class NarrationSegment(BaseModel):
     text: str
     start: float
     end: float
+    words: list[tuple[float, float]] = Field(default_factory=list)  # one per word of `text`, when known
 
 
 class TimelineEntry(BaseModel):

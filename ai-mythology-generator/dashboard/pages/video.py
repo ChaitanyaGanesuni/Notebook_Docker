@@ -29,11 +29,13 @@ with st.expander("Options", expanded=not done):
                                format_func=lambda p: f"{p.capitalize()}: {profiles[p].width}x{profiles[p].height}",
                                help="Draft is quick for checking the edit. Use Final for YouTube.")
         subtitles = st.toggle("Subtitles in the picture", config.burn_subtitles)
+        styles = {"moving": "Word by word, the spoken word lights up", "sentence": "Whole lines, plain"}
+        captions = st.selectbox("Subtitle style", list(styles), index=list(styles).index(config.caption_style), format_func=styles.get)
         show_title = st.toggle("Title at the start", config.show_title)
         show_cta = st.toggle("Call to action at the end", config.show_cta)
         if st.form_submit_button("Save Options", width="stretch", disabled=busy):
             with errors():
-                app.orchestrator.update_config(job.job_id, render_profile=quality, burn_subtitles=subtitles, show_title=show_title, show_cta=show_cta)
+                app.orchestrator.update_config(job.job_id, render_profile=quality, burn_subtitles=subtitles, caption_style=captions, show_title=show_title, show_cta=show_cta)
                 flash("Options saved")
                 st.rerun()
 

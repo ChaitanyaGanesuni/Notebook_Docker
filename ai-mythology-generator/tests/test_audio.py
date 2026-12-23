@@ -277,7 +277,7 @@ def test_finished_soundtrack(finished):
     assert mix.meta["loudness_lufs"] == pytest.approx(-14, abs=1)
     samples = read_audio(path, 48000, 2)
     assert np.abs(samples).max() <= 0.9
-    assert all(t["licence"].startswith("Original") for t in mix.meta["tracks"])
+    assert all(t["licence"].startswith(("Original", "CC0")) for t in mix.meta["tracks"])
 
 
 @pytest.mark.render

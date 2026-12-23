@@ -19,6 +19,11 @@ ENV_OVERRIDES = {
     "COMFYUI_CHECKPOINT": "comfyui.checkpoint",
     "BLENDER_PATH": "blender.executable",
     "BLENDER_DEVICE": "blender.device",
+    "FILM_COMFYUI_DIR": "film.comfyui_dir",
+    "FILM_PYTHON": "film.python",
+    "FILM_DEVICE": "film.device",
+    "STUDIO_VOICE_PYTHON": "studio_voice.python",
+    "STUDIO_VOICE_MODEL": "studio_voice.model_dir",
     "ENABLE_WAN_ANIMATION": "wan.enabled",
     "LOCAL_LLM_URL": "local_llm.url",
     "LOCAL_LLM_MODEL": "local_llm.model",
@@ -80,6 +85,11 @@ class SubtitleSettings(_Section):
     margin_side: int
     max_chars_per_line: int
     max_lines: int
+    moving_font_size: int
+    moving_margin_bottom: int
+    moving_words: int = Field(ge=1, le=8)
+    moving_chars_per_line: int = Field(ge=8, le=30)
+    moving_colour: str = Field(pattern=r"^&H[0-9A-F]{8}$")  # ASS order: alpha, blue, green, red
 
 
 class ComfyUISettings(_Section):
@@ -110,6 +120,48 @@ class BlenderSettings(_Section):
     smooth: bool
     samples: int = Field(ge=1, le=512)
     device: Literal["cpu", "gpu"]
+    threads: int = Field(ge=0)
+    timeout_seconds: float = Field(gt=0)
+
+
+class FilmModels(_Section):
+    model: str
+    text_encoder: str
+    vae: str
+    shift: float
+    steps: int = Field(ge=1, le=60)
+    width: int = Field(multiple_of=32)
+    height: int = Field(multiple_of=32)
+
+
+class FilmMotionModels(FilmModels):
+    frames: int
+
+    @field_validator("frames")
+    @classmethod
+    def _wan_frame_count(cls, value: int) -> int:
+        if value < 5 or value % 4 != 1:
+            raise ValueError("film.motion.frames must be 4n+1 (for example 33, 49, 81)")
+        return value
+
+
+class FilmSettings(_Section):
+    comfyui_dir: str
+    python: str
+    device: Literal["cpu", "gpu"]
+    min_ram_mb: int
+    timeout_seconds: float = Field(gt=0)
+    picture: FilmModels
+    motion: FilmMotionModels
+
+
+class StudioVoiceSettings(_Section):
+    python: str
+    model_dir: str
+    steps: int = Field(ge=4, le=50)
+    cfg: float = Field(ge=1, le=5)
+    seed: int
+    longest_pause_seconds: float = Field(gt=0.16, le=3)
     threads: int = Field(ge=0)
     timeout_seconds: float = Field(gt=0)
 
@@ -160,6 +212,9 @@ class PathSettings(_Section):
     music: str
     sound_effects: str
     piper_models: str
+    film_cache: str
+    voice_cache: str
+    voice_references: str
 
 
 class Settings(_Section):
@@ -171,6 +226,8 @@ class Settings(_Section):
     subtitles: SubtitleSettings
     comfyui: ComfyUISettings
     blender: BlenderSettings
+    film: FilmSettings
+    studio_voice: StudioVoiceSettings
     wan: WanSettings
     local_llm: LocalLLMSettings
     jobs: JobSettings

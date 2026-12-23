@@ -36,7 +36,7 @@ def test_missing_voice_is_reported_and_not_replaced(cli):
 
 def test_mistakes_are_explained(cli):
     code, out = cli("make", "Shiva", "--duration", "30", "--scenes", "10")
-    assert code == 1 and "Use at most 6 scenes" in out.err and "Traceback" not in out.err
+    assert code == 1 and "Use at most 8 scenes" in out.err and "Traceback" not in out.err
     assert cli("story", "nothing")[0] == 1
 
 

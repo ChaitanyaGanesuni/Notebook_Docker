@@ -19,9 +19,10 @@ settings = app.settings
 st.table({
     "ComfyUI address": settings.comfyui.url, "AI image model": settings.comfyui.model,
     "3D rendering": f"{settings.blender.width}x{settings.blender.height}, {settings.blender.fps} frames per second, {settings.blender.device.upper()}",
+    "Realistic film": settings.film.comfyui_dir or "Not set", "Acted voices": settings.studio_voice.python or "Not set",
     "Wan 2.1": "On" if settings.wan.enabled else "Off", "Local language model": settings.local_llm.model or "Not set",
     "Voice folder": str(app.piper.model_dir), "Video files": str(settings.data_path(settings.paths.output))})
 
 st.subheader("Costs and limits")
-st.write("This app uses no paid service. AI pictures need ComfyUI with an NVIDIA graphics card; without it you get drawn placeholders "
-         "or your own pictures. Story text comes from a built-in library unless you connect a local language model.")
+st.write("This app uses no paid service. AI pictures need ComfyUI, best with an NVIDIA graphics card. The realistic film look also "
+         "works without one, but takes hours and 16 GB of memory. Story text comes from a built-in library unless you connect a local language model.")

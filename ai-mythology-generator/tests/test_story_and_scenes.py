@@ -7,7 +7,8 @@ import pytest
 from providers.story_provider import LocalLLMStoryProvider, TemplateStoryProvider
 from src.config import LocalLLMSettings
 from src.errors import InputError, ProviderUnavailableError
-from src.models import CAMERA_ANGLES, CAMERA_MOVEMENTS, JobConfig, Language, StoryCategory
+from src.models import CAMERA_ANGLES, CAMERA_MOVEMENTS, MIN_SCENES, JobConfig, Language, StoryCategory
+from src.music_engine import sound_names
 from src.scene_planner import ScenePlanner
 from src.speech import estimate_seconds, split_sentences
 from src.story_engine import StoryEngine, speech_budget
@@ -33,16 +34,16 @@ def test_every_category_has_a_story():
 
 @pytest.mark.parametrize("template", TEMPLATES.templates, ids=lambda t: t["id"])
 def test_templates_are_complete(template, characters):
-    from src.audio_synth import SOUND_EFFECTS
-
     assert template["source_note"]["hi"] and template["source_note"]["en"]
     assert [b["role"] for b in template["beats"]].count("climax") == 1
     assert template["beats"][0]["role"] == "hook" and template["beats"][-1]["role"] == "ending"
-    assert sorted(b["drop"] for b in template["beats"] if "drop" in b) == [1, 2]
+    optional = sorted(b["drop"] for b in template["beats"] if "drop" in b)
+    assert optional == list(range(1, len(optional) + 1))
+    assert len(template["beats"]) - len(optional) == MIN_SCENES  # every story can shrink to the shortest video
     for beat in template["beats"]:
         assert beat["env"] in STYLE.environments and beat["light"] in STYLE.lighting
         assert beat["move"] in CAMERA_MOVEMENTS and beat["angle"] in CAMERA_ANGLES
-        assert set(beat["who"]) <= set(characters) and set(beat["sfx"]) <= set(SOUND_EFFECTS)
+        assert set(beat["who"]) <= set(characters) and {name.split("@")[0] for name in beat["sfx"]} <= set(sound_names())
         assert len(beat["hi"]) == len(beat["en"]) == 2
 
 

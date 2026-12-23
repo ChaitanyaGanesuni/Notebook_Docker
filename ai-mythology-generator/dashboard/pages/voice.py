@@ -14,6 +14,7 @@ from dashboard.common import (
     title,
 )
 from providers.tts_provider import install_voice, voice_catalogue
+from src.errors import AppError
 from src.models import AssetKind, JobStatus
 
 title("Voiceover")
@@ -31,7 +32,7 @@ def change(message: str, **changes) -> None:
         st.rerun()
 
 
-SOURCES = {"piper": "Computer voice (Piper, offline)", "imported": "My own recordings", "placeholder": "Guide tone, no speech"}
+SOURCES = {"piper": "Computer voice (Piper, offline)", "studio": "Acted voices, one per character (VoxCPM2)", "imported": "My own recordings", "placeholder": "Guide tone, no speech"}
 source = st.selectbox("Narration", list(SOURCES), index=list(SOURCES).index(config.voice_provider), format_func=SOURCES.get, disabled=busy)
 if source != config.voice_provider:
     change("Narration changed", voice_provider=source)
@@ -61,6 +62,14 @@ if source == "piper":
                     install_voice(picked, app.piper.model_dir)
                     flash("Voice installed")
                     st.rerun()
+
+if source == "studio":
+    st.caption("Every character has a voice of their own, and each line is acted as the story asks. Without a graphics card, a line takes about half a minute.")
+    try:
+        app.studio_voice.resolve_voice(language, None)
+        st.success("The acted voices are ready")
+    except AppError as exc:
+        st.error(str(exc))
 
 tracks = ["procedural", "none", *(p.name for p in app.music.list_music())]
 music = st.selectbox("Music", tracks, index=tracks.index(config.music) if config.music in tracks else 0, disabled=busy,

@@ -67,6 +67,15 @@ class AnimationEngine:
                 logger.warning("%s failed for %s, using FFmpeg: %s", provider.name, scene.scene_id, exc)
         return self._render(job_id, scene, image, frames, size, fps, seed, self.default, on_progress, mouth), reason
 
+    def prepare(self, job_id: str, shots: list[tuple[Scene, Asset, int, int, list[float]]], size: tuple[int, int], fps: int, provider: AnimationProvider,
+                on_progress: Callable[[float], None]) -> None:
+        """Let the provider work on all missing clips together. A shot is (scene, picture, frames, seed, mouth)."""
+        waiting = [self._request(job_id, scene, image, frames, size, fps, seed, None, mouth) for scene, image, frames, seed, mouth in shots
+                   if self.provider_for(provider, scene, image) is provider
+                   and not self._reusable(job_id, scene, image, frames, size, fps, provider, mouth)]
+        if waiting and provider is not self.default:
+            provider.prepare(waiting, on_progress)
+
     def _key(self, scene: Scene, image: Asset, size: tuple[int, int], fps: int, provider: AnimationProvider, mouth: list[float]) -> str:
         return fingerprint(provider.name, provider.settings_key(), size, fps,
                            *provider.shot_key(scene, (image.fingerprint, image.size), mouth))
@@ -75,15 +84,18 @@ class AnimationEngine:
         clip = self.store.reusable(job_id, AssetKind.CLIP, scene.scene_id, self._key(scene, image, size, fps, provider, mouth))
         return clip if clip and clip.meta.get("frames", 0) >= frames else None
 
-    def _render(self, job_id, scene, image, frames, size, fps, seed, provider, on_progress, mouth) -> Asset:
-        path = self.store.directory("clips", job_id) / f"{scene.scene_id}.mp4"
+    def _request(self, job_id, scene, image, frames, size, fps, seed, on_progress, mouth) -> AnimationRequest:
         prompt = self.motion_prompt.substitute(
             visual_description=scene.visual_description, animation_instructions=scene.animation_instructions,
             camera_movement=scene.camera_movement.replace("_", " "))
-        result = provider.animate(AnimationRequest(
-            image_path=self.store.absolute(image), output_path=path, frames=frames, fps=fps, width=size[0],
+        return AnimationRequest(
+            image_path=self.store.absolute(image), output_path=self.store.directory("clips", job_id) / f"{scene.scene_id}.mp4", frames=frames, fps=fps, width=size[0],
             height=size[1], movement=scene.camera_movement, motion_prompt=prompt,
-            negative_prompt=scene.negative_prompt, seed=seed, on_progress=on_progress, shot=scene, mouth=mouth))
+            negative_prompt=scene.negative_prompt, seed=seed, on_progress=on_progress, shot=scene, mouth=mouth)
+
+    def _render(self, job_id, scene, image, frames, size, fps, seed, provider, on_progress, mouth) -> Asset:
+        request = self._request(job_id, scene, image, frames, size, fps, seed, on_progress, mouth)
+        path, result = request.output_path, provider.animate(request)
         validate_clip(path, *size, frames, fps)
         return self.store.register(job_id, AssetKind.CLIP, path, self._key(scene, image, size, fps, provider, mouth),
                                    provider.name, scene.scene_id, image.is_placeholder and not provider.makes_own_pictures,

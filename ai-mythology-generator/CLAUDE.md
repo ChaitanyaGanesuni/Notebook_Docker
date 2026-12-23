@@ -34,6 +34,18 @@ To add a stage: write the function with `@stage`, list it in `STAGES` in the pro
 fifth part of a `cuts` entry). To add a character: add it to `cast.py` and to `CAST` in the provider. A test keeps the lists in step.
 Any change in `blender/` makes every 3D file out of date, so do not edit it while a video is being produced.
 
+## Realistic film look, voices and sound
+
+`providers/film_provider.py` starts `studio/realistic.py` in ComfyUI's Python (no project imports there), once per phase: text, draw, decode.
+The phases are separate programs because the models do not fit in 16 GB of memory together. `prepare()` on a provider gets all shots of a video
+at once, so that the models load once. Results are kept in `data/film_cache` under a hash of everything that changes them.
+
+`providers/studio_voice.py` starts `studio/speak.py` in VoxCPM's Python the same way. A provider with `follows_directions` gets a
+`Direction` (how the line is said, by whom) for every scene.
+
+`src/music_engine.py` mixes. A sound is looked up in the user's `assets/sound_effects`, then `assets/sound_library` (CC0 recordings), then
+`src/audio_synth.py`. `boom@2` starts with the second shot of its scene. Sounds listed in `HITS` also shake the picture (`VideoEditor`).
+
 ## Rules
 
 - Time is counted in whole frames (`src/timeline.py`). Never add up seconds; the video must match the requested length exactly.
@@ -52,4 +64,6 @@ Any change in `blender/` makes every 3D file out of date, so do not edit it whil
 Add an entry to a file in `config/story_templates/`. It needs 8 beats, each with two sentences in Hindi and English. `drop: 1` and
 `drop: 2` mark the beats left out of 7 and 6 scene videos. `say` names the character who speaks the line. `cuts` lists close-ups as
 `angle | movement | characters | what we see | 3D scene`; the last part is optional. `detail` uses
-the same format and says what to show when the second sentence gets a scene of its own (9 and 10 scene videos). Mark `source_type` honestly: `traditional_retelling` or `original_fiction`.
+the same format and says what to show when the second sentence gets a scene of its own (9 and 10 scene videos). For the realistic
+look, write a separate story with `look: realistic`: a line break in a text starts a new breath, `tone` directs each line, and the sixth part
+of a `cuts` entry says what moves. Mark `source_type` honestly: `traditional_retelling` or `original_fiction`.

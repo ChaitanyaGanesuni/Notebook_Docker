@@ -27,7 +27,7 @@ provider = st.selectbox("Pictures", list(IMAGE_CHOICES), index=list(IMAGE_CHOICE
 if provider != job.config.image_provider:
     with errors():
         # Moving 3D people and other pictures do not mix, so the animation follows the pictures.
-        app.orchestrator.update_config(job.job_id, image_provider=provider, animation_mode="blender" if provider == "blender" else "ffmpeg")
+        app.orchestrator.update_config(job.job_id, image_provider=provider, animation_mode=provider if provider in ("blender", "film") else "ffmpeg")
         st.rerun()
 try:
     app.images.provider(job.config).check_available()
@@ -35,6 +35,9 @@ try:
         st.success(f"ComfyUI is ready with {app.settings.comfyui.model}")
     elif provider == "blender":
         st.caption("Each picture is one frame of the 3D scene. To change one, choose another 3D scene in the Scene Manager.")
+    elif provider == "film":
+        st.caption("Photo-like pictures. Without a graphics card, each one takes about 3 to 5 minutes. Look through them before you make the clips: "
+                   "Regenerate draws a different version.")
 except AppError as exc:
     st.error(str(exc))
 image_note(job)

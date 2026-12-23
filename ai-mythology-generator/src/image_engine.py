@@ -3,6 +3,7 @@
 import hashlib
 import io
 import logging
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -64,25 +65,43 @@ class ImageEngine:
         provider = self.provider(config)
         return provider if provider.supports(scene) else self.providers["mock"]
 
+    def _request(self, job_id: str, scene: Scene, seed: int, config: JobConfig, target: tuple[int, int], characters: list[CharacterProfile],
+                 references: list[Path]) -> tuple[ImageProvider, str, ImageRequest]:
+        """(who makes this picture, its fingerprint, the order)"""
+        provider = self.provider_for(config, scene)
+        width, height = provider.output_size(target)
+        key = fingerprint(provider.name, provider.settings_key(), width, height,
+                          *provider.shot_key(scene, seed, config.visual_style, characters, references))
+        return provider, key, ImageRequest(
+            output_path=self.store.directory("images", job_id) / f"{scene.scene_id}.png", positive_prompt=scene.positive_prompt,
+            negative_prompt=scene.negative_prompt, seed=seed, width=width, height=height, environment=scene.environment, lighting=scene.lighting,
+            camera_angle=scene.camera_angle, visual_style=config.visual_style, characters=characters, reference_images=references, shot=scene)
+
+    def prepare(self, job_id: str, shots: list[tuple[Scene, int, list[CharacterProfile], list[Path]]], config: JobConfig, target: tuple[int, int],
+                on_progress: Callable[[float], None]) -> None:
+        """Let the provider work on all missing pictures together."""
+        waiting = []
+        for scene, seed, characters, references in shots:
+            existing = self.store.get(job_id, AssetKind.IMAGE, scene.scene_id)
+            provider, key, request = self._request(job_id, scene, seed, config, target, characters, references)
+            if provider is self.provider(config) and not (existing and existing.provider == "user") \
+                    and not self.store.reusable(job_id, AssetKind.IMAGE, scene.scene_id, key):
+                waiting.append(request)
+        if waiting:
+            self.provider(config).prepare(waiting, on_progress)
+
     def generate_scene(self, job_id: str, scene: Scene, seed: int, config: JobConfig, target: tuple[int, int],
                        characters: list[CharacterProfile], references: list[Path]) -> tuple[Asset, bool]:
         """Return (image, whether it was generated now). Uploaded pictures always win over generated ones."""
         existing = self.store.get(job_id, AssetKind.IMAGE, scene.scene_id)
         if existing and existing.provider == "user":
             return existing, False
-        provider = self.provider_for(config, scene)
-        width, height = provider.output_size(target)
-        key = fingerprint(provider.name, provider.settings_key(), width, height,
-                          *provider.shot_key(scene, seed, config.visual_style, characters, references))
+        provider, key, request = self._request(job_id, scene, seed, config, target, characters, references)
         reusable = self.store.reusable(job_id, AssetKind.IMAGE, scene.scene_id, key)
         if reusable:
             return reusable, False
-        path = self.store.directory("images", job_id) / f"{scene.scene_id}.png"
-        result = provider.generate(ImageRequest(
-            output_path=path, positive_prompt=scene.positive_prompt, negative_prompt=scene.negative_prompt, seed=seed,
-            width=width, height=height, environment=scene.environment, lighting=scene.lighting,
-            camera_angle=scene.camera_angle, visual_style=config.visual_style, characters=characters,
-            reference_images=references, shot=scene))
+        path = request.output_path
+        result = provider.generate(request)
         size = validate_image(path)
         asset = self.store.register(job_id, AssetKind.IMAGE, path, key, provider.name, scene.scene_id,
                                     provider.is_placeholder, {**result.meta, "size": list(size), "seed": seed})

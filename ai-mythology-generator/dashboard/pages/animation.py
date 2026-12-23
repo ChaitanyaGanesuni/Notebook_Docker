@@ -38,6 +38,14 @@ elif mode == "blender":
         st.success("Blender {}.{} is ready".format(*app.blender.version))
     except AppError as exc:
         st.error(str(exc))
+elif mode == "film":
+    st.caption("People, cloth and fire move like in a film. Without a graphics card, expect about 8 minutes for every shot. "
+               "Clips are kept, so you can stop and continue.")
+    try:
+        app.film.check(motion=True)
+        st.success("The realistic film models are ready")
+    except AppError as exc:
+        st.error(str(exc))
 else:
     st.caption("People in the picture can move, but each clip takes many minutes. If Wan cannot run, FFmpeg is used and the video says so.")
     requirements = app.wan.requirements()
