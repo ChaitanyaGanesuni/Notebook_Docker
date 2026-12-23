@@ -361,14 +361,7 @@
    "XPD/USD",
    "HG1",
    "WTI/USD",
-   "XBR/USD",
-   "NG/USD",
-   "C_1",
-   "W_1",
-   "S_1",
-   "KC1",
-   "SB1",
-   "CT1"
+   "XBR/USD"
   ]
  },
  "indices": [
@@ -393,27 +386,27 @@
    "market": "NSE"
   },
   {
-   "id": "US:SPX",
+   "id": "US:SPY:NYSE",
    "market": "US"
   },
   {
-   "id": "US:IXIC",
+   "id": "US:QQQ:NASDAQ",
    "market": "US"
   },
   {
-   "id": "US:DJI",
+   "id": "US:DIA:NYSE",
    "market": "US"
   },
   {
-   "id": "US:FTSE",
+   "id": "US:FTSE:LSE",
    "market": "US"
   },
   {
-   "id": "US:DAX",
+   "id": "US:GDAXI:XETR",
    "market": "US"
   },
   {
-   "id": "US:N225",
+   "id": "US:N225:JPX",
    "market": "US"
   }
  ]

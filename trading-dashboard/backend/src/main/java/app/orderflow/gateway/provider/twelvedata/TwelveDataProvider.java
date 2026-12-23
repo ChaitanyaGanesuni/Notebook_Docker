@@ -21,6 +21,7 @@ import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -54,8 +55,13 @@ public class TwelveDataProvider implements MarketDataProvider {
     private final Map<MarketId, MarketBook> books = new ConcurrentHashMap<>();
     private final Map<String, IndexQuote> indexCache = new ConcurrentHashMap<>();
     private volatile long indexAt;
-    /** Credits held back from background polling so that opening a chart still works. */
+    /** Fetches left to do one symbol at a time, after a batch was refused because of one of its symbols. */
+    private final Map<MarketId, Integer> solo = new ConcurrentHashMap<>();
+    private volatile boolean soloIndices;
+    /** Credits a day held back from background polling so that opening a chart still works. */
     private final int reserve;
+    /** Credits a minute that loading and polling may use. The rest is for charts. */
+    private final int background;
     private volatile boolean keyRefused;
     private ReconnectingSocket socket;
     private volatile Consumer<String> send;
@@ -67,6 +73,7 @@ public class TwelveDataProvider implements MarketDataProvider {
         this.client = new TwelveDataClient(this.props, json);
         this.budget = new CreditBudget(this.props.creditsPerMinute(), this.props.creditsPerDay(), clock);
         this.reserve = this.props.creditsPerDay() / 10;
+        this.background = this.props.creditsPerMinute() - this.props.creditsPerMinute() / 4;
     }
 
     @Override
@@ -132,9 +139,10 @@ public class TwelveDataProvider implements MarketDataProvider {
             boolean poll = !streaming() && book.market().inSession(now) && now - book.lastViewed() < WATCHED_MS;
             if (!poll) return 1000;
         }
-        int room = budget.available(reserve);
+        int room = budget.available(reserve) - (budget.perMinute() - background);
         // Small leftovers are saved up, so that one request carries a useful batch.
-        int want = Math.min(first ? book.pending() : queue.size(), Math.min(8, budget.perMinute()));
+        int alone = solo.getOrDefault(book.market(), 0);
+        int want = Math.min(first ? book.pending() : queue.size(), alone > 0 ? 1 : Math.min(8, background));
         if (room < want || want == 0) return 1000;
 
         List<String> batch = new ArrayList<>();
@@ -146,7 +154,19 @@ public class TwelveDataProvider implements MarketDataProvider {
         }
         if (batch.isEmpty() || !budget.take(batch.size(), reserve)) return 1000;
         LocalDate today = book.market().dateOf(now / 1000);
-        client.history(book.market(), batch, "5min", book.market().roundTheClock() ? 330 : 170).forEach((s, h) -> {
+        Map<String, TwelveDataClient.History> history;
+        try {
+            history = client.history(book.market(), batch, "5min", book.market().roundTheClock() ? 330 : 170);
+        } catch (ProviderException e) {
+            if (e.kind() != Kind.NOT_AVAILABLE || batch.size() == 1) throw e;
+            log.warn("{}. Asking for {} one at a time", e.getMessage(), batch);
+            solo.put(book.market(), batch.size());
+            queue.removeAll(batch);
+            batch.reversed().forEach(queue::addFirst);
+            return 250;
+        }
+        if (alone > 0) solo.put(book.market(), alone - 1);
+        history.forEach((s, h) -> {
             if (h.bars().isEmpty()) {
                 log.warn("Twelve Data has no {}: {}", s, h.error());
                 if (!book.get(s).loaded()) book.fail(s, h.error());
@@ -175,7 +195,7 @@ public class TwelveDataProvider implements MarketDataProvider {
             book.status(new MarketStatus(some ? DataMode.DELAYED : DataMode.UNAVAILABLE, id(), "Today's Twelve Data credits are used up. Prices resume after 00:00 UTC"));
             return;
         }
-        long minutes = Math.max(1, Math.ceilDiv(book.symbols().size() - book.failures().size(), Math.max(1, budget.perMinute())));
+        long minutes = Math.max(1, Math.ceilDiv(book.symbols().size() - book.failures().size(), Math.max(1, background)));
         book.status(new MarketStatus(DataMode.DELAYED, id(), "Each price refreshes about every " + (minutes == 1 ? "minute" : minutes + " minutes") + " within the Twelve Data plan limit"));
     }
 
@@ -250,13 +270,19 @@ public class TwelveDataProvider implements MarketDataProvider {
             indexAt = now;
             Thread.ofVirtual().name("twelvedata-indices").start(() -> {
                 try {
-                    Map<String, TwelveDataClient.Quote> quotes = client.quotes(symbols);
+                    Map<String, TwelveDataClient.Quote> quotes = new HashMap<>();
+                    if (soloIndices) for (String s : symbols) quotes.putAll(client.quotes(List.of(s)));
+                    else quotes.putAll(client.quotes(symbols));
                     for (Universe.Index i : wanted) {
                         TwelveDataClient.Quote q = quotes.get(i.symbol());
                         if (q != null) indexCache.put(i.id(), new IndexQuote(i.id(), q.ltp(), q.prevClose(), q.tsMs(), DataMode.DELAYED));
                     }
                 } catch (RuntimeException e) {
                     log.warn("Twelve Data indices: {}", e.getMessage());
+                    if (e instanceof ProviderException p && p.kind() == Kind.NOT_AVAILABLE) {
+                        soloIndices = true;
+                        indexAt = 0;
+                    }
                 }
             });
         }

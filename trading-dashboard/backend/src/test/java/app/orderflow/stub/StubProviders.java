@@ -182,6 +182,8 @@ public class StubProviders {
             if (!auth.equals("apikey " + KEY)) return Map.of("code", 401, "message", "bad key", "status", "error");
             String[] all = symbol.split(",");
             credits.addAndGet(all.length);
+            // One symbol spoils the whole batch, and is refused on its own too.
+            if (List.of(all).contains("HG1")) return Map.of("code", 403, "message", "HG1 is not in this plan", "status", "error");
             Map<String, Object> out = new LinkedHashMap<>();
             for (String s : all) out.put(s, one(s, interval, outputsize));
             return all.length == 1 ? out.get(all[0]) : out;
@@ -206,7 +208,7 @@ public class StubProviders {
             Map<String, Object> out = new LinkedHashMap<>();
             for (String s : symbol.split(",")) {
                 // One index is refused, as it would be on a small plan.
-                out.put(s, s.equals("N225") ? Map.of("code", 403, "status", "error") : Map.of("symbol", s, "close", "" + base(s) * 1.01, "previous_close", "" + base(s), "timestamp", clock.instant().getEpochSecond()));
+                out.put(s, s.startsWith("N225") ? Map.of("code", 403, "status", "error") : Map.of("symbol", s.split(":")[0], "exchange", s.startsWith("DIA") ? "OTHER" : s.split(":")[1], "close", "" + base(s) * 1.01, "previous_close", "" + base(s), "timestamp", clock.instant().getEpochSecond()));
             }
             return out;
         }

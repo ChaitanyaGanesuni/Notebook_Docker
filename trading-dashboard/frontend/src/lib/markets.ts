@@ -63,7 +63,12 @@ for (const m of MARKET_IDS) for (const i of UNIVERSE[m]) INDEX.set(i.id, i);
 export const findInstrument = (id: string): Instrument | undefined => INDEX.get(id);
 export const ALL_INSTRUMENTS: Instrument[] = [...INDEX.values()];
 
-/** Benchmarks shown in the overview panel. Symbols are the gateway's names for them. */
+/**
+ * Benchmarks shown in the header and overview. Symbols are the gateway's names for them.
+ *
+ * Twelve Data has no US index levels, so the US ones are the funds that track them and say so. Global symbols carry
+ * their exchange because a bare one can belong to something else: SPX is an ordinary company's stock there.
+ */
 export interface IndexDef {
   id: string;
   label: string;
@@ -79,12 +84,12 @@ export const INDICES: IndexDef[] = [
   { id: "BSE:SENSEX", label: "SENSEX", region: "INDIA", market: "BSE", seedPrice: 84200, simPct: 0.16 },
   { id: "NSE:NIFTY MIDCAP 100", label: "MIDCAP 100", region: "INDIA", market: "NSE", seedPrice: 59800, simPct: -0.34 },
   { id: "NSE:INDIA VIX", label: "INDIA VIX", region: "INDIA", market: "NSE", seedPrice: 11.2, simPct: -1.9 },
-  { id: "US:SPX", label: "S&P 500", region: "GLOBAL", market: "US", seedPrice: 6880, simPct: 0.24 },
-  { id: "US:IXIC", label: "NASDAQ", region: "GLOBAL", market: "US", seedPrice: 23600, simPct: 0.41 },
-  { id: "US:DJI", label: "DOW 30", region: "GLOBAL", market: "US", seedPrice: 48200, simPct: -0.08 },
-  { id: "US:FTSE", label: "FTSE 100", region: "GLOBAL", market: "US", seedPrice: 9720, simPct: 0.11 },
-  { id: "US:DAX", label: "DAX", region: "GLOBAL", market: "US", seedPrice: 24200, simPct: 0.29 },
-  { id: "US:N225", label: "NIKKEI 225", region: "GLOBAL", market: "US", seedPrice: 50600, simPct: -0.52 },
+  { id: "US:SPY:NYSE", label: "S&P 500 ETF", region: "GLOBAL", market: "US", seedPrice: 688, simPct: 0.24 },
+  { id: "US:QQQ:NASDAQ", label: "NASDAQ 100 ETF", region: "GLOBAL", market: "US", seedPrice: 613, simPct: 0.41 },
+  { id: "US:DIA:NYSE", label: "DOW 30 ETF", region: "GLOBAL", market: "US", seedPrice: 482, simPct: -0.08 },
+  { id: "US:FTSE:LSE", label: "FTSE 100", region: "GLOBAL", market: "US", seedPrice: 9720, simPct: 0.11 },
+  { id: "US:GDAXI:XETR", label: "DAX", region: "GLOBAL", market: "US", seedPrice: 24200, simPct: 0.29 },
+  { id: "US:N225:JPX", label: "NIKKEI 225", region: "GLOBAL", market: "US", seedPrice: 50600, simPct: -0.52 },
 ];
 
 export interface ClockParts {

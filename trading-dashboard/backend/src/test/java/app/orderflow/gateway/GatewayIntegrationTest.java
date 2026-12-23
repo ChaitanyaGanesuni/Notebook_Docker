@@ -198,7 +198,7 @@ class GatewayIntegrationTest {
         until(() -> {
             try {
                 JsonNode list = get("/api/v1/indices").path("indices");
-                return find(list, "id", "NSE:NIFTY 50") != null && find(list, "id", "US:SPX") != null && find(list, "id", "US:N225") == null;
+                return find(list, "id", "NSE:NIFTY 50") != null && find(list, "id", "US:SPY:NYSE") != null && find(list, "id", "US:N225:JPX") == null && find(list, "id", "US:DIA:NYSE") == null;
             } catch (Exception e) {
                 return false;
             }
@@ -226,5 +226,14 @@ class GatewayIntegrationTest {
         assertThat(nse.path("mode").asString()).isEqualTo("UNAVAILABLE");
         assertThat(nse.path("reason").asString()).contains("expired");
         assertThat(status).doesNotContain(StubProviders.KEY).doesNotContain(StubProviders.TOKEN);
+    }
+
+    @Test
+    @Order(7)
+    void keepsTheRestOfABatchThatOneSymbolSpoils() throws Exception {
+        JsonNode board = loadedBoard("COMMODITY");
+        assertThat(board.path("series").size()).isEqualTo(6);
+        assertThat(find(board.path("series"), "symbol", "XAU/USD")).isNotNull();
+        assertThat(find(board.path("series"), "symbol", "HG1")).isNull();
     }
 }

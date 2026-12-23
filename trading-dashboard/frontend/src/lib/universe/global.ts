@@ -144,6 +144,7 @@ USD/MXN|Mexican Peso|18.02
 USD/BRL|Brazilian Real|5.41`,
 };
 
+/** Twelve Data's own list, priced in USD. It has no natural gas or farm products. */
 export const COMMODITY_UNIVERSE: Record<string, string> = {
   METALS: `XAU/USD|Gold Spot|4284
 XAG/USD|Silver Spot|62.4
@@ -151,12 +152,5 @@ XPT/USD|Platinum Spot|1702
 XPD/USD|Palladium Spot|1496
 HG1|Copper|5.36`,
   ENERGY: `WTI/USD|Crude Oil WTI|58.1
-XBR/USD|Brent Crude|61.8
-NG/USD|Natural Gas|4.12`,
-  AGRI: `C_1|Corn|441
-W_1|Wheat|529
-S_1|Soybeans|1078
-KC1|Coffee|372
-SB1|Sugar|14.9
-CT1|Cotton|63.8`,
+XBR/USD|Brent Crude|61.8`,
 };

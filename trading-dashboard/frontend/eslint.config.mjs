@@ -1,2 +1,5 @@
 import next from "eslint-config-next/core-web-vitals";
-export default [...next, { ignores: ["out/**", ".next/**", "next-env.d.ts"] }];
+
+const config = [...next, { ignores: ["out/**", ".next/**", "next-env.d.ts"] }];
+
+export default config;

@@ -37,7 +37,7 @@ Put keys in `.env`, which git ignores. Only the gateway reads them.
 | Markets | Provider | Settings |
 |---|---|---|
 | NSE, BSE, Indian indices | Zerodha Kite Connect | `KITE_API_KEY` and a daily access token |
-| US stocks, crypto, forex, commodities, global indices | Twelve Data | `TWELVE_DATA_API_KEY` and your plan's limits |
+| US stocks, crypto, forex, metals and oil, global indices | Twelve Data | `TWELVE_DATA_API_KEY` and your plan's limits |
 
 **Kite Connect.** Create an app at [developers.kite.trade](https://developers.kite.trade) and set `KITE_API_KEY`. For Docker Compose, create the token like this each trading day, because Kite ends every token in the morning:
 
@@ -47,7 +47,7 @@ Put keys in `.env`, which git ignores. Only the gateway reads them.
 
 The script asks for the request token and API secret, writes `secrets/kite_access_token` and forgets the secret. A running gateway picks the new token up within seconds. If your user id is not 1000, set `DASHBOARD_UID` to the output of `id -u` so that the container can read the file. Outside Docker, set `KITE_ACCESS_TOKEN_FILE` to the file's full path.
 
-**Twelve Data.** Set `TWELVE_DATA_API_KEY`, then match the two credit limits to your plan. One price costs one credit. On the free plan (8 a minute, 800 a day) the 52 US stocks take about 7 minutes to load and refresh in turn while you are watching. Set `TWELVE_DATA_STREAMING=true` only if your plan includes WebSocket prices.
+**Twelve Data.** Set `TWELVE_DATA_API_KEY`, then match the two credit limits to your plan. One price costs one credit. On the free plan (8 a minute, 800 a day) the 52 US stocks take about 9 minutes to load, then refresh in turn while you are watching. A quarter of the credits each minute is kept for opening charts. The daily limit lasts about two hours of watching. Set `TWELVE_DATA_STREAMING=true` only if your plan includes WebSocket prices.
 
 | Badge | Meaning |
 |---|---|
@@ -58,7 +58,13 @@ The script asks for the request token and API secret, writes `secrets/kite_acces
 
 Turn off **Settings → Use a simulated session when no feed is available** to get UNAVAILABLE instead of SIMULATED.
 
-> The provider adapters have been tested against stub servers that speak the documented formats, not against the real services. Check these on your first run: Twelve Data's symbols for commodities (`WTI/USD`, `HG1`, `C_1`) and global indices (`SPX`, `DAX`, `N225`), which depend on your plan. Symbols that a provider refuses are left out and logged.
+**What has been checked**
+
+- Twelve Data prices, quotes and chart history were tested against the real service with its public demo key, which covers a few symbols such as AAPL, BTC/USD and EUR/USD. Every other symbol was checked against its published lists. Its price stream has not been tried.
+- The Kite adapter was checked against Kite's documentation and a stub server, not a real account.
+- Your plan decides which symbols you get. Any that a provider refuses are left out and logged.
+
+Twelve Data has no US index levels, so the header shows the funds that track them (SPY, QQQ and DIA), labelled as ETFs. It has no natural gas or farm products either, so commodities are five metals and two kinds of oil.
 
 ## Put it online
 
@@ -91,6 +97,7 @@ Not included. The gateway has no order, margin or portfolio calls. Adding them w
 ## Known limits
 
 - Market hours are checked, exchange holidays are not.
+- For US stocks, crypto, forex and commodities, change is measured from the last 5-minute bar of the previous day. For US stocks it can differ from the official figure by a few hundredths of a percent.
 - Paper fills ignore charges and slippage. The simulated session starts again on every page load.
 - Company logos are replaced with letter tiles, and the app has its own mark.
 
