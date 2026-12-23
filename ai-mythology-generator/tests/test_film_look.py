@@ -47,7 +47,7 @@ def studio(tmp_path, monkeypatch):
 
 
 def film_config(**changes):
-    return JobConfig(**{"topic": "Lord Shiva and Markandeya", "duration_seconds": 42, "scene_count": 11, "image_provider": "film", "animation_mode": "film",
+    return JobConfig(**{"topic": "Lord Shiva and Markandeya", "duration_seconds": 52, "scene_count": 11, "image_provider": "film", "animation_mode": "film",
                         "voice_provider": "studio", "render_profile": "draft", **changes})
 
 
@@ -66,6 +66,12 @@ def test_missing_parts_are_named(tmp_path, app):
         FilmStudio(settings, tmp_path).check(motion=True)
     with pytest.raises(MissingVoiceModelError, match="not installed"):
         app.studio_voice.resolve_voice("hi", None)
+
+
+def test_a_story_that_is_too_long_for_the_video_is_pointed_out_before_anything_is_drawn(app):
+    def warnings(**changes):
+        return [n for n in app.orchestrator.stories.generate(film_config(**changes)).warnings if "will not fit" in n]
+    assert warnings(duration_seconds=42) and not warnings() and not warnings(duration_seconds=45, scene_count=8)
 
 
 @pytest.mark.render
@@ -87,11 +93,11 @@ def test_a_whole_realistic_video(studio):
     assert len(motion["items"]) == 17 and all(i["frames"] % 4 == 1 for i in motion["items"])
     assert len({i["text"] for i in motion["items"]}) == 17, "every shot moves in its own way"
     spoken = next(j for j in jobs() if j["phase"] == "speak")["lines"]
-    assert len(spoken) == 15 and len({line["reference"] for line in spoken}) == 4, "four different voices"
+    assert len(spoken) == 16 and len({line["reference"] for line in spoken}) == 4, "four different voices"
     assert spoken[0]["style"] == "whispering, full of suspense"
 
     video = app.store.get(job.job_id, AssetKind.VIDEO)
-    assert probe(app.store.absolute(video)).duration == pytest.approx(42, abs=0.05) and not video.is_placeholder
+    assert probe(app.store.absolute(video)).duration == pytest.approx(52, abs=0.05) and not video.is_placeholder
     subtitles = app.store.absolute(app.store.get(job.job_id, AssetKind.SUBTITLES_ASS)).read_text(encoding="utf-8")
     assert subtitles.count("Dialogue: 0") == sum(len(b.narration.split()) for b in story.beats), "one event per spoken word"
 
