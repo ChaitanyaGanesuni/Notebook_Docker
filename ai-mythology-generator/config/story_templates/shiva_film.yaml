@@ -20,7 +20,7 @@
       hi: ["उसे पता था... आज रात वह मर जाएगा।\nउम्र? सिर्फ़ सोलह साल।", ""]
       en: ["He knew it. Tonight, he would die.\nHis age? Only sixteen.", ""]
       tone: ["whispering, full of suspense\nshocked, heavy", ""]
-      visual: "the terrified eyes of the boy, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow"
+      visual: "only the two terrified eyes of the boy, from his eyebrows to his cheekbones, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow"
       env: temple_sanctum
       light: lamp_and_moon
       who: [markandeya]
@@ -29,13 +29,13 @@
       motion: "the boy's terrified eyes widen and dart to the side, he breathes fast, a tear gathers and falls, the lamp flame flickers in his pupils"
       sfx: [heartbeat, boom@2, wind@2]
       cuts:
-        - "wide shot | zoom_in | markandeya | the boy seen small from behind, kneeling on the stone floor in front of a tall smooth black shivling stone, while the gigantic black shadow of a horned and crowned figure falls on the huge wall above him | | the gigantic horned shadow slowly grows and creeps up the wall over the kneeling boy, lamp flames bend in the wind, dust drifts through the light"
+        - "wide shot | zoom_in | markandeya | a huge bare temple wall lit by orange firelight, and on it the flat, sharp, gigantic black shadow of a man with a crown and two long curved buffalo horns, three times as tall as a person. Below, seen small from behind, the boy kneels on the stone floor and looks up at the shadow | | the gigantic horned shadow slowly grows and creeps up the wall over the kneeling boy, lamp flames bend in the wind, dust drifts through the light"
     - role: refuge
       drop: 1
       hi: ["बचने का एक ही रास्ता था... महादेव।", ""]
       en: ["There was only one hope left. Mahadev.", ""]
       tone: ["urgent, hopeful", ""]
-      visual: "the boy hugging a tall smooth black shivling stone tightly with both arms, his cheek pressed against the stone, looking back over his shoulder in fear, a tear on his cheek"
+      visual: "the boy kneeling and hugging a big smooth black shivling, a dome-topped stone as high as his shoulders on a round stone base, tightly with both arms, his cheek pressed against it, looking back over his shoulder in fear, a tear on his cheek"
       env: temple_sanctum
       light: lamp_and_moon
       who: [markandeya]
@@ -77,7 +77,7 @@
       hi: ["नहीं! मैं महादेव को नहीं छोड़ूँगा!", ""]
       en: ["No! I will not let go of Mahadev!", ""]
       tone: ["shouting, desperate and brave", ""]
-      visual: "the boy holding on to a black shivling stone with both arms and shouting with all his strength, mouth open, eyes full of tears and courage, hair blown by the wind"
+      visual: "the boy holding on to a smooth black dome-topped shivling stone with both arms and shouting with all his strength, mouth open, eyes full of tears and courage, hair blown by the wind"
       env: temple_sanctum
       light: lamp_and_moon
       who: [markandeya]
@@ -99,12 +99,12 @@
       motion: "the god of death swings his arm and hurls the rope noose toward the camera, robes and jewellery whip around, embers and dust swirl, fast powerful motion"
       sfx: [whip, riser@2]
       cuts:
-        - "medium shot | zoom_in | | a thick rough rope noose flying through the dark air of an ancient temple hall, its loop open wide toward a tall black rounded shivling stone in the background lit by small oil lamps, dust and sparks trailing behind the rope | | the rope noose flies fast through the dark air toward the black stone, the loop spins open, dust and sparks trail behind it, the camera follows the rope"
+        - "medium shot | zoom_in | | a thick rough rope noose flying through the dark air of an ancient temple hall, its loop open wide toward a black dome-topped shivling stone on a round base in the background lit by small oil lamps, dust and sparks trailing behind the rope | | the rope noose flies fast through the dark air toward the black stone, the loop spins open, dust and sparks trail behind it, the camera follows the rope"
     - role: trial
       hi: ["फंदा शिवलिंग पर जा गिरा।\nऔर शिवलिंग... फट गया।", ""]
       en: ["The noose fell on the Shivling.\nAnd the Shivling burst open.", ""]
       tone: ["intense\nawestruck, slow", ""]
-      visual: "a thick rough rope noose pulled tight around a tall smooth black shivling stone with three white ash lines, the boy crouching beside it and holding it with both arms, looking up at the rope in shock, dust falling from the ceiling"
+      visual: "a thick rough rope noose pulled tight around a big smooth black shivling, a dome-topped stone with three white ash lines on a round stone base, the boy crouching beside it and holding it with both arms, looking up at the rope in shock, dust falling from the ceiling"
       env: temple_sanctum
       light: lamp_and_moon
       who: [markandeya]

@@ -115,7 +115,9 @@ class ScenePlanner:
                 people.append(person.realistic_clothes or f"Clothing: {person.clothing}, {person.accessories}.")
         place = self.style.environments.get(scene.environment, scene.environment)
         light = self.style.lighting.get(scene.lighting, scene.lighting)
-        return " ".join([f"{scene.camera_angle.capitalize()} of {scene.visual_description}.", *people, f"The place: {place}.", f"The light: {light}.", look])
+        # Naming the place in an extreme close-up has the same effect.
+        where = "It fills the whole frame, the background is dark and out of focus." if "extreme" in scene.camera_angle else f"The place: {place}."
+        return " ".join([f"{scene.camera_angle.capitalize()} of {scene.visual_description}.", *people, where, f"The light: {light}.", look])
 
     def _durations(self, story: Story, config: JobConfig) -> list[float]:
         """Share the requested duration in proportion to how long each narration takes to speak."""
