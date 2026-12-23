@@ -113,6 +113,7 @@ def _dashboard(app: App, args: argparse.Namespace) -> int:
     address = "0.0.0.0" if args.lan else "127.0.0.1"
     if args.lan:
         print("Anyone on this network can open the dashboard. Use --lan only on a network you trust.")
+    print(f"Dashboard: http://{'<this computer>' if args.lan else address}:{args.port}   (press Ctrl+C to stop)", flush=True)
     command = [sys.executable, "-m", "streamlit", "run", str(PROJECT_ROOT / "dashboard" / "app.py"), "--server.address", address,
                "--server.port", str(args.port), "--server.headless", "true" if args.lan else "false", "--browser.gatherUsageStats", "false"]
     return subprocess.call(command, cwd=PROJECT_ROOT)
