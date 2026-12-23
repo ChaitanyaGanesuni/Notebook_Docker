@@ -8,7 +8,8 @@ from pathlib import Path
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stages import STAGES, Set
+import stages_nandi  # noqa: F401  (adds its stages)
+from stages import PLACES, STAGES, Set
 
 
 def prepare(job):
@@ -32,7 +33,7 @@ def prepare(job):
     cycles.denoising_prefilter, cycles.denoising_quality = "NONE", "FAST"
     cycles.max_bounces, cycles.diffuse_bounces, cycles.glossy_bounces = 1, 1, 1
     cycles.transmission_bounces = cycles.volume_bounces = 0
-    cycles.transparent_max_bounces = 4
+    cycles.transparent_max_bounces = 12  # clouds of dust overlap; too few would turn them black
     cycles.caustics_reflective = cycles.caustics_refractive = False
     cycles.sample_clamp_indirect = 3.0
     cycles.use_light_tree = False  # few lamps: sampling them evenly is faster
@@ -62,7 +63,8 @@ def main():
     job = json.loads(Path(sys.argv[-1]).read_text(encoding="utf-8"))
     scene = prepare(job)
     started = time.monotonic()
-    play = STAGES[job["stage"]](Set(job["base_mesh"], job.get("mouth"), job.get("mouth_fps", 30), job.get("who")))
+    place = {"build": PLACES[job["stage"]]} if job["stage"] in PLACES else {}
+    play = STAGES[job["stage"]](Set(job["base_mesh"], job.get("mouth"), job.get("mouth_fps", 30), job.get("who"), **place))
     print(f"READY {time.monotonic() - started:.1f}", flush=True)
     frames, fps = job["frames"], job["fps"]
     todo = job.get("only") or range(job.get("part", 0), frames, job.get("parts", 1))  # several copies can share one shot

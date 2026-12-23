@@ -132,7 +132,7 @@ class Orchestrator:
         flat = sorted(self.characters.get(c).name for c in people if not provider.supports_character(c))
         if flat:
             story.warnings.append(f"There is no 3D model of {', '.join(flat)} yet, so parts of this video would be drawings. "
-                                  "The story of Markandeya is fully 3D.")
+                                  "The stories of Markandeya and Nandanar are fully 3D.")
 
     def update_story(self, job_id: str, story: Story) -> Job:
         """Save an edited story. It has to be approved again."""

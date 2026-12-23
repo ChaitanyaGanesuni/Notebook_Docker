@@ -1,4 +1,4 @@
-"""The characters of the Markandeya story. Runs inside Blender."""
+"""The characters of the 3D stories. Runs inside Blender."""
 
 import math
 import random
@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 import bpy
 from characters import (
     add_expressions,
+    beard,
     build_body,
     build_brows,
     build_eyes,
@@ -42,6 +43,7 @@ class Character:
     mouth: bpy.types.Object
     source: bpy.types.Mesh  # the smooth body, for finding points on the skin
     brow_rest: dict = field(default_factory=dict)
+    jaw: list = field(default_factory=list)  # hair that moves with the mouth
 
     def __post_init__(self):
         self.brow_rest = {k: (b.location.copy(), b.rotation_euler.copy()) for k, b in self.brows.items()}
@@ -241,4 +243,34 @@ def yama(base):
     return who
 
 
-CAST = {"markandeya": markandeya, "shiva": shiva, "yama": yama}
+def nandanar(base):
+    source, who = assemble("nandanar", base, (0.42, 0.155, 0.065), (0.14, 0.055, 0.020), (0.014, 0.010, 0.010),
+                           {"nose": 0.020, "jaw": 0.05, "chin": 0.006}, {"chest": 0.02, "waist": -0.06, "arms": 0.04}, {"thick": 0.016, "angle": -0.05})
+    rig, black = who.rig, (0.017, 0.013, 0.015)
+    hair = paint("hair_nandanar", black, rough=0.5, variation=0.3)
+    parts = [hair_cap("nandanar", source, black, 0.024, 1.1, 21)]
+    for i in range(8):  # combed back
+        x = -0.077 + i * 0.022
+        parts.append(lock(f"back_{i}", (x, -0.125 + abs(x) * 0.45, 1.740), (x * 1.05, 0.045, 1.832 - abs(x) * 0.4), (0, -0.030, 0.020), 0.024, hair, i))
+    for i in range(7):  # tied low at the neck
+        a = math.pi * (0.12 + 0.76 * i / 6)
+        start = Vector((0.096 * math.cos(a), 0.040 + 0.050 * math.sin(a), 1.60))
+        parts.append(lock(f"tail_{i}", start, (0.020 * math.cos(a), 0.125, 1.49), (0, 0.018, 0), 0.026, hair, 20 + i))
+    parts.append(rock("tail_knot", (0, 0.135, 1.485), (0.034, 0.032, 0.040), hair, 1, 3, 0.35))
+    chin = beard("nandanar", source, black, 0.030, 5)
+    who.jaw.append(chin)
+    parts.append(chin)
+    for sign in (1, -1):  # moustache
+        base_point = surface(source, sign * 0.005, 1.5520, 0.005)
+        parts.append(tube(f"moustache_{sign}", [base_point, base_point + Vector((sign * 0.020, 0.000, -0.003)), base_point + Vector((sign * 0.036, 0.009, -0.013)),
+                                                base_point + Vector((sign * 0.046, 0.018, -0.028))], [0.0085, 0.0100, 0.0085, 0.0030], hair, 5))
+    parts += ash_marks("nandanar", source)
+    attach(rig, "head", parts)
+    for cloth in (dhoti("nandanar", source, (0.34, 0.085, 0.055), 0.33, 0.034, 17), waistband("nandanar", source, (0.50, 0.30, 0.13)),
+                  drape("nandanar", source, (0.60, 0.40, 0.22), 0.050, 6, "R")):
+        follow_body(cloth, who.body, rig)
+    attach(rig, "chest", beads("nandanar", source, 1.27, 0.082, 0.0095))
+    return who
+
+
+CAST = {"markandeya": markandeya, "shiva": shiva, "yama": yama, "nandanar": nandanar}

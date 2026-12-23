@@ -75,6 +75,8 @@
       cuts:
         - "extreme close-up | zoom_in | yama | stern dark face of Yama, burning eyes, half lit by blue moonlight | yama_face"
         - "close-up | drift | | a powerful dark hand with gold rings pulling a thick rope noose tight | noose_in_hand"
+      detail:
+        - "close-up | drift | | a powerful dark hand with gold rings pulling a thick rope noose tight | noose_in_hand"
     - role: trial
       stage: noose_falls
       hi: ["यम ने पाश फेंका, और वह शिवलिंग पर जा गिरा।", "उस पल धरती काँप उठी।"]
@@ -122,6 +124,8 @@
       cuts:
         - "close-up | drift | | a rope noose lying loose on a stone floor in warm golden light | rope_on_floor"
         - "close-up | pan_right | | rows of small clay lamps lighting up one after another | lamps_light_up"
+      detail:
+        - "close-up | pan_right | | rows of small clay lamps lighting up one after another | lamps_light_up"
     - role: ending
       stage: blessing
       hi: ["सच्ची भक्ति के आगे मृत्यु भी हार जाती है।", "मार्कंडेय सदा के लिए सोलह का रहा।"]
@@ -137,6 +141,146 @@
       cuts:
         - "close-up | zoom_in | markandeya | the teenage boy smiling through tears in warm golden light | boy_smiles"
         - "close-up | drift | | a large blue hand resting gently on the shoulder of the teenage boy | hand_on_shoulder"
+      detail:
+        - "close-up | drift | | a large blue hand resting gently on the shoulder of the teenage boy | hand_on_shoulder"
+
+- id: shiva_nandanar
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "तमिल परंपरा के पेरिय पुराणम् में मिलने वाली नंदनार की कथा का संक्षिप्त रूपांतर। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional story of Nandanar from the Tamil Periya Puranam. Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, nandi, nandanar, bull, statue, stone, temple, darshan, glimpse, devotee, devotion, bhakti, longing, शिव, महादेव, नंदी, नंदनार, पत्थर, मूर्ति, मंदिर, दर्शन, झलक, भक्त, भक्ति]
+  title:
+    hi: ["जब नंदी ने रास्ता दिया", "पत्थर के नंदी सरक गए"]
+    en: ["When Nandi Moved Aside", "The Stone That Made Way"]
+  story:
+    hi: "नंदनार मीलों पैदल चलकर महादेव के मंदिर पहुँचते हैं, पर उन्हें भीतर जाने की अनुमति नहीं है। द्वार के सामने पत्थर के विशाल नंदी बैठे हैं और शिवलिंग दिखाई नहीं देता। नंदनार बाहर से ही एक झलक माँगते हैं। महादेव के कहने पर पत्थर के नंदी एक ओर सरक जाते हैं और भक्त को दर्शन मिल जाते हैं।"
+    en: "Nandanar walks for miles to the temple of Mahadev, but he is not allowed inside. A huge stone Nandi sits before the gate and hides the Shivling. From outside he asks for a single glimpse. At Mahadev's word the stone Nandi slides aside, and the devotee sees his Lord."
+  beats:
+    - role: hook
+      stage: temple_night
+      hi: ["उन्हें मंदिर के भीतर जाने की अनुमति नहीं थी।", "फिर भी नंदनार मीलों पैदल चलकर आए।"]
+      en: ["He was not allowed inside the temple.", "Still, Nandanar walked for miles to see his Lord."]
+      visual: "a lone bearded devotee crossing a dark stone courtyard at night towards a glowing pillared temple, seen from behind, tiny against the carved roof"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "he walks slowly towards the light, lamps flicker"
+      sfx: [wind, temple_ambience]
+      cuts:
+        - "close-up | zoom_in | nandanar | the bearded devotee's hopeful face in warm lamplight, deep blue night behind him | devotee_face"
+    - role: setup
+      stage: nandi_blocks
+      hi: ["सामने पत्थर के विशाल नंदी बैठे थे। शिवलिंग दिखता ही नहीं था।", "उन्होंने हर ओर से झाँककर देखा।"]
+      en: ["A huge stone Nandi sat in front. The Shivling was hidden.", "He looked from every side."]
+      visual: "over the shoulder of a devotee, a huge dark stone statue of Nandi the bull blocks the view into a lamp-lit temple hall"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "he leans left and right to look past the statue"
+      sfx: [bell]
+      cuts:
+        - "medium shot | drift | | a huge dark stone statue of Nandi the bull with a marigold garland, seated on a plinth before a temple at night | nandi_side"
+        - "extreme close-up | zoom_in | | the carved stone eye of the Nandi statue in lamplight | nandi_eye"
+      detail:
+        - "extreme close-up | zoom_in | | the carved stone eye of the Nandi statue in lamplight | nandi_eye"
+    - role: longing
+      stage: devotee_waits
+      drop: 2
+      hi: ["नंदनार वहीं हाथ जोड़े खड़े रहे।", "रात गहरी होती गई।"]
+      en: ["Nandanar stood there with folded hands.", "The night grew deeper."]
+      visual: "a devotee with folded hands standing before a temple gate at night, a stone bull hides the shrine"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "low angle"
+      move: zoom_in
+      motion: "lamps flicker, the cloth on his shoulder moves in the wind"
+      sfx: [wind]
+      cuts:
+        - "close-up | drift | | a small clay lamp on a carved stone pillar flickering in the night wind | hall_lamp"
+    - role: plea
+      stage: devotee_prays
+      say: nandanar
+      hi: ["प्रभु, बस एक झलक दे दीजिए।", "मैं बाहर से ही लौट जाऊँगा।"]
+      en: ["Lord, give me just one glimpse.", "Then I will go home."]
+      visual: "the bearded devotee kneeling on cold stone with folded hands, looking up in prayer, night sky behind him"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "his lips move in prayer"
+      sfx: [bell]
+      cuts:
+        - "extreme close-up | zoom_in | nandanar | a tear running down the devotee's cheek into his beard | devotee_tear"
+    - role: climax
+      stage: shiva_listens
+      say: shiva
+      hi: ["नंदी, मेरे भक्त को रास्ता दो।", "उसकी पुकार मुझ तक पहुँच गई है।"]
+      en: ["Nandi, make way for my devotee.", "His call has reached me."]
+      visual: "Lord Shiva standing beside a tall dark shivling in a lamp-lit shrine, one hand resting on the stone, looking out with kindness"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva]
+      angle: "low angle"
+      move: zoom_in
+      motion: "lamp flames sway, his hair moves softly"
+      sfx: [conch]
+      cuts:
+        - "close-up | zoom_in | shiva | the gentle smiling face of Lord Shiva beside the dark stone | shiva_smiles"
+    - role: trial
+      stage: nandi_moves
+      hi: ["और पत्थर के नंदी अपने आप सरकने लगे!", "धरती गूँज उठी।"]
+      en: ["And the stone Nandi began to move by itself!", "The ground rumbled."]
+      visual: "a huge stone Nandi statue sliding aside by itself in a cloud of dust, golden light from the shrine reaching a kneeling devotee"
+      env: temple_courtyard
+      light: divine_light
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "the statue slides to the right, dust rises, light spreads over the floor"
+      sfx: [thunder, drum]
+      cuts:
+        - "close-up | drift | | the heavy stone base of the statue trembling, dust and grit jumping, a clay lamp beside it | stone_trembles"
+        - "medium shot | pan_right | | the garlanded stone Nandi grinding sideways over the floor in rising dust | nandi_turns"
+    - role: resolution
+      stage: path_of_light
+      drop: 1
+      hi: ["रोशनी की एक राह सीधे उन तक आई।", "सामने थे उनके महादेव।"]
+      en: ["A path of light came straight to him.", "And there was his Mahadev."]
+      visual: "folded hands in the foreground, a path of golden light on the stone floor leading between pillars to a glowing shivling"
+      env: temple_courtyard
+      light: divine_light
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "golden dust floats in the light"
+      sfx: [flute, bell]
+      cuts:
+        - "close-up | zoom_in | | the dark stone shivling glowing in the light of many small lamps | shivling_glow"
+    - role: ending
+      stage: arms_raised
+      hi: ["सच्ची भक्ति को पत्थर भी रास्ता देते हैं।", "कहते हैं, वहाँ नंदी आज भी एक ओर बैठे हैं।"]
+      en: ["For true devotion, even stone makes way.", "They say Nandi still sits to one side there today."]
+      visual: "a devotee kneeling with raised arms in a path of golden light before a temple at night, the stone Nandi sitting to the side"
+      env: temple_courtyard
+      light: divine_light
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "the camera rises slowly, golden dust floats"
+      sfx: [bell, conch]
+      cuts:
+        - "close-up | zoom_in | nandanar | the devotee's face lit by golden light, smiling through tears | devotee_joy"
+        - "medium shot | zoom_out | | the garlanded stone Nandi sitting to one side, the lit way to the shivling open beside him | nandi_at_rest"
+      detail:
+        - "medium shot | zoom_out | | the garlanded stone Nandi sitting to one side, the lit way to the shivling open beside him | nandi_at_rest"
 
 - id: shiva_last_lamp
   category: shiva

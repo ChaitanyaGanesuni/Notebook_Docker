@@ -424,6 +424,30 @@ def hair_cap(name, source, colour, volume, chunk, seed, ratio=0.10):
     return shell(f"hair_{name}", source, hairline, push, ratio, paint(f"hair_{name}", colour, rough=0.55, variation=0.28), seed)
 
 
+def beard(name, source, colour, length=0.030, seed=1):
+    """A full beard that moves with the jaw."""
+    def keep(co):
+        if co.y > -0.005 or not 1.462 < co.z < 1.655 or abs(co.x) > 0.103:
+            return False
+        if abs(co.x) < 0.040 and 1.512 < co.z < 1.560 or abs(co.x) < 0.052 and co.z > 1.556:  # mouth and nose
+            return False
+        return co.z < 1.545 + 0.42 * max(0.0, abs(co.x) - 0.052) ** 0.8
+
+    def push(co, normal):
+        low = smooth(1.545, 1.480, co.z) * smooth(0.075, 0.0, abs(co.x))
+        tuft = 0.6 + 0.8 * noise.noise(co * 38 + Vector((seed, 0, 0)))
+        return normal * (0.007 + 0.010 * tuft * smooth(1.60, 1.52, co.z)) + Vector((0, -0.45, -1)) * length * low * (0.7 + 0.6 * tuft)
+
+    hair = paint(f"hair_{name}", colour, rough=0.55, variation=0.28)
+    obj = shell(f"beard_{name}", source, keep, push, 0.16, hair, seed)
+    obj.shape_key_add(name="Basis")
+    drop = obj.shape_key_add(name="open")
+    for i, v in enumerate(obj.data.vertices):
+        share = smooth(1.545, 1.520, v.co.z) * smooth(-0.01, -0.06, v.co.y)
+        drop.data[i].co = open_jaw(v.co, share)
+    return obj
+
+
 def lock(name, start, end, bend, width, material, seed):
     """One tapering clump of hair."""
     start, end, bend = Vector(start), Vector(end), Vector(bend)

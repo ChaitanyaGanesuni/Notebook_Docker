@@ -118,10 +118,15 @@ class TemplateStoryProvider(StoryProvider):
             splittable = [i for i, b in enumerate(beats) if b["extra"] and b["role"] != "hook"]
             index = max(splittable, key=lambda i: len(beats[i]["extra"]))
             beat = beats[index]
+            own = [_insert(text) for text in beat.get("detail", [])]  # what the story shows with its second line
             second = dict(beat, lines=[beat["extra"]], extra="", role=f"{beat['role']}_detail",
                           angle=_ALTERNATE_ANGLE.get(beat["angle"], "medium shot"),
                           move=_ALTERNATE_MOVE.get(beat["move"], "zoom_in"), sfx=[],
                           cuts=beat.get("cuts", [])[1:], stage="")
+            if own:
+                view, *_ = own
+                second.update(angle=view.camera_angle, move=view.camera_movement, who=view.character_ids, visual=view.visual_description,
+                              stage=view.stage, cuts=beat["detail"][1:])
             beat["cuts"] = beat.get("cuts", [])[:1]
             beat["extra"] = ""
             beats.insert(index + 1, second)

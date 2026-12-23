@@ -171,6 +171,8 @@ class Actor:
             keys[name].value = value
         self.who.mouth.data.shape_keys.key_blocks["open"].value = mouth
         self.who.mouth.hide_render = mouth < 0.05
+        for hair in self.who.jaw:
+            hair.data.shape_keys.key_blocks["open"].value = mouth
         for eye in self.who.eyes.values():
             eye.rotation_euler = (math.radians(-look[1]), 0, math.radians(look[0]))
         for side, brow in self.who.brows.items():

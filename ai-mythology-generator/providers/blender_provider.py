@@ -32,7 +32,7 @@ BASE_MESH = SCRIPTS / "human_base_mesh.blend"
 OLDEST, NEWEST = (4, 2), (4, 5)
 STILL_SECONDS = 2.0  # a still shows the middle of a shot this long
 
-CAST = ("markandeya", "shiva", "yama")
+CAST = ("markandeya", "shiva", "yama", "nandanar")
 # stage name -> (what it shows, who is in it)
 STAGES: dict[str, tuple[str, tuple[str, ...]]] = {
     "vigil": ("Markandeya alone before the Shivling, wide", ("markandeya",)),
@@ -59,9 +59,29 @@ STAGES: dict[str, tuple[str, tuple[str, ...]]] = {
     "blessing": ("Shiva blesses Markandeya", ("shiva", "markandeya")),
     "boy_smiles": ("Markandeya smiles", ("markandeya",)),
     "hand_on_shoulder": ("Shiva's hand on the boy's shoulder", ("shiva", "markandeya")),
+    "temple_night": ("Nandanar walks to the temple at night, wide", ("nandanar",)),
+    "devotee_waits": ("Nandanar waits before the gate", ("nandanar",)),
+    "nandi_blocks": ("Stone Nandi blocks his view", ("nandanar",)),
+    "devotee_face": ("Nandanar's hopeful face", ("nandanar",)),
+    "nandi_side": ("The great stone Nandi", ()),
+    "nandi_eye": ("Nandi's stone eye", ()),
+    "devotee_tear": ("A tear on Nandanar's cheek", ("nandanar",)),
+    "devotee_prays": ("Nandanar kneels and prays", ("nandanar",)),
+    "shiva_listens": ("Shiva speaks beside the Shivling", ("shiva",)),
+    "shiva_smiles": ("Shiva smiles", ("shiva",)),
+    "stone_trembles": ("Nandi's base trembles", ()),
+    "nandi_moves": ("Nandi slides aside, wide", ("nandanar",)),
+    "nandi_turns": ("Nandi slides aside in the dust", ()),
+    "path_of_light": ("The path of light to the Shivling", ("nandanar",)),
+    "devotee_joy": ("Nandanar's joy", ("nandanar",)),
+    "hall_lamp": ("Clay lamp on a pillar", ()),
+    "shivling_glow": ("The Shivling in lamplight", ()),
+    "nandi_at_rest": ("Nandi sits aside, the way is open", ()),
+    "arms_raised": ("Nandanar raises his arms in the light", ("nandanar",)),
 }
-CLOSE_UPS = {("markandeya",): "boy_eyes", ("yama",): "yama_face", ("shiva",): "shiva_face", ("markandeya", "shiva"): "hand_on_shoulder"}
-WIDER = {("markandeya",): "prayer", ("yama",): "demand", ("shiva",): "shiva_appears", ("markandeya", "shiva"): "blessing",
+CLOSE_UPS = {("markandeya",): "boy_eyes", ("yama",): "yama_face", ("shiva",): "shiva_face", ("nandanar",): "devotee_face",
+             ("markandeya", "shiva"): "hand_on_shoulder"}
+WIDER = {("markandeya",): "prayer", ("yama",): "demand", ("shiva",): "shiva_appears", ("nandanar",): "devotee_prays", ("markandeya", "shiva"): "blessing",
          ("markandeya", "yama"): "noose_falls"}
 
 

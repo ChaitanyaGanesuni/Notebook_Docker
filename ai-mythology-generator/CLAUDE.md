@@ -27,8 +27,8 @@ A scene is one narrated moment. `Scene.shots` splits it into the main shot (`sce
 ## 3D scenes
 
 `providers/blender_provider.py` starts Blender with `blender/render.py`, which runs inside Blender's own Python (no project imports there).
-`characters.py` builds bodies, faces and skeletons, `cast.py` the three characters, `temple.py` the set, `acting.py` poses, expressions and
-ropes, `stages.py` one function per shot. A stage prepares the scene and returns `play(t, p)`, called for every frame.
+`characters.py` builds bodies, faces and skeletons, `cast.py` the characters, `temple.py` and `hall.py` the places, `acting.py` poses,
+expressions and ropes, `stages.py` and `stages_nandi.py` one function per shot. A stage prepares the scene and returns `play(t, p)`, called for every frame.
 
 To add a stage: write the function with `@stage`, list it in `STAGES` in the provider, and name it in a story (`stage:` for the main shot,
 fifth part of a `cuts` entry). To add a character: add it to `cast.py` and to `CAST` in the provider. A test keeps the lists in step.
@@ -51,4 +51,5 @@ Any change in `blender/` makes every 3D file out of date, so do not edit it whil
 
 Add an entry to a file in `config/story_templates/`. It needs 8 beats, each with two sentences in Hindi and English. `drop: 1` and
 `drop: 2` mark the beats left out of 7 and 6 scene videos. `say` names the character who speaks the line. `cuts` lists close-ups as
-`angle | movement | characters | what we see | 3D scene`; the last part is optional. Mark `source_type` honestly: `traditional_retelling` or `original_fiction`.
+`angle | movement | characters | what we see | 3D scene`; the last part is optional. `detail` uses
+the same format and says what to show when the second sentence gets a scene of its own (9 and 10 scene videos). Mark `source_type` honestly: `traditional_retelling` or `original_fiction`.

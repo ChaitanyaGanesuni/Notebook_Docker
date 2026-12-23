@@ -14,7 +14,8 @@ from mathutils import Vector
 from temple import build_temple
 
 STAGES = {}
-SIZES = {"markandeya": 0.86, "shiva": 1.06, "yama": 1.09}
+PLACES = {}  # stages that do not play in the small temple
+SIZES = {"markandeya": 0.86, "shiva": 1.06, "yama": 1.09, "nandanar": 0.98}
 
 
 def stage(function):
@@ -23,11 +24,11 @@ def stage(function):
 
 
 class Set:
-    """The temple, the camera and the actors of one shot."""
+    """The place, the camera and the actors of one shot."""
 
-    def __init__(self, base, mouth=None, mouth_fps=30, who=None):
+    def __init__(self, base, mouth=None, mouth_fps=30, who=None, build=build_temple):
         self.base, self.mouth, self.mouth_fps, self.who = base, mouth, mouth_fps, who
-        self.flames, self.lights = build_temple()
+        self.flames, self.lights = build()
         self.fire = Flames(self.flames)
         data = bpy.data.cameras.new("camera")
         data.sensor_fit, data.sensor_width = "HORIZONTAL", 24
@@ -63,6 +64,11 @@ class Set:
     def light(self, **levels):
         for name, energy in levels.items():
             self.lights[name].data.energy = energy
+
+    def aim(self, name, at, look, energy):
+        lamp = self.lights[name]
+        lamp.location, lamp.data.energy = at, energy
+        lamp.rotation_euler = (Vector(look) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
 
 
 def kneel(actor, floor, lean=0.0, sit=0.0):
@@ -127,6 +133,15 @@ def stand(actor, breath=0.0, chest=0.0):
         actor.turn(f"forearm.{side}", -16, sign * 4, 0)
 
 
+def fold_hands(actor, up=0.0, out=0.0, gap=0.034):
+    """Palms together in front of the chest, or higher with `up`. Call after apply(); it applies the pose again."""
+    root, chest = actor.world.to_3x3(), actor.point("chest", (0, -0.27 - out, 1.20 + up))
+    for side, sign in (("L", 1), ("R", -1)):
+        across = root @ Vector((sign, 0, 0))
+        actor.reach("arm", side, chest + across * gap, chest + across * 0.8 + Vector((0, 0, -0.5)), direction=root @ Vector((-sign * 0.07, -0.28, 1)), normal=-across, curl=-18)
+    actor.apply()
+
+
 def walk(actor, t, pace=1.5, stride=0.30, ground=0.0):
     """A slow heavy walk on the spot; the caller moves the actor forward."""
     phase = t * pace * math.pi
@@ -181,9 +196,8 @@ def vigil(s):
         boy.reset()
         kneel(boy, 0, lean=6 + breath, sit=0.9)
         boy.turn("head", -6 + breath)
-        for side, sign in (("L", 1), ("R", -1)):  # palms together in front of the chest
-            boy.reach("arm", side, (-sign * 0.022, -0.56, 0.80), (-sign * 0.6, -0.8, 0.3), direction=(sign * 0.05, 0.25, 1), normal=(sign, 0, 0))
         boy.apply()
+        fold_hands(boy)
         s.fire.update(t, 0.35 * ramp(t, 0.6, 1.3))
         dust.update(t)
         k = ease(p)
@@ -620,11 +634,7 @@ def yama_bows(s):
         kneel(yama, 0, lean=mix(4, 24, down), sit=mix(0.2, 0.9, down))
         yama.turn("head", mix(0, 26, down))
         yama.apply()
-        root, chest = yama.world, yama.point("chest", (0, -0.30, 1.22))
-        for side, sign in (("L", 1), ("R", -1)):
-            across = root.to_3x3() @ Vector((sign, 0, 0))
-            yama.reach("arm", side, chest + across * 0.024 + Vector((0, 0, -0.08)), chest + across * 0.7 + Vector((0, 0, -0.5)), direction=root.to_3x3() @ Vector((0, -0.45, 1)), normal=-across)
-        yama.apply()
+        fold_hands(yama, -0.04, 0.03)
         yama.face(blink=down, frown=-0.5, brows=0.2)
         boy.reset()
         kneel(boy, 0.2, lean=2, sit=0.8)
@@ -685,11 +695,7 @@ def blessing(s):
         boy.turn("neck", -8)
         boy.turn("head", -20, 0, -14)
         boy.apply()
-        chest = boy.point("chest", (0, -0.24, 1.22))
-        for side, sign in (("L", 1), ("R", -1)):
-            across = boy.world.to_3x3() @ Vector((sign, 0, 0))
-            boy.reach("arm", side, chest + across * 0.020, chest + across * 0.7 + Vector((0, 0, -0.5)), direction=boy.world.to_3x3() @ Vector((0, -0.3, 1)), normal=-across)
-        boy.apply()
+        fold_hands(boy)
         boy.face(look=(4, 16), blink=blinks(t, (1.1,)), smile=1.0, brows=0.8, frown=-0.4, mouth=0.12)
         shiva.reset()
         stand(shiva, breath, 8)

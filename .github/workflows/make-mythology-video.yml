@@ -21,7 +21,7 @@ on:
         description: Scenes (6 to 10)
         default: "6"
       look:
-        description: Look (3D covers the Markandeya story; the rest is drawn)
+        description: Look (3D covers the Markandeya and Nandanar stories; the rest is drawn)
         type: choice
         options: [blender, mock]
       voice:

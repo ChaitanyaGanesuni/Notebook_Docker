@@ -1,6 +1,7 @@
 import ast
 import json
 import sys
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,7 @@ from src.config import PROJECT_ROOT, load_settings
 from src.container import build_app
 from src.errors import JobCancelledError, MediaError, ProviderUnavailableError, TransientError
 from src.ffmpeg_utils import write_wav
-from src.models import AssetKind, JobStatus, Scene
+from src.models import AssetKind, JobStatus, Language, Scene
 from src.voice_engine import loudness
 from tests.conftest import make_settings
 
@@ -69,21 +70,25 @@ def test_shots_find_a_3d_scene():
 
 
 def test_every_listed_scene_and_character_exists_in_the_blender_scripts(app):
-    tree = ast.parse((PROJECT_ROOT / "blender" / "stages.py").read_text(encoding="utf-8"))
-    built = {f.name for f in tree.body if isinstance(f, ast.FunctionDef) and any(getattr(d, "id", "") == "stage" for d in f.decorator_list)}
+    scripts = PROJECT_ROOT / "blender"
+    trees = [ast.parse(p.read_text(encoding="utf-8")) for p in scripts.glob("stages*.py")]
+    built = {f.name for tree in trees for f in tree.body if isinstance(f, ast.FunctionDef) and any(getattr(d, "id", "") == "stage" for d in f.decorator_list)}
     assert built == {*STAGES, "portrait"}
-    assert 'CAST = {"markandeya": markandeya, "shiva": shiva, "yama": yama}' in (PROJECT_ROOT / "blender" / "cast.py").read_text(encoding="utf-8")
+    cast = next(n.value for n in ast.parse((scripts / "cast.py").read_text(encoding="utf-8")).body if isinstance(n, ast.Assign) and n.targets[0].id == "CAST")
+    assert {k.value for k in cast.keys} == set(CAST)
     assert {c for _, who in STAGES.values() for c in who} <= set(CAST)
 
 
-def test_the_markandeya_story_is_fully_3d(fake, shiva_config):
+@pytest.mark.parametrize("template", ["shiva_markandeya", "shiva_nandanar"])
+def test_two_stories_are_fully_3d(fake, shiva_config, template):
     app = build_app(fake[0])
-    for scenes in (6, 8, 10):
-        job = app.orchestrator.create_job(shiva_config.model_copy(update={"scene_count": scenes, "duration_seconds": 60, "image_provider": "blender"}))
-        job = app.orchestrator.generate_story(job.job_id, "shiva_markandeya")
+    for scenes, language in product(range(6, 11), Language):
+        job = app.orchestrator.create_job(shiva_config.model_copy(update={"scene_count": scenes, "duration_seconds": 60, "image_provider": "blender", "language": language}))
+        job = app.orchestrator.generate_story(job.job_id, template)
         assert not any("3D model" in w for w in job.story.warnings)
         plan = app.orchestrator.planner.plan(job.story, job.config, app.characters.all())
-        assert all(stage_for(s) for s in plan.shots)
+        shown = [stage_for(s) for s in plan.shots]
+        assert None not in shown and len(set(shown)) == len(shown), f"{scenes} scenes in {language}: {shown}"
     job = app.orchestrator.generate_story(job.job_id, "shiva_last_lamp")
     assert any("There is no 3D model of" in w for w in job.story.warnings)
 
@@ -189,7 +194,7 @@ def _real_blender():
 
 @pytest.mark.render
 @pytest.mark.skipif(_real_blender() is None, reason="Blender is not in tools/ or on PATH")
-@pytest.mark.parametrize("stage", ["prayer", "demand", "blessing"])
+@pytest.mark.parametrize("stage", ["prayer", "demand", "blessing", "nandi_moves", "shiva_listens"])
 def test_real_blender_renders_a_scene(stage, tmp_path):
     blender = _real_blender()
     blender.settings = blender.settings.model_copy(update={"width": 90, "height": 160, "samples": 1})

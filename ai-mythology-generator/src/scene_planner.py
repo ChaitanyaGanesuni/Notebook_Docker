@@ -68,6 +68,8 @@ class ScenePlanner:
     @staticmethod
     def _default_inserts(beat: StoryBeat, characters: dict[str, CharacterProfile]) -> list[Insert]:
         """Cutaways for beats that have none: the first character's face, then a moving detail."""
+        if beat.stage:  # a staged 3D shot is complete; an invented cutaway would have no 3D scene
+            return []
         inserts = []
         if beat.character_ids:
             who = beat.character_ids[0]
