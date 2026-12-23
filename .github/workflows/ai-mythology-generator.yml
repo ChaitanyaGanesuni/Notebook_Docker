@@ -48,6 +48,8 @@ jobs:
             files: tests/test_orchestrator.py tests/test_quality_checker.py tests/test_subtitles_and_editor.py
           - part: interfaces
             files: tests/test_comfyui.py tests/test_wan.py tests/test_dashboard.py tests/test_main.py
+          - part: film
+            files: tests/test_film_look.py
     name: test (${{ matrix.part }})
     steps:
       - uses: actions/checkout@v4
