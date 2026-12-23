@@ -20,7 +20,7 @@
       hi: ["उसे पता था... आज रात वह मर जाएगा।\nउम्र? सिर्फ़ सोलह साल।", ""]
       en: ["He knew it. Tonight, he would die.\nHis age? Only sixteen.", ""]
       tone: ["whispering, full of suspense\nshocked, heavy", ""]
-      visual: "the two terrified eyes and the nose bridge of the boy, seen from only a hand's width away, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow, a saffron shawl around his neck"
+      visual: "the two terrified eyes and the nose bridge of the boy, seen from only a hand's width away, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow, the collar of his saffron kurta buttoned up around his neck"
       env: temple_sanctum
       light: lamp_and_moon
       who: [markandeya]
@@ -99,7 +99,7 @@
       motion: "the god of death swings his arm and hurls the rope lasso toward the camera, robes and jewellery whip around, embers and dust swirl, fast powerful motion"
       sfx: [whip, riser@2]
       cuts:
-        - "medium shot | zoom_in | | a thick rope lasso in full flight, thrown from the left edge of the picture and stretched out sideways through the air, its wide loop just about to land over the rounded top of a big smooth black shivling, a dome-topped stone with three white ash lines on a round stone base, motion blur, dust and sparks | | the rope lasso flies sideways through the air and its loop drops over the black stone and snaps tight, dust and sparks burst"
+        - "medium shot | zoom_in | | a thick rope lasso in full flight, thrown from the left edge of the picture and stretched out sideways through the air, its wide loop just about to land over the top of a big smooth black shivling, a tall egg-shaped stone twice as high as it is wide, with three white ash lines painted on its front, standing upright on a round stone base, motion blur, dust and sparks | | the rope lasso flies sideways through the air and its loop drops over the black stone and snaps tight, dust and sparks burst"
     - role: trial
       hi: ["फंदा शिवलिंग पर जा गिरा।\nऔर शिवलिंग... फट गया।", ""]
       en: ["The noose fell on the Shivling.\nAnd the Shivling burst open.", ""]
@@ -113,7 +113,7 @@
       motion: "the rope snaps tight around the black stone, dust falls from the ceiling, the ground trembles, the boy looks up in shock, lamp flames shake"
       sfx: [boom, rumble, stone_break@2]
       cuts:
-        - "close-up | zoom_in | | the front of a tall smooth black shivling, a stone pillar with a rounded top and three horizontal white ash lines across it, a jagged crack running down through it from the top with blinding golden light bursting out, stone chips and sparks flying, a torn burning rope around it | | the glowing crack spreads quickly across the black stone, blinding golden light bursts out, stone chips and sparks fly toward the camera, the rope burns away"
+        - "close-up | zoom_in | | a big smooth polished black shivling, a tall egg-shaped stone with three white ash lines painted on its front, standing upright on a round stone base and splitting open from top to bottom, a jagged crack with blinding golden light bursting out of the inside of the stone, light rays, stone chips and sparks flying toward the camera, a torn burning rope around it | | the glowing crack spreads quickly across the black stone, blinding golden light bursts out, stone chips and sparks fly toward the camera, the rope burns away"
     - role: climax
       say: shiva
       hi: ["यम! मेरे भक्त को छूने का साहस?", "वह मेरी शरण में है।"]
