@@ -1,4 +1,5 @@
 "use client";
+import { storageBlocked } from "@/lib/store/storage";
 import { MARKETS } from "@/lib/markets";
 import { GATEWAY_OFF } from "@/lib/feed/gateway";
 import { startMarket, useMarket } from "@/lib/store/market";
@@ -51,6 +52,7 @@ export function SettingsPanel() {
         {WIDGETS.map((w) => <Toggle key={w.id} on={p.widgets[w.id]} onChange={() => p.toggleWidget(w.id)} label={w.label} />)}
       </Section>
       <Section title="Saved in this browser">
+        {storageBlocked() && <p className="mb-2 text-[12.5px] text-amber">This browser is blocking storage, so changes last only until you close or reload the page.</p>}
         <p className="text-[12.5px] leading-relaxed text-muted">Market, timeframe, theme, layout, widgets, watchlist and paper trades. Broker keys and tokens are never stored here. They belong in the gateway’s server environment.</p>
         <button type="button" onClick={() => { p.reset(); useUi.getState().notify("Settings and watchlist restored to defaults", "ok"); }} className="mt-3 h-8 rounded-lg border border-line-strong px-3 text-[12.5px] font-semibold hover:bg-raised">Restore defaults</button>
         <span className="ml-3 text-[12px] text-faint">Also clears the watchlist</span>

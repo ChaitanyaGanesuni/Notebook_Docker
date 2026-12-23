@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { safeStorage } from "./storage";
 import type { MarketId, Timeframe } from "../types";
 
 export type Theme = "dark" | "light";
@@ -73,6 +74,7 @@ export const usePrefs = create<PrefsState & PrefsActions>()(
     }),
     {
       name: "orderflow.prefs",
+      storage: safeStorage(),
       version: 1,
       skipHydration: true,
       merge: (saved, current) => {

@@ -1,6 +1,7 @@
 "use client";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { safeStorage } from "./storage";
 import { cancel, closePosition, newBook, place, step, type Book, type Draft, type Order } from "../paper";
 import { findInstrument } from "../markets";
 import { lastPrice, useMarket } from "./market";
@@ -13,7 +14,7 @@ interface PaperState {
 }
 
 export const usePaper = create<PaperState>()(
-  persist((): PaperState => ({ books: { sim: newBook(), market: newBook() } }), { name: "orderflow.paper", version: 1, skipHydration: true }),
+  persist((): PaperState => ({ books: { sim: newBook(), market: newBook() } }), { name: "orderflow.paper", storage: safeStorage(), version: 1, skipHydration: true }),
 );
 
 export const activeBook = (): BookKey => (useMarket.getState().feed.mode === "SIMULATED" ? "sim" : "market");
