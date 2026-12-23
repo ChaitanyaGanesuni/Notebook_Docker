@@ -57,9 +57,10 @@ class MetadataEngine:
             "advice": "Keep the face in the upper two thirds and the text to five words or fewer, in gold on a dark area.",
             "image": thumbnail.path,
         }
+        placeholders = any(provenance[part]["placeholder"] for part in ("images", "animation", "narration"))
         data = {"title": title, "description": self._description(job, provenance, hashtags, hindi), "hashtags": hashtags,
                 "tags": [t.lstrip("#") for t in hashtags] + [job.config.topic], "language": story.language,
-                "thumbnail_concept": concept, "uses_placeholders": bool(provenance["notes"])}
+                "thumbnail_concept": concept, "uses_placeholders": placeholders}
         path = self.store.directory("scripts", job.job_id) / "youtube.json"
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         return self.store.register(job.job_id, AssetKind.METADATA, path, "", "metadata", meta=data)

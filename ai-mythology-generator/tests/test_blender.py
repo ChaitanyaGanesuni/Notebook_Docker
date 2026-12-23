@@ -165,6 +165,9 @@ def test_full_3d_production_is_reported_and_reused(fake, shiva_config, tmp_path)
     assert {c.provider for c in clips} == {"blender"} and not any(c.is_placeholder for c in clips)
     report = json.loads((settings.reports_dir / f"{job.job_id}.json").read_text(encoding="utf-8"))
     assert report["provenance"]["3d_clips"] == shots and any("Blender" in n for n in report["provenance"]["notes"])
+    spoken = report["provenance"] | {"narration": {"placeholder": False}}  # the same video with a real voice
+    for provenance, placeholders in ((report["provenance"], True), (spoken, False)):
+        assert app.orchestrator.metadata.build(job, job.plan, provenance).meta["uses_placeholders"] is placeholders
     speaking = [j for j in jobs() if j["stage"] == "demand" and not j.get("only")]
     assert max(speaking[0]["mouth"]) > 0.5, "Yama's mouth moves while he speaks"
 
