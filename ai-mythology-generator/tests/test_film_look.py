@@ -225,6 +225,16 @@ def test_music_peaks_when_the_story_does(app, tmp_path):
     assert credits == [{"use": "music", "title": "Epic", "licence": "CC0"}]
 
 
+def test_the_background_steps_aside_most_where_words_are():
+    time = np.arange(RATE) / RATE
+    tones = {hz: np.repeat((0.3 * np.sin(2 * np.pi * hz * time))[:, None], 2, axis=1).astype(np.float32) for hz in (30, 150, 2500)}
+    duck = np.full((RATE, 1), 0.4, np.float32)
+    kept = {hz: float(np.abs(MusicEngine._make_room(tone, duck, RATE)[RATE // 4:-RATE // 4]).max()) / 0.3 for hz, tone in tones.items()}
+    assert kept[150] == pytest.approx(0.4, abs=0.03) and kept[2500] == pytest.approx(0.16, abs=0.03) and kept[30] < 0.25
+    untouched = MusicEngine._make_room(tones[2500], np.ones((RATE, 1), np.float32), RATE)
+    assert np.allclose(untouched, tones[2500], atol=0.01), "nothing changes while nobody speaks"
+
+
 def test_the_built_in_score_is_the_default_and_free_to_use(app):
     config, credits = film_config(), []
     assert config.music == "cinematic"

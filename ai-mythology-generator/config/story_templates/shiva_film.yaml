@@ -118,7 +118,7 @@
       say: shiva
       hi: ["यम! मेरे भक्त को छूने का साहस?\nवह मेरी शरण में है।", ""]
       en: ["Yama! You dare to touch my devotee?\nHe is under my protection.", ""]
-      tone: ["furious, roaring\ndeep, commanding", ""]
+      tone: ["angry, very deep booming voice, slow and powerful\ndeep, commanding", ""]
       visual: "Lord Shiva, furious, emerging from an explosion of golden light and shattered black stone in a dark granite temple, dreadlocks flying, gripping a tall iron trident, sparks and broken stone flying toward the camera"
       env: temple_sanctum
       light: divine_light
@@ -146,7 +146,7 @@
       say: shiva
       hi: ["उठो पुत्र। तुम सदा सोलह के रहोगे।", ""]
       en: ["Rise, my child. You will be sixteen forever.", ""]
-      tone: ["gentle, loving, calm", ""]
+      tone: ["gentle, warm, deep fatherly voice, clear and slow", ""]
       visual: "Lord Shiva smiling gently and laying his large blue hand on the head of the boy, who kneels before him with folded hands and looks up with tears of joy, soft golden light, floating dust, peaceful"
       env: temple_sanctum
       light: divine_light

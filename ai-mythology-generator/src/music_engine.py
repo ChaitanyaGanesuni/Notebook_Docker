@@ -25,9 +25,9 @@ AMBIENCE = {"rain", "wind", "river", "ocean", "fire", "birds", "temple_ambience"
 SOUND_LIBRARY = PROJECT_ROOT / "assets" / "sound_library"
 SCORE = PROJECT_ROOT / "assets" / "score" / "cinematic.ogg"  # the music that comes with the app
 # A voice that is easy to follow on a phone speaker: less rumble, a warm chest, clear consonants, softer hiss.
-VOICE_TONE = ((20, -30), (60, -12), (90, 0), (170, 1.5), (320, -1.0), (700, 0), (3000, 2.5), (5500, 2.0), (9000, 0), (20000, -4))
+VOICE_TONE = ((20, -30), (60, -12), (90, 0), (170, 1.0), (320, -1.5), (700, 0), (2500, 3.5), (5500, 3.0), (9000, 1), (20000, -4))
 HITS = {"boom": 0.45, "step": 0.6, "stone_break": 0.8, "explosion": 1.0}
-NARRATOR_ECHO, TEMPLE_ECHO = (0.9, 0.07), (2.4, 0.30)  # (seconds, how much)
+NARRATOR_ECHO, TEMPLE_ECHO = (0.9, 0.06), (2.4, 0.20)  # (seconds, how much)
 
 
 def recordings() -> dict[str, dict]:
@@ -115,7 +115,7 @@ class MusicEngine:
     def build(self, job_id: str, plan: ScenePlan, timeline: Timeline, voices: list[Asset], config: JobConfig) -> tuple[Asset, bool]:
         """Return (mixed soundtrack, whether it was built now)."""
         audio = self.settings.audio
-        key = fingerprint("mix-2", timeline.model_dump(), [(v.fingerprint, v.size) for v in voices], config.music, config.seed,
+        key = fingerprint("mix-3", timeline.model_dump(), [(v.fingerprint, v.size) for v in voices], config.music, config.seed,
                           audio.model_dump(), [s.sound_effects for s in plan.scenes], self._files_key(plan, config))
         reusable = self.store.reusable(job_id, AssetKind.MIX, "", key)
         if reusable:
@@ -135,10 +135,12 @@ class MusicEngine:
         duck = self._ducking(narration, rate, db(audio.ducking_db))[:, None]
         climax = next((e.start_frame / timeline.fps for s, e in zip(plan.scenes, timeline.entries, strict=True) if s.role == "climax"), None)
         music = self._music(config, timeline.duration, length, credits, climax)
+        background = np.zeros((length, 2), np.float32)
         if music is not None:
             music *= db(audio.music_db) / max(_rms(music), 1e-6)
-            mix += _fade(music, rate, audio.fade_in_seconds, audio.fade_out_seconds) * duck
-        mix += self._effects(plan, timeline, config.seed, length, credits) * (0.35 + 0.65 * duck)
+            background += _fade(music, rate, audio.fade_in_seconds, audio.fade_out_seconds)
+        background += self._effects(plan, timeline, config.seed, length, credits)
+        mix += self._make_room(background, duck, rate)
         mix = _fade(mix, rate, 0.02, 0.35)
 
         raw = directory / "mix_raw.wav"
@@ -193,6 +195,18 @@ class MusicEngine:
         return wet
 
     @staticmethod
+    def _make_room(background: np.ndarray, duck: np.ndarray, rate: int) -> np.ndarray:
+        """Turn music and effects down under the voice, most of all where consonants live: blows keep their weight, words stay clear."""
+        size = len(background) + rate // 10
+        spectrum = np.fft.rfft(background, size, axis=0)
+        hz = np.log10(np.maximum(np.fft.rfftfreq(size, 1 / rate), 1.0))
+        spectrum *= db(np.interp(hz, np.log10([25, 45, 110]), [-24, -3, 0]))[:, None]  # phones cannot play the lowest notes, they only use up loudness
+        speech = np.interp(hz, np.log10([350, 900, 5000, 9000]), [0, 1, 1, 0])[:, None]
+        words = np.fft.irfft(spectrum * speech, size, axis=0)[:len(background)]
+        rest = np.fft.irfft(spectrum, size, axis=0)[:len(background)] - words
+        return ((rest + words * duck) * duck).astype(np.float32)
+
+    @staticmethod
     def _ducking(narration: np.ndarray, rate: int, depth: float) -> np.ndarray:
         """Gain for everything under the voice: down quickly when it speaks, back up slowly."""
         hop = rate // 100
@@ -204,7 +218,8 @@ class MusicEngine:
             target = depth if voice else 1.0
             current += (target - current) * (0.18 if target < current else 0.035)
             gain[i] = current
-        return np.interp(np.arange(len(narration)) / hop, np.arange(frames), gain).astype(np.float32)
+        ahead = 8  # steps of 10 ms: make room just before the voice starts
+        return np.interp(np.arange(len(narration)) / hop + ahead, np.arange(frames), gain).astype(np.float32)
 
     def _music(self, config: JobConfig, seconds: float, length: int, credits: list[dict], climax: float | None = None) -> np.ndarray | None:
         rate = self.settings.audio.sample_rate

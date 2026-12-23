@@ -34,7 +34,7 @@
       "prompt": "Photorealistic cinematic film still from an epic big-budget Indian mythological movie, shot on ARRI Alexa 65, anamorphic lens, natural skin texture with pores, volumetric light, dust in the air, deep shadows, shallow depth of field, rich contrast, no text.",
       "motion": "Photorealistic cinematic film, natural smooth motion, high detail.",
       "negative": "cartoon, 3d render, illustration, painting, anime, plastic skin, statue, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
-      "grade": "eq=contrast=1.04:saturation=1.05,vignette=PI/5.5"
+      "grade": "eq=contrast=1.04:saturation=1.05,vignette=PI/7"
     }
   },
   "lighting": {
