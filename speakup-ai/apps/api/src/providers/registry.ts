@@ -20,10 +20,10 @@ const HOSTED = {
   openrouter: { label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1' },
 } as const;
 
-/** Builds every provider that has credentials. Order is preference: later ones are used when earlier ones fail. */
 /** Decides what the privacy screen says, so anything uncertain counts as leaving this computer. */
 const staysHere = (url: string) => ['localhost', '127.0.0.1', '[::1]', 'host.docker.internal'].includes(new URL(url).hostname);
 
+/** Builds every provider that has credentials. Order is preference: later ones are used when earlier ones fail. */
 export function buildProviders(c: Config): Providers {
   const timeoutMs = c.AI_TIMEOUT_MS;
   const ffmpegPath = c.FFMPEG_PATH ?? 'ffmpeg';

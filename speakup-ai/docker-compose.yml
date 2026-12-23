@@ -1,0 +1,46 @@
+# npm run setup, then: docker compose up -d --build
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: speakup
+      POSTGRES_DB: speakup
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "npm run setup" first}
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['db:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U speakup']
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://speakup:${POSTGRES_PASSWORD}@db:5432/speakup
+      PORT: 4000
+      DATA_DIR: /data
+      WEB_DIST: /app/web
+      # Ollama on this computer is "localhost" for you, but not for the container.
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+    extra_hosts: ['host.docker.internal:host-gateway']
+    ports: ['${PORT:-4000}:4000']
+    volumes: ['data:/data']
+    restart: unless-stopped
+
+  # docker compose --profile https up -d   needs DOMAIN in .env, and ports 80 and 443 reachable from the internet.
+  https:
+    image: caddy:2-alpine
+    profiles: [https]
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to app:4000
+    ports: ['80:80', '443:443']
+    volumes: ['caddy:/data']
+    restart: unless-stopped
+
+volumes:
+  db:
+  data:
+  caddy:
