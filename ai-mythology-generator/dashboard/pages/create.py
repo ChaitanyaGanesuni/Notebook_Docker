@@ -1,6 +1,6 @@
 import streamlit as st
 
-from dashboard.common import errors, flash, get_app, go, title
+from dashboard.common import ANIMATION_CHOICES, IMAGE_CHOICES, errors, flash, get_app, go, title
 from src.models import MAX_DURATION, MAX_SCENES, MIN_DURATION, MIN_SCENES, JobConfig, Language, StoryCategory
 from src.story_engine import MIN_SECONDS_PER_SCENE
 
@@ -22,10 +22,10 @@ with st.form("create"):
     visual_style = st.selectbox("Visual style", list(styles), format_func=lambda s: styles[s]["label"])
     narration_style = st.selectbox("Narration style", list(NARRATION), format_func=NARRATION.get)
     with st.expander("More options"):
-        images = st.selectbox("Pictures", ["mock", "comfyui"], index=["mock", "comfyui"].index(defaults.image_provider),
-                              format_func={"mock": "Drawn placeholders (no GPU needed)", "comfyui": "AI images with ComfyUI"}.get)
-        animation = st.selectbox("Animation mode", ["ffmpeg", "wan"], index=["ffmpeg", "wan"].index(defaults.animation_mode),
-                                 format_func={"ffmpeg": "Camera movement (FFmpeg)", "wan": "AI video (Wan 2.1, needs a tested GPU)"}.get)
+        look = app.default_look()
+        images = st.selectbox("Pictures", list(IMAGE_CHOICES), index=list(IMAGE_CHOICES).index(look[0]), format_func=IMAGE_CHOICES.get)
+        animation = st.selectbox("Animation mode", list(ANIMATION_CHOICES), index=list(ANIMATION_CHOICES).index(look[1]), format_func=ANIMATION_CHOICES.get,
+                                 help="3D animation takes about half an hour for a 30-second video on a computer without a GPU.")
         writer = st.selectbox("Story writer", ["template", "local_llm"],
                               format_func={"template": "Built-in story library", "local_llm": "Local language model"}.get)
         audience = st.text_input("Audience", "general")

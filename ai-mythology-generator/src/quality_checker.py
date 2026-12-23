@@ -181,12 +181,17 @@ class QualityChecker:
         mix = self.store.db.get_asset(job.job_id, AssetKind.MIX)
         notes = []
         if "mock" in images["providers"]:
-            notes.append("Images are drawn placeholders, not AI-generated.")
+            some = "Some images" if len(images["providers"]) > 1 else "Images"
+            notes.append(f"{some} are drawn placeholders, not AI-generated.")
+        if "blender" in {*images["providers"], *clips["providers"]}:
+            notes.append("Pictures are 3D scenes rendered by Blender, not made by an AI image model.")
         if voices["placeholder"]:
             notes.append("Narration is a placeholder guide tone, not speech.")
         return {
             "story": job.story.provider if job.story else "", "images": images, "animation": clips, "narration": voices,
             "audio_tracks": mix.meta.get("tracks", []) if mix else [],
+            "3d_images": sum(p == "blender" for p in images["by_scene"].values()),
+            "3d_clips": sum(p == "blender" for p in clips["by_scene"].values()),
             "ai_generated_images": sum(p == "comfyui" for p in images["by_scene"].values()),
             "ai_generated_clips": sum(p == "wan" for p in clips["by_scene"].values()), "notes": notes,
         }

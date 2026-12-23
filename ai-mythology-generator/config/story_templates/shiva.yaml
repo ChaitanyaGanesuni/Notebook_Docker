@@ -13,6 +13,7 @@
     en: "It is the last night of sixteen-year-old Markandeya's life. Yama, lord of death, comes for him, but the boy will not let go of the Shivling. The noose falls around the Shivling itself, and Mahadev appears to protect his devotee."
   beats:
     - role: hook
+      stage: vigil
       hi: ["वह सोलह का था, और यह उसकी आख़िरी रात थी।", "पर मार्कंडेय भागा नहीं।"]
       en: ["He was sixteen. And this was written to be his last night.", "But Markandeya did not run."]
       visual: "teenage boy kneeling alone before a tall dark stone shivling in a vast night temple, seen from behind, tiny against huge carved pillars"
@@ -24,9 +25,10 @@
       motion: "lamp flames bend in a cold wind, dust drifts through moonlight"
       sfx: [wind, temple_ambience]
       cuts:
-        - "extreme close-up | zoom_in | markandeya | frightened wide brown eyes of the teenage boy, a tiny lamp flame reflected in them"
-        - "close-up | drift | | a brass oil lamp, its flame bending in a sudden cold wind"
+        - "extreme close-up | zoom_in | markandeya | frightened wide brown eyes of the teenage boy, a tiny lamp flame reflected in them | boy_eyes"
+        - "close-up | drift | | a brass oil lamp, its flame bending in a sudden cold wind | lamp"
     - role: prayer
+      stage: prayer
       say: markandeya
       hi: ["महादेव, मैं आपको नहीं छोड़ूँगा।", "चाहे कोई भी आए।"]
       en: ["Mahadev, I will not let go of you.", "No matter who comes."]
@@ -39,24 +41,26 @@
       motion: "lips move in prayer, a tear rolls down"
       sfx: [bell]
       cuts:
-        - "extreme close-up | pan_right | | trembling young hands gripping rough dark stone, rudraksha beads around the wrist"
-        - "extreme close-up | tilt_down | markandeya | a single tear running down the cheek of the teenage boy"
+        - "extreme close-up | pan_right | | trembling young hands gripping rough dark stone, rudraksha beads around the wrist | hands_on_stone"
+        - "extreme close-up | tilt_down | markandeya | a single tear running down the cheek of the teenage boy | tear"
     - role: arrival
+      stage: arrival
       drop: 2
       hi: ["तभी सीढ़ियों पर भारी क़दम गूँजे।", "मंदिर के दीपक एक साथ काँप उठे।"]
       en: ["Then heavy steps echoed on the temple stairs.", "Every lamp trembled at once."]
-      visual: "Yama riding a huge black buffalo up moonlit temple steps through blue mist"
-      env: temple_courtyard
-      light: moonlit_night
+      visual: "Yama walking in through a tall stone doorway, a dark horned silhouette against bright blue moonlight, a thick rope trailing from his hand"
+      env: temple_sanctum
+      light: lamp_and_moon
       who: [yama]
       angle: "low angle"
       move: tilt_up
-      motion: "mist rolls down the steps, the buffalo breathes steam"
+      motion: "slow heavy steps, blue mist drifts through the doorway"
       sfx: [thunder, wind]
       cuts:
-        - "extreme close-up | zoom_in | | glowing amber eyes of a huge black buffalo in blue mist"
-        - "close-up | drift | | heavy black hooves striking wet stone steps, sparks and mist"
+        - "close-up | zoom_in | yama | heavy feet of Yama striking the stone floor, a thick rope dragging behind him | steps"
+        - "close-up | drift | | small clay lamps around the shivling trembling, almost going out | lamps_tremble"
     - role: demand
+      stage: demand
       say: yama
       hi: ["मार्कंडेय, तुम्हारा समय पूरा हुआ।", "मृत्यु किसी की प्रतीक्षा नहीं करती।"]
       en: ["Markandeya, your time is over.", "Death waits for no one."]
@@ -69,9 +73,10 @@
       motion: "red robes move in the wind, the noose sways"
       sfx: [thunder]
       cuts:
-        - "extreme close-up | zoom_in | yama | stern dark face of Yama, burning eyes, half lit by blue moonlight"
-        - "close-up | drift | | a powerful dark hand with gold rings slowly uncoiling a thick rope noose"
+        - "extreme close-up | zoom_in | yama | stern dark face of Yama, burning eyes, half lit by blue moonlight | yama_face"
+        - "close-up | drift | | a powerful dark hand with gold rings pulling a thick rope noose tight | noose_in_hand"
     - role: trial
+      stage: noose_falls
       hi: ["यम ने पाश फेंका, और वह शिवलिंग पर जा गिरा।", "उस पल धरती काँप उठी।"]
       en: ["Yama threw his noose, and it fell around the Shivling itself.", "In that moment, the earth shook."]
       visual: "a thick rope noose pulled tight around a dark stone shivling and the teenage boy who holds on to it, dust falling from the ceiling"
@@ -83,9 +88,10 @@
       motion: "the rope tightens, dust falls, the lamps swing"
       sfx: [wind, thunder]
       cuts:
-        - "close-up | pan_left | | a rope noose flying through dark air, motion streaks"
-        - "extreme close-up | zoom_in | | a crack of blinding golden light splitting dark carved stone"
+        - "close-up | pan_left | | a rope noose flying through dark air, motion streaks | noose_flies"
+        - "extreme close-up | zoom_in | | blinding golden light bursting out of the dark stone shivling | light_breaks"
     - role: climax
+      stage: shiva_appears
       say: shiva
       hi: ["रुको यम। यह मेरी शरण में है।", "मेरे भक्त को कोई छू नहीं सकता।"]
       en: ["Stop, Yama. He is under my protection.", "No one may touch my devotee."]
@@ -98,9 +104,10 @@
       motion: "light bursts outward, embers rise, hair flies"
       sfx: [conch, fire]
       cuts:
-        - "extreme close-up | zoom_in | shiva | the calm powerful face of Lord Shiva, eyes opening, golden light on his cheek"
-        - "medium shot | zoom_out | yama | Yama lowering his head and stepping back, golden light on his face"
+        - "extreme close-up | zoom_in | shiva | the calm powerful face of Lord Shiva, eyes opening, golden light on his cheek | shiva_face"
+        - "medium shot | zoom_out | yama | Yama lowering his head and stepping back, golden light on his face | yama_steps_back"
     - role: surrender
+      stage: yama_bows
       drop: 1
       hi: ["काल भी महादेव के आगे झुक गया।", "और मंदिर फिर रोशनी से भर गया।"]
       en: ["Even Death bowed before Mahadev.", "And the temple filled with light again."]
@@ -113,22 +120,23 @@
       motion: "embers float, the light softens"
       sfx: [bell]
       cuts:
-        - "close-up | drift | | a rope noose lying loose on a stone floor in warm golden light"
-        - "close-up | pan_right | | rows of small clay lamps lighting up one after another"
+        - "close-up | drift | | a rope noose lying loose on a stone floor in warm golden light | rope_on_floor"
+        - "close-up | pan_right | | rows of small clay lamps lighting up one after another | lamps_light_up"
     - role: ending
+      stage: blessing
       hi: ["सच्ची भक्ति के आगे मृत्यु भी हार जाती है।", "मार्कंडेय सदा के लिए सोलह का रहा।"]
       en: ["Before true devotion, even death steps back.", "Markandeya stayed sixteen forever."]
-      visual: "Lord Shiva and the teenage boy sitting side by side on temple steps at dawn, seen from behind, mountains far away"
-      env: temple_courtyard
-      light: dawn_rays
+      visual: "Lord Shiva resting his large blue hand on the head of the kneeling teenage boy, soft golden light behind them"
+      env: temple_sanctum
+      light: divine_light
       who: [shiva, markandeya]
-      angle: "wide shot"
+      angle: "medium shot"
       move: zoom_out
-      motion: "birds cross the sky, soft wind"
+      motion: "embers rise slowly, the boy looks up and smiles"
       sfx: [bell, birds]
       cuts:
-        - "close-up | zoom_in | markandeya | the teenage boy smiling through tears in warm dawn light"
-        - "close-up | drift | | a large blue hand resting gently on the shoulder of a boy in saffron cloth"
+        - "close-up | zoom_in | markandeya | the teenage boy smiling through tears in warm golden light | boy_smiles"
+        - "close-up | drift | | a large blue hand resting gently on the shoulder of the teenage boy | hand_on_shoulder"
 
 - id: shiva_last_lamp
   category: shiva

@@ -41,6 +41,19 @@ def share_segments(text: str, seconds: float) -> list[NarrationSegment]:
     return [NarrationSegment(text=s, start=a, end=b) for s, a, b in zip(sentences, edges, edges[1:], strict=False)]
 
 
+def loudness(path: Path, fps: int, start: float, frames: int) -> list[float]:
+    """How loud a recording is on every video frame from `start` seconds on, 0 to 1, so a mouth can follow it."""
+    rate = 16000
+    samples = np.abs(read_audio(path, rate)[:, 0])
+    peak = max(1e-6, float(np.percentile(samples, 98))) if len(samples) else 1.0
+    levels = []
+    for index in range(frames):
+        begin = round((start + index / fps) * rate)
+        part = samples[max(0, begin):max(0, begin + round(rate / fps))]
+        levels.append(round(min(1.0, float(part.mean()) * 2.2 / peak), 3) if len(part) else 0.0)
+    return levels
+
+
 class VoiceEngine:
     def __init__(self, settings: Settings, store: AssetStore, providers: dict[str, TTSProvider]):
         self.settings = settings

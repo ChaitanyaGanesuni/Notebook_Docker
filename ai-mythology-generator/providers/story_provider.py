@@ -31,10 +31,10 @@ _ALTERNATE_MOVE = {"zoom_in": "pan_right", "zoom_out": "zoom_in", "pan_left": "z
 
 
 def _insert(text: str) -> Insert:
-    """Templates write a cutaway as "angle | movement | characters | what we see"."""
-    angle, movement, who, description = (part.strip() for part in text.split("|"))
+    """Templates write a cutaway as "angle | movement | characters | what we see | 3D scene"; the last part is optional."""
+    angle, movement, who, description, *stage = (part.strip() for part in text.split("|"))
     return Insert(visual_description=description, camera_angle=angle, camera_movement=movement,
-                  character_ids=[c.strip() for c in who.split(",") if c.strip()])
+                  character_ids=[c.strip() for c in who.split(",") if c.strip()], stage=stage[0] if stage else "")
 
 
 @dataclass
@@ -121,7 +121,7 @@ class TemplateStoryProvider(StoryProvider):
             second = dict(beat, lines=[beat["extra"]], extra="", role=f"{beat['role']}_detail",
                           angle=_ALTERNATE_ANGLE.get(beat["angle"], "medium shot"),
                           move=_ALTERNATE_MOVE.get(beat["move"], "zoom_in"), sfx=[],
-                          cuts=beat.get("cuts", [])[1:])
+                          cuts=beat.get("cuts", [])[1:], stage="")
             beat["cuts"] = beat.get("cuts", [])[:1]
             beat["extra"] = ""
             beats.insert(index + 1, second)
@@ -143,7 +143,7 @@ class TemplateStoryProvider(StoryProvider):
             StoryBeat(role=b["role"], narration=" ".join(b["lines"]), visual_description=b["visual"],
                       environment=b["env"], character_ids=b["who"], camera_angle=b["angle"],
                       camera_movement=b["move"], lighting=b["light"], animation_instructions=b["motion"],
-                      sound_effects=b["sfx"], speaker=b.get("say"), inserts=[_insert(c) for c in b.get("cuts", [])])
+                      sound_effects=b["sfx"], stage=b.get("stage", ""), speaker=b.get("say"), inserts=[_insert(c) for c in b.get("cuts", [])])
             for b in beats
         ]
 

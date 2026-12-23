@@ -30,7 +30,7 @@ def environment_checks(app: App) -> list[tuple[str, bool | None, str]]:
         voices = app.piper.list_voices(language)
         checks.append((f"{language.label} voice", True if voices else None,
                        ", ".join(v.voice_id for v in voices) or "None installed. See: python -m src.main voices"))
-    optional = (("AI images (ComfyUI)", app.comfyui.check_available), ("AI video (Wan 2.1)", app.wan.check_available),
+    optional = (("3D scenes (Blender)", app.blender.check_available), ("AI images (ComfyUI)", app.comfyui.check_available), ("AI video (Wan 2.1)", app.wan.check_available),
                 ("Local language model", app.local_llm.check_available))
     for label, check in optional:
         try:
@@ -73,11 +73,14 @@ def _report(app: App, job: Job) -> int:
 
 def _make(app: App, args: argparse.Namespace) -> int:
     defaults = app.settings.defaults
+    images, animation = app.default_look()
+    if args.images:  # a chosen picture source also decides the matching animation, unless that was chosen too
+        images, animation = args.images, "blender" if args.images == "blender" else "ffmpeg"
     config = JobConfig(
         topic=args.topic, language=args.language or defaults.language, duration_seconds=args.duration or defaults.duration_seconds,
         scene_count=args.scenes or defaults.scene_count, category=args.category, shots_per_scene=args.shots,
-        visual_style=args.style, narration_style=args.narration, image_provider=args.images or defaults.image_provider,
-        animation_mode=args.animation or defaults.animation_mode, voice_provider=args.voice or defaults.voice_provider,
+        visual_style=args.style, narration_style=args.narration, image_provider=images,
+        animation_mode=args.animation or animation, voice_provider=args.voice or defaults.voice_provider,
         voice_id=args.voice_id, render_profile=args.quality or defaults.render_profile, seed=args.seed, music=args.music,
         show_title=args.title, show_cta=args.cta)
     job = app.orchestrator.create_job(config)
@@ -131,8 +134,8 @@ def _parser() -> argparse.ArgumentParser:
     make.add_argument("--template", help="use this built-in story")
     make.add_argument("--style", default="golden_temple")
     make.add_argument("--narration", default="storyteller")
-    make.add_argument("--images", choices=["mock", "comfyui"])
-    make.add_argument("--animation", choices=["ffmpeg", "wan"])
+    make.add_argument("--images", choices=["mock", "blender", "comfyui"])
+    make.add_argument("--animation", choices=["ffmpeg", "blender", "wan"])
     make.add_argument("--voice", choices=["piper", "placeholder"])
     make.add_argument("--voice-id")
     make.add_argument("--music", default="procedural")

@@ -6,7 +6,7 @@ from providers.base import ImageRequest
 from providers.comfyui_provider import ComfyUIImageProvider
 from src.comfyui_client import ComfyUIClient, ComfyUIError, ComfyUIOutOfMemoryError
 from src.container import build_app
-from src.errors import JobCancelledError, ProviderUnavailableError, TransientError
+from src.errors import InputError, JobCancelledError, ProviderUnavailableError, TransientError
 from src.image_engine import validate_image
 from src.models import AssetKind, JobStatus
 from tests.conftest import make_settings
@@ -39,11 +39,33 @@ def test_renders_one_image_with_the_configured_settings(provider, comfyui, tmp_p
 
 def test_problems_are_explained_before_production(provider, comfyui, tmp_path):
     comfyui.nodes["CheckpointLoaderSimple"] = ("ckpt_name", ["other.safetensors"])
-    with pytest.raises(ProviderUnavailableError, match=r"does not have the checkpoint .* one of: other\.safetensors"):
+    with pytest.raises(ProviderUnavailableError, match=r"does not have the checkpoint .* Installed: other\.safetensors"):
         provider.check_available()
     offline = ComfyUIImageProvider(make_settings(tmp_path, COMFYUI_URL="http://127.0.0.1:9").comfyui)
     with pytest.raises(ProviderUnavailableError, match="ComfyUI is not running at http://127.0.0.1:9"):
         offline.check_available()
+
+
+def test_z_image_uses_its_three_files(comfyui, tmp_path):
+    settings = make_settings(tmp_path, COMFYUI_URL=comfyui.url, COMFYUI_MODEL="z_image").comfyui
+    provider = ComfyUIImageProvider(settings)
+    comfyui.nodes.update({"UNETLoader": ("unet_name", [settings.unet]), "CLIPLoader": ("clip_name", ["other.safetensors"]),
+                          "VAELoader": ("vae_name", [settings.vae])})
+    with pytest.raises(ProviderUnavailableError, match="does not have the text encoder .* ComfyUI/models/text_encoders"):
+        provider.check_available()
+    comfyui.nodes["CLIPLoader"] = ("clip_name", [settings.text_encoder])
+    provider.check_available()
+    for reference in (False, True):
+        result = provider.generate(request(tmp_path, width=576, height=1024, is_character_reference=reference))
+        assert validate_image(result.path) == (576, 1024) and result.meta["model"] == settings.unet
+        workflow = comfyui.prompts[-1]
+        assert workflow["unet"]["inputs"]["unet_name"] == settings.unet and workflow["sampler"]["inputs"]["steps"] == 8
+        assert "checkpoint" not in workflow
+
+
+def test_unknown_model_name_is_explained(tmp_path):
+    with pytest.raises(InputError, match="COMFYUI_MODEL is 'flux'. Use one of: z_image, sdxl_lightning, sd15"):
+        make_settings(tmp_path, COMFYUI_MODEL="flux")
 
 
 def test_character_references_are_used_only_when_ipadapter_is_installed(provider, comfyui, tmp_path):

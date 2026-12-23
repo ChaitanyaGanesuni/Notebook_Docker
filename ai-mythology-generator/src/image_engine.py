@@ -59,19 +59,21 @@ class ImageEngine:
     def provider(self, config: JobConfig) -> ImageProvider:
         return self.providers[config.image_provider]
 
+    def provider_for(self, config: JobConfig, scene: Scene) -> ImageProvider:
+        """The chosen provider, or drawings for a shot it has nothing for."""
+        provider = self.provider(config)
+        return provider if provider.supports(scene) else self.providers["mock"]
+
     def generate_scene(self, job_id: str, scene: Scene, seed: int, config: JobConfig, target: tuple[int, int],
                        characters: list[CharacterProfile], references: list[Path]) -> tuple[Asset, bool]:
         """Return (image, whether it was generated now). Uploaded pictures always win over generated ones."""
         existing = self.store.get(job_id, AssetKind.IMAGE, scene.scene_id)
         if existing and existing.provider == "user":
             return existing, False
-        provider = self.provider(config)
+        provider = self.provider_for(config, scene)
         width, height = provider.output_size(target)
-        look = [c.model_dump(exclude={"reference_image_path", "name"}) for c in characters]
-        key = fingerprint(
-            provider.name, provider.settings_key(), width, height, seed, scene.positive_prompt, scene.negative_prompt,
-            scene.environment, scene.lighting, scene.camera_angle, config.visual_style, look,
-            [(p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in references if not provider.is_placeholder])
+        key = fingerprint(provider.name, provider.settings_key(), width, height,
+                          *provider.shot_key(scene, seed, config.visual_style, characters, references))
         reusable = self.store.reusable(job_id, AssetKind.IMAGE, scene.scene_id, key)
         if reusable:
             return reusable, False
@@ -80,7 +82,7 @@ class ImageEngine:
             output_path=path, positive_prompt=scene.positive_prompt, negative_prompt=scene.negative_prompt, seed=seed,
             width=width, height=height, environment=scene.environment, lighting=scene.lighting,
             camera_angle=scene.camera_angle, visual_style=config.visual_style, characters=characters,
-            reference_images=references))
+            reference_images=references, shot=scene))
         size = validate_image(path)
         asset = self.store.register(job_id, AssetKind.IMAGE, path, key, provider.name, scene.scene_id,
                                     provider.is_placeholder, {**result.meta, "size": list(size), "seed": seed})

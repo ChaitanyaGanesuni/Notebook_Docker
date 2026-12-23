@@ -46,7 +46,7 @@ def form(profile: CharacterProfile | None) -> None:
 for profile in cast.values():
     with st.container(border=True):
         left, right = st.columns([1, 3])
-        reference = next((r for p in ("comfyui", "mock") if (r := app.characters.existing_reference(profile, p))), None)
+        reference = next((r for p in ("blender", "comfyui", "mock") if (r := app.characters.existing_reference(profile, p))), None)
         with left:
             if reference:
                 st.image(str(reference))

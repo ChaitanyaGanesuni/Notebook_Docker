@@ -4,6 +4,7 @@ from PIL import Image
 
 from providers.base import AnimationProvider, AnimationRequest, AnimationResult
 from src.ffmpeg_utils import require_tool, run_ffmpeg
+from src.models import Scene
 
 # (zoom, centre x, centre y) at the start and end; the centre is 0..1 within the room the zoom leaves.
 CAMERA_MOVES: dict[str, tuple[tuple[float, float, float], tuple[float, float, float]]] = {
@@ -48,6 +49,9 @@ class FFmpegAnimationProvider(AnimationProvider):
 
     def settings_key(self) -> dict:
         return {"moves_version": 2}
+
+    def shot_key(self, shot: Scene, picture: tuple, mouth: list[float]) -> tuple:
+        return (*picture, shot.camera_movement)
 
     def animate(self, request: AnimationRequest) -> AnimationResult:
         with Image.open(request.image_path) as image:

@@ -45,15 +45,18 @@ from src.quality_checker import QualityChecker
 from src.scene_planner import ScenePlanner, save_plan
 from src.story_engine import StoryEngine
 from src.subtitle_engine import SubtitleEngine
-from src.timeline import build_timeline, clip_frames
+from src.timeline import build_timeline
 from src.video_editor import VideoEditor
-from src.voice_engine import VoiceEngine
+from src.voice_engine import VoiceEngine, loudness
 
 logger = logging.getLogger(__name__)
 T = TypeVar("T")
 
 # Changing one of these after the story exists would need a new story.
 STORY_FIELDS = {"topic", "language", "duration_seconds", "scene_count", "category", "audience", "tone", "story_provider", "seed"}
+
+
+ANIMATION_LABELS = {"ffmpeg": "FFmpeg", "blender": "3D animation", "wan": "Wan 2.1"}
 
 
 class Orchestrator:
@@ -117,9 +120,19 @@ class Orchestrator:
             config = config.model_copy(update={"seed": config.seed + 1})
         self.db.update_job(job_id, status=JobStatus.STORY_GENERATION, config=config, error=None, failed_stage=None)
         story = self.stories.generate(config, template_id)
+        self._warn_about_missing_3d(story, config)
         self._store_story(job_id, story)
         self.db.add_event(job_id, JobStatus.STORY_GENERATION, f"Story ready: {story.title} ({story.provider})")
         return self.job(job_id)
+
+    def _warn_about_missing_3d(self, story: Story, config: JobConfig) -> None:
+        """Say before approval which characters would be drawings in a 3D video."""
+        provider = self.images.provider(config)
+        people = {c for beat in story.beats for c in (*beat.character_ids, *(c for i in beat.inserts for c in i.character_ids))}
+        flat = sorted(self.characters.get(c).name for c in people if not provider.supports_character(c))
+        if flat:
+            story.warnings.append(f"There is no 3D model of {', '.join(flat)} yet, so parts of this video would be drawings. "
+                                  "The story of Markandeya is fully 3D.")
 
     def update_story(self, job_id: str, story: Story) -> Job:
         """Save an edited story. It has to be approved again."""
@@ -169,7 +182,7 @@ class Orchestrator:
             self.planner.write_prompts(scene, job.config.visual_style, cast)
         beat = job.story.beats[index]
         for field in ("narration", "speaker", "inserts", "visual_description", "environment", "character_ids", "camera_angle", "camera_movement",
-                      "lighting", "animation_instructions", "sound_effects"):
+                      "lighting", "animation_instructions", "sound_effects", "stage"):
             setattr(beat, field, getattr(scene, field))
         self.stories.check(job.story, job.config)
         self.subtitles.check_text(scene.narration)
@@ -345,8 +358,9 @@ class Orchestrator:
         needed = list(dict.fromkeys(c for shot in job.plan.shots for c in shot.character_ids))
         for index, character_id in enumerate(needed):
             self._progress(job.job_id, stage, index / len(needed), f"Character: {cast[character_id].name}")
+            source = provider if provider.supports_character(character_id) else self.images.providers["mock"]
             _, created = self._attempt(job.job_id, stage,
-                                       lambda c=character_id: self.characters.ensure_reference(cast[c], provider))
+                                       lambda c=character_id, p=source: self.characters.ensure_reference(cast[c], p))
             self.db.add_event(job.job_id, stage, f"{character_id}: {'created' if created else 'reused'} reference image")
 
     def _stage_image_generation(self, job: Job) -> None:
@@ -354,7 +368,7 @@ class Orchestrator:
         provider = self.images.provider(job.config)
         cast = self.characters.all()
         total = len(job.plan.shots)
-        placeholders = 0
+        placeholders, missing = 0, [s.scene_id for s in job.plan.shots if not provider.supports(s)]
         try:
             for index, scene in enumerate(job.plan.shots):
                 self._progress(job.job_id, stage, index / total, f"Image {index + 1} of {total}")
@@ -367,26 +381,32 @@ class Orchestrator:
         finally:
             provider.release()
         notes = [f"{placeholders} of {total} images are drawn placeholders, not AI-generated."] if placeholders else []
+        if missing:
+            notes.append(f"There is no 3D scene for {', '.join(missing)}. Pick one on the Scenes page, or keep the drawings.")
         self._set_warnings(job.job_id, stage, notes)
 
     def _stage_animation(self, job: Job) -> None:
         stage = JobStatus.ANIMATION
         provider, reason = self.animation.choose_provider(job.config)
-        notes = [f"Wan 2.1 was not used: {reason}"] if reason else []
-        video = self.settings.video
-        total = len(job.plan.shots)
-        for index, (scene, frames) in enumerate(zip(job.plan.shots, clip_frames(job.plan, video), strict=True)):
+        label = ANIMATION_LABELS[job.config.animation_mode]
+        notes = [f"{label} was not used: {reason}"] if reason else []
+        fps, total = self.settings.video.fps, len(job.plan.shots)
+        voices = {v.scene_id: v for v in self._voices(job)}
+        entries = [entry for entry, scene in zip(job.timeline.entries, job.plan.scenes, strict=True) for _ in scene.shots]
+        for index, (scene, cut, entry) in enumerate(zip(job.plan.shots, job.timeline.cuts, entries, strict=True)):
             self._progress(job.job_id, stage, index / total, f"Clip {index + 1} of {total}")
 
             def progress(share: float, index: int = index) -> None:
                 self._check_cancel(job.job_id)
                 self._progress(job.job_id, stage, (index + share) / total)
 
-            _, failure = self._attempt(job.job_id, stage, lambda s=scene, f=frames, cb=progress, pr=provider: self.animation.animate_scene(
-                job.job_id, s, self._image(job, s), f, self.frame_size(job.config), video.fps,
-                job.plan.seeds[s.scene_id], pr, cb))
+            frames, mouth = job.timeline.footage(cut), []
+            if scene.speaker in scene.character_ids:  # the mouth on screen follows the recording
+                mouth = loudness(self.store.absolute(voices[entry.scene_id]), fps, cut.start_frame / fps - entry.narration_start, frames)
+            _, failure = self._attempt(job.job_id, stage, lambda s=scene, f=frames, cb=progress, pr=provider, m=mouth: self.animation.animate_scene(
+                job.job_id, s, self._image(job, s), f, self.frame_size(job.config), fps, job.plan.seeds[s.scene_id], pr, cb, m))
             if failure:  # do not spend minutes failing the same way on every scene
-                notes.append(f"Wan 2.1 stopped working at {scene.scene_id}, FFmpeg was used instead: {failure}")
+                notes.append(f"{label} stopped working at {scene.scene_id}, FFmpeg was used instead: {failure}")
                 provider = self.animation.default
         self._set_warnings(job.job_id, stage, notes)
 
@@ -420,17 +440,10 @@ class Orchestrator:
         self.subtitles.build(job.job_id, job.timeline, job.story, job.config)
 
     def _stage_video_assembly(self, job: Job) -> None:
-        stage, clips = JobStatus.VIDEO_ASSEMBLY, []
-        for scene, cut in zip(job.plan.shots, job.timeline.cuts, strict=True):
-            needed = job.timeline.footage(cut)
-            clip = self.store.get(job.job_id, AssetKind.CLIP, scene.scene_id)
-            if clip is None or clip.meta.get("frames", 0) < needed:  # narration ran longer than the handle allowed
-                clip, _ = self.animation.animate_scene(
-                    job.job_id, scene, self._image(job, scene), needed, self.frame_size(job.config), self.settings.video.fps,
-                    job.plan.seeds[scene.scene_id], self.animation.default)
-                self.db.add_event(job.job_id, stage, f"{scene.scene_id}: clip extended to fit the narration")
-            clips.append(clip)
-        self._progress(job.job_id, stage, 0.2, "Rendering the final video")
+        clips = [self.store.get(job.job_id, AssetKind.CLIP, scene.scene_id) for scene in job.plan.shots]
+        if not all(clips):
+            raise MediaError("Some clips are missing. Run the animation again.")
+        self._progress(job.job_id, JobStatus.VIDEO_ASSEMBLY, 0.2, "Rendering the final video")
         self.editor.assemble(job.job_id, job.timeline, clips, self.store.get(job.job_id, AssetKind.MIX),
                              self.store.get(job.job_id, AssetKind.SUBTITLES_ASS), job.config)
 

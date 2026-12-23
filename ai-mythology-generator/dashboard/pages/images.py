@@ -1,6 +1,8 @@
 import streamlit as st
 
 from dashboard.common import (
+    IMAGE_CHOICES,
+    IMAGE_SOURCES,
     choose_job,
     errors,
     flash,
@@ -20,25 +22,27 @@ job = choose_job()
 busy = progress_panel(job)
 needs_plan(job)
 
-LABELS = {"mock": "Drawn placeholders (no GPU needed)", "comfyui": "AI images with ComfyUI"}
-provider = st.selectbox("Pictures", list(LABELS), index=list(LABELS).index(job.config.image_provider), format_func=LABELS.get, disabled=busy)
+provider = st.selectbox("Pictures", list(IMAGE_CHOICES), index=list(IMAGE_CHOICES).index(job.config.image_provider),
+                        format_func=IMAGE_CHOICES.get, disabled=busy)
 if provider != job.config.image_provider:
     with errors():
-        app.orchestrator.update_config(job.job_id, image_provider=provider)
+        # Moving 3D people and other pictures do not mix, so the animation follows the pictures.
+        app.orchestrator.update_config(job.job_id, image_provider=provider, animation_mode="blender" if provider == "blender" else "ffmpeg")
         st.rerun()
-if provider == "comfyui":
-    try:
-        app.comfyui.check_available()
-        st.success(f"ComfyUI is ready with {app.settings.comfyui.checkpoint}")
-    except AppError as exc:
-        st.error(str(exc))
+try:
+    app.images.provider(job.config).check_available()
+    if provider == "comfyui":
+        st.success(f"ComfyUI is ready with {app.settings.comfyui.model}")
+    elif provider == "blender":
+        st.caption("Each picture is one frame of the 3D scene. To change one, choose another 3D scene in the Scene Manager.")
+except AppError as exc:
+    st.error(str(exc))
 image_note(job)
 
 if not busy:
     start_button(job, "Generate Characters", JobStatus.CHARACTER_GENERATION, primary=False)
     start_button(job, "Generate Images", JobStatus.IMAGE_GENERATION)
 
-SOURCES = {"mock": "Drawn placeholder", "comfyui": "AI image", "user": "Your picture"}
 SHOT = {"": "Main shot", "_b": "Close-up 1", "_c": "Close-up 2"}
 for number, scene in enumerate(job.plan.scenes, 1):
     st.subheader(f"Scene {number}")
@@ -52,9 +56,10 @@ for number, scene in enumerate(job.plan.scenes, 1):
                 else:
                     st.caption("No picture yet")
             with right:
-                st.markdown(f"**{SHOT[shot.scene_id[8:]]}**" + (f" · {SOURCES.get(picture.provider, picture.provider)}" if picture else ""))
+                st.markdown(f"**{SHOT[shot.scene_id[8:]]}**" + (f" · {IMAGE_SOURCES.get(picture.provider, picture.provider)}" if picture else ""))
                 st.caption(shot.visual_description)
-                if st.button("Regenerate", key=f"again_{shot.scene_id}", icon=":material/refresh:", disabled=busy or not picture):
+                is_3d = picture and picture.provider == "blender"  # a 3D scene always looks the same
+                if not is_3d and st.button("Regenerate", key=f"again_{shot.scene_id}", icon=":material/refresh:", disabled=busy or not picture):
                     with errors():
                         app.orchestrator.regenerate_scene(job.job_id, scene.scene_id, shot.scene_id)
                         flash("A new picture will be made in the next run")

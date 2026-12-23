@@ -29,15 +29,27 @@ class ComfyUIImageProvider(ImageProvider):
     def check_available(self) -> None:
         self.client.system_stats()
         self._reference_support = None  # look again: nodes may have been installed since
-        checkpoints = self.client.choices("CheckpointLoaderSimple", "ckpt_name")
-        if self.settings.checkpoint not in checkpoints:
-            raise ProviderUnavailableError(
-                f"ComfyUI does not have the checkpoint '{self.settings.checkpoint}'. Put it in ComfyUI/models/checkpoints, "
-                f"or set COMFYUI_CHECKPOINT to one of: {', '.join(checkpoints) or 'none installed'}.")
+        for label, folder, node, field, file in self._files():
+            available = self.client.choices(node, field)
+            if file not in available:
+                raise ProviderUnavailableError(
+                    f"ComfyUI does not have the {label} '{file}'. Put it in ComfyUI/models/{folder}, or choose another model with "
+                    f"COMFYUI_MODEL in .env. Installed: {', '.join(available) or 'none'}.")
+
+    def _files(self) -> list[tuple[str, str, str, str, str]]:
+        """(what it is, ComfyUI folder, node that loads it, node input, file name)"""
+        s = self.settings
+        if s.workflow == "z_image":
+            return [("image model", "diffusion_models", "UNETLoader", "unet_name", s.unet),
+                    ("text encoder", "text_encoders", "CLIPLoader", "clip_name", s.text_encoder),
+                    ("VAE", "vae", "VAELoader", "vae_name", s.vae)]
+        return [("checkpoint", "checkpoints", "CheckpointLoaderSimple", "ckpt_name", s.checkpoint)]
 
     @property
     def supports_references(self) -> bool:
-        """True when the IPAdapter nodes and an SD 1.5 IPAdapter model are installed."""
+        """True when the IPAdapter nodes and an SD 1.5 IPAdapter model are installed. No such add-on exists for the other models here."""
+        if self.settings.model != "sd15":
+            return False
         if self._reference_support is None:
             nodes = all(self.client.node_info(n) for n in ("IPAdapterUnifiedLoader", "IPAdapterAdvanced"))
             models = self.client.choices("IPAdapterModelLoader", "ipadapter_file") if nodes else []
@@ -46,7 +58,7 @@ class ComfyUIImageProvider(ImageProvider):
 
     def settings_key(self) -> dict:
         s = self.settings
-        key = s.model_dump(include={"checkpoint", "steps", "cfg", "sampler", "scheduler", "reference_weight"})
+        key = s.model_dump(include={"model", "checkpoint", "unet", "text_encoder", "vae", "shift", "steps", "cfg", "sampler", "scheduler", "reference_weight"})
         return {**key, "references": self.supports_references}
 
     def output_size(self, target: tuple[int, int]) -> tuple[int, int]:
@@ -54,9 +66,10 @@ class ComfyUIImageProvider(ImageProvider):
 
     def build_workflow(self, request: ImageRequest, reference_names: list[str]) -> dict:
         s = self.settings
-        template = "character_generation" if request.is_character_reference else "scene_generation"
+        template = "z_image_generation" if s.workflow == "z_image" else \
+            "character_generation" if request.is_character_reference else "scene_generation"
         workflow = load_workflow(WORKFLOWS / f"{template}.json", {
-            "checkpoint": s.checkpoint, "positive": request.positive_prompt, "negative": request.negative_prompt,
+            "checkpoint": s.checkpoint, "unet": s.unet, "text_encoder": s.text_encoder, "vae": s.vae, "shift": s.shift, "positive": request.positive_prompt, "negative": request.negative_prompt,
             "width": request.width, "height": request.height, "seed": request.seed, "steps": s.steps, "cfg": s.cfg,
             "sampler": s.sampler, "scheduler": s.scheduler})
         if reference_names:
@@ -88,7 +101,7 @@ class ComfyUIImageProvider(ImageProvider):
             raise
         self.client.download(output_images(outputs, "save")[0], request.output_path)
         return ImageResult(request.output_path, {
-            "method": "Stable Diffusion through ComfyUI", "checkpoint": self.settings.checkpoint,
+            "method": "AI image through ComfyUI", "model": self.settings.unet or self.settings.checkpoint,
             "character_conditioning": "reference image (IPAdapter)" if names else "prompt only"})
 
     def release(self) -> None:

@@ -17,7 +17,8 @@ st.subheader("Change settings")
 st.write("Connections are set in the `.env` file in the project folder. Copy `.env.example` to `.env`, edit it, then restart the dashboard.")
 settings = app.settings
 st.table({
-    "ComfyUI address": settings.comfyui.url, "AI image model": settings.comfyui.checkpoint,
+    "ComfyUI address": settings.comfyui.url, "AI image model": settings.comfyui.model,
+    "3D rendering": f"{settings.blender.width}x{settings.blender.height}, {settings.blender.fps} frames per second, {settings.blender.device.upper()}",
     "Wan 2.1": "On" if settings.wan.enabled else "Off", "Local language model": settings.local_llm.model or "Not set",
     "Voice folder": str(app.piper.model_dir), "Video files": str(settings.data_path(settings.paths.output))})
 

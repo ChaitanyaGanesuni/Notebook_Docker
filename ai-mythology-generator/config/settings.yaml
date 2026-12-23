@@ -5,16 +5,14 @@ defaults:
   language: hi
   duration_seconds: 45
   scene_count: 8
-  image_provider: mock        # mock | comfyui
-  animation_mode: ffmpeg      # ffmpeg | wan
+  image_provider: auto        # auto | mock | blender | comfyui; auto = blender when it is installed, else mock
+  animation_mode: auto        # auto | ffmpeg | blender | wan
   voice_provider: piper       # piper | placeholder | imported
   render_profile: final
 
 video:
   fps: 30
   crossfade_seconds: 0          # 0 = hard cuts, as in the reference videos; up to 2 to blend scenes together
-  # Extra footage rendered on each clip so cuts can move to match the real narration.
-  handle_seconds: 0.8
   crf: 19
   preset: medium
   audio_bitrate: 192k
@@ -48,18 +46,53 @@ subtitles:
   max_chars_per_line: 26
   max_lines: 2
 
+blender:                      # real 3D scenes; about 4 s per frame on a 4-core computer without a GPU
+  executable: ""              # empty: look in tools/, PATH and Program Files; BLENDER_PATH in .env overrides it
+  width: 540                  # render size, enlarged to the video size; a GPU can manage 1080x1920
+  height: 960
+  fps: 15                     # rendered frames per second; the missing ones are blended in
+  smooth: true                # false repeats frames instead of blending them
+  samples: 6
+  device: cpu                 # cpu | gpu; BLENDER_DEVICE in .env overrides it
+  threads: 0                  # 0 = every core
+  timeout_seconds: 300        # without a finished frame for this long, Blender is stopped
+
 comfyui:
   url: http://127.0.0.1:8188
-  checkpoint: v1-5-pruned-emaonly-fp16.safetensors
-  width: 512
-  height: 768
-  steps: 20
-  cfg: 7.0
-  sampler: dpmpp_2m
-  scheduler: karras
-  timeout_seconds: 900
+  timeout_seconds: 1800
   poll_seconds: 1.5
   reference_weight: 0.6
+  model: z_image              # one of the names below; COMFYUI_MODEL in .env overrides it
+  models:
+    z_image:                  # closest to the faceted 3D look and follows descriptions well; Apache-2.0
+      workflow: z_image
+      unet: z_image_turbo_bf16.safetensors
+      text_encoder: qwen_3_4b.safetensors
+      vae: ae.safetensors
+      width: 576
+      height: 1024
+      steps: 8
+      cfg: 1.0
+      sampler: res_multistep
+      scheduler: simple
+    sdxl_lightning:           # fast, beautiful light, but more realistic and less obedient
+      workflow: checkpoint
+      checkpoint: sdxl_lightning_4step.safetensors
+      width: 768
+      height: 1344
+      steps: 4
+      cfg: 1.0
+      sampler: euler
+      scheduler: sgm_uniform
+    sd15:                     # smallest; weakest pictures
+      workflow: checkpoint
+      checkpoint: v1-5-pruned-emaonly-fp16.safetensors
+      width: 512
+      height: 768
+      steps: 20
+      cfg: 7.0
+      sampler: dpmpp_2m
+      scheduler: karras
 
 wan:
   enabled: false

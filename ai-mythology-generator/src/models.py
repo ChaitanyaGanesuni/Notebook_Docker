@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Literal, get_args
 
-from pydantic import BaseModel, ConfigDict, Field, computed_field
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
 MIN_SCENES, MAX_SCENES = 6, 10
 MIN_DURATION, MAX_DURATION = 30, 90
@@ -66,10 +66,10 @@ class JobStatus(StrEnum):
 STAGE_WEIGHTS: dict[JobStatus, int] = {
     JobStatus.STORY_GENERATION: 3,
     JobStatus.SCENE_PLANNING: 2,
-    JobStatus.CHARACTER_GENERATION: 10,
-    JobStatus.IMAGE_GENERATION: 25,
-    JobStatus.ANIMATION: 25,
-    JobStatus.VOICE_GENERATION: 8,
+    JobStatus.CHARACTER_GENERATION: 5,
+    JobStatus.IMAGE_GENERATION: 20,
+    JobStatus.VOICE_GENERATION: 8,  # before the animation, which needs exact lengths and follows the speech
+    JobStatus.ANIMATION: 35,
     JobStatus.AUDIO_MIXING: 5,
     JobStatus.SUBTITLE_GENERATION: 2,
     JobStatus.VIDEO_ASSEMBLY: 15,
@@ -108,8 +108,8 @@ class JobConfig(BaseModel):
     visual_style: str = "golden_temple"
     narration_style: Literal["storyteller", "devotional", "energetic"] = "storyteller"
     story_provider: Literal["template", "local_llm"] = "template"
-    image_provider: Literal["mock", "comfyui"] = "mock"
-    animation_mode: Literal["ffmpeg", "wan"] = "ffmpeg"
+    image_provider: Literal["mock", "blender", "comfyui"] = "mock"
+    animation_mode: Literal["ffmpeg", "blender", "wan"] = "ffmpeg"
     voice_provider: Literal["piper", "placeholder", "imported"] = "piper"
     voice_id: str | None = None  # None: first installed voice for the language
     speaking_speed: float = Field(1.0, ge=0.7, le=1.4)
@@ -120,6 +120,12 @@ class JobConfig(BaseModel):
     show_cta: bool = False
     render_profile: str = "final"
     seed: int = Field(8, ge=0, le=2**31 - 1)
+
+    @model_validator(mode="after")
+    def _pictures_match_animation(self) -> "JobConfig":
+        if self.animation_mode == "blender" and self.image_provider == "mock":
+            self.image_provider = "blender"  # the same 3D scenes, as stills
+        return self
 
 
 class Insert(BaseModel):
@@ -132,6 +138,7 @@ class Insert(BaseModel):
     camera_movement: CameraMovement = "zoom_in"
     character_ids: list[str] = Field(default_factory=list)
     positive_prompt: str = ""  # filled in by the scene planner
+    stage: str = ""  # which 3D scene shows this; empty lets the app choose
 
 
 class StoryBeat(BaseModel):
@@ -148,6 +155,7 @@ class StoryBeat(BaseModel):
     lighting: str = ""
     animation_instructions: str = ""
     sound_effects: list[str] = Field(default_factory=list)
+    stage: str = ""
     inserts: list[Insert] = Field(default_factory=list, max_length=MAX_SHOTS_PER_SCENE - 1)
 
 
@@ -207,6 +215,7 @@ class Scene(BaseModel):
     lighting: str
     animation_instructions: str
     sound_effects: list[str]
+    stage: str = ""
     inserts: list[Insert] = Field(default_factory=list, max_length=MAX_SHOTS_PER_SCENE - 1)
 
     @property

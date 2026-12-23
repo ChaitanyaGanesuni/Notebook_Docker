@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.models import CharacterProfile, Language, NarrationSegment, Story, StoryCategory
+from src.models import CharacterProfile, Language, NarrationSegment, Scene, Story, StoryCategory
 
 
 @dataclass
@@ -47,6 +47,7 @@ class ImageRequest:
     characters: list[CharacterProfile] = field(default_factory=list)
     reference_images: list[Path] = field(default_factory=list)
     is_character_reference: bool = False
+    shot: Scene | None = None  # for providers that build the scene themselves
 
 
 @dataclass
@@ -71,6 +72,19 @@ class ImageProvider(ABC):
         """The size this provider renders at when the video needs `target`."""
         return target
 
+    def supports(self, shot: Scene) -> bool:
+        """False when this provider has nothing for a shot, so that a drawing is used instead."""
+        return True
+
+    def supports_character(self, character_id: str) -> bool:
+        return True
+
+    def shot_key(self, shot: Scene, seed: int, visual_style: str, characters: list[CharacterProfile], references: list[Path]) -> tuple:
+        """What about a shot changes its picture; part of the cache fingerprint."""
+        look = [c.model_dump(exclude={"reference_image_path", "name"}) for c in characters]
+        used = [(p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in references if not self.is_placeholder]
+        return (seed, shot.positive_prompt, shot.negative_prompt, shot.environment, shot.lighting, shot.camera_angle, visual_style, look, used)
+
     @abstractmethod
     def generate(self, request: ImageRequest) -> ImageResult: ...
 
@@ -91,6 +105,8 @@ class AnimationRequest:
     negative_prompt: str = ""
     seed: int = 0
     crf: int = 14
+    shot: Scene | None = None  # for providers that build the scene themselves
+    mouth: list[float] = field(default_factory=list)  # how loud the visible speaker is on every frame, 0..1
     on_progress: Callable[[float], None] | None = None
 
 
@@ -102,12 +118,21 @@ class AnimationResult:
 
 class AnimationProvider(ABC):
     name: str
+    makes_own_pictures: bool = False  # True when it films a 3D scene instead of moving a picture
 
     @abstractmethod
     def check_available(self) -> None: ...
 
     @abstractmethod
     def settings_key(self) -> dict: ...
+
+    def supports(self, shot: Scene) -> bool:
+        """False when this provider cannot animate a shot, so that the default camera move is used instead."""
+        return True
+
+    def shot_key(self, shot: Scene, picture: tuple, mouth: list[float]) -> tuple:
+        """What about a shot changes its clip; part of the cache fingerprint."""
+        return (*picture, shot.camera_movement, shot.animation_instructions)
 
     @abstractmethod
     def animate(self, request: AnimationRequest) -> AnimationResult: ...

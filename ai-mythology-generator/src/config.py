@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -14,7 +15,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ENV_OVERRIDES = {
     "LOG_LEVEL": "log_level",
     "COMFYUI_URL": "comfyui.url",
+    "COMFYUI_MODEL": "comfyui.model",
     "COMFYUI_CHECKPOINT": "comfyui.checkpoint",
+    "BLENDER_PATH": "blender.executable",
+    "BLENDER_DEVICE": "blender.device",
     "ENABLE_WAN_ANIMATION": "wan.enabled",
     "LOCAL_LLM_URL": "local_llm.url",
     "LOCAL_LLM_MODEL": "local_llm.model",
@@ -44,7 +48,6 @@ class RenderProfile(_Section):
 class VideoSettings(_Section):
     fps: int = Field(gt=0, le=60)
     crossfade_seconds: float = Field(ge=0, le=2)
-    handle_seconds: float = Field(ge=0, le=5)
     crf: int = Field(ge=0, le=40)
     preset: str
     audio_bitrate: str
@@ -81,7 +84,13 @@ class SubtitleSettings(_Section):
 
 class ComfyUISettings(_Section):
     url: str
-    checkpoint: str
+    model: str
+    workflow: str
+    checkpoint: str = ""  # one file holding everything (SD 1.5, SDXL)
+    unet: str = ""  # or separate files (Z-Image)
+    text_encoder: str = ""
+    vae: str = ""
+    shift: float = 3.0
     width: int = Field(multiple_of=8)
     height: int = Field(multiple_of=8)
     steps: int = Field(ge=1, le=60)
@@ -91,6 +100,18 @@ class ComfyUISettings(_Section):
     timeout_seconds: float
     poll_seconds: float
     reference_weight: float = Field(ge=0, le=1.5)
+
+
+class BlenderSettings(_Section):
+    executable: str
+    width: int = Field(gt=0, multiple_of=2)
+    height: int = Field(gt=0, multiple_of=2)
+    fps: int = Field(ge=5, le=60)
+    smooth: bool
+    samples: int = Field(ge=1, le=512)
+    device: Literal["cpu", "gpu"]
+    threads: int = Field(ge=0)
+    timeout_seconds: float = Field(gt=0)
 
 
 class WanSettings(_Section):
@@ -149,6 +170,7 @@ class Settings(_Section):
     audio: AudioSettings
     subtitles: SubtitleSettings
     comfyui: ComfyUISettings
+    blender: BlenderSettings
     wan: WanSettings
     local_llm: LocalLLMSettings
     jobs: JobSettings
@@ -194,6 +216,11 @@ def _read_dotenv(path: Path) -> dict[str, str]:
 def load_settings(data_root: Path | None = None, env: dict[str, str] | None = None) -> Settings:
     data = yaml.safe_load((PROJECT_ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     merged_env = env if env is not None else {**_read_dotenv(PROJECT_ROOT / ".env"), **os.environ}
+    comfyui, models = data["comfyui"], data["comfyui"].pop("models")
+    model = merged_env.get("COMFYUI_MODEL") or comfyui["model"]
+    if model not in models:
+        raise InputError(f"COMFYUI_MODEL is '{model}'. Use one of: {', '.join(models)}.")
+    comfyui.update(models[model])
     for variable, dotted in ENV_OVERRIDES.items():
         value = merged_env.get(variable)
         if value is None or value == "":

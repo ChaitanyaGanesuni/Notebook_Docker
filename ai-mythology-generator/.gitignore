@@ -29,6 +29,9 @@ assets/music/*
 assets/sound_effects/*
 !assets/sound_effects/.gitkeep
 
+# Blender, downloaded by scripts/install_blender.py
+tools/
+
 # Model weights
 models/**
 !models/

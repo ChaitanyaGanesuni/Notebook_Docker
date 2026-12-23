@@ -55,6 +55,7 @@ class ScenePlanner:
                 camera_movement=beat.camera_movement if beat.camera_movement in CAMERA_MOVEMENTS else "zoom_in",
                 lighting=beat.lighting or "golden_hour",
                 animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects, speaker=beat.speaker,
+                stage=beat.stage,
                 inserts=[i.model_copy() for i in (beat.inserts or self._default_inserts(beat, characters))[:self._insert_count(duration, config)]],
             )
             self.write_prompts(scene, config.visual_style, characters)

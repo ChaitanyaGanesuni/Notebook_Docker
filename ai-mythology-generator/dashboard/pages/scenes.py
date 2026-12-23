@@ -11,6 +11,7 @@ from dashboard.common import (
     start_button,
     title,
 )
+from providers.blender_provider import STAGES
 from src.audio_synth import SOUND_EFFECTS
 from src.models import CAMERA_ANGLES, CAMERA_MOVEMENTS, MAX_SHOTS_PER_SCENE, AssetKind, Insert, Scene
 
@@ -34,6 +35,14 @@ def pick(label: str, options: list, value, **kwargs):
     return st.selectbox(label, options, index=options.index(value), **kwargs)
 
 
+def pick_3d(value: str, key: str) -> str:
+    """Which 3D scene shows a shot. Hidden while the video does not use 3D."""
+    if job.config.image_provider != "blender":
+        return value
+    return st.selectbox("3D scene", ["", *STAGES], index=["", *STAGES].index(value) if value in STAGES else 0, key=key,
+                        format_func=lambda s: STAGES[s][0] if s else "Choose from the characters")
+
+
 def edit(scene: Scene) -> None:
     key = f"{job.job_id}_{scene.scene_id}"
     with st.form(key, border=False):
@@ -42,6 +51,7 @@ def edit(scene: Scene) -> None:
         st.markdown("**Main shot**")
         description = st.text_area("What we see", scene.visual_description, height=100)
         people = st.multiselect("Characters", list(cast), [c for c in scene.character_ids if c in cast], format_func=names.get)
+        stage = pick_3d(scene.stage, f"{key}_3d")
         environment = pick("Place", environments, scene.environment, format_func=words)
         light = pick("Lighting", lighting, scene.lighting, format_func=words)
         angle = pick("Camera angle", list(CAMERA_ANGLES), scene.camera_angle, format_func=str.capitalize)
@@ -63,14 +73,16 @@ def edit(scene: Scene) -> None:
                                 key=f"{key}_m{number}")
             faces = st.multiselect("Characters", list(cast), [c for c in old.character_ids if c in cast] if old else [], format_func=names.get,
                                    key=f"{key}_c{number}")
+            cut_stage = pick_3d(old.stage if old else "", f"{key}_3d{number}")
             if text.strip():
-                inserts.append(Insert(visual_description=text, camera_angle=cut_angle, camera_movement=cut_move, character_ids=faces))
+                inserts.append(Insert(visual_description=text, camera_angle=cut_angle, camera_movement=cut_move, character_ids=faces,
+                                      stage=cut_stage))
         if st.form_submit_button("Save Scene", width="stretch", disabled=busy):
             with errors():
                 app.orchestrator.update_scene(job.job_id, Scene(**{
                     **scene.model_dump(), "narration": narration, "speaker": speaker, "visual_description": description, "character_ids": people,
                     "environment": environment, "lighting": light, "camera_angle": angle, "camera_movement": movement,
-                    "animation_instructions": action, "sound_effects": effects, "inserts": inserts}))
+                    "animation_instructions": action, "sound_effects": effects, "stage": stage, "inserts": inserts}))
                 flash("Scene saved")
                 st.rerun()
 

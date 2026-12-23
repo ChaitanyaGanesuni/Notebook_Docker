@@ -45,13 +45,6 @@ def shot_lengths(frames: int, shots: int, fps: int, sentence_starts: tuple[float
     return lengths
 
 
-def clip_frames(plan: ScenePlan, video: VideoSettings) -> list[int]:
-    """Footage to render for every shot: its slot, a crossfade, and a handle so the cut can still move."""
-    extra = crossfade_frames(video) + round(video.handle_seconds * video.fps)
-    return [length + extra for scene, frames in zip(plan.scenes, planned_frames(plan, video.fps), strict=True)
-            for length in shot_lengths(frames, len(scene.shots), video.fps)]
-
-
 def _cuts(scene: Scene, entry: TimelineEntry, fps: int, fade: bool) -> list[Cut]:
     offset = entry.narration_start - entry.start_frame / fps
     starts = tuple(segment.start + offset for segment in entry.segments[1:])

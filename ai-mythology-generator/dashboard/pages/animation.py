@@ -1,6 +1,8 @@
 import streamlit as st
 
 from dashboard.common import (
+    ANIMATION_CHOICES,
+    CLIP_SOURCES,
     choose_job,
     errors,
     flash,
@@ -10,6 +12,7 @@ from dashboard.common import (
     start_button,
     title,
 )
+from src.errors import AppError
 from src.models import AssetKind, JobStatus
 
 title("Animation")
@@ -18,8 +21,8 @@ job = choose_job()
 busy = progress_panel(job)
 needs_plan(job)
 
-LABELS = {"ffmpeg": "Camera movement (FFmpeg)", "wan": "AI video (Wan 2.1)"}
-mode = st.selectbox("Animation mode", list(LABELS), index=list(LABELS).index(job.config.animation_mode), format_func=LABELS.get, disabled=busy)
+mode = st.selectbox("Animation mode", list(ANIMATION_CHOICES), index=list(ANIMATION_CHOICES).index(job.config.animation_mode),
+                    format_func=ANIMATION_CHOICES.get, disabled=busy)
 if mode != job.config.animation_mode:
     with errors():
         app.orchestrator.update_config(job.job_id, animation_mode=mode)
@@ -27,6 +30,14 @@ if mode != job.config.animation_mode:
 
 if mode == "ffmpeg":
     st.caption("The camera moves over each picture. The people in the picture do not move.")
+elif mode == "blender":
+    st.caption("People, ropes and flames really move, and mouths follow the voice. Expect about 4 seconds of work per frame without a GPU: "
+               "roughly half an hour for a 30-second video.")
+    try:
+        app.blender.check_available()
+        st.success("Blender {}.{} is ready".format(*app.blender.version))
+    except AppError as exc:
+        st.error(str(exc))
 else:
     st.caption("People in the picture can move, but each clip takes many minutes. If Wan cannot run, FFmpeg is used and the video says so.")
     requirements = app.wan.requirements()
@@ -44,7 +55,6 @@ else:
 if not busy:
     start_button(job, "Generate Clips", JobStatus.ANIMATION)
 
-SOURCES = {"ffmpeg": "Camera movement", "wan": "AI video"}
 clips = {a.scene_id: a for a in app.db.list_assets(job.job_id, AssetKind.CLIP)}
 if clips:
     shots = [s for s in job.plan.shots if s.scene_id in clips]
@@ -52,5 +62,5 @@ if clips:
     clip = clips[shots[chosen].scene_id]
     path = app.store.absolute(clip)
     if path.exists():
-        st.caption(f"{SOURCES.get(clip.provider, clip.provider)} · {shots[chosen].camera_movement.replace('_', ' ')}")
+        st.caption(f"{CLIP_SOURCES.get(clip.provider, clip.provider)} · {shots[chosen].camera_movement.replace('_', ' ')}")
         st.video(str(path))

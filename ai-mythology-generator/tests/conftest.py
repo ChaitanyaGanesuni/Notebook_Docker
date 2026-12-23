@@ -10,7 +10,7 @@ from tests.fake_comfyui import FakeComfyUI
 
 def make_settings(root, **env):
     """Real settings with every generated file redirected to `root`, small frames and no waiting between retries."""
-    settings = load_settings(data_root=root, env=env)
+    settings = load_settings(data_root=root, env={"COMFYUI_MODEL": "sd15", **env})
     settings.video.profiles["draft"] = RenderProfile(width=270, height=480)
     settings.video.preset = "ultrafast"
     settings.jobs.retry_delay_seconds = 0
