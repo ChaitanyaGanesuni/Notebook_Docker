@@ -56,6 +56,7 @@ def wall(name, origin, along, width, height, material, seed, opening=None):
     along = Vector(along)
     out = Vector((-along.y, along.x, 0))
     parts, z, row = [], 0.0, 0
+    lintel = 0.0  # where the first row above the opening starts
     while z < height:
         tall = rng.uniform(0.42, 0.56)
         x = -rng.uniform(0, 0.6)
@@ -79,6 +80,15 @@ def wall(name, origin, along, width, height, material, seed, opening=None):
             parts.append(part)
         z += tall
         row += 1
+        if opening and z >= opening[2] and not lintel:
+            lintel = z
+    # Mortar behind the joints, or the sky shines through them.
+    spans = [(0, opening[0], 0), (opening[1], width, 0), (opening[0], opening[1], lintel)] if opening else [(0, width, 0)]
+    for i, (left, right, base) in enumerate(spans):
+        centre = Vector(origin) + along * (left + right) / 2 + Vector((0, 0, (base + 0.01 + z) / 2))
+        part = block(f"{name}_mortar_{i}", (right - left - 0.03, 0.24, z - base - 0.03), (0, 0, 0), material, seed + i, 0.0)
+        part.data.transform(Matrix.Translation(centre) @ Matrix.Rotation(math.atan2(along.y, along.x), 4, "Z"))
+        parts.append(part)
     return merge(parts, name)
 
 
