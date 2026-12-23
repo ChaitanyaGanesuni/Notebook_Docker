@@ -113,6 +113,11 @@ class UpstoxIntegrationTest {
         assertThat(num(swiggy, "ltp")).isEqualTo(StubProviders.price("SWIGGY", (long) num(swiggy, "ts") / 1000));
         assertThat(swiggy.path("candles").size()).isEqualTo(38);
         assertThat(upstox.historyCalls.get()).isEqualTo(before);
+        // Prices go on when the futures cannot be read.
+        upstox.futuresRefused = true;
+        moveTo("2025-12-11T12:23:30");
+        boardWhen(s -> num(s, "ts") >= at("2025-12-11T12:23:30").toEpochMilli());
+        upstox.futuresRefused = false;
     }
 
     @Test

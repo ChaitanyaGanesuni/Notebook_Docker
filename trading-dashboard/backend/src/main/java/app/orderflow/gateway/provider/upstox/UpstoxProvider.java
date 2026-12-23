@@ -170,9 +170,14 @@ public class UpstoxProvider implements MarketDataProvider {
             log.warn("{} is not listed on {}", s, book.market());
             book.fail(s, "Not listed on " + book.market());
         }
-        List<String> keys = new ArrayList<>(list.stocks().values());
-        keys.addAll(list.futures().values());
-        Map<String, Quote> quotes = client.quotes(keys);
+        Map<String, Quote> quotes = new HashMap<>(client.quotes(list.stocks().values()));
+        try {
+            quotes.putAll(client.quotes(list.futures().values()));
+        } catch (ProviderException e) {
+            // The board works without open interest.
+            if (e.kind() != Kind.NOT_AVAILABLE) throw e;
+            log.warn("Upstox futures quotes: {}", e.getMessage());
+        }
 
         long newest = list.stocks().values().stream().map(quotes::get).filter(q -> q != null).mapToLong(Quote::tradedAt).max().orElse(0);
         if (d.polledAt > 0 && now - d.polledAt > HOLE_MS && newest - d.newestTrade > HOLE_MS) {

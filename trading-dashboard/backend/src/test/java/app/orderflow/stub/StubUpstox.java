@@ -48,6 +48,7 @@ public class StubUpstox {
     public static class Upstox {
         public final AtomicInteger historyCalls = new AtomicInteger();
         public volatile boolean revoked;
+        public volatile boolean futuresRefused;
         private final Map<String, String> names = new LinkedHashMap<>();
         private final Map<String, byte[]> files = new LinkedHashMap<>();
         private final Clock clock;
@@ -109,6 +110,7 @@ public class StubUpstox {
 
         @GetMapping("/v2/market-quote/quotes")
         ResponseEntity<Object> quotes(@RequestParam("instrument_key") String keys, @RequestHeader(value = "Authorization", required = false) String auth) {
+            if (futuresRefused && keys.contains("NSE_FO")) return ResponseEntity.badRequest().body(Map.of("status", "error", "errors", List.of(Map.of("errorCode", "UDAPI1087", "message", "One of either symbol or instrument_key is invalid"))));
             Map<String, Object> data = new LinkedHashMap<>();
             LocalDate day = now().toLocalDate();
             if (now().toLocalTime().isBefore(OPEN)) day = day.minusDays(1);
