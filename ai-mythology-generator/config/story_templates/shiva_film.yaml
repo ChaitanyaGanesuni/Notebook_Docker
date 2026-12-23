@@ -20,7 +20,7 @@
       hi: ["उसे पता था... आज रात वह मर जाएगा।\nउम्र? सिर्फ़ सोलह साल।", ""]
       en: ["He knew it. Tonight, he would die.\nHis age? Only sixteen.", ""]
       tone: ["whispering, full of suspense\nshocked, heavy", ""]
-      visual: "only the two terrified eyes of the boy, from his eyebrows to his cheekbones, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow"
+      visual: "the two terrified eyes and the nose bridge of the boy, seen from only a hand's width away, wide open and wet with tears, a tiny lamp flame reflected in each pupil, sweat on his skin, half of his face in deep shadow"
       env: temple_sanctum
       light: lamp_and_moon
       who: [markandeya]
@@ -57,7 +57,7 @@
       motion: "the giant's heavy foot slams down onto the stone, dust and water burst outward, the thick rope drags forward, red silk sways, blue mist rolls"
       sfx: [step, thunder@2, wind]
       cuts:
-        - "low angle | tilt_up | yama | Yama standing in a tall carved stone temple doorway at night with a coiled rope noose in his hand, cold blue moonlight and mist pouring in behind him, his face half in shadow | | the towering god slowly walks forward through the doorway toward the camera, red silk robes billow in the wind, blue mist rolls across the floor, the rope swings from his hand"
+        - "low angle | tilt_up | yama | Yama standing close in front of the camera in a tall carved stone temple doorway at night, a coiled rope noose hanging from his lowered right hand, cold blue moonlight and mist pouring in behind him, his face half in shadow | | the towering god slowly walks forward through the doorway toward the camera, red silk robes billow in the wind, blue mist rolls across the floor, the rope swings from his hand"
     - role: demand
       say: yama
       hi: ["मार्कंडेय! तुम्हारा समय समाप्त हुआ।", ""]
@@ -67,7 +67,7 @@
       env: temple_sanctum
       light: lamp_and_moon
       who: [yama]
-      angle: "close-up"
+      angle: "extreme close-up"
       move: zoom_in
       motion: "the god of death speaks slowly and threateningly, his lips and moustache move, his amber eyes glow brighter, his brow lowers, embers drift past"
       sfx: [boom]

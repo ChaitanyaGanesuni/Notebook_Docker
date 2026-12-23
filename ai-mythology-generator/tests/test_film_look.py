@@ -121,7 +121,7 @@ def test_realistic_prompts_are_sentences_and_close_ups_leave_clothes_out(app, ch
     story = app.orchestrator.stories.generate(film_config())
     plan = app.orchestrator.planner.plan(story, film_config(), characters)
     eyes, wide = plan.shots[0].positive_prompt, plan.shots[1].positive_prompt
-    assert eyes.startswith("Extreme close-up of only the two terrified eyes of the boy") and "shawl" not in eyes and "The place" not in eyes
+    assert eyes.startswith("Extreme close-up of the two terrified eyes and the nose bridge of the boy") and "shawl" not in eyes and "The place" not in eyes
     assert "a thick saffron shawl around both shoulders" in wide and "The place" in wide
     assert "faceted" not in eyes and "photorealistic" not in plan.shots[0].negative_prompt
 

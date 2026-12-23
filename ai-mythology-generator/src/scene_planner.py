@@ -108,15 +108,21 @@ class ScenePlanner:
 
     def _realistic_prompt(self, scene: Scene, look: str, cast: list[CharacterProfile]) -> str:
         """Whole sentences, which newer picture models follow far better than lists of words."""
+        extreme = "extreme" in scene.camera_angle
+        near = extreme or not any(word in scene.camera_angle for word in ("wide", "medium"))
         people = []
         for person in cast:
             people.append(person.realistic_face or f"{person.name}: {person.appearance}, {person.facial_features}, {person.hairstyle}.")
-            if "close-up" not in scene.camera_angle:  # naming clothes in a close-up makes the camera step back
+            if not extreme:  # naming clothes makes the camera step back until they are visible
                 people.append(person.realistic_clothes or f"Clothing: {person.clothing}, {person.accessories}.")
         place = self.style.environments.get(scene.environment, scene.environment)
         light = self.style.lighting.get(scene.lighting, scene.lighting)
-        # Naming the place in an extreme close-up has the same effect.
-        where = "It fills the whole frame, the background is dark and out of focus." if "extreme" in scene.camera_angle else f"The place: {place}."
+        # The model draws everything that is named, so a near shot only gets the kind of place and the colours of the light.
+        where = f"The place: {place}."
+        if near:
+            where, light = f"Far behind, dark and out of focus: {place.split(',')[0]}.", re.sub(r" through [^,]*", "", light)
+        if extreme:
+            where = "The face or object is cropped by the edges of the picture and fills it completely. The background is black."
         return " ".join([f"{scene.camera_angle.capitalize()} of {scene.visual_description}.", *people, where, f"The light: {light}.", look])
 
     def _durations(self, story: Story, config: JobConfig) -> list[float]:
