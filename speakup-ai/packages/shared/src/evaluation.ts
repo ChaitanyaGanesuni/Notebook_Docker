@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import type { ScoreCard, ScoreCategory, SpeechMetricsResult } from './types';
+import { MIN_WORDS_TO_SCORE } from './scoring';
+import type { ScoreCard, ScoreCategory, SessionMode, SpeechMetricsResult } from './types';
 
 const score = z.number().min(0).max(100);
 const line = z.string().trim().min(1).max(600);
@@ -57,6 +58,12 @@ export interface SessionFeedback {
   weakest: ScoreCategory | null;
   interview?: AiInterviewReport;
   metrics: SpeechMetricsResult;
+}
+
+/** What the AI still owes this feedback. WORDS: too little was said, so asking again would not help. */
+export function missingFrom(mode: SessionMode, f: SessionFeedback): 'EVALUATION' | 'INTERVIEW_REPORT' | 'WORDS' | null {
+  if (f.source === 'METRICS_ONLY') return f.metrics.wordCount < MIN_WORDS_TO_SCORE ? 'WORDS' : 'EVALUATION';
+  return mode === 'INTERVIEW' && !f.interview ? 'INTERVIEW_REPORT' : null;
 }
 
 export function paceVerdict(wpm: number | null): SessionFeedback['pace'] {

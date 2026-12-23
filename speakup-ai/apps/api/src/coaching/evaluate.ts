@@ -1,5 +1,5 @@
 import {
-  AiEvaluationSchema, AiInterviewReportSchema, buildScoreCard, describeHesitations, exampleUsesTerm, findPronunciationSet, IMPROVEMENT_TARGETS, isGroundedQuote, overallScore, paceVerdict, rankCategories, setForWords,
+  AiEvaluationSchema, AiInterviewReportSchema, buildScoreCard, describeHesitations, exampleUsesTerm, findPronunciationSet, IMPROVEMENT_TARGETS, isGroundedQuote, MIN_WORDS_TO_SCORE, overallScore, paceVerdict, rankCategories, setForWords,
   type AiEvaluation, type AiInterviewReport, type Difficulty, type SessionFeedback, type SessionMode, type SpeechMetricsResult, type ScoreCategory,
 } from '@speakup/shared';
 import { firstAvailable, type Preference, preferred } from '../providers/registry';
@@ -39,32 +39,31 @@ function measuredNotes(m: SpeechMetricsResult): string {
   return notes.join('; ');
 }
 
-export async function evaluateSession(input: EvaluationInput, llm: readonly LlmProvider[], pref?: Preference | null): Promise<SessionFeedback> {
-  const spoken = input.lines.filter((l) => l.role === 'USER').map((l) => l.text).join('\n');
-  const enough = input.metrics.wordCount >= 20;
-  let ai: AiEvaluation | null = null;
-  let interview: AiInterviewReport | undefined;
+const spokenBy = (input: EvaluationInput) => input.lines.filter((l) => l.role === 'USER').map((l) => l.text).join('\n');
+const material = (input: EvaluationInput) => [{ role: 'user' as const, content: `Measured: ${measuredNotes(input.metrics)}\n\nTranscript:\n${transcriptFor(input.lines)}` }];
+/** The parts of the feedback are worth showing without each other, so each may fail alone. */
+const attempt = <T>(work: Promise<{ value: T }>) =>
+  work.then(({ value }) => value).catch((err: unknown) => {
+    if (err instanceof ProviderError) return null;
+    throw err;
+  });
 
-  if (enough && llm.length) {
-    const chain = preferred(llm, pref);
-    const messages = [{ role: 'user' as const, content: `Measured: ${measuredNotes(input.metrics)}\n\nTranscript:\n${transcriptFor(input.lines)}` }];
-    // The main evaluation is still worth showing without the extra report, so each may fail alone.
-    const attempt = <T>(work: Promise<{ value: T }>) =>
-      work.then(({ value }) => value).catch((err: unknown) => {
-        if (err instanceof ProviderError) return null;
-        throw err;
-      });
-    const [evaluation, report] = await Promise.all([
-      attempt(firstAvailable(chain, (p, model) => p.json({ system: evaluationSystem(input), messages, model, maxTokens: 3500, name: 'speaking_evaluation', schema: AiEvaluationSchema }))),
-      input.mode === 'INTERVIEW' ? attempt(firstAvailable(chain, (p, model) => p.json({ system: INTERVIEW_REPORT_SYSTEM, messages, model, maxTokens: 3500, name: 'interview_report', schema: AiInterviewReportSchema }))) : null,
-    ]);
-    ai = evaluation;
-    if (ai && report) interview = { ...report, unclearMoments: report.unclearMoments.filter((u) => isGroundedQuote(u.said, spoken)) };
-  }
-  return composeFeedback(input, ai, interview, spoken);
+export async function writeInterviewReport(input: EvaluationInput, llm: readonly LlmProvider[], pref?: Preference | null): Promise<AiInterviewReport | null> {
+  const report = await attempt(firstAvailable(preferred(llm, pref), (p, model) => p.json({ system: INTERVIEW_REPORT_SYSTEM, messages: material(input), model, maxTokens: 3500, name: 'interview_report', schema: AiInterviewReportSchema })));
+  return report && { ...report, unclearMoments: report.unclearMoments.filter((u) => isGroundedQuote(u.said, spokenBy(input))) };
 }
 
-export function composeFeedback(input: EvaluationInput, ai: AiEvaluation | null, interview: AiInterviewReport | undefined, spoken: string): SessionFeedback {
+export async function evaluateSession(input: EvaluationInput, llm: readonly LlmProvider[], pref?: Preference | null): Promise<SessionFeedback> {
+  if (input.metrics.wordCount < MIN_WORDS_TO_SCORE || !llm.length) return composeFeedback(input, null, null);
+  const [ai, interview] = await Promise.all([
+    attempt(firstAvailable(preferred(llm, pref), (p, model) => p.json({ system: evaluationSystem(input), messages: material(input), model, maxTokens: 3500, name: 'speaking_evaluation', schema: AiEvaluationSchema }))),
+    input.mode === 'INTERVIEW' ? writeInterviewReport(input, llm, pref) : null,
+  ]);
+  return composeFeedback(input, ai, ai && interview);
+}
+
+export function composeFeedback(input: EvaluationInput, ai: AiEvaluation | null, interview: AiInterviewReport | null): SessionFeedback {
+  const spoken = spokenBy(input);
   const m = input.metrics;
   const scores = buildScoreCard({ metrics: m, turnCount: input.turnCount, ai: ai?.scores ?? null, assessedPronunciation: input.assessedPronunciation, recognitionConfidence: input.recognitionConfidence });
   const values = Object.fromEntries(Object.entries(scores).flatMap(([k, s]) => (s.value === null ? [] : [[k, s.value]]))) as Partial<Record<ScoreCategory, number>>;

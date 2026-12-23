@@ -218,6 +218,24 @@ describe('when a provider fails', () => {
   });
 });
 
+describe('a missing interview report', () => {
+  it('can be asked for again without changing the scores', async () => {
+    const REPORT = { communicationScore: 64, communicationNotes: 'Direct.', explanationScore: 55, explanationNotes: 'Needs an example.', technicalNotes: 'Mostly right.', unclearMoments: [], improvedAnswers: [], structureTip: 'Situation, action, result.' };
+    const s = await c.start({ mode: 'INTERVIEW', subjectKey: 'java' });
+    await c.turn(s.id, {}, spoken());
+    h.backup.always(CHAT, { status: 500, text: 'down' });
+    const first = (await c.finish(s.id)).session!;
+    expect(first.feedback).toMatchObject({ source: 'AI' });
+    expect(first.feedback!.interview).toBeUndefined();
+
+    h.main.always(CHAT, chat('x', REPORT));
+    const second = (await c.finish(s.id)).session!;
+    expect(second.feedback!.interview).toMatchObject({ technicalNotes: 'Mostly right.' });
+    expect(second.feedback!.scores).toEqual(first.feedback!.scores);
+    expect((await c.get(`/sessions/${s.id}`)).body.feedback.interview.communicationScore).toBe(64);
+  });
+});
+
 describe('offline sessions', () => {
   it('counts a synced session on the day it was spoken', async () => {
     const s = await c.start({ mode: 'SPEECH', subjectKey: 'one-minute', prompt: 'A good teacher', clientId: 'offline-2' });

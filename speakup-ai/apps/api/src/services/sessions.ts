@@ -1,11 +1,11 @@
 import {
-  aggregateMetrics, computeSpeechMetrics, isDialogue, isKnownSubject, MIN_WORDS_TO_SCORE, nextDifficulty, nextResponseLevel, responseWindow, SCORE_CATEGORIES, subjectTitle, tokenize,
+  aggregateMetrics, computeSpeechMetrics, isDialogue, isKnownSubject, MIN_WORDS_TO_SCORE, missingFrom, nextDifficulty, nextResponseLevel, responseWindow, SCORE_CATEGORIES, subjectTitle, tokenize,
   type CreateSessionBody, type FinishDto, type SessionFeedback, type SpeechMetricsResult, type StreamEvent, type TimedWord,
 } from '@speakup/shared';
 import { decodeAudio, SAMPLE_RATE, type DecodedAudio } from '../audio/decode';
 import { detectSpeech, voicedMs } from '../audio/vad';
 import type { Learner } from '../auth/tokens';
-import { evaluateSession } from '../coaching/evaluate';
+import { evaluateSession, writeInterviewReport, type EvaluationInput } from '../coaching/evaluate';
 import { dialogueSystem, openingInstruction } from '../coaching/prompts';
 import type { Deps } from '../deps';
 import { AppError, badRequest, notFound } from '../errors';
@@ -291,7 +291,9 @@ export class SessionService {
     const previous = session.evaluation?.feedback as unknown as SessionFeedback | undefined;
     const retry = session.status === 'COMPLETED';
     const transcriptDeleted = session.messages.every((m) => !m.text);
-    if (retry && (previous?.source === 'AI' || !providers.llm.length || session.wordCount < MIN_WORDS_TO_SCORE || transcriptDeleted)) return { discarded: false, session: toSessionDetail(session), changes: [], lesson: null };
+    const missing = previous ? missingFrom(session.mode, previous) : 'EVALUATION';
+    const unchanged: FinishDto = { discarded: false, session: null, changes: [], lesson: null };
+    if (retry && (!missing || missing === 'WORDS' || !providers.llm.length || transcriptDeleted)) return { ...unchanged, session: toSessionDetail(session) };
 
     const mine = session.messages.filter((m) => m.role === 'USER');
     if (!mine.length) {
@@ -308,24 +310,27 @@ export class SessionService {
     const rated = mine.filter((m) => m.confidence !== null);
 
     stage('EVALUATING');
-    const feedback = await evaluateSession(
-      {
-        mode: session.mode,
-        title: session.title,
-        prompt: session.prompt,
-        difficulty: session.difficulty,
-        occupation: user.profile.occupation,
-        lines: session.messages,
-        metrics,
-        turnCount: mine.length,
-        assessedPronunciation: assessed._avg.accuracy,
-        recognitionConfidence: rated.length ? rated.reduce((s, m) => s + m.confidence!, 0) / rated.length : null,
-        troubleWords: trouble,
-      },
-      providers.llm,
-      pref,
-    );
-    if (retry && feedback.source !== 'AI') return { discarded: false, session: toSessionDetail(session), changes: [], lesson: null };
+    const input: EvaluationInput = {
+      mode: session.mode,
+      title: session.title,
+      prompt: session.prompt,
+      difficulty: session.difficulty,
+      occupation: user.profile.occupation,
+      lines: session.messages,
+      metrics,
+      turnCount: mine.length,
+      assessedPronunciation: assessed._avg.accuracy,
+      recognitionConfidence: rated.length ? rated.reduce((s, m) => s + m.confidence!, 0) / rated.length : null,
+      troubleWords: trouble,
+    };
+    let feedback: SessionFeedback;
+    if (retry && missing === 'INTERVIEW_REPORT') {
+      // The scores they have already seen stay as they are.
+      const interview = await writeInterviewReport(input, providers.llm, pref);
+      if (!interview) return { ...unchanged, session: toSessionDetail(session) };
+      feedback = { ...previous!, interview };
+    } else feedback = await evaluateSession(input, providers.llm, pref);
+    if (retry && feedback.source !== 'AI') return { ...unchanged, session: toSessionDetail(session) };
 
     stage('SAVING');
     const now = new Date();

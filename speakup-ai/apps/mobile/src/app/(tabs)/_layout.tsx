@@ -15,7 +15,8 @@ const TABS: { name: string; title: string; icon: IconName }[] = [
 export default function TabLayout() {
   const c = useColors();
   const { bottom } = useSafeAreaInsets();
-  const wide = useWindowDimensions().width >= WIDE_FROM;
+  const { width, fontScale } = useWindowDimensions();
+  const wide = width >= WIDE_FROM;
   return (
     <Tabs
       screenOptions={{
@@ -26,7 +27,7 @@ export default function TabLayout() {
         tabBarInactiveTintColor: c.inkFaint,
         tabBarActiveBackgroundColor: wide ? c.sunken : undefined,
         tabBarLabelStyle: { fontFamily: font.medium, fontSize: wide ? 15 : 12, lineHeight: wide ? 20 : 16 },
-        tabBarStyle: wide ? { backgroundColor: c.bg, borderRightColor: c.line, borderRightWidth: 1, paddingTop: 24, width: 220 } : { backgroundColor: c.surface, borderTopColor: c.line, height: 62 + bottom, paddingTop: 6, paddingBottom: bottom + 6 },
+        tabBarStyle: wide ? { backgroundColor: c.bg, borderRightColor: c.line, borderRightWidth: 1, paddingTop: 24, width: 220, minWidth: 0 } : { backgroundColor: c.surface, borderTopColor: c.line, height: 53 + 16 * fontScale + bottom, paddingTop: 6, paddingBottom: bottom + 6 },
       }}>
       {TABS.map((t) => <Tabs.Screen key={t.name} name={t.name} options={{ title: t.title, tabBarIcon: ({ color }) => <Icon name={t.icon} size={21} color={color as string} /> }} />)}
     </Tabs>

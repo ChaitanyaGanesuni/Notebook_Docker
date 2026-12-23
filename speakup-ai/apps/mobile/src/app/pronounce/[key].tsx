@@ -131,7 +131,7 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
         <T testID="status" v="label" tone="inkSoft" accessibilityLiveRegion="polite" style={{ marginTop: -14 }}>{recording ? 'Say it now' : busy ? 'Checking' : result || clip ? 'Say it again' : 'Tap and say it'}</T>
         {clip && !busy && !recording ? (
           <View style={{ flexDirection: 'row', gap: 10, alignSelf: 'stretch' }}>
-            <Button kind="secondary" icon="play" label="Hear yourself" onPress={() => void playSound(clip.uri)} style={{ flex: 1 }} />
+            <Button kind="secondary" icon="play" label="Play mine" onPress={() => void playSound(clip.uri)} style={{ flex: 1 }} />
             <Button kind="secondary" icon="repeat" label="Compare" onPress={() => void compare()} busy={comparing} style={{ flex: 1 }} />
           </View>
         ) : null}

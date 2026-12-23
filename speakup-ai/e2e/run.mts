@@ -220,6 +220,8 @@ await test('When every AI service fails, nothing said is lost', async () => {
   await page.waitForURL(/\/session\//, { timeout: 60_000 });
   await see(/only what was measured in your recording/);
   aiWorks();
+  await button('Ask the AI again').click();
+  await see(EVALUATION.summary);
 });
 
 await test('A blocked microphone is explained and typing still works', async () => {
@@ -245,7 +247,7 @@ await test('Pronunciation: listen, record, see which words came through', async 
   await tapOrb();
   await status(/Say it now/);
   await see(/Every word was recognised|Some words came across differently/, page, 40_000);
-  await see('Hear yourself');
+  await button('Play mine').waitFor();
   await shot('10-pronunciation');
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   h.main.always('/audio/transcriptions', transcription(SPOKEN));
@@ -355,7 +357,8 @@ if (shots) {
   await test('Wide screen', async () => {
     const wide = await (await browser.newContext({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 2 })).newPage();
     await go('/', wide);
-    await wide.getByTestId('agree').click();
+    await wide.getByTestId('agree').or(wide.getByTestId('start-speaking')).first().waitFor();
+    if (await wide.getByTestId('agree').count()) await wide.getByTestId('agree').click();
     await wide.getByTestId('start-speaking').waitFor();
     await shot('16-wide', wide);
   });

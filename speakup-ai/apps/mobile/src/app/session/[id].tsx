@@ -1,8 +1,9 @@
-import { BASIS_LABELS, formatDuration, SCORE_CATEGORIES, SCORE_LABELS, type MessageDto, type SessionDetailDto, type SessionFeedback } from '@speakup/shared';
+import { BASIS_LABELS, formatDuration, MIN_WORDS_TO_SCORE, missingFrom, SCORE_CATEGORIES, SCORE_LABELS, type MessageDto, type SessionDetailDto, type SessionFeedback } from '@speakup/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { RecordingButton, SayButton } from '@/features/AudioButton';
+import { finishSession } from '@/features/finish';
 import { finishFor } from '@/features/lastFinish';
 import { MODE_NAME, when } from '@/features/SessionList';
 import { api, messageOf } from '@/lib/api';
@@ -39,6 +40,39 @@ export default function Session() {
   );
 }
 
+const GAPS = {
+  EVALUATION: 'No AI model answered, so this feedback uses only what was measured in your recording. Grammar and wording were not judged.',
+  INTERVIEW_REPORT: 'The AI did not deliver the interview part of this report.',
+  WORDS: `You said fewer than ${MIN_WORDS_TO_SCORE} words, which is too little to judge grammar and wording.`,
+};
+/** Says what is missing from the feedback, and asks the AI for it again. */
+function Gap({ s, f }: { s: SessionDetailDto; f: SessionFeedback }) {
+  const refresh = useRefreshAll();
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string>();
+  const missing = s.messages.some((m) => m.text) ? missingFrom(s.mode, f) : null;
+  if (!missing) return null;
+  const askAgain = async () => {
+    setBusy(true);
+    setProblem(undefined);
+    try {
+      const again = (await finishSession(s.id)).session?.feedback;
+      if (again && missingFrom(s.mode, again)) setProblem('Still no answer from the AI. Check it under Settings, AI providers, or try again later.');
+      await refresh();
+    } catch (err) {
+      setProblem(messageOf(err));
+    }
+    setBusy(false);
+  };
+  return (
+    <>
+      <Notice kind={missing === 'WORDS' ? undefined : 'warn'}>{GAPS[missing]}</Notice>
+      {missing === 'WORDS' ? null : <Button kind="secondary" icon="refresh-cw" label="Ask the AI again" onPress={() => void askAgain()} busy={busy} />}
+      {problem ? <Notice kind="bad">{problem}</Notice> : null}
+    </>
+  );
+}
+
 function Feedback({ s, f }: { s: SessionDetailDto; f: SessionFeedback }) {
   const router = useRouter();
   const m = f.metrics;
@@ -65,7 +99,7 @@ function Feedback({ s, f }: { s: SessionDetailDto; f: SessionFeedback }) {
           </Ring>
           <T style={{ flex: 1, minWidth: 200 }}>{f.summary}</T>
         </View>
-        {f.source === 'METRICS_ONLY' ? <Notice kind="warn">No AI model answered, so this feedback uses only what was measured in your recording. Grammar and wording were not judged.</Notice> : null}
+        <Gap s={s} f={f} />
       </Card>
 
       {f.didWell.length || f.toImprove.length ? (
