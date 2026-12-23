@@ -21,6 +21,9 @@ const HOSTED = {
 } as const;
 
 /** Builds every provider that has credentials. Order is preference: later ones are used when earlier ones fail. */
+/** Decides what the privacy screen says, so anything uncertain counts as leaving this computer. */
+const staysHere = (url: string) => ['localhost', '127.0.0.1', '[::1]', 'host.docker.internal'].includes(new URL(url).hostname);
+
 export function buildProviders(c: Config): Providers {
   const timeoutMs = c.AI_TIMEOUT_MS;
   const ffmpegPath = c.FFMPEG_PATH ?? 'ffmpeg';
@@ -45,7 +48,11 @@ export function buildProviders(c: Config): Providers {
   }
   if (c.OPENROUTER_API_KEY && c.OPENROUTER_MODEL) llm.push(new OpenAiCompatibleLlm({ id: 'openrouter', label: HOSTED.openrouter.label, baseUrl: HOSTED.openrouter.baseUrl, apiKey: c.OPENROUTER_API_KEY, timeoutMs, model: c.OPENROUTER_MODEL }));
   if (c.LLM_BASE_URL && c.LLM_MODEL) llm.push(new OpenAiCompatibleLlm({ id: 'custom', label: 'Custom AI server', baseUrl: c.LLM_BASE_URL, apiKey: c.LLM_API_KEY, timeoutMs, model: c.LLM_MODEL }));
-  if (c.OLLAMA_MODEL) llm.push(new OpenAiCompatibleLlm({ id: 'ollama', label: 'Ollama on your computer', baseUrl: c.OLLAMA_BASE_URL ?? 'http://localhost:11434/v1', timeoutMs, model: c.OLLAMA_MODEL, runsOn: 'THIS_SERVER' }));
+  if (c.OLLAMA_MODEL) {
+    const baseUrl = c.OLLAMA_BASE_URL ?? 'http://localhost:11434/v1';
+    const local = staysHere(baseUrl) && !c.OLLAMA_MODEL.endsWith('-cloud');
+    llm.push(new OpenAiCompatibleLlm({ id: 'ollama', label: local ? 'Ollama on your computer' : 'Ollama', baseUrl, timeoutMs, model: c.OLLAMA_MODEL, runsOn: local ? 'THIS_SERVER' : 'THIRD_PARTY' }));
+  }
   if (c.STT_BASE_URL && c.STT_MODEL) stt.push(new OpenAiCompatibleStt({ id: 'custom', label: 'Custom speech server', baseUrl: c.STT_BASE_URL, apiKey: c.STT_API_KEY, timeoutMs, ffmpegPath, model: c.STT_MODEL }));
   if (c.LOCAL_STT) stt.push(new LocalWhisper(c.LOCAL_STT_MODEL, c.modelCacheDir));
   if (c.LOCAL_TTS) tts.push(new LocalKokoro(c.LOCAL_TTS_VOICE, c.modelCacheDir));

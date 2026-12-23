@@ -47,6 +47,8 @@ export interface SpeechMetricsResult {
   wordCount: number;
   /** Length of the recording. */
   durationMs: number;
+  /** Where the first voice begins in the recording. 0 for a whole session, which is several recordings. */
+  voiceStartMs: number;
   /** First to last voice, pauses included. This is the denominator for wordsPerMinute. */
   speakingMs: number;
   /** Voice only, pauses excluded. */

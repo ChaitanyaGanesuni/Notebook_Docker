@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import type { TimedWord } from '@speakup/shared';
 import { encodeWav, SAMPLE_RATE, type DecodedAudio } from '../audio/decode';
 import { providerError } from './http';
@@ -73,17 +74,21 @@ export class LocalKokoro implements TtsProvider {
 
   private load(): Promise<Kokoro> {
     this.tts ??= (async () => {
-      const { env } = await import('@huggingface/transformers');
+      // Loaded with require on purpose. The package finds its voice files through __dirname, and Prisma's generated
+      // client sets a global __dirname that its ES module build would pick up instead.
+      const require = createRequire(import.meta.url);
+      const { env } = require('@huggingface/transformers') as typeof import('@huggingface/transformers');
       env.cacheDir = this.cacheDir;
-      const { KokoroTTS } = await import('kokoro-js');
+      const { KokoroTTS } = require('kokoro-js') as typeof import('kokoro-js');
       return (await KokoroTTS.from_pretrained(this.model, { dtype: 'q8', device: 'cpu' })) as unknown as Kokoro;
     })();
     this.tts.catch(() => (this.tts = undefined));
     return this.tts;
   }
 
+  /** Speaks one word, so that "ready" means it can speak and not only that the model file loaded. */
   async warmUp(): Promise<void> {
-    await this.load();
+    await this.synthesize('Hello.');
   }
 
   async synthesize(text: string, opts?: { slow?: boolean }): Promise<Speech> {

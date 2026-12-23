@@ -191,6 +191,12 @@ describe('consent, privacy and export', () => {
     expect((await c.put('/providers/llm', { provider: null })).body.selected.llm).toBeNull();
     expect((await c.post('/providers/llm/custom/test')).body).toMatchObject({ ok: true });
   });
+
+  it('lets the web app read its own recordings and nothing from elsewhere', async () => {
+    const policy = (await request(h.app).get('/v1/status')).headers['content-security-policy']!;
+    expect(policy).toMatch(/connect-src 'self' blob:(;|$)/);
+    expect(policy).toMatch(/script-src 'self'(;|$)/);
+  });
 });
 
 describe('configuration', () => {

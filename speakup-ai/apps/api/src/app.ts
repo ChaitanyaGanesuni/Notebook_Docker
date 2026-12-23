@@ -21,7 +21,8 @@ export function createApp(deps: Deps): Express {
         useDefaults: true,
         directives: {
           'script-src': ["'self'"],
-          'connect-src': ["'self'"],
+          // The browser hands recordings over as blob addresses, which the app reads back before uploading.
+          'connect-src': ["'self'", 'blob:'],
           'media-src': ["'self'", 'blob:', 'data:'],
           'img-src': ["'self'", 'data:', 'blob:'],
           'style-src': ["'self'", "'unsafe-inline'"],
