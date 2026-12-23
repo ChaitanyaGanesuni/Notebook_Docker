@@ -6,12 +6,12 @@ then brings it to life with **Wan 2.2 TI2V 5B Turbo**. Both are free (Apache-2.0
 ## What you need
 
 - 16 GB of memory and about 40 GB of free disk space. On Windows, 32 GB of memory is safer.
-- A graphics card is optional. Without one, a 42-second video with 17 shots took this long on a 4-core server:
+- A graphics card is optional. Without one, a 52-second video with 17 shots took this long on a 4-core server:
 
   | Step | Time |
   | --- | --- |
   | Pictures | about 4 minutes each |
-  | Motion | about 7 to 12 minutes per shot, and 6 more to turn it into a picture sequence |
+  | Motion | 5 to 20 minutes per shot, longer shots take longest, and about 6 more to turn each into a picture sequence |
 
   So plan about 5 hours, for example overnight. Computers without AVX-512 or AMX instructions (most laptops) take several times
   longer. `FILM_DEVICE=gpu` uses a graphics card; this has not been tested.
@@ -43,6 +43,20 @@ python -m src.main make "Lord Shiva and Markandeya" --images film --voice studio
 
 In the dashboard, choose "Realistic film" under Pictures. Make the pictures first and look at each one; "Regenerate" draws another version.
 Then make the clips, because they take the longest. Every finished picture and clip is kept, also when you stop in the middle.
+
+Close other large programs while the clips are made: a long shot needs almost all of 16 GB. If the memory runs out, the app starts again
+and keeps the shots that are finished.
+
+## Directing a shot
+
+The movement text decides whether a shot comes alive. You can change it under Scenes, or in the story file.
+
+- Describe one clear action from start to end: "walks straight toward the camera, comes closer and closer until he fills the picture".
+- Ask for less in short shots. Two seconds are enough for one movement.
+- Say what must not change: "keeps both arms wrapped around the stone and never lets go".
+- The picture is the first moment of the shot. If it should be the last one, start the text with `backwards: ` and describe the movement in
+  reverse. This is how Yama is thrown back: he is filmed flying toward the camera.
+- Look at the end of every clip. A person who turns or bends far can grow a second head there; a calmer movement fixes that.
 
 ## Limits
 
