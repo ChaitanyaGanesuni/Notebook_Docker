@@ -11,15 +11,18 @@ from src.models import (
     MAX_SCENES,
     MIN_SCENES,
     CharacterProfile,
+    Insert,
     JobConfig,
     Scene,
     ScenePlan,
     Story,
+    StoryBeat,
 )
 from src.speech import estimate_seconds
 from src.style import StyleGuide, load_prompt
 
 MIN_SCENE_SECONDS = 2.5
+MIN_SHOT_PLAN_SECONDS = 1.3
 ENDING_HOLD_SECONDS = 1.0  # extra time on the last scene for the call to action
 
 
@@ -39,7 +42,8 @@ class ScenePlanner:
             raise InputError(f"A video needs {MIN_SCENES} to {MAX_SCENES} scenes; this story has {len(story.beats)}.")
         scenes = []
         for index, (beat, duration) in enumerate(zip(story.beats, self._durations(story, config), strict=True), 1):
-            missing = [c for c in beat.character_ids if c not in characters]
+            used = {*beat.character_ids, *(c for i in beat.inserts for c in i.character_ids), *([beat.speaker] if beat.speaker else [])}
+            missing = sorted(used - set(characters))
             if missing:
                 raise InputError(f"Scene {index} uses unknown characters: {', '.join(missing)}. "
                                  "Add them in the Character Library or remove them.")
@@ -50,14 +54,40 @@ class ScenePlanner:
                 environment=beat.environment, camera_angle=beat.camera_angle,
                 camera_movement=beat.camera_movement if beat.camera_movement in CAMERA_MOVEMENTS else "zoom_in",
                 lighting=beat.lighting or "golden_hour",
-                animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects,
+                animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects, speaker=beat.speaker,
+                inserts=[i.model_copy() for i in (beat.inserts or self._default_inserts(beat, characters))[:self._insert_count(duration, config)]],
             )
-            scene.positive_prompt = self.build_prompt(scene, config.visual_style, characters)
+            self.write_prompts(scene, config.visual_style, characters)
             scenes.append(scene)
-        seeds = {s.scene_id: (config.seed * 1000 + i) % 2**31 for i, s in enumerate(scenes)}
-        plan = ScenePlan(language=story.language, total_duration=config.duration_seconds, scenes=scenes, seeds=seeds)
+        plan = ScenePlan(language=story.language, total_duration=config.duration_seconds, scenes=scenes, seeds={})
+        plan.seeds = {s.scene_id: (config.seed * 1000 + i) % 2**31 for i, s in enumerate(plan.shots)}
         plan.warnings = self.validate(plan, config, characters)
         return plan
+
+    @staticmethod
+    def _default_inserts(beat: StoryBeat, characters: dict[str, CharacterProfile]) -> list[Insert]:
+        """Cutaways for beats that have none: the first character's face, then a moving detail."""
+        inserts = []
+        if beat.character_ids:
+            who = beat.character_ids[0]
+            inserts.append(Insert(visual_description=f"face of {characters[who].name}, strong emotion in the eyes",
+                                  character_ids=[who], camera_movement="zoom_in"))
+        detail = beat.animation_instructions.split(",")[0].strip()
+        if detail:
+            inserts.append(Insert(visual_description=f"detail: {detail}", camera_angle="close-up", camera_movement="drift"))
+        return inserts
+
+    @staticmethod
+    def _insert_count(duration: float, config: JobConfig) -> int:
+        """As many cutaways as asked for, as long as every shot stays on screen long enough to be read."""
+        return min(config.shots_per_scene, int(duration / MIN_SHOT_PLAN_SECONDS)) - 1
+
+    def write_prompts(self, scene: Scene, visual_style: str, characters: dict[str, CharacterProfile]) -> None:
+        """Fill in the image prompt of the main shot and of every cutaway."""
+        main, *cutaways = scene.shots
+        scene.positive_prompt = self.build_prompt(main, visual_style, characters)
+        for insert, shot in zip(scene.inserts, cutaways, strict=True):
+            insert.positive_prompt = self.build_prompt(shot, visual_style, characters)
 
     def build_prompt(self, scene: Scene, visual_style: str, characters: dict[str, CharacterProfile]) -> str:
         style = self.style.visual_styles.get(visual_style)
@@ -103,7 +133,8 @@ class ScenePlanner:
             raise InputError("Scene durations do not add up to the video duration.")
         pads = self.narration.lead_seconds + self.narration.tail_seconds
         for scene in plan.scenes:
-            unknown = [c for c in scene.character_ids if c not in characters]
+            used = {*(c for shot in scene.shots for c in shot.character_ids), *([scene.speaker] if scene.speaker else [])}
+            unknown = sorted(used - set(characters))
             if unknown:
                 raise InputError(f"{scene.scene_id} uses unknown characters: {', '.join(unknown)}")
             if scene.duration < 2.0:
@@ -113,7 +144,7 @@ class ScenePlanner:
                 warnings.append(f"{scene.scene_id}: the narration may be too long for {scene.duration:.1f} s.")
             if scene.environment not in self.style.environments:
                 warnings.append(f"{scene.scene_id}: '{scene.environment}' is not in the style guide, so its look may drift.")
-        for before, after in zip(plan.scenes, plan.scenes[1:], strict=False):
+        for before, after in zip(plan.shots, plan.shots[1:], strict=False):
             same = ("environment", "camera_angle", "camera_movement", "character_ids")
             if all(getattr(before, f) == getattr(after, f) for f in same):
                 warnings.append(f"{before.scene_id} and {after.scene_id} use the same shot. Change the camera on one.")

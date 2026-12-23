@@ -9,6 +9,7 @@ import uuid
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime
+from pathlib import Path
 from typing import TypeVar
 
 from src.animation_engine import AnimationEngine
@@ -44,7 +45,7 @@ from src.quality_checker import QualityChecker
 from src.scene_planner import ScenePlanner, save_plan
 from src.story_engine import StoryEngine
 from src.subtitle_engine import SubtitleEngine
-from src.timeline import build_timeline, clip_frames, planned_frames
+from src.timeline import build_timeline, clip_frames
 from src.video_editor import VideoEditor
 from src.voice_engine import VoiceEngine
 
@@ -91,6 +92,13 @@ class Orchestrator:
         if self.is_running(job):
             raise JobBusyError("This video is being produced right now. Stop it before making changes.")
         return job
+
+    def _changed(self, job_id: str) -> Job:
+        """After an edit the finished video, if any, is out of date. Say so until production runs again."""
+        done = STAGE_WEIGHTS[JobStatus.STORY_GENERATION] + STAGE_WEIGHTS[JobStatus.SCENE_PLANNING]
+        self.db.update_job(job_id, status=JobStatus.SCENE_PLANNING, progress=float(done), error=None, failed_stage=None,
+                           message="Changed. Start production to update the video.")
+        return self.job(job_id)
 
     def create_job(self, config: JobConfig) -> Job:
         if config.render_profile not in self.settings.video.profiles:
@@ -145,9 +153,9 @@ class Orchestrator:
         if plan and config.visual_style != job.config.visual_style:
             cast = self.characters.all()
             for scene in plan.scenes:
-                scene.positive_prompt = self.planner.build_prompt(scene, config.visual_style, cast)
+                self.planner.write_prompts(scene, config.visual_style, cast)
         self.db.update_job(job_id, config=config, plan=plan)
-        return self.job(job_id)
+        return self._changed(job_id) if plan and config != job.config else self.job(job_id)
 
     def update_scene(self, job_id: str, scene: Scene, rebuild_prompt: bool = True) -> Job:
         """Save an edited scene. Only the files that depend on the change are made again."""
@@ -156,32 +164,48 @@ class Orchestrator:
             raise InputError("Generate scenes first.")
         cast = self.characters.all()
         index = [s.scene_id for s in job.plan.scenes].index(scene.scene_id)
+        scene = scene.model_copy(deep=True)
         if rebuild_prompt:
-            scene = scene.model_copy(update={"positive_prompt": self.planner.build_prompt(scene, job.config.visual_style, cast)})
+            self.planner.write_prompts(scene, job.config.visual_style, cast)
         beat = job.story.beats[index]
-        for field in ("narration", "visual_description", "environment", "character_ids", "camera_angle", "camera_movement",
+        for field in ("narration", "speaker", "inserts", "visual_description", "environment", "character_ids", "camera_angle", "camera_movement",
                       "lighting", "animation_instructions", "sound_effects"):
             setattr(beat, field, getattr(scene, field))
         self.stories.check(job.story, job.config)
         self.subtitles.check_text(scene.narration)
         job.plan.scenes[index] = scene
+        for number, shot in enumerate(scene.shots):  # a cutaway added now needs a seed of its own
+            job.plan.seeds.setdefault(shot.scene_id, (job.plan.seeds[scene.scene_id] + 104729 * number) % 2**31)
         self.planner.retime(job.plan, job.story, job.config)
         job.plan.warnings = self.planner.validate(job.plan, job.config, cast)
         self.db.update_job(job_id, story=job.story, plan=job.plan)
         self._save_scenes(job_id, job.plan)
-        return self.job(job_id)
+        return self._changed(job_id)
 
-    def regenerate_scene(self, job_id: str, scene_id: str) -> Job:
-        """Give a scene a new image seed; the next run replaces its picture and clip only."""
+    def regenerate_scene(self, job_id: str, scene_id: str, shot_id: str | None = None) -> Job:
+        """Give a scene, or one of its shots, a new image seed; the next run replaces only those pictures and clips."""
         job = self._editable(job_id)
         if job.plan is None:
             raise InputError("Generate scenes first.")
-        job.plan.scene(scene_id)
-        job.plan.seeds[scene_id] = (job.plan.seeds[scene_id] + 7919) % 2**31
-        self.images.remove_uploaded(job_id, scene_id)
+        for shot in job.plan.scene(scene_id).shots:
+            if shot_id in (None, shot.scene_id):
+                job.plan.seeds[shot.scene_id] = (job.plan.seeds[shot.scene_id] + 7919) % 2**31
+                self.images.remove_uploaded(job_id, shot.scene_id)
         self.db.update_job(job_id, plan=job.plan)
         self.db.add_event(job_id, JobStatus.IMAGE_GENERATION, f"New version requested for {scene_id}")
-        return self.job(job_id)
+        return self._changed(job_id)
+
+    def use_picture(self, job_id: str, shot_id: str, data: bytes) -> Job:
+        """Use the person's own picture for one shot."""
+        self._editable(job_id)
+        self.images.use_uploaded(job_id, shot_id, data)
+        return self._changed(job_id)
+
+    def use_recording(self, job_id: str, scene_id: str, source: Path) -> Job:
+        """Use the person's own recording for one scene. Scenes without one keep the generated voice."""
+        self._editable(job_id)
+        self.voice.import_recording(job_id, scene_id, source)
+        return self._changed(job_id)
 
     def delete_job(self, job_id: str) -> None:
         """Remove a job together with the files it produced."""
@@ -318,7 +342,7 @@ class Orchestrator:
         provider.check_available()
         self.voice.preflight(job.config, job.plan, job.job_id)
         cast = self.characters.all()
-        needed = list(dict.fromkeys(c for scene in job.plan.scenes for c in scene.character_ids))
+        needed = list(dict.fromkeys(c for shot in job.plan.shots for c in shot.character_ids))
         for index, character_id in enumerate(needed):
             self._progress(job.job_id, stage, index / len(needed), f"Character: {cast[character_id].name}")
             _, created = self._attempt(job.job_id, stage,
@@ -329,10 +353,10 @@ class Orchestrator:
         stage = JobStatus.IMAGE_GENERATION
         provider = self.images.provider(job.config)
         cast = self.characters.all()
-        total = len(job.plan.scenes)
+        total = len(job.plan.shots)
         placeholders = 0
         try:
-            for index, scene in enumerate(job.plan.scenes):
+            for index, scene in enumerate(job.plan.shots):
                 self._progress(job.job_id, stage, index / total, f"Image {index + 1} of {total}")
                 people = [cast[c] for c in scene.character_ids]
                 references = [r for p in people if (r := self.characters.existing_reference(p, provider.name))]
@@ -350,16 +374,16 @@ class Orchestrator:
         provider, reason = self.animation.choose_provider(job.config)
         notes = [f"Wan 2.1 was not used: {reason}"] if reason else []
         video = self.settings.video
-        total = len(job.plan.scenes)
-        for index, (scene, planned) in enumerate(zip(job.plan.scenes, planned_frames(job.plan, video.fps), strict=True)):
+        total = len(job.plan.shots)
+        for index, (scene, frames) in enumerate(zip(job.plan.shots, clip_frames(job.plan, video), strict=True)):
             self._progress(job.job_id, stage, index / total, f"Clip {index + 1} of {total}")
 
             def progress(share: float, index: int = index) -> None:
                 self._check_cancel(job.job_id)
                 self._progress(job.job_id, stage, (index + share) / total)
 
-            _, failure = self._attempt(job.job_id, stage, lambda s=scene, p=planned, cb=progress, pr=provider: self.animation.animate_scene(
-                job.job_id, s, self._image(job, s), clip_frames(p, video), self.frame_size(job.config), video.fps,
+            _, failure = self._attempt(job.job_id, stage, lambda s=scene, f=frames, cb=progress, pr=provider: self.animation.animate_scene(
+                job.job_id, s, self._image(job, s), f, self.frame_size(job.config), video.fps,
                 job.plan.seeds[s.scene_id], pr, cb))
             if failure:  # do not spend minutes failing the same way on every scene
                 notes.append(f"Wan 2.1 stopped working at {scene.scene_id}, FFmpeg was used instead: {failure}")
@@ -374,7 +398,8 @@ class Orchestrator:
 
     def _stage_voice_generation(self, job: Job) -> None:
         stage = JobStatus.VOICE_GENERATION
-        voices = self.voice.generate(job.job_id, job.plan, job.config, lambda share: self._progress(job.job_id, stage, share * 0.95))
+        voices = self.voice.generate(job.job_id, job.plan, job.config, self.characters.all(),
+                                     lambda share: self._progress(job.job_id, stage, share * 0.95))
         speech = {v.scene_id: (v.meta["duration"], [NarrationSegment(**s) for s in v.meta["segments"]]) for v in voices}
         timeline = build_timeline(job.plan, speech, self.settings.video, self.settings.narration)
         self.db.update_job(job.job_id, timeline=timeline)
@@ -396,8 +421,8 @@ class Orchestrator:
 
     def _stage_video_assembly(self, job: Job) -> None:
         stage, clips = JobStatus.VIDEO_ASSEMBLY, []
-        for scene, entry in zip(job.plan.scenes, job.timeline.entries, strict=True):
-            needed = entry.frames + job.timeline.crossfade_frames
+        for scene, cut in zip(job.plan.shots, job.timeline.cuts, strict=True):
+            needed = job.timeline.footage(cut)
             clip = self.store.get(job.job_id, AssetKind.CLIP, scene.scene_id)
             if clip is None or clip.meta.get("frames", 0) < needed:  # narration ran longer than the handle allowed
                 clip, _ = self.animation.animate_scene(

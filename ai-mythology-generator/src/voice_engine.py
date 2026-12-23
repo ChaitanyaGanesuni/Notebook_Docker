@@ -13,7 +13,7 @@ from src.assets import AssetStore, fingerprint
 from src.config import Settings
 from src.errors import InputError, MediaError, NarrationTooLongError, ProviderUnavailableError
 from src.ffmpeg_utils import probe, read_audio, run_ffmpeg, write_wav
-from src.models import Asset, AssetKind, JobConfig, NarrationSegment, Scene, ScenePlan
+from src.models import Asset, AssetKind, CharacterProfile, JobConfig, NarrationSegment, Scene, ScenePlan
 from src.speech import split_sentences
 from src.timeline import ENDING_HOLD_SECONDS
 
@@ -75,7 +75,7 @@ class VoiceEngine:
         return self.store.register(job_id, AssetKind.IMPORTED_VOICE, path, fingerprint(hashlib.sha256(samples.tobytes()).hexdigest()),
                                    "user", scene_id, meta={"duration": len(samples) / rate})
 
-    def generate(self, job_id: str, plan: ScenePlan, config: JobConfig,
+    def generate(self, job_id: str, plan: ScenePlan, config: JobConfig, cast: dict[str, CharacterProfile] | None = None,
                  on_progress: Callable[[float], None] = lambda done: None) -> list[Asset]:
         voice_id = self.preflight(config, plan, job_id)
         provider = self.providers.get(config.voice_provider)
@@ -85,8 +85,11 @@ class VoiceEngine:
         gap = narration.sentence_gap_seconds * gap_factor
         imported = {s.scene_id: self.store.get(job_id, AssetKind.IMPORTED_VOICE, s.scene_id) for s in plan.scenes}
 
+        speakers = {s.scene_id: (cast or {}).get(s.speaker or "") for s in plan.scenes}
+
         key = fingerprint(config.voice_provider, voice_id, base_speed, gap, plan.total_duration, narration.model_dump(),
-                          [s.narration for s in plan.scenes], [a.fingerprint if a else None for a in imported.values()])
+                          [s.narration for s in plan.scenes], [a.fingerprint if a else None for a in imported.values()],
+                          [(c.voice_pitch, c.voice_echo) if c else None for c in speakers.values()])
         cached = [self.store.reusable(job_id, AssetKind.VOICE, s.scene_id, key) for s in plan.scenes]
         if all(cached):
             return cached
@@ -124,8 +127,10 @@ class VoiceEngine:
         assets = []
         directory = self.store.directory("audio", job_id)
         for scene in plan.scenes:
-            result = speech[scene.scene_id]
+            result, speaker = speech[scene.scene_id], speakers[scene.scene_id]
             self._validate(scene, result)
+            if speaker and not imported[scene.scene_id]:
+                result = self._in_character(result, speaker)
             path = directory / f"{scene.scene_id}_voice.wav"
             write_wav(path, result.samples, result.sample_rate)
             recording = imported[scene.scene_id]
@@ -133,13 +138,33 @@ class VoiceEngine:
                 job_id, AssetKind.VOICE, path, key, "user" if recording else provider.name, scene.scene_id,
                 is_placeholder=not recording and provider.is_placeholder,
                 meta={"duration": result.duration, "segments": [s.model_dump() for s in result.segments],
-                      "voice_id": None if recording else voice_id, "speed": round(speed, 3)}))
+                      "voice_id": None if recording else voice_id, "speed": round(speed, 3), "speaker": scene.speaker}))
         return assets
 
     def _recording(self, scene: Scene, asset: Asset) -> SpeechResult:
         rate = self.settings.audio.sample_rate
         samples = read_audio(self.store.absolute(asset), rate)[:, 0]
         return SpeechResult(samples, rate, share_segments(scene.narration, len(samples) / rate))
+
+    @staticmethod
+    def _in_character(result: SpeechResult, speaker: CharacterProfile) -> SpeechResult:
+        """Give a character their own sound from the one installed voice: higher or deeper, with an optional temple echo."""
+        rate, pitch = result.sample_rate, speaker.voice_pitch
+        filters = []
+        if pitch != 1:  # playing faster raises pitch and formants together; atempo then restores the timing
+            filters.append(f"asetrate={round(rate * pitch)},aresample={rate},atempo={1 / pitch:.5f}")
+        if speaker.voice_echo:
+            filters.append("aecho=0.9:0.75:45|95|160:0.30|0.20|0.12")
+        if not filters:
+            return result
+        with tempfile.TemporaryDirectory() as folder:
+            source, target = Path(folder) / "in.wav", Path(folder) / "out.wav"
+            write_wav(source, result.samples, rate)
+            run_ffmpeg(["-i", source, "-af", ",".join(filters), target])
+            samples = read_audio(target, rate)[:, 0]
+        length = len(result.samples)  # subtitles rely on the timing staying the same
+        samples = np.pad(samples[:length], (0, max(0, length - len(samples))))
+        return SpeechResult(samples, rate, result.segments)
 
     def _close_gap(self, speech: dict[str, SpeechResult], budget: float, only_recordings: bool) -> dict[str, SpeechResult]:
         """Remove the last few percent with a pitch-preserving stretch, or explain that the text is too long."""

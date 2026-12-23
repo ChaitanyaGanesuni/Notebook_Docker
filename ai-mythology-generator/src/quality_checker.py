@@ -128,7 +128,7 @@ class QualityChecker:
         record("audio_not_clipping", peak < -0.1, f"peak {peak:.1f} dBFS")
 
     def _check_picture(self, path: Path, job: Job, timeline: Timeline, record) -> None:
-        middles = {e.scene_id: e.start_frame + e.frames // 2 for e in timeline.entries}
+        middles = {c.shot_id: c.start_frame + c.frames // 2 for c in timeline.cuts}
         samples = sorted({*range(0, timeline.total_frames, max(1, timeline.fps // 4)), timeline.total_frames - 1, *middles.values()})
         frames = _grab(path, samples)
         missing = len(samples) - len(frames)
@@ -137,26 +137,27 @@ class QualityChecker:
                f"{len(frames)} frames sampled" + (f", {missing} unreadable" if missing else "")
                + (f", black at {', '.join(f'{i / timeline.fps:.1f} s' for i in dark[:5])}" if dark else ""))
         wrong = []
-        for entry in timeline.entries:
-            clip = self.store.get(job.job_id, AssetKind.CLIP, entry.scene_id)
-            shown = frames.get(middles[entry.scene_id])
-            source = _grab(self.store.absolute(clip), [entry.frames // 2]).get(entry.frames // 2) if clip else None
+        for cut in timeline.cuts:
+            clip = self.store.get(job.job_id, AssetKind.CLIP, cut.shot_id)
+            shown = frames.get(middles[cut.shot_id])
+            source = _grab(self.store.absolute(clip), [cut.frames // 2]).get(cut.frames // 2) if clip else None
             if shown is None or source is None:
-                wrong.append(entry.scene_id)
+                wrong.append(cut.shot_id)
                 continue
             match = float(np.mean(_signature(shown) * _signature(source)))
             if match < SCENE_MATCH:
-                wrong.append(f"{entry.scene_id} (match {match:.2f})")
-        record("all_scenes_present", not wrong, "Each scene appears at its time" if not wrong else "Problem: " + ", ".join(wrong))
+                wrong.append(f"{cut.shot_id} (match {match:.2f})")
+        record("all_scenes_present", not wrong,
+               f"All {len(timeline.cuts)} shots appear at their time" if not wrong else "Problem: " + ", ".join(wrong))
 
     def _check_scenes(self, job: Job, plan: ScenePlan, timeline: Timeline, record) -> None:
-        planned = [s.scene_id for s in plan.scenes]
-        record("timeline_complete", planned == [e.scene_id for e in timeline.entries], f"{len(planned)} scenes")
+        planned = [s.scene_id for s in plan.shots]
+        record("timeline_complete", planned == [c.shot_id for c in timeline.cuts], f"{len(plan.scenes)} scenes, {len(planned)} shots")
         damaged = []
-        for scene_id in planned:
-            clip = self.store.get(job.job_id, AssetKind.CLIP, scene_id)
+        for shot_id in planned:
+            clip = self.store.get(job.job_id, AssetKind.CLIP, shot_id)
             if clip is None or decode_errors(self.store.absolute(clip)):
-                damaged.append(scene_id)
+                damaged.append(shot_id)
         record("clips_intact", not damaged, "All clips decode" if not damaged else "Damaged: " + ", ".join(damaged))
 
     def _check_subtitles(self, job: Job, timeline: Timeline, record) -> None:

@@ -1,6 +1,7 @@
 # Scene image prompt
 
-Used by `src/scene_planner.py` to build `positive_prompt`. Order matters: SD 1.5 weighs early words most.
+Used by `src/scene_planner.py` to build `positive_prompt` for every shot. The look comes first: when it was last, SDXL
+drifted to realistic skin. The action follows directly, because early words weigh most.
 
 ---
-$camera_angle, $visual_description, $characters, $environment, $lighting, $visual_style, $base_prompt
+$base_prompt, $camera_angle of $visual_description, $characters, $environment, $lighting, $visual_style

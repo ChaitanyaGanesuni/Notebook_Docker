@@ -36,7 +36,8 @@ def images(app):
 
 @pytest.fixture
 def approved(app, images, shiva_config):
-    job = app.orchestrator.create_job(shiva_config)
+    """One shot per scene, so picture counts are easy to follow."""
+    job = app.orchestrator.create_job(shiva_config.model_copy(update={"shots_per_scene": 1}))
     app.orchestrator.generate_story(job.job_id)
     return app.orchestrator.approve_story(job.job_id)
 
@@ -191,6 +192,20 @@ def test_scene_changes_touch_only_that_scene(app, approved, images):
     assert images.made == ["scene_05"]
 
 
+def test_one_shot_of_a_scene_can_be_replaced(app, images, shiva_config):
+    job = app.orchestrator.create_job(shiva_config)
+    app.orchestrator.generate_story(job.job_id)
+    app.orchestrator.approve_story(job.job_id)
+    job = app.orchestrator.run(job.job_id, until=JobStatus.IMAGE_GENERATION)
+    assert images.made == [shot.scene_id for shot in job.plan.shots] and "scene_02_b" in images.made
+    prompts = [shot.positive_prompt for shot in job.plan.shots]
+    assert len(set(prompts)) == len(prompts), "every shot needs its own picture"
+    images.made.clear()
+    app.orchestrator.regenerate_scene(job.job_id, "scene_02", "scene_02_b")
+    app.orchestrator.run(job.job_id, until=JobStatus.IMAGE_GENERATION)
+    assert images.made == ["scene_02_b"]
+
+
 def test_uploaded_picture_replaces_the_generated_one(app, approved, images):
     job_id = approved.job_id
     app.orchestrator.run(job_id, until=JobStatus.IMAGE_GENERATION)
@@ -226,4 +241,4 @@ def test_finished_job_resumes_without_rendering_anything(finished):
     before = {p: p.stat().st_mtime_ns for p in output.rglob("*") if p.suffix in (".png", ".mp4", ".wav", ".jpg")}
     again = build_app(make_settings(app.settings.data_root)).orchestrator.run(job.job_id)
     assert again.status == JobStatus.COMPLETED and again.progress == 100
-    assert {p: p.stat().st_mtime_ns for p in before} == before and len(before) >= 6 + 6 + 6 + 3
+    assert {p: p.stat().st_mtime_ns for p in before} == before and len(before) >= 12 + 12 + 6 + 3

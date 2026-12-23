@@ -1,13 +1,21 @@
 {
-  "name": "Stylized cinematic 3D Indian mythology",
-  "source": "Written from the project brief. The reference video itself was not available, so compare the first AI renders with it and adjust these values.",
-  "base_prompt": "stylized 3d animation render, cinematic film still, indian mythology, volumetric light, atmospheric incense smoke, depth of field, rich balanced colours, highly detailed",
-  "negative_prompt": "flat cartoon, 2d illustration, line art, photorealistic, documentary photo, deformed face, distorted face, extra limbs, extra arms, extra fingers, fused fingers, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality, oversaturated",
-  "character_reference_prompt": "full body character reference sheet pose, front view, standing, plain warm grey studio background, soft key light",
+  "name": "Faceted cinematic 3D Indian mythology",
+  "source": "Written from the two reference videos supplied by the project owner (30 s, 1:1, 19 shots; 44 s, 16:9, 15 shots). Only the general look and rhythm are used: no frames, characters, designs or audio are copied.",
+  "observed": {
+    "look": "stylised 3D with angular, faceted planes and hand-painted brush texture; expressive faces, simple shapes, readable silhouettes",
+    "light": "warm orange lamp light against deep blue moonlight in the same frame, strong shadows, light through doorways",
+    "camera": "mostly still or slowly pushing in; many extreme close-ups of hands, eyes, feet and objects between wide temple shots",
+    "rhythm": "hard cuts, a new shot about every 1.6 s in the first video and every 3 s in the second",
+    "sound": "short spoken lines by the characters, long pauses, ambience",
+    "subtitles": "small plain white text low in the frame, one short line at a time"
+  },
+  "base_prompt": "stylized 3d animated film still, faceted low poly planes, angular shapes, hand painted brush texture, expressive stylized character design, cinematic composition, deep shadows",
+  "negative_prompt": "photograph, photorealistic, realistic skin pores, flat 2d illustration, line art, anime, statue, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
+  "character_reference_prompt": "full body character design, front view, standing, plain dark blue studio background, warm key light from the left, cool rim light from the right",
   "visual_styles": {
     "golden_temple": {
-      "label": "Golden temple (default)",
-      "prompt": "warm orange and golden key light, deep blue cinematic shadows",
+      "label": "Lamplight and moonlight (default)",
+      "prompt": "warm orange oil lamp light against deep blue moonlight",
       "grade": "eq=contrast=1.05:saturation=1.08:gamma_r=1.03:gamma_b=0.98"
     },
     "moonlit_mystic": {
@@ -22,6 +30,7 @@
     }
   },
   "lighting": {
+    "lamp_and_moon": "warm orange lamp light on one side, cold blue moonlight through a tall doorway on the other, long shadows",
     "golden_hour": "warm golden hour sunlight, long shadows, glowing dust",
     "dawn_rays": "sunrise god rays through mist, soft golden light",
     "moonlit_night": "deep blue moonlit night, silver rim light",

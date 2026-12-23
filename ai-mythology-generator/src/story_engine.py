@@ -26,11 +26,15 @@ class StoryEngine:
         self.providers = providers
         self.narration = narration
 
-    def generate(self, config: JobConfig, template_id: str | None = None) -> Story:
+    @staticmethod
+    def check_length(config: JobConfig) -> None:
         if config.duration_seconds / config.scene_count < MIN_SECONDS_PER_SCENE:
             most = int(config.duration_seconds // MIN_SECONDS_PER_SCENE)
             raise InputError(f"{config.scene_count} scenes do not fit in {config.duration_seconds} s. "
                              f"Use at most {most} scenes or a longer duration.")
+
+    def generate(self, config: JobConfig, template_id: str | None = None) -> Story:
+        self.check_length(config)
         request = StoryRequest(
             topic=config.topic, language=config.language, duration_seconds=config.duration_seconds,
             scene_count=config.scene_count, category=config.category, audience=config.audience, tone=config.tone,

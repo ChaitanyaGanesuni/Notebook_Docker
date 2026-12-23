@@ -62,10 +62,10 @@ def test_every_template_fits_every_length(template, language, duration, scenes, 
 
 def test_topic_picks_the_matching_story(engine, shiva_config):
     story = engine.generate(shiva_config)
-    assert story.provider == "template:shiva_last_lamp"
-    assert story.source_type == "original_fiction"
+    assert story.provider == "template:shiva_markandeya"
+    assert story.source_type == "traditional_retelling"
     assert story.hook and story.climax and story.ending and story.call_to_action
-    assert "महादेव" in story.climax
+    assert "शरण" in story.climax and story.beats[4].speaker == "shiva"
 
 
 @pytest.mark.parametrize(("topic", "expected"), [
@@ -97,7 +97,7 @@ def test_edited_story_in_the_wrong_language_is_rejected(engine, shiva_config):
 
 def test_scene_json_has_the_agreed_fields(engine, planner, shiva_config, characters):
     plan = planner.plan(engine.generate(shiva_config), shiva_config, characters)
-    assert set(json.loads(plan.scenes[0].model_dump_json())) == {
+    assert set(json.loads(plan.scenes[0].model_dump_json())) >= {
         "scene_id", "duration", "narration", "visual_description", "positive_prompt", "negative_prompt",
         "character_ids", "environment", "camera_angle", "camera_movement", "lighting", "animation_instructions",
         "sound_effects"}

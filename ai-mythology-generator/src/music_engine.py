@@ -193,7 +193,7 @@ class MusicEngine:
         rate, bus = self.settings.audio.sample_rate, np.zeros((length, 2), np.float32)
         credited = set()
         for index, (scene, entry) in enumerate(zip(plan.scenes, timeline.entries, strict=True)):
-            seconds = (entry.frames + timeline.crossfade_frames) / timeline.fps
+            seconds = entry.frames / timeline.fps + 0.4  # let effects ring past the cut
             for slot, name in enumerate(scene.sound_effects):
                 custom = self._custom_effect(name)
                 if custom:

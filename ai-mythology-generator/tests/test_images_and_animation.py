@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from providers.base import AnimationRequest, ImageRequest
-from providers.ffmpeg_provider import CAMERA_MOVES, FFmpegAnimationProvider
+from providers.ffmpeg_provider import CAMERA_MOVES, FFmpegAnimationProvider, camera_filter
 from providers.mock_provider import MockImageProvider
 from providers.placeholder_figures import PLACEHOLDER_FIGURES
 from src.animation_engine import validate_clip
@@ -168,15 +168,20 @@ def test_camera_moves_in_the_named_direction(movement, tmp_path):
     canvas[300:340, 160:200] = 255
     Image.fromarray(canvas).save(tmp_path / "in.png")
     out = tmp_path / "out.mp4"
-    FFmpegAnimationProvider().animate(AnimationRequest(tmp_path / "in.png", out, frames=40, fps=30, width=360, height=640, movement=movement))
-    validate_clip(out, 360, 640, 40, 30)
+    FFmpegAnimationProvider().animate(AnimationRequest(tmp_path / "in.png", out, frames=150, fps=30, width=360, height=640, movement=movement))
+    validate_clip(out, 360, 640, 150, 30)
     count, ((x0, y0, area0), (x1, y1, area1)) = _marker_track(out)
-    assert count == 40
+    assert count == 150
     expected = {  # the picture moves opposite to the camera
         "zoom_in": area1 > area0 * 1.1, "zoom_out": area1 < area0 * 0.9, "pan_left": x1 > x0 + 10, "pan_right": x1 < x0 - 10,
         "tilt_up": y1 > y0 + 10, "tilt_down": y1 < y0 - 10, "drift": abs(x1 - x0) + abs(y1 - y0) > 5,
     }
     assert expected[movement]
+
+
+def test_short_shots_move_the_camera_less():
+    zoom_change = [float(camera_filter("zoom_in", frames, frames / 30).split("+(")[1].split(")")[0]) for frames in (45, 150, 300)]
+    assert 0 < zoom_change[0] < zoom_change[1] == zoom_change[2]
 
 
 @pytest.mark.render

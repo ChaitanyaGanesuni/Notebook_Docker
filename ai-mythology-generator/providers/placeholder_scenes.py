@@ -14,6 +14,7 @@ LIGHTING = {
     "moonlit_night": ((10, 16, 44), (48, 78, 128), (54, 82, 128), (0.66, 0.82, 1.18), 0.62, (226, 236, 255), 0.25),
     "storm_night": ((10, 13, 30), (54, 64, 92), (58, 68, 96), (0.68, 0.80, 1.08), 0.58, None, 0.0),
     "lamp_glow": ((14, 14, 32), (112, 62, 34), (104, 60, 40), (1.12, 0.88, 0.66), 0.72, None, 0.25),
+    "lamp_and_moon": ((10, 14, 42), (52, 60, 112), (50, 58, 104), (1.10, 0.90, 0.74), 0.68, None, 0.2),
     "divine_light": ((74, 48, 52), (255, 198, 96), (255, 196, 110), (1.18, 1.02, 0.80), 1.0, (255, 242, 196), 1.0),
 }
 INTERIORS = {"temple_sanctum", "palace_court"}
@@ -323,8 +324,10 @@ class ScenePainter:
         arch = [(0.27, 0.72), (0.27, 0.36), (0.33, 0.27), (0.43, 0.215), (0.5, 0.18), (0.57, 0.215), (0.67, 0.27), (0.73, 0.36), (0.73, 0.72)]
         self.solid([(0.5 + (x - 0.5) * 1.2, 0.72 + (y - 0.72) * 1.09) for x, y in arch], (170, 118, 78), 0.3)
         self.blend(_rgb((56, 26, 26)), self.shape(arch) * 0.95)
-        bright = {"divine_light": 0.95, "lamp_glow": 0.55}.get(self.lighting, 0.22)
+        bright = {"divine_light": 0.95, "lamp_glow": 0.55, "lamp_and_moon": 0.42}.get(self.lighting, 0.22)
         self.glow(0.5, 0.46, 0.26, (1.0, 0.62, 0.24), bright)
+        if self.lighting == "lamp_and_moon":  # cold light falling in from an unseen doorway on the right
+            self.glow(1.0, 0.45, 0.42, (0.22, 0.42, 0.95), 0.75)
         for x, w in ((0.17, 0.085), (0.83, 0.085), (0.035, 0.13), (0.965, 0.13)):
             self.pillar(x, w, 0.12, 0.76 if w < 0.1 else 0.86, (170, 122, 86))
         if self.lighting in ("moonlit_night", "storm_night"):
@@ -456,7 +459,7 @@ class ScenePainter:
                 cv2.line(kernel, (int(length * 0.62), 0), (int(length * 0.38), length - 1), 1.0, 1)
                 rain = cv2.filter2D(streaks, -1, kernel)
                 self.image += np.array([0.5, 0.58, 0.72], np.float32) * (np.clip(rain, 0, 1) * 0.42)[..., None]
-        elif self.lighting in ("divine_light", "lamp_glow"):
+        elif self.lighting in ("divine_light", "lamp_glow", "lamp_and_moon"):
             self._particles(110, (1.0, 0.66, 0.26), 0.0012, 0.0036, 1.0)
         elif environment == "himalaya":
             self._particles(110, (1.0, 1.0, 1.0), 0.0012, 0.003, 0.5)
@@ -492,7 +495,7 @@ class ScenePainter:
 
 
 # Figure canvas height as a share of the frame, and where the feet stand, for each framing.
-_FRAMING = {"wide shot": (0.36, 0.775), "medium shot": (0.5, 0.86), "close-up": (0.98, 1.24), "low angle": (0.55, 0.85),
+_FRAMING = {"wide shot": (0.36, 0.775), "medium shot": (0.5, 0.86), "close-up": (0.98, 1.24), "extreme close-up": (2.0, 2.24), "low angle": (0.55, 0.85),
             "high angle": (0.42, 0.8), "over the shoulder": (0.6, 0.95)}
 # Relative sizes, so a child is smaller than a king and a squirrel is tiny next to Rama.
 _STATURE = {"child": 0.72, "squirrel": 0.5, "krishna": 0.9, "woman": 0.92, "elephant": 1.2, "nandi": 0.98, "shiva": 1.12, "vishnu": 1.1}
@@ -505,10 +508,10 @@ def paint_scene(width: int, height: int, environment: str, lighting: str, camera
     painter = ScenePainter(width, height, lighting, seed)
     painter.paint(environment)
     framing, foot = _FRAMING.get(camera_angle, _FRAMING["medium shot"])
-    painter.defocus({"close-up": 7.0, "medium shot": 3.0, "over the shoulder": 4.0}.get(camera_angle, 1.4))
+    painter.defocus({"extreme close-up": 9.0, "close-up": 7.0, "medium shot": 3.0, "over the shoulder": 4.0}.get(camera_angle, 1.4))
 
     cast = characters[:3]
-    if len(cast) > 1 and camera_angle == "close-up":
+    if len(cast) > 1 and "close-up" in camera_angle:
         framing, foot = 0.62, 0.98
     slots = {0: [], 1: [0.5], 2: [0.3, 0.71], 3: [0.52, 0.21, 0.86]}[len(cast)]
     shrink = {0: 1, 1: 1, 2: 0.88, 3: 0.8}[len(cast)]
@@ -516,7 +519,7 @@ def paint_scene(width: int, height: int, environment: str, lighting: str, camera
     order = sorted(range(len(cast)), key=lambda i: (len(cast) == 3 and i == 0, slots[i]))
     for i in order:
         profile = cast[i]
-        stature = 1.0 if len(cast) == 1 and camera_angle == "close-up" else _STATURE.get(profile.placeholder_figure, 1.0)
+        stature = 1.0 if len(cast) == 1 and "close-up" in camera_angle else _STATURE.get(profile.placeholder_figure, 1.0)
         size = framing * shrink * stature * (0.8 if len(cast) == 3 and i else 1.0)
         if profile.placeholder_figure in _DIVINE and painter.lighting in ("divine_light", "lamp_glow", "dawn_rays"):
             head = 0.30 if profile.placeholder_figure == "shiva" else 0.20

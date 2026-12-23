@@ -23,6 +23,8 @@ Rules:
 - If this retells a known traditional story, set source_type to "traditional_retelling" and name the tradition in
   source_note. If you invented it, set source_type to "original_fiction" and say so in source_note.
 - visual_description is in English and describes one still image, with no text in it.
+- inserts are two quick cutaways for the same beat: hands, eyes, feet, a flame, an object. Each is a different, closer
+  view than visual_description.
 - character_ids may only use: $character_ids
 - environment must be one of: $environments
 - lighting must be one of: $lighting

@@ -68,11 +68,10 @@ def test_black_section_is_found(broken):
 
 
 def test_missing_scene_is_found(broken, finished):
-    entry = finished[1].timeline.entries[3]
-    start, end = entry.start_frame, entry.start_frame + entry.frames
-    # Freeze the picture just before scene 4 for as long as scene 4 should last.
+    start = finished[1].timeline.cuts[3].start_frame
+    # Freeze the picture just before the fourth shot until the end.
     failed = broken("-vf", f"trim=end_frame={start},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop={900 - start}", *VIDEO_ONLY)
-    assert "all_scenes_present" in failed and end <= 900
+    assert "all_scenes_present" in failed
 
 
 def test_wrong_size_and_shape_are_found(broken):

@@ -12,9 +12,9 @@ defaults:
 
 video:
   fps: 30
-  crossfade_seconds: 0.5
+  crossfade_seconds: 0          # 0 = hard cuts, as in the reference videos; up to 2 to blend scenes together
   # Extra footage rendered on each clip so cuts can move to match the real narration.
-  handle_seconds: 1.0
+  handle_seconds: 0.8
   crf: 19
   preset: medium
   audio_bitrate: 192k
@@ -42,10 +42,10 @@ audio:
 subtitles:
   font_file: assets/fonts/Mukta-Bold.ttf
   font_name: Mukta
-  font_size: 112              # at 1080x1920; Mukta letters are about 60% of this height
-  margin_bottom: 400          # clears the YouTube Shorts buttons and caption
+  font_size: 92               # at 1080x1920; Mukta letters are about 60% of this height
+  margin_bottom: 380          # clears the YouTube Shorts buttons and caption
   margin_side: 80
-  max_chars_per_line: 22
+  max_chars_per_line: 26
   max_lines: 2
 
 comfyui:

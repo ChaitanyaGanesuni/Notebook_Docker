@@ -46,20 +46,22 @@ class VideoEditor:
                                    meta={"profile": config.render_profile, "duration": timeline.duration}), True
 
     def filter_graph(self, timeline: Timeline, grade: str, subtitles: Path) -> str:
-        fade = timeline.crossfade_frames
-        parts = []
-        last = len(timeline.entries) - 1
-        for i, entry in enumerate(timeline.entries):
-            length = entry.frames + (fade if i < last else 0)
-            parts.append(f"[{i}:v]trim=end_frame={length},setpts=PTS-STARTPTS,settb=1/{timeline.fps},format=yuv420p[v{i}]")
-        joined = "v0"
-        for i, entry in enumerate(timeline.entries[1:], 1):
-            if fade:
-                parts.append(f"[{joined}][v{i}]xfade=transition=fade:duration={fade / timeline.fps:.6f}:"
-                             f"offset={entry.start_frame / timeline.fps:.6f}[x{i}]")
-            else:
-                parts.append(f"[{joined}][v{i}]concat=n=2:v=1:a=0[x{i}]")
-            joined = f"x{i}"
+        parts = [f"[{i}:v]trim=end_frame={timeline.footage(cut)},setpts=PTS-STARTPTS,settb=1/{timeline.fps},format=yuv420p[v{i}]"
+                 for i, cut in enumerate(timeline.cuts)]
+        # Hard cuts are joined in one go; crossfades then overlap the resulting runs.
+        runs: list[tuple[int, list[int]]] = [(0, [])]
+        for i, cut in enumerate(timeline.cuts):
+            runs[-1][1].append(i)
+            if cut.fade_out:
+                runs.append((timeline.cuts[i + 1].start_frame, []))
+        for r, (_, members) in enumerate(runs):
+            inputs = "".join(f"[v{i}]" for i in members)
+            parts.append(f"{inputs}concat=n={len(members)}:v=1:a=0,settb=1/{timeline.fps}[r{r}]")
+        joined = "r0"
+        for r, (start, _) in enumerate(runs[1:], 1):
+            parts.append(f"[{joined}][r{r}]xfade=transition=fade:duration={timeline.crossfade_frames / timeline.fps:.6f}:"
+                         f"offset={start / timeline.fps:.6f}[x{r}]")
+            joined = f"x{r}"
         fonts = filter_path(self.settings.font_path.parent)
         parts.append(f"[{joined}]{grade},ass=filename={filter_path(subtitles)}:fontsdir={fonts},format=yuv420p[out]")
         return ";".join(parts)

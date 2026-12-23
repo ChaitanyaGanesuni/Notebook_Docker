@@ -17,13 +17,19 @@ CAMERA_MOVES: dict[str, tuple[tuple[float, float, float], tuple[float, float, fl
 }
 
 
-def camera_filter(movement: str, frames: int) -> str:
-    """A sub-pixel camera move.
+FULL_MOVE_SECONDS = 5.0
+
+
+def camera_filter(movement: str, frames: int, seconds: float = FULL_MOVE_SECONDS) -> str:
+    """A sub-pixel camera move. Short shots cover less of the path, so quick cuts do not rush the camera.
 
     `perspective` samples the source at fractional positions. The usual `zoompan` rounds to whole pixels,
     which makes slow moves visibly shake.
     """
     start, end = CAMERA_MOVES[movement]
+    share = min(1.0, max(0.35, seconds / FULL_MOVE_SECONDS))
+    middle = [(a + b) / 2 for a, b in zip(start, end, strict=True)]
+    start, end = (tuple(m + (v - m) * share for m, v in zip(middle, point, strict=True)) for point in (start, end))
     progress = f"(on/{max(1, frames - 1)})"
     eased = f"(0.5*{progress}+0.25*(1-cos(PI*{progress})))"
     zoom, cx, cy = (f"({a}+({b - a:.5f})*{eased})" for a, b in zip(start, end, strict=True))
@@ -41,7 +47,7 @@ class FFmpegAnimationProvider(AnimationProvider):
         require_tool("ffmpeg")
 
     def settings_key(self) -> dict:
-        return {"moves_version": 1}
+        return {"moves_version": 2}
 
     def animate(self, request: AnimationRequest) -> AnimationResult:
         with Image.open(request.image_path) as image:
@@ -51,7 +57,7 @@ class FFmpegAnimationProvider(AnimationProvider):
         if upscale > 1.3:  # small AI renders: restore some edge contrast after enlarging
             filters.append("unsharp=5:5:0.7:3:3:0")
         filters += [f"loop={request.frames - 1}:1:0", f"setpts=N/{request.fps}/TB", "format=yuv444p",
-                    camera_filter(request.movement, request.frames), "format=yuv420p"]
+                    camera_filter(request.movement, request.frames, request.frames / request.fps), "format=yuv420p"]
         run_ffmpeg(["-i", request.image_path, "-vf", ",".join(filters), "-frames:v", request.frames,
                     "-r", request.fps, "-c:v", "libx264", "-crf", request.crf, "-preset", "veryfast", request.output_path])
         if request.on_progress:

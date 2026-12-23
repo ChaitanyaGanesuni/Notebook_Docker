@@ -37,6 +37,12 @@ class CharacterEngine:
     def all(self) -> dict[str, CharacterProfile]:
         return {**self._read(self.defaults_path), **self._read(self.overrides_path)}
 
+    def built_in(self) -> list[str]:
+        return list(self._read(self.defaults_path))
+
+    def is_edited(self, character_id: str) -> bool:
+        return character_id in self._read(self.overrides_path)
+
     def get(self, character_id: str) -> CharacterProfile:
         try:
             return self.all()[character_id]

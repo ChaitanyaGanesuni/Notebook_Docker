@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from providers.base import StoryProvider, StoryRequest
 from src.config import PROJECT_ROOT, LocalLLMSettings
 from src.errors import InputError, ProviderUnavailableError, TransientError
-from src.models import CAMERA_ANGLES, CAMERA_MOVEMENTS, Language, Story, StoryBeat, StoryCategory
+from src.models import CAMERA_ANGLES, CAMERA_MOVEMENTS, Insert, Language, Story, StoryBeat, StoryCategory
 from src.speech import CHARS_PER_SECOND, estimate_seconds
 from src.style import StyleGuide, load_prompt
 
@@ -28,6 +28,13 @@ _ALTERNATE_ANGLE = {"wide shot": "close-up", "medium shot": "close-up", "close-u
                     "low angle": "medium shot", "high angle": "medium shot"}
 _ALTERNATE_MOVE = {"zoom_in": "pan_right", "zoom_out": "zoom_in", "pan_left": "zoom_in", "pan_right": "zoom_in",
                    "tilt_up": "zoom_out", "tilt_down": "zoom_out", "drift": "zoom_in"}
+
+
+def _insert(text: str) -> Insert:
+    """Templates write a cutaway as "angle | movement | characters | what we see"."""
+    angle, movement, who, description = (part.strip() for part in text.split("|"))
+    return Insert(visual_description=description, camera_angle=angle, camera_movement=movement,
+                  character_ids=[c.strip() for c in who.split(",") if c.strip()])
 
 
 @dataclass
@@ -113,7 +120,9 @@ class TemplateStoryProvider(StoryProvider):
             beat = beats[index]
             second = dict(beat, lines=[beat["extra"]], extra="", role=f"{beat['role']}_detail",
                           angle=_ALTERNATE_ANGLE.get(beat["angle"], "medium shot"),
-                          move=_ALTERNATE_MOVE.get(beat["move"], "zoom_in"), sfx=[])
+                          move=_ALTERNATE_MOVE.get(beat["move"], "zoom_in"), sfx=[],
+                          cuts=beat.get("cuts", [])[1:])
+            beat["cuts"] = beat.get("cuts", [])[:1]
             beat["extra"] = ""
             beats.insert(index + 1, second)
 
@@ -134,7 +143,7 @@ class TemplateStoryProvider(StoryProvider):
             StoryBeat(role=b["role"], narration=" ".join(b["lines"]), visual_description=b["visual"],
                       environment=b["env"], character_ids=b["who"], camera_angle=b["angle"],
                       camera_movement=b["move"], lighting=b["light"], animation_instructions=b["motion"],
-                      sound_effects=b["sfx"])
+                      sound_effects=b["sfx"], speaker=b.get("say"), inserts=[_insert(c) for c in b.get("cuts", [])])
             for b in beats
         ]
 
@@ -195,6 +204,11 @@ class LocalLLMStoryProvider(StoryProvider):
             "camera_angle": choice(CAMERA_ANGLES), "camera_movement": choice(CAMERA_MOVEMENTS),
             "character_ids": {"type": "array", "items": choice(self.character_ids)},
             "sound_effects": {"type": "array", "items": choice(self.sound_effects)},
+            "inserts": {"type": "array", "minItems": 2, "maxItems": 2, "items": {
+                "type": "object", "required": ["visual_description", "camera_angle", "camera_movement", "character_ids"],
+                "properties": {"visual_description": text, "camera_angle": choice(CAMERA_ANGLES),
+                               "camera_movement": choice(CAMERA_MOVEMENTS),
+                               "character_ids": {"type": "array", "items": choice(self.character_ids)}}}},
         }
         properties = {
             "title": text, "story": text, "call_to_action": text, "source_note": text,

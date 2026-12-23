@@ -21,7 +21,7 @@ from src.subtitle_engine import (
 def timeline_for(text, seconds=6.0):
     segment = NarrationSegment(text=text, start=0, end=seconds)
     entry = TimelineEntry(scene_id="scene_01", start_frame=0, frames=300, narration_start=0.25, narration_duration=seconds, segments=[segment])
-    return Timeline(fps=30, total_frames=300, crossfade_frames=15, entries=[entry])
+    return Timeline(fps=30, total_frames=300, crossfade_frames=0, entries=[entry], cuts=[])
 
 
 LONG = "उस रात रास्ते में उसे एक घायल बैल मिला, जो बारिश में काँप रहा था और उठ भी नहीं पा रहा था।"
@@ -104,6 +104,25 @@ def test_job_runs_from_an_awkward_folder(tmp_path, shiva_config):
     app.orchestrator.approve_story(job.job_id)
     job = app.orchestrator.run(job.job_id)
     assert job.status == JobStatus.COMPLETED, job.error
+
+
+@pytest.mark.render
+def test_scenes_can_be_blended(tmp_path, shiva_config):
+    """The default is hard cuts; the crossfade setting has to keep working next to them."""
+    from src.container import build_app
+    from tests.conftest import make_settings
+
+    settings = make_settings(tmp_path)
+    settings.video.crossfade_seconds = 0.4
+    app = build_app(settings)
+    job = app.orchestrator.create_job(shiva_config.model_copy(update={"shots_per_scene": 2, "show_title": True, "show_cta": True}))
+    app.orchestrator.generate_story(job.job_id)
+    app.orchestrator.approve_story(job.job_id)
+    job = app.orchestrator.run(job.job_id)
+    assert job.status == JobStatus.COMPLETED, job.error
+    assert sum(c.fade_out for c in job.timeline.cuts) == 5
+    ass = app.store.absolute(app.store.get(job.job_id, AssetKind.SUBTITLES_ASS)).read_text(encoding="utf-8")
+    assert ",Title," in ass and ",Cta," in ass
 
 
 @pytest.mark.render

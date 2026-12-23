@@ -20,7 +20,7 @@ class MockImageProvider(ImageProvider):
         return None
 
     def settings_key(self) -> dict:
-        return {"art_version": 1}
+        return {"art_version": 2}
 
     def generate(self, request: ImageRequest) -> ImageResult:
         if request.is_character_reference:

@@ -98,5 +98,5 @@ def test_production_falls_back_to_ffmpeg(comfyui, tmp_path, shiva_config, wan, m
     job = app.orchestrator.job(job.job_id)
     providers = [a.provider for a in app.db.list_assets(job.job_id, AssetKind.CLIP)]
     assert providers[0] == "wan" and set(providers[1:]) == {"ffmpeg"}
-    assert any("stopped working at scene_02" in w for w in job.warnings)
+    assert any("stopped working at scene_01_b" in w for w in job.warnings)
     assert json.loads((tmp_path / "reports" / "wan_hardware_test.json").read_text())["passed"]

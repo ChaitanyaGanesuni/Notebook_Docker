@@ -1,0 +1,63 @@
+# Makes a video on GitHub's free runners, started from a phone: Actions > Make a mythology video > Run workflow.
+# GitHub shows the button only after this file is on the default branch.
+# Runners have no GPU, so pictures are drawn placeholders, not AI images.
+name: Make a mythology video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Topic
+        required: true
+        default: Lord Shiva and the Power of Devotion
+      language:
+        description: Language
+        type: choice
+        options: [hi, en]
+      duration:
+        description: Seconds (30 to 90)
+        default: "30"
+      scenes:
+        description: Scenes (6 to 10)
+        default: "6"
+      voice:
+        description: Voice (check its licence before monetising)
+        type: choice
+        options: [hi_IN-rohan-medium, hi_IN-pratham-medium, hi_IN-priyamvada-medium, en_US-john-medium, en_US-ljspeech-medium]
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ai-mythology-generator
+    env:
+      TOPIC: ${{ inputs.topic }}
+      SPOKEN: ${{ inputs.language }}
+      DURATION: ${{ inputs.duration }}
+      SCENES: ${{ inputs.scenes }}
+      VOICE: ${{ inputs.voice }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ai-mythology-generator/requirements*.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - run: python -m src.main voices --install "$VOICE"
+      - run: python -m src.main make "$TOPIC" --language "$SPOKEN" --duration "$DURATION" --scenes "$SCENES" --voice-id "$VOICE" --approve
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            ai-mythology-generator/output/final/**/*.mp4
+            ai-mythology-generator/output/final/**/*.jpg
+            ai-mythology-generator/output/scripts/**/youtube.json
+          if-no-files-found: error
+          retention-days: 7

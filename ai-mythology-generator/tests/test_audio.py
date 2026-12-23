@@ -10,7 +10,7 @@ from src.audio_synth import SOUND_EFFECTS, background_music, sound_effect
 from src.errors import InputError, MediaError, MissingVoiceModelError, NarrationTooLongError
 from src.ffmpeg_utils import probe, read_audio, run_ffmpeg, write_wav
 from src.models import AssetKind, JobStatus, Language, NarrationSegment
-from src.timeline import ENDING_HOLD_SECONDS, build_timeline, planned_frames
+from src.timeline import ENDING_HOLD_SECONDS, build_timeline, planned_frames, shot_lengths
 
 RATE = 22050
 
@@ -61,6 +61,27 @@ def test_timeline_keeps_the_plan_when_everything_fits(planned, settings):
 def test_timeline_refuses_narration_longer_than_the_video(planned, settings):
     with pytest.raises(NarrationTooLongError):
         build_timeline(planned.plan, _speech(planned.plan, [6.0] * 6), settings.video, settings.narration)
+
+
+def test_shots_fill_their_scene_and_cut_where_a_sentence_starts(planned, settings):
+    timeline = build_timeline(planned.plan, _speech(planned.plan, [3.0] * 6), settings.video, settings.narration)
+    assert len(timeline.cuts) == len(planned.plan.shots) > 12
+    clock = 0
+    for cut in timeline.cuts:
+        assert cut.start_frame == clock and cut.frames >= 30 and not cut.fade_out
+        clock += cut.frames
+    assert clock == 900
+    assert shot_lengths(150, 2, 30, (3.0,)) == [90, 60]
+    assert sum(shot_lengths(151, 3, 30)) == 151
+    assert shot_lengths(150, 2, 30, (9.0,)) == shot_lengths(150, 2, 30)
+
+
+def test_scenes_can_blend_when_a_crossfade_is_set(planned, settings):
+    settings.video.crossfade_seconds = 0.5
+    timeline = build_timeline(planned.plan, _speech(planned.plan, [3.0] * 6), settings.video, settings.narration)
+    last_of_scene = [scene.shots[-1].scene_id for scene in planned.plan.scenes[:-1]]
+    assert [c.shot_id for c in timeline.cuts if c.fade_out] == last_of_scene
+    assert timeline.footage(timeline.cuts[-1]) == timeline.cuts[-1].frames
 
 
 # --- choosing a voice --------------------------------------------------------------------------------------
@@ -165,6 +186,22 @@ def test_silent_voice_output_is_an_error(app, planned, shiva_config):
     app.voice.providers["placeholder"] = Mute(3.0)
     with pytest.raises(Exception, match="scene_01 is silent"):
         app.voice.generate(planned.job_id, planned.plan, shiva_config)
+
+
+def test_characters_get_their_own_voice(app, planned, shiva_config):
+    app.voice.providers["placeholder"] = SlowReader(3.0)
+    planned.plan.scenes[1].speaker = "shiva"
+    cast = app.characters.all()
+    assets = app.voice.generate(planned.job_id, planned.plan, shiva_config, cast)
+    narrator, shiva = (read_audio(app.store.absolute(a), RATE)[:, 0] for a in assets[:2])
+
+    def pitch(samples):
+        spectrum = np.abs(np.fft.rfft(samples * np.hanning(len(samples))))
+        return np.argmax(spectrum) * RATE / len(samples)
+
+    assert pitch(narrator) == pytest.approx(220, abs=2)
+    assert pitch(shiva) == pytest.approx(220 * cast["shiva"].voice_pitch, abs=4) and cast["shiva"].voice_pitch < 0.95
+    assert len(shiva) == len(narrator), "subtitle timing must not move"
 
 
 def test_recordings_can_replace_the_voice(app, planned, shiva_config, tmp_path):
