@@ -17,6 +17,9 @@ public interface MarketDataProvider {
 
     Set<MarketId> markets();
 
+    /** Whether the user has set this provider up. The first one that is serves the market. */
+    boolean configured();
+
     /** Whether this provider can serve anything now, and why not. Must not call the network. */
     MarketStatus readiness(MarketId market);
 

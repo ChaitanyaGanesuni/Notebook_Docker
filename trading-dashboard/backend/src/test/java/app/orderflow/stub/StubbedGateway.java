@@ -11,13 +11,15 @@ import org.springframework.scheduling.annotation.Scheduled;
 
 /**
  * Runs the gateway against the stub providers, to try the dashboard's live path without credentials:
- * {@code mvn spring-boot:test-run}. The prices are made up although the dashboard says LIVE.
+ * {@code mvn spring-boot:test-run}. The prices are made up although the dashboard says LIVE. With {@code STUB_NSE=upstox}
+ * in the environment, NSE and BSE come from the stub Upstox instead of the stub Kite.
  */
 public class StubbedGateway {
     public static void main(String[] args) {
         String port = System.getenv().getOrDefault("PORT", "8080");
         settings(port).forEach(System::setProperty);
-        SpringApplication.from(GatewayApplication::main).with(StubProviders.class, Ticks.class).run(args);
+        if ("upstox".equals(System.getenv("STUB_NSE"))) System.setProperty("gateway.kite.api-key", "");
+        SpringApplication.from(GatewayApplication::main).with(StubProviders.class, StubUpstox.class, Ticks.class).run(args);
     }
 
     public static Map<String, String> settings(String port) {
@@ -29,6 +31,10 @@ public class StubbedGateway {
                 Map.entry("gateway.kite.base-url", http + "kite"),
                 Map.entry("gateway.kite.ws-url", ws + "kite-ws"),
                 Map.entry("gateway.kite.historical-per-second", "200"),
+                Map.entry("gateway.upstox.token", StubProviders.TOKEN),
+                Map.entry("gateway.upstox.base-url", http + "upstox"),
+                Map.entry("gateway.upstox.instruments-url", http + "upstox/instruments"),
+                Map.entry("gateway.upstox.requests-per-second", "200"),
                 Map.entry("gateway.twelve-data.api-key", StubProviders.KEY),
                 Map.entry("gateway.twelve-data.base-url", http + "twelve"),
                 Map.entry("gateway.twelve-data.ws-url", ws + "twelve-ws"),

@@ -70,6 +70,17 @@ public final class SeriesState {
     }
 
     /**
+     * The exchange's own last price and volume for the day already loaded. They can differ from the bars, because the
+     * opening and closing auctions fall outside them. Does not move the clock.
+     */
+    public synchronized void settle(double price, double cumulativeVolume) {
+        if (bars.isEmpty() || price <= 0 || (price == ltp && cumulativeVolume <= volume)) return;
+        ltp = price;
+        volume = Math.max(volume, cumulativeVolume);
+        dirty = true;
+    }
+
+    /**
      * @param cumulativeVolume the day's volume, or a negative number when the feed has none
      * @param officialClose the previous close when the feed sends it, otherwise 0
      * @return true when this tick opened a new trading day

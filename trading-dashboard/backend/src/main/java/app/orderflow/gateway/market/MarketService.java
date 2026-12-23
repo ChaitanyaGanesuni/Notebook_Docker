@@ -13,8 +13,10 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Collectors;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +26,8 @@ public class MarketService {
     private record Cached(long until, List<Candle> bars) {}
 
     private final Map<MarketId, MarketDataProvider> providers = new EnumMap<>(MarketId.class);
+    /** Markets for which no provider has been set up, and what to say about them. */
+    private final Map<MarketId, String> missing = new EnumMap<>(MarketId.class);
     private final Map<MarketId, MarketBook> books = new ConcurrentHashMap<>();
     private final Map<String, Cached> history = new ConcurrentHashMap<>();
     private final Map<String, ReentrantLock> loading = new ConcurrentHashMap<>();
@@ -33,12 +37,19 @@ public class MarketService {
     public MarketService(List<MarketDataProvider> found, Universe universe, Clock clock) {
         this.universe = universe;
         this.clock = clock;
-        for (MarketDataProvider p : found) for (MarketId m : p.markets()) providers.putIfAbsent(m, p);
+        for (MarketId m : MarketId.values()) {
+            List<MarketDataProvider> able = found.stream().filter(p -> p.markets().contains(m)).toList();
+            if (able.isEmpty()) continue;
+            Optional<MarketDataProvider> chosen = able.stream().filter(MarketDataProvider::configured).findFirst();
+            providers.put(m, chosen.orElse(able.getFirst()));
+            if (chosen.isEmpty()) missing.put(m, "No key is set on the gateway for " + able.stream().map(MarketDataProvider::id).collect(Collectors.joining(" or ")));
+        }
     }
 
     public MarketStatus status(MarketId market) {
         MarketDataProvider p = providers.get(market);
         if (p == null) return new MarketStatus(DataMode.UNAVAILABLE, "", "No provider is set up for this market");
+        if (missing.containsKey(market)) return new MarketStatus(DataMode.UNAVAILABLE, "", missing.get(market));
         MarketStatus ready = p.readiness(market);
         MarketBook book = books.get(market);
         return ready.mode() == DataMode.UNAVAILABLE || book == null ? ready : book.status();

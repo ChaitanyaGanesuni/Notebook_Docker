@@ -41,7 +41,7 @@ import tools.jackson.databind.json.JsonMapper;
  * market is reported as delayed.
  */
 @Component
-@Order(2)
+@Order(3)
 public class TwelveDataProvider implements MarketDataProvider {
     private static final Logger log = LoggerFactory.getLogger(TwelveDataProvider.class);
     private static final long WATCHED_MS = 90_000;
@@ -84,6 +84,11 @@ public class TwelveDataProvider implements MarketDataProvider {
     @Override
     public Set<MarketId> markets() {
         return Set.of(MarketId.US, MarketId.CRYPTO, MarketId.FOREX, MarketId.COMMODITY);
+    }
+
+    @Override
+    public boolean configured() {
+        return !props.apiKey().isBlank();
     }
 
     private String problem() {

@@ -10,6 +10,7 @@ import app.orderflow.gateway.model.IndexQuote;
 import app.orderflow.gateway.model.MarketId;
 import app.orderflow.gateway.model.MarketStatus;
 import app.orderflow.gateway.model.Timeframe;
+import app.orderflow.gateway.provider.Bars;
 import app.orderflow.gateway.provider.Http;
 import app.orderflow.gateway.provider.MarketDataProvider;
 import app.orderflow.gateway.provider.ProviderException;
@@ -18,11 +19,9 @@ import app.orderflow.gateway.provider.ReconnectingSocket;
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.time.Clock;
-import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -81,6 +80,11 @@ public class KiteProvider implements MarketDataProvider {
     @Override
     public Set<MarketId> markets() {
         return Set.of(MarketId.NSE, MarketId.BSE);
+    }
+
+    @Override
+    public boolean configured() {
+        return !props.apiKey().isBlank();
     }
 
     @Override
@@ -272,24 +276,8 @@ public class KiteProvider implements MarketDataProvider {
             case W1 -> 1500;
         };
         List<Candle> bars = client.historical(token, interval, now.minusDays(days).toLocalDate().atStartOfDay(), now, false).stream().map(KiteClient.Bar::candle).toList();
-        return tf == Timeframe.W1 ? weekly(bars, market) : bars;
-    }
-
-    /** Kite has no weekly interval. */
-    static List<Candle> weekly(List<Candle> days, MarketId market) {
-        List<Candle> out = new ArrayList<>();
-        LocalDate week = null;
-        for (Candle d : days) {
-            LocalDate monday = market.dateOf(d.t()).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-            if (monday.equals(week)) {
-                Candle w = out.getLast();
-                out.set(out.size() - 1, new Candle(w.t(), w.o(), Math.max(w.h(), d.h()), Math.min(w.l(), d.l()), d.c(), w.v() + d.v()));
-            } else {
-                out.add(d);
-                week = monday;
-            }
-        }
-        return out;
+        // Kite has no weekly interval.
+        return tf == Timeframe.W1 ? Bars.weekly(bars, market) : bars;
     }
 
     @Override

@@ -36,8 +36,18 @@ Put keys in `.env`, which git ignores. Only the gateway reads them.
 
 | Markets | Provider | Settings |
 |---|---|---|
-| NSE, BSE, Indian indices | Zerodha Kite Connect | `KITE_API_KEY` and a daily access token |
+| NSE, BSE, Indian indices | Upstox (free) | `UPSTOX_TOKEN` |
+| NSE, BSE, Indian indices | Zerodha Kite Connect (paid) | `KITE_API_KEY` and a daily access token |
 | US stocks, crypto, forex, metals and oil, global indices | Twelve Data | `TWELVE_DATA_API_KEY` and your plan's limits |
+
+**Upstox.** You need an Upstox account. Open [Developer Apps → Analytics](https://account.upstox.com/developer/apps#analytics), choose **Generate Token**, confirm, and copy the token into `.env` as `UPSTOX_TOKEN=...`. It is free, cannot place orders and lasts a year. Then restart the gateway.
+
+- The board shows the latest session from 5-minute bars. During market hours prices refresh every 10 seconds.
+- Charts go back about 3 months for hourly bars, 16 months for daily and 4 years for weekly.
+- After 15:30 the last price becomes the closing auction's price. That auction ends at about 15:40.
+- Upstox allows its data for your own use only. Showing it to anyone else, even for free, breaks [its rules](https://upstox.com/developer/api-documentation/api-usage-policy/), so never put it on a public site.
+
+If both Kite and Upstox are set, Kite is used.
 
 **Kite Connect.** Create an app at [developers.kite.trade](https://developers.kite.trade) and set `KITE_API_KEY`. For Docker Compose, create the token like this each trading day, because Kite ends every token in the morning:
 
@@ -61,10 +71,11 @@ Turn off **Settings → Use a simulated session when no feed is available** to g
 **What has been checked**
 
 - Twelve Data prices, quotes and chart history were tested against the real service with its public demo key, which covers a few symbols such as AAPL, BTC/USD and EUR/USD. Every other symbol was checked against its published lists. Its price stream has not been tried.
+- The Upstox adapter was checked against Upstox's documentation and a stub server, not with a real token. Every NSE and BSE symbol was found in its public instrument files on 24 December 2026.
 - The Kite adapter was checked against Kite's documentation and a stub server, not a real account.
 - Your plan decides which symbols you get. Any that a provider refuses are left out and logged.
 
-Twelve Data has no US index levels, so the header shows the funds that track them (SPY, QQQ and DIA), labelled as ETFs. It has no natural gas or farm products either, so commodities are five metals and two kinds of oil.
+On Twelve Data's free plan FTSE 100, DAX and Nikkei 225 are left out. It has no US index levels at all, so the header shows the funds that track them (SPY, QQQ and DIA), labelled as ETFs. Twelve Data has no natural gas or farm products either, so commodities are five metals and two kinds of oil.
 
 ## Put it online
 
@@ -73,7 +84,7 @@ Twelve Data has no US index levels, so the header shows the funds that track the
 - **With market data.** Run the container on a server. It listens on `127.0.0.1` only. Reach it through a VPN such as Tailscale or WireGuard, or a tunnel or reverse proxy that limits who can connect.
 - **Site and gateway on different addresses.** Build the site with `NEXT_PUBLIC_GATEWAY_URL=https://your-gateway` and set `ALLOWED_ORIGINS` to the site's address.
 
-**Do not put a gateway with live keys on the open internet.** The dashboard has no login, so anyone with the address would see the data and use up your credits. Kite Connect and exchange data are also licensed for your own use, not for republishing.
+**Do not put a gateway with live keys on the open internet.** The dashboard has no login, so anyone with the address would see the data and use up your credits. Kite Connect, Upstox and exchange data are also for your own use, not for republishing.
 
 ## What is in it
 
@@ -89,7 +100,7 @@ Settings, watchlist and paper trades stay in this browser's `localStorage`. No k
 
 Each instrument gets a score from −1 to 1: 40% net volume delta, 25% open-interest change, 20% distance from VWAP and 15% strength against the market. Without open interest its share goes to the other three. The board ranks by that score, so a stock that is down on the day can rank as bullish. On the chart, the left axis is percent change and each path eases into its rank at the spine, as in the reference.
 
-Volume delta is estimated from price bars, because neither provider sends trade direction. Signals are arithmetic on past prices, not advice.
+Volume delta is estimated from price bars, because no provider here sends trade direction. Signals are arithmetic on past prices, not advice.
 
 ## Real orders
 
@@ -115,6 +126,8 @@ To try the live path without keys, run the gateway against the stub providers. *
 cd backend && mvn spring-boot:test-run -Dspring-boot.run.main-class=app.orderflow.stub.StubbedGateway
 ```
 
+Put `STUB_NSE=upstox` in front of `mvn` to use the stub Upstox for NSE and BSE instead of the stub Kite.
+
 ## Layout
 
 ```
@@ -122,6 +135,6 @@ frontend/src/lib/analytics    signals, structure and indicators
 frontend/src/lib/sim          simulated session
 frontend/src/lib/universe     instrument lists (run `npm run sync:universe` after editing)
 frontend/src/components       board, panels, instrument view
-backend/.../provider          MarketDataProvider interface, Kite and Twelve Data adapters
+backend/.../provider          MarketDataProvider interface, Upstox, Kite and Twelve Data adapters
 docs/design-analysis.md       what was measured from the reference video
 ```
