@@ -1,0 +1,20 @@
+{
+  "name": "speakup-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpeakUp AI - Stop Translating. Start Thinking. Speak With Confidence.",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev:api": "npm run dev -w @speakup/api",
+    "dev:app": "npm run start -w @speakup/mobile",
+    "dev:web": "npm run web -w @speakup/mobile",
+    "build:web": "npm run build:web -w @speakup/mobile",
+    "build:api": "npm run build -w @speakup/api",
+    "db:migrate": "npm run db:deploy -w @speakup/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "node e2e/run.mjs"
+  }
+}
