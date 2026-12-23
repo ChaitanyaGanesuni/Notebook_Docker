@@ -123,6 +123,10 @@ export class Repository {
     return (await this.db.run("DELETE FROM sessions WHERE id = ? AND owner_id = ?", [id, this.ownerId])) > 0;
   }
 
+  async runningSessions(): Promise<string[]> {
+    return (await this.db.all<{ id: string }>("SELECT id FROM sessions WHERE owner_id = ? AND status = 'running'", [this.ownerId])).map((r) => r.id);
+  }
+
   async deleteAllSessions(): Promise<number> {
     return this.db.run("DELETE FROM sessions WHERE owner_id = ?", [this.ownerId]);
   }

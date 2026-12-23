@@ -1,5 +1,5 @@
 import { Pool, types, type PoolClient } from "pg";
-import type { Database, SqlValue } from "./types";
+import { type Database, type SqlValue, withoutZeroBytes } from "./types";
 
 // COUNT and SUM come back as BIGINT or NUMERIC, which pg returns as text by default.
 types.setTypeParser(20, Number);
@@ -21,7 +21,7 @@ export class PostgresDatabase implements Database {
   }
 
   async all<T>(sql: string, params: SqlValue[] = []): Promise<T[]> {
-    return (await this.pool.query(toPostgresSql(sql), params)).rows as T[];
+    return (await this.pool.query(toPostgresSql(sql), withoutZeroBytes(params))).rows as T[];
   }
 
   async get<T>(sql: string, params: SqlValue[] = []): Promise<T | undefined> {
@@ -29,7 +29,7 @@ export class PostgresDatabase implements Database {
   }
 
   async run(sql: string, params: SqlValue[] = []): Promise<number> {
-    return (await this.pool.query(toPostgresSql(sql), params)).rowCount ?? 0;
+    return (await this.pool.query(toPostgresSql(sql), withoutZeroBytes(params))).rowCount ?? 0;
   }
 
   async transaction<T>(work: (db: Database) => Promise<T>): Promise<T> {
@@ -50,9 +50,9 @@ export class PostgresDatabase implements Database {
   private scoped(client: PoolClient): Database {
     const db: Database = {
       dialect: "postgres",
-      all: async <T>(sql: string, params: SqlValue[] = []) => (await client.query(toPostgresSql(sql), params)).rows as T[],
-      get: async <T>(sql: string, params: SqlValue[] = []) => (await client.query(toPostgresSql(sql), params)).rows[0] as T | undefined,
-      run: async (sql, params = []) => (await client.query(toPostgresSql(sql), params)).rowCount ?? 0,
+      all: async <T>(sql: string, params: SqlValue[] = []) => (await client.query(toPostgresSql(sql), withoutZeroBytes(params))).rows as T[],
+      get: async <T>(sql: string, params: SqlValue[] = []) => (await client.query(toPostgresSql(sql), withoutZeroBytes(params))).rows[0] as T | undefined,
+      run: async (sql, params = []) => (await client.query(toPostgresSql(sql), withoutZeroBytes(params))).rowCount ?? 0,
       transaction: (work) => work(db),
       close: async () => undefined,
     };

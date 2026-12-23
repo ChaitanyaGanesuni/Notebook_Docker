@@ -44,13 +44,13 @@ function signature(owner: string, expires: string): string {
 export function issueCookie(owner: string, now = Date.now()): { value: string; maxAge: number } {
   const maxAge = SESSION_DAYS * 86_400;
   const expires = String(Math.floor(now / 1000) + maxAge);
-  return { value: `${encodeURIComponent(owner)}.${expires}.${signature(owner, expires)}`, maxAge };
+  return { value: `${Buffer.from(owner).toString("base64url")}.${expires}.${signature(owner, expires)}`, maxAge };
 }
 
 export function readCookie(value: string | undefined, now = Date.now()): string | null {
   const [rawOwner, expires, mac] = value?.split(".") ?? [];
   if (!rawOwner || !expires || !mac) return null;
-  const owner = decodeURIComponent(rawOwner);
+  const owner = Buffer.from(rawOwner, "base64url").toString("utf8");
   if (!configuredUsers().has(owner) || Number(expires) * 1000 < now) return null;
   return safeEqual(mac, signature(owner, expires)) ? owner : null;
 }

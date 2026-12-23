@@ -13,6 +13,8 @@ export default async function NewPage({ searchParams }: PageProps<"/new">) {
   const repo = await pageRepo();
   const [view, templates, source] = await Promise.all([settingsView(repo), repo.templates(), typeof from === "string" ? repo.session(from) : null]);
   const { settings } = view;
+  const main = { provider: settings.provider, model: settings.models[settings.provider] };
+  const models = [main, ...Object.values(settings.agentModels)].map((m) => `${PROVIDERS[m.provider as keyof typeof PROVIDERS]} (${m.model})`);
   // Answers belong to the earlier meeting's follow-up questions, so they are not carried over.
   const { answers: _answers, ...intake } = source?.intake ?? {};
   return (
@@ -21,7 +23,7 @@ export default async function NewPage({ searchParams }: PageProps<"/new">) {
       templates={templates}
       templateId={templates.find((t) => t.id === template)?.id ?? ""}
       setup={setupProblem(view)}
-      sentTo={{ provider: PROVIDERS[settings.provider], model: settings.models[settings.provider], research: RESEARCH[settings.research.provider] }}
+      sentTo={{ models: [...new Set(models)], research: RESEARCH[settings.research.provider] }}
     />
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AgentDefinition } from "@/agents/types";
 import type { Template } from "@/database/records";
 import { api, describeError } from "@/lib/client";
@@ -39,10 +39,16 @@ export function SettingsScreen({ initial, agents, templates, tab: firstTab }: { 
   const [view, setView] = useState(initial);
   const [draft, setDraft] = useState(initial.settings);
   const [tab, setTab] = useState<SettingsTab>(firstTab);
+  const tabs = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<{ message: string; hint?: string } | null>(null);
   const dirty = JSON.stringify(draft) !== JSON.stringify(view.settings);
+
+  // On a phone the later tabs start off screen.
+  useEffect(() => {
+    tabs.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [tab]);
 
   async function save(): Promise<boolean> {
     setBusy(true);
@@ -76,7 +82,7 @@ export function SettingsScreen({ initial, agents, templates, tab: firstTab }: { 
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="mb-4 font-serif text-[2rem] leading-tight">Settings</h1>
-      <div role="tablist" aria-label="Settings" className="-mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-line px-4">
+      <div ref={tabs} role="tablist" aria-label="Settings" className="-mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-line px-4">
         {TABS.map((t) => (
           <button
             key={t.id}

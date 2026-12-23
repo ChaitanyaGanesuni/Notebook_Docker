@@ -53,6 +53,11 @@ export function coerceToSchema(schema: JsonSchema, value: unknown, key = ""): un
     return main ? coerceToSchema(main, value, key) : value;
   }
 
+  if (Array.isArray(schema.type)) {
+    // The short form of the same thing: { "type": ["string", "null"] }.
+    return coerceToSchema({ anyOf: schema.type.map((type) => ({ ...schema, type })) }, value, key);
+  }
+
   const options = schema.enum as unknown[] | undefined;
   if (options && typeof value === "string") {
     if (options.includes(value)) return value;

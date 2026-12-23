@@ -1,7 +1,7 @@
 import { chmodSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync, type StatementSync } from "node:sqlite";
-import type { Database, SqlValue } from "./types";
+import { type Database, type SqlValue, withoutZeroBytes } from "./types";
 
 /** SQLite through Node's built-in driver, so there is nothing to compile on any device. */
 export class SqliteDatabase implements Database {
@@ -35,12 +35,12 @@ export class SqliteDatabase implements Database {
 
   private readonly direct: Database = {
     dialect: "sqlite",
-    all: async <T>(sql: string, params: SqlValue[] = []) => this.prepare(sql).all(...params).map((r) => ({ ...r })) as T[],
+    all: async <T>(sql: string, params: SqlValue[] = []) => this.prepare(sql).all(...withoutZeroBytes(params)).map((r) => ({ ...r })) as T[],
     get: async <T>(sql: string, params: SqlValue[] = []) => {
-      const row = this.prepare(sql).get(...params);
+      const row = this.prepare(sql).get(...withoutZeroBytes(params));
       return row ? ({ ...row } as T) : undefined;
     },
-    run: async (sql, params = []) => Number(this.prepare(sql).run(...params).changes),
+    run: async (sql, params = []) => Number(this.prepare(sql).run(...withoutZeroBytes(params)).changes),
     transaction: (work) => work(this.direct),
     close: () => this.close(),
   };

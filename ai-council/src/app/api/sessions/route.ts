@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { readSettings, sessionConfig } from "@/lib/settings";
 import { ApiError, readBody, route } from "@/server/http";
+import { stopRun } from "@/orchestration/runner";
 import { applyRetention, beginRun, intakeSchema, sensitiveIn } from "@/server/sessions";
 
 export const maxDuration = 300;
@@ -62,5 +63,7 @@ export const POST = route(
 
 export const DELETE = route(async ({ request, repo }) => {
   await readBody(request, z.object({ confirm: z.literal("delete everything", "Type the confirmation to delete all sessions.") }));
+  // A meeting still in progress must stop, or it would go on spending money.
+  for (const id of await repo.runningSessions()) stopRun(id);
   return Response.json({ deleted: await repo.deleteAllSessions() });
 });

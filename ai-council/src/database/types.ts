@@ -1,6 +1,9 @@
 export type SqlValue = string | number | null;
 export type Row = Record<string, SqlValue>;
 
+/** Pasted text can hold zero bytes. PostgreSQL refuses them and SQLite cuts the text there. */
+export const withoutZeroBytes = (params: SqlValue[]): SqlValue[] => params.map((p) => (typeof p === "string" ? p.replaceAll("\0", "") : p));
+
 /**
  * The small SQL surface the app relies on. Statements use `?` placeholders and
  * only syntax that SQLite and PostgreSQL share, so either can sit underneath.

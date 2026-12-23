@@ -52,7 +52,8 @@ interface Props {
   templateId: string;
   /** What is still missing before a real meeting can start. */
   setup: string | null;
-  sentTo: { provider: string; model: string; research: string | null };
+  /** Every service that will see the text. */
+  sentTo: { models: string[]; research: string | null };
 }
 
 export function NewMeeting({ initial, templates, templateId, setup, sentTo }: Props) {
@@ -266,7 +267,7 @@ export function NewMeeting({ initial, templates, templateId, setup, sentTo }: Pr
         </Button>
         {!setup && (
           <p className="mt-3 text-sm text-faint">
-            Your text goes to {sentTo.provider} ({sentTo.model}){sentTo.research ? `, and search terms go to ${sentTo.research}` : ""}. You choose the council and see the expected cost before the meeting starts.
+            Your text goes to {new Intl.ListFormat("en").format(sentTo.models)}{sentTo.research ? `, and search terms go to ${sentTo.research}` : ""}. You choose the council and see the expected cost before the meeting starts.
           </p>
         )}
       </div>

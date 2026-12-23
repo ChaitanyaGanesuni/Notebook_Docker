@@ -69,7 +69,7 @@ const SENSITIVE: { label: string; pattern: RegExp; check?: (match: string) => bo
   { label: "an API key or access token", pattern: /\b(?:sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})/g },
   { label: "a private key", pattern: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
   { label: "a password", pattern: /\b(?:password|passwd|pwd)\s*(?:is|:|=)\s*\S{4,}/gi },
-  { label: "an Aadhaar number", pattern: /\b[2-9]\d{3}[ -]\d{4}[ -]\d{4}\b/g },
+  { label: "an Aadhaar number", pattern: /(?<!\d[ -]?)[2-9]\d{3}[ -]\d{4}[ -]\d{4}(?![ -]?\d)/g },
   { label: "a PAN number", pattern: /\b[A-Z]{5}\d{4}[A-Z]\b/g },
 ];
 

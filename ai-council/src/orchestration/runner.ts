@@ -105,7 +105,8 @@ async function work(
     }
   } catch (cause) {
     const aborted = cause instanceof CouncilError && cause.kind === "aborted";
-    if (!(cause instanceof CouncilError)) console.error(`Session ${session.id} stopped:`, cause);
+    // A deleted session has nowhere to save its last step. That is not a fault.
+    if (!(cause instanceof CouncilError) && (await repo.session(session.id).catch(() => null))) console.error(`Session ${session.id} stopped:`, cause);
     status = aborted ? "interrupted" : "failed";
     error = toSessionError(cause, live.state.stage ?? undefined);
   } finally {

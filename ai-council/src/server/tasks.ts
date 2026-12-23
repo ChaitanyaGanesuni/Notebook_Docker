@@ -4,7 +4,11 @@ import { TASK_PRIORITIES, TASK_STATUSES } from "@/database/records";
 const date = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Use a date like 2027-01-31.")
-  .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), "That date does not exist.");
+  .refine((v) => {
+    // JavaScript quietly turns 31 February into 3 March.
+    const at = new Date(`${v}T00:00:00Z`);
+    return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(v);
+  }, "That date does not exist.");
 
 export const taskFields = z.object({
   name: z.string().trim().min(1, "Give the task a name.").max(140),
