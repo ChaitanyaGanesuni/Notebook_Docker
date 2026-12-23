@@ -140,7 +140,7 @@ def _parser() -> argparse.ArgumentParser:
     make.add_argument("--animation", choices=["ffmpeg", "blender", "wan", "film"])
     make.add_argument("--voice", choices=["piper", "studio", "placeholder"], help="studio: acted voices, one for every character")
     make.add_argument("--voice-id")
-    make.add_argument("--music", default="procedural")
+    make.add_argument("--music", default="procedural", help="cinematic, procedural, none, or a file name in assets/music")
     make.add_argument("--quality", choices=["draft", "preview", "final"])
     make.add_argument("--seed", type=int, default=JobConfig.model_fields["seed"].default)
     make.add_argument("--title", action="store_true", help="show the title at the start")

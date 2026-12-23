@@ -240,6 +240,7 @@ def test_moving_captions_show_every_word_once_and_never_overlap(settings, app):
     assert all(len(c.lines) <= 2 and visible_length(" ".join(w for w, _ in line)) <= settings.subtitles.moving_chars_per_line for c in cues for line in c.lines)
     assert all(a.end <= b.start + 1e-6 for a, b in zip(cues, cues[1:], strict=False))
     assert cues[1].start == pytest.approx(0.25 + 3 * 0.5)
+    assert [sum(len(line) for line in c.lines) for c in cues] == [3, 2, 3], "no word is left alone at the end"
 
 
 def test_studio_scripts_do_not_break(tmp_path):

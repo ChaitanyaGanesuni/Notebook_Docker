@@ -110,7 +110,7 @@ class SubtitleEngine:
 
     def moving_cues(self, timeline: Timeline) -> list[MovingCue]:
         """Captions for the picture: at most a few words at a time, split where the speaker pauses."""
-        style, cues = self.settings.subtitles, []
+        cues = []
         for entry in timeline.entries:
             for segment in entry.segments:
                 words = clean_text(segment.text).split()
@@ -119,19 +119,26 @@ class SubtitleEngine:
                     weights = [max(1, visible_length(w)) for w in words]
                     edges = [segment.start + (segment.end - segment.start) * sum(weights[:i]) / sum(weights) for i in range(len(words) + 1)]
                     times = list(zip(edges, edges[1:], strict=False))
-                group: list[tuple[str, float, float]] = []
+                phrase: list[tuple[str, float, float]] = []
                 for index, (word, (begin, end)) in enumerate(zip(words, times, strict=True)):
-                    group.append((word, entry.narration_start + begin, entry.narration_start + end))
-                    following = words[index + 1] if index + 1 < len(words) else ""
-                    length = visible_length(" ".join(w for w, _, _ in group))
-                    if not following or word[-1] in ".…,;:!?।॥" or len(group) >= style.moving_words \
-                            or length + 1 + visible_length(following) > 2 * style.moving_chars_per_line:
-                        cues.append(self._moving_cue(group))
-                        group = []
+                    phrase.append((word, entry.narration_start + begin, entry.narration_start + end))
+                    if index == len(words) - 1 or word[-1] in ".…,;:!?।॥":
+                        cues += [self._moving_cue(group) for group in self._groups(phrase)]
+                        phrase = []
         for cue, following in zip(cues, [*cues[1:], None], strict=True):
             limit = following.start if following else timeline.duration
             cue.end = min(max(cue.end + 0.25, cue.start + MIN_CUE_SECONDS), limit)
         return cues
+
+    def _groups(self, phrase: list[tuple[str, float, float]]) -> list[list[tuple[str, float, float]]]:
+        """Split a phrase into parts of about the same size, so that no word is left alone at the end."""
+        style = self.settings.subtitles
+        for count in range(-(-len(phrase) // style.moving_words), len(phrase) + 1):
+            edges = [round(i * len(phrase) / count) for i in range(count + 1)]
+            groups = [phrase[a:b] for a, b in zip(edges, edges[1:], strict=False)]
+            if all(visible_length(" ".join(w for w, _, _ in g)) <= 2 * style.moving_chars_per_line - 4 for g in groups):
+                break
+        return groups
 
     def _moving_cue(self, group: list[tuple[str, float, float]]) -> MovingCue:
         lines, position = [], 0

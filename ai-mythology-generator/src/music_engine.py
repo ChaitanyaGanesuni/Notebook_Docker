@@ -23,6 +23,7 @@ ORIGINAL = "Original: synthesised by this app, no third-party material"
 # Ambience runs through the whole scene; the others are accents near its start.
 AMBIENCE = {"rain", "wind", "river", "ocean", "fire", "birds", "temple_ambience", "heartbeat"}
 SOUND_LIBRARY = PROJECT_ROOT / "assets" / "sound_library"
+SCORE = PROJECT_ROOT / "assets" / "score" / "cinematic.ogg"  # the music that comes with the app
 # A voice that is easy to follow on a phone speaker: less rumble, a warm chest, clear consonants, softer hiss.
 VOICE_TONE = ((20, -30), (60, -12), (90, 0), (170, 1.5), (320, -1.0), (700, 0), (3000, 2.5), (5500, 2.0), (9000, 0), (20000, -4))
 HITS = {"boom": 0.45, "step": 0.6, "stone_break": 0.8, "explosion": 1.0}
@@ -114,7 +115,7 @@ class MusicEngine:
     def build(self, job_id: str, plan: ScenePlan, timeline: Timeline, voices: list[Asset], config: JobConfig) -> tuple[Asset, bool]:
         """Return (mixed soundtrack, whether it was built now)."""
         audio = self.settings.audio
-        key = fingerprint(timeline.model_dump(), [(v.fingerprint, v.size) for v in voices], config.music, config.seed,
+        key = fingerprint("mix-2", timeline.model_dump(), [(v.fingerprint, v.size) for v in voices], config.music, config.seed,
                           audio.model_dump(), [s.sound_effects for s in plan.scenes], self._files_key(plan, config))
         reusable = self.store.reusable(job_id, AssetKind.MIX, "", key)
         if reusable:
@@ -150,8 +151,13 @@ class MusicEngine:
         (directory / "audio_metadata.json").write_text(json.dumps(details, ensure_ascii=False, indent=2), encoding="utf-8")
         return self.store.register(job_id, AssetKind.MIX, path, key, "mixer", meta=details), True
 
+    def _track(self, config: JobConfig) -> Path | None:
+        if config.music in ("procedural", "none"):
+            return None
+        return SCORE if config.music == "cinematic" else self.music_dir / Path(config.music).name
+
     def _files_key(self, plan: ScenePlan, config: JobConfig) -> list:
-        files = [self.music_dir / config.music] if config.music not in ("procedural", "none") else []
+        files = [track] if (track := self._track(config)) else []
         files += [p for s in plan.scenes for name in s.sound_effects if (p := self._recording(name.split("@")[0])[0])]
         return [(p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in files if p.exists()]
 
@@ -208,7 +214,7 @@ class MusicEngine:
             credits.append({"use": "music", "title": "Tanpura and bansuri bed", "licence": ORIGINAL})
             track = background_music(seconds, rate, config.seed)
         else:
-            path = self.music_dir / Path(config.music).name
+            path = self._track(config)
             if not path.exists():
                 raise InputError(f"The music file '{config.music}' is not in {self.settings.paths.music}.")
             licence = self.licence_of(path)
