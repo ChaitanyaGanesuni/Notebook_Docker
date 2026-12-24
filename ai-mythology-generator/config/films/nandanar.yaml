@@ -1,5 +1,5 @@
 # A 59-second short cut from four 15-second clips. See docs/own_clips.md.
-# Clips: part1.mp4 to part4.mp4. `start` and `end` are seconds inside the clip, `seconds` is the time on screen.
+# Clips: part1.mp4 to part4.mp4. The music comes with the app. `start` and `end` are seconds inside the clip, `seconds` is the time on screen.
 title: "पत्थर का नंदी क्यों हट गया?"
 language: hi
 source_type: traditional_retelling
@@ -44,7 +44,7 @@ lines:
      tone: "sad, soft, slow", recording: voice/n4.wav}
   - {shot: begs, at: 0.55, voice: nandanar, db: -1.5, longest_pause: 0.4, text: "प्रभु... बस एक बार।",
      tone: "crying, begging, whispering with a breaking voice", recording: voice/d1.wav}
-  - {shot: glow, at: 1.4, voice: shiva, db: 1, longest_pause: 0.5, text: "नंदी... थोड़ा हट जाओ। मेरा भक्त आया है।",
+  - {shot: glow, at: 1.2, voice: shiva, db: 1, longest_pause: 0.5, text: "नंदी... थोड़ा हट जाओ। मेरा भक्त आया है।",
      tone: "very deep, calm, gentle, full of compassion, slow", recording: voice/s1.wav}
   - {shot: joy, at: 0.35, voice: nandanar, db: -2, text: "महादेव...",
      tone: "whispering in wonder, overwhelmed with joy, crying", recording: voice/d2.wav}
@@ -75,8 +75,8 @@ sounds:
   - {sound: bowl, shot: glow, at: 0.55, db: -13}
   - {sound: choir, shot: glow, at: 0.9, db: -19}
   - {sound: chimes, shot: glow, at: 1.2, db: -19}
-  - {sound: rumble, shot: eyes, at: 0.3, db: -8}
-  - {sound: gong, shot: eyes, at: 0.75, db: -9}
+  - {sound: rumble, shot: eyes, at: 0.3, db: -13}
+  - {sound: gong, shot: eyes, at: 0.75, db: -15}
   - {sound: stone_break, shot: eyes, at: 0.8, db: -17, seconds: 1.6}
   - {sound: riser, shot: slide, at: -1.05, db: -13}
   - {sound: stone_grind, shot: slide, at: 0.15, db: -4}
@@ -91,3 +91,8 @@ sounds:
   - {sound: temple_bells, shot: enter, at: 0.2, db: -13}
   - {sound: wings, shot: aside, at: 0.05, db: -11}
   - {sound: bowl, shot: aside, at: 3.6, db: -17}
+
+music:
+  - {file: tense.ogg, shot: stone, seconds: 5.5, db: -3, fade_in: 0.02, fade_out: 0.8}
+  - {file: longing.ogg, shot: field, at: -0.1, seconds: 24.2, db: -4.7, fade_in: 0.6, fade_out: 1.0}  # ends as the lamp goes out
+  - {file: uplift.ogg, shot: slide, at: -4.15, seconds: 26.5, db: -1.4, fade_in: 0.6, fade_out: 1.6}  # bursts open with the light

@@ -38,7 +38,7 @@ def clips(tmp_path):
     return folder
 
 
-def test_every_film_file_is_valid_and_its_sounds_exist(app):
+def test_every_film_file_is_valid_and_its_sounds_and_music_exist(app, tmp_path):
     files = sorted((PROJECT_ROOT / "config" / "films").glob("*.yaml"))
     assert files
     for path in files:
@@ -46,6 +46,10 @@ def test_every_film_file_is_valid_and_its_sounds_exist(app):
         app.cutter._subtitles(film).check_text("".join(line.text for line in film.lines))
         assert {line.voice for line in film.lines} <= {"narrator", *app.characters.all()}
         assert all(app.music._recording(sound.sound)[0] for sound in film.sounds)
+        length = app.cutter.cuts(film)[-1]
+        for piece in film.music:
+            assert len(app.cutter._music(piece, tmp_path)) == round(piece.seconds * RATE)
+        assert (length.start_frame + length.frames) / 30 <= 60, "longer than a short"
 
 
 def test_shots_are_counted_in_whole_frames(app):
@@ -102,6 +106,12 @@ def test_volume_curve_loop_and_music_length(app, clips):
         app.cutter._music(film.music[0].model_copy(update={"seconds": 5.0}), clips)
 
 
+def test_your_own_music_wins_over_the_music_of_the_app(app, clips):
+    assert app.cutter._music_file("longing.ogg", clips).parent.name == "score"
+    (clips / "longing.ogg").write_bytes(b"mine")
+    assert app.cutter._music_file("longing.ogg", clips) == (clips / "longing.ogg").resolve()
+
+
 @pytest.mark.render
 @pytest.mark.parametrize(("footage", "frames"), [(1.0, 38), (1.5, 31), (0.7, 21), (1.2, 37)])
 def test_a_shot_has_exactly_the_wanted_frames(app, clips, footage, frames):
@@ -127,7 +137,7 @@ def test_clips_become_a_finished_video(app, clips, monkeypatch, capsys):
     assert decode_errors(target) == ""
     record = json.loads(target.with_suffix(".json").read_text(encoding="utf-8"))
     assert record["loudness_lufs"] == pytest.approx(-14, abs=1.5)
-    assert all(credit["licence"] for credit in record["sounds"])
+    assert all(credit["licence"] for credit in record["sounds"] + record["music"])
     assert "प्रभु" in target.with_suffix(".srt").read_text(encoding="utf-8")
     sound = read_audio(target, RATE)[:, 0]
     tone = np.abs(np.fft.rfft(sound[:RATE] * np.hanning(RATE)))

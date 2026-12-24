@@ -341,9 +341,13 @@ class FilmCutter:
         out[:join] += samples[:join] * (1 - ramp)  # the very first beginning is not a join
         return out[:length]
 
+    def _music_file(self, name: str, folder: Path) -> Path:
+        """Your own music, or else a piece that comes with the app."""
+        bundled = SCORE.parent / Path(name).name
+        return bundled if bundled.is_file() and not (folder / name).is_file() else self._file(folder, name)
+
     def _music(self, piece: FilmMusic, folder: Path) -> np.ndarray:
-        bundled = SCORE.parent / piece.file
-        samples = read_audio(bundled if bundled.is_file() else self._file(folder, piece.file), self.rate, 2)
+        samples = read_audio(self._music_file(piece.file, folder), self.rate, 2)
         samples = samples * (db(BED_LEVEL) / max(1e-6, float(np.sqrt(np.mean(samples**2)))))
         samples = samples[round(piece.start * self.rate):][:round(piece.seconds * self.rate)]
         if len(samples) < round(piece.seconds * self.rate):
@@ -391,7 +395,7 @@ class FilmCutter:
                         "-vf", f"{style},format=yuv420p", "-r", str(self.fps), "-frames:v", str(timeline.total_frames), "-c:v", "libx264",
                         "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", target])
         on_progress(1.0, "Finished")
-        target.with_suffix(".json").write_text(json.dumps(self._record(film, timeline, loudness, warnings), ensure_ascii=False, indent=2), encoding="utf-8")
+        target.with_suffix(".json").write_text(json.dumps(self._record(film, folder, timeline, loudness, warnings), ensure_ascii=False, indent=2), encoding="utf-8")
         return CutReport(target, timeline.duration, loudness, warnings)
 
     def _subtitles(self, film: Film) -> SubtitleEngine:
@@ -404,8 +408,13 @@ class FilmCutter:
         srt.write_text(subtitles.srt(subtitles.cues(timeline)), encoding="utf-8")
         ass.write_text(subtitles.ass([], timeline, film, config, subtitles.moving_cues(timeline)), encoding="utf-8")
 
-    def _record(self, film: Film, timeline: Timeline, loudness: float, warnings: list[str]) -> dict:
+    def _record(self, film: Film, folder: Path, timeline: Timeline, loudness: float, warnings: list[str]) -> dict:
+        music = []
+        for name in sorted({m.file for m in film.music}):
+            about = self._music_file(name, folder).with_suffix(".json")
+            info = json.loads(about.read_text(encoding="utf-8")) if about.is_file() else {"licence": "Your own file: check that you may use it"}
+            music.append({"use": "music", "name": name, **info})
         credits = [{"use": "sound effect", "name": name, **self.music._recording(name)[1]} for name in sorted({s.sound for s in film.sounds})]
         return {"title": film.title, "source_type": film.source_type, "source_note": film.source_note, "seconds": timeline.duration,
-                "loudness_lufs": loudness, "clips": sorted({s.clip for s in film.shots}), "music": sorted({m.file for m in film.music}),
+                "loudness_lufs": loudness, "clips": sorted({s.clip for s in film.shots}), "music": music,
                 "sounds": credits, "warnings": warnings, "youtube": film.youtube}
