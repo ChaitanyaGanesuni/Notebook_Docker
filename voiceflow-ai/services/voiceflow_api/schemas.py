@@ -166,6 +166,7 @@ class TransformationOut(Out):
     model: str
     used_ai: bool
     unsupported: list[str]
+    shortened: bool
 
 
 # Documents and settings

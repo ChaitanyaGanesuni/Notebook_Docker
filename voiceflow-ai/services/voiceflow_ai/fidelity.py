@@ -33,6 +33,10 @@ SCALES = {
     "crore": 10_000_000,
     "crores": 10_000_000,
 }
+# "Hundred", "thousand" and larger in Hindi and Telugu.
+INDIC_SCALES = ("सौ", "हज़ार", "हजार", "लाख", "करोड़", "వంద", "వేల", "వేలు", "వెయ్యి", "లక్ష", "కోట్ల", "కోటి")
+# As stems. Short words, corrections and spoken commands such as "new paragraph" may go.
+COMMANDS = frozenset(("head", "paragraph", "bullet", "point", "actually", "basically", "sorry", "lik", "know", "mean"))
 SENTENCE_END = (".", "?", "!", ":", '"', "”")
 
 
@@ -46,11 +50,18 @@ def is_english_word(w: str) -> bool:
 
 
 def unsupported(source: str, output: str, translated: bool) -> list[str]:
-    src = [w.lower() for w in _words(source)]
+    src = [_owner(w.lower()) for w in _words(source)]
     src_set, src_stems, src_joined = set(src), {_stem(w) for w in src}, "".join(src)
     src_numbers = _numbers(src)
     # Names change script or spelling in translation, so only numbers can be compared.
     compare_names = not translated and all(ord(c) < 0x250 for c in source if c.isalpha())
+
+    # Number words are read in English only. In other languages "दस" becomes "10" rightly, so small numbers
+    # are not questioned there, nor larger ones when the speaker used such words.
+    scale_words = any(w in source for w in INDIC_SCALES)
+
+    def may_be_words(digits: str) -> bool:
+        return not compare_names and (scale_words or (digits.isdigit() and int(digits) <= 100))
 
     found: list[str] = []
 
@@ -69,10 +80,11 @@ def unsupported(source: str, output: str, translated: bool) -> list[str]:
             if not w:
                 continue
             lower = w.lower()
-            base = re.sub(r"(['’]s)+$", "", lower)
+            base = _owner(lower)
             capital = w[0].isupper()
             if any(c.isnumeric() for c in w):
-                if _digits(w) not in src_numbers and lower.replace(",", "").replace("-", "") not in src_joined:
+                digits = _digits(w)
+                if digits not in src_numbers and not may_be_words(digits) and lower.replace(",", "").replace("-", "") not in src_joined:
                     report(w)
             elif base in DATE_WORDS and not (base == "march" and not capital):
                 if compare_names and base not in src_set:
@@ -91,6 +103,11 @@ def unsupported(source: str, output: str, translated: bool) -> list[str]:
     return found
 
 
+def _owner(w: str) -> str:
+    """Turns “priya's” into “priya”."""
+    return re.sub(r"['’]s$", "", w)
+
+
 def keeps_own_words(source: str, output: str) -> bool:
     """Whether a cleaned-up text is still the speaker's own words, and not a reply to them or a new composition."""
     src, out = ([w.lower() for w in _words(s)] for s in (source, output))
@@ -98,6 +115,17 @@ def keeps_own_words(source: str, output: str) -> bool:
     new = sum(_stem(w) not in stems and _digits(w) not in numbers for w in out)
     # Grammar fixes change a few words, so a few are always allowed.
     return len(out) <= len(src) * 13 // 10 + 3 and new <= 2 + len(out) * 3 // 10
+
+
+def leaves_out(source: str, output: str) -> bool:
+    """Whether a noticeable part of what was said is absent from a text that should keep all of it."""
+
+    def long(s: str) -> set[str]:
+        return {_stem(w) for w in map(str.lower, _words(s)) if len(w) > 3} - COMMANDS
+
+    said, kept = long(source), long(output)
+    absent = sum(w not in kept and not _numbers([w]) for w in said)
+    return absent >= 4 and absent * 4 > len(said)
 
 
 def _trim(w: str) -> str:

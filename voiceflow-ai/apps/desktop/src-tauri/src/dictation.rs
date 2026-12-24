@@ -9,11 +9,11 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
 use vf_core::audio::capture::{CaptureEvent, Recorder};
 use vf_core::audio::{display_level, AudioClip};
-use vf_core::db::{InsertMethod, InsertMode, LlmSource, NewTranscription, Settings};
+use vf_core::db::{InsertMethod, InsertMode, LlmSource, NewTranscription, ProviderKind, Settings};
 use vf_core::session::{Outcome, Phase, Stage, Target};
 use vf_core::stt::{self, SttOptions, Transcript};
-use vf_core::transform::{TransformOutput, TransformRequest};
-use vf_core::{dictionary, Result, VfError};
+use vf_core::transform::{catalog, TransformOutput, TransformRequest};
+use vf_core::{dictionary, http, Result, VfError};
 use vf_platform::{Method, Options, WindowRef};
 
 /// Shorter presses are accidents.
@@ -231,13 +231,14 @@ async fn process(app: &AppHandle, take: u64, clip: &AudioClip) -> Result<Outcome
         provider: if out.used_ai { out.provider.clone() } else { transcript.provider.clone() },
         used_ai: out.used_ai,
         unsupported: out.unsupported.clone(),
+        shortened: out.shortened,
         transform_error,
         delivery: None,
         delivered: false,
     };
 
     // Text the AI may have got wrong, or did not finish, is always shown before it is sent anywhere.
-    let safe = outcome.transform_error.is_none() && outcome.unsupported.is_empty();
+    let safe = outcome.transform_error.is_none() && outcome.unsupported.is_empty() && !outcome.shortened;
     if let (InsertMode::Auto, Some(t), true) = (settings.insert_mode, target, safe) {
         advance(Stage::Inserting, 0.0)?;
         let (message, delivered) = deliver(app, &full_text(&outcome), Some(t), &settings).await;
@@ -404,5 +405,11 @@ pub fn preload_model(app: &AppHandle) {
 }
 
 pub fn sends_text_away(state: &AppState, s: &Settings) -> bool {
-    s.llm_source != LlmSource::None && providers::has_ai(state, s)
+    let uses_ai = dictation_mode(state, s).and_then(|(m, _)| Ok(catalog().mode(&m)?.needs_ai)).unwrap_or(true);
+    let away = match s.llm_source {
+        LlmSource::None => false,
+        LlmSource::Cloud => true,
+        LlmSource::Api => state.db.provider(ProviderKind::Llm).ok().flatten().is_some_and(|p| !http::is_this_computer(&p.base_url)),
+    };
+    uses_ai && away && providers::has_ai(state, s)
 }

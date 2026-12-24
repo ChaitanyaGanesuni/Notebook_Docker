@@ -23,7 +23,7 @@ describe("Dictate", () => {
   });
 
   it("shows the result, rewrites it, and can undo", async () => {
-    const b = backend({ transform: () => ({ text: "Please send it to Priya.", subject: null, provider: "p", model: "m", used_ai: true, unsupported: ["Monday"] }) });
+    const b = backend({ transform: () => ({ text: "Please send it to Priya.", subject: null, provider: "p", model: "m", used_ai: true, unsupported: ["Monday"], shortened: false }) });
     render(<App />);
     await session({ phase: "completed", outcome });
     const result = await screen.findByRole("textbox", { name: "Result" });
@@ -91,7 +91,7 @@ describe("Meetings", () => {
   it("does not record without consent, then writes notes", async () => {
     const b = backend({
       get_transcription: () => ({ segments: [{ start_ms: 0, end_ms: 900, text: "Hello." }, { start_ms: 61_000, end_ms: 62_000, text: "Bye." }] }),
-      transform: () => ({ text: "## Summary\nShort.", subject: null, provider: "p", model: "m", used_ai: true, unsupported: [] }),
+      transform: () => ({ text: "## Summary\nShort.", subject: null, provider: "p", model: "m", used_ai: true, unsupported: [], shortened: true }),
     });
     render(<App />);
     await open("Meetings");

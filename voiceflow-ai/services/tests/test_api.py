@@ -180,6 +180,7 @@ def test_transform(asha, ai):
         "model": "test-2",
         "used_ai": True,
         "unsupported": [],
+        "shortened": False,
     }
     ai.answer = "Send the report to Priya by Monday."
     assert asha.post("/transformations", json={"mode": "clean", "text": "send the report to Priya"}).json()["unsupported"] == ["Monday"]

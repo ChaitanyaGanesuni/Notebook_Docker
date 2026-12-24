@@ -13,6 +13,7 @@ export interface Version {
   subject: string | null;
   mode: string;
   unsupported: string[];
+  shortened?: boolean;
 }
 
 type View = "result" | "compare" | "timeline";
@@ -78,7 +79,7 @@ export function Workbench({
   useEffect(() => () => void pending.current?.(), []);
 
   const accept = (out: TransformOutput, mode: string) => {
-    set({ text: out.text, subject: out.subject, mode, unsupported: out.unsupported });
+    set({ text: out.text, subject: out.subject, mode, unsupported: out.unsupported, shortened: out.shortened });
     setInking(true);
     if (view === "timeline") setView("result");
   };
@@ -126,6 +127,7 @@ export function Workbench({
             Check {v.unsupported.map((u) => `“${u}”`).join(", ")}. {v.unsupported.length === 1 ? "It appears" : "They appear"} in the result, but you didn’t say {v.unsupported.length === 1 ? "it" : "them"}.
           </Notice>
         )}
+        {v.shortened && <Notice tone="check">Some of what you said may be missing here. Open Compare to check.</Notice>}
         {saveError && <Notice tone="error">Your last edit is not saved. {saveError}</Notice>}
         {view === "compare" ? (
           <Compare original={original} text={v.text} label={modeLabel(catalog, v.mode)} className={cx(sheet, prose)} />

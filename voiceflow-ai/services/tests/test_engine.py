@@ -41,6 +41,13 @@ def test_cleaning_up_keeps_the_words(case):
     assert (out.text, out.used_ai) == ((case["output"], True) if case["kept"] else (case["source"], False))
 
 
+@pytest.mark.parametrize("case", shared("shortened_cases"), ids=lambda c: c["name"])
+def test_notices_when_a_part_is_missing(case):
+    ai = FakeAi()
+    ai.answer = case["output"]
+    assert run(Request(mode="long_form", text=case["source"]), ai).shortened == case["shortened"]
+
+
 def test_every_mode_builds_a_prompt():
     for mode in CATALOG.modes.values():
         if mode.needs_ai:
@@ -63,9 +70,10 @@ def test_raw_needs_no_ai_and_others_say_so():
         run(Request(mode="nonsense", text="hello"), FakeAi())
 
 
-def test_email_subject_and_wrappers_are_taken_apart():
+@pytest.mark.parametrize("above", ["", "Write the email the speaker describes.\n\n"])
+def test_email_subject_and_wrappers_are_taken_apart(above):
     ai = FakeAi()
-    ai.answer = "```\n**Subject:** The release\n\nHi Priya\n```"
+    ai.answer = f"```\n{above}**Subject:** The release\n\nHi Priya\n```"
     out = run(Request(mode="email", text="tell Priya about the release"), ai)
     assert (out.subject, out.text) == ("The release", "Hi Priya")
 

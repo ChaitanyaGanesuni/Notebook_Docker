@@ -23,6 +23,7 @@ export interface Outcome {
   provider: string;
   used_ai: boolean;
   unsupported: string[];
+  shortened: boolean;
   transform_error: AppError | null;
   delivery: string | null;
   delivered: boolean;
@@ -221,6 +222,7 @@ export interface TransformOutput {
   model: string;
   used_ai: boolean;
   unsupported: string[];
+  shortened: boolean;
 }
 
 export interface Microphone {

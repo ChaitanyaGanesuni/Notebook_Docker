@@ -33,6 +33,7 @@ class Output:
     model: str = ""
     used_ai: bool = False
     unsupported: list[str] = field(default_factory=list)
+    shortened: bool = False
 
 
 def build_prompt(req: Request) -> tuple[str, str]:
@@ -80,12 +81,13 @@ def run(req: Request, ai: ChatModel | None) -> Output:
         notes = [_ask(ai, Request(mode="custom", text=p, instructions=NOTES, vocabulary=req.vocabulary)) for p in split_text(req.text)]
         text = _ask(ai, replace(req, text="\n".join(notes)))
 
-    if mode.own_words and _is_plain(req) and not fidelity.keeps_own_words(req.text, text):
+    shortened = mode.strict and _is_plain(req) and fidelity.leaves_out(req.text, text)
+    if mode.own_words and _is_plain(req) and (shortened or not fidelity.keeps_own_words(req.text, text)):
         return Output(text=req.text.strip())
     text = enforce_guard(mode, req.text, text)
     unsupported = fidelity.unsupported(req.text, text, mode.translates or bool(req.target_language))
     subject, text = _split_subject(text) if mode.format == "email" else (None, text)
-    return Output(text=text, subject=subject, provider=ai.name, model=ai.model, used_ai=True, unsupported=unsupported)
+    return Output(text=text, subject=subject, provider=ai.name, model=ai.model, used_ai=True, unsupported=unsupported, shortened=shortened)
 
 
 def _is_plain(req: Request) -> bool:
@@ -136,11 +138,14 @@ def _unwrap(s: str) -> str:
 
 
 def _split_subject(s: str) -> tuple[str | None, str]:
-    first, _, rest = s.partition("\n")
-    line = first.strip().strip("*").strip()
-    if line[:8].lower() != "subject:":
-        return None, s
-    return line[8:].strip("*").strip(), rest.strip()
+    """Takes the subject line off an email. Small models sometimes repeat the instruction above it, so that is dropped."""
+    rest = s
+    for _ in range(3):
+        first, _, rest = rest.lstrip().partition("\n")
+        line = first.strip().strip("*").strip()
+        if line[:8].lower() == "subject:":
+            return line[8:].strip("*").strip(), rest.strip()
+    return None, s
 
 
 def split_text(s: str, limit: int = PIECE_CHARS) -> list[str]:

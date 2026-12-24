@@ -11,7 +11,9 @@ DEV_SECRET = "development-only-secret-do-not-use-in-production"  # noqa: S105
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="VOICEFLOW_", env_file=(Path(__file__).resolve().parents[2] / ".env", ".env"), extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="VOICEFLOW_", env_file=(Path(__file__).resolve().parents[2] / ".env", ".env"), extra="ignore"
+    )
 
     env: Literal["development", "production"] = "development"
     # Used by `python -m voiceflow_api`. In a container the host must be 0.0.0.0.

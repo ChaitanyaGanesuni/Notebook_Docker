@@ -112,6 +112,9 @@ pub struct TransformOutput {
     pub used_ai: bool,
     /// Numbers, dates and names in the result that the speaker did not say.
     pub unsupported: Vec<String>,
+    /// Set when a mode that keeps everything has left a noticeable part out.
+    #[serde(default)]
+    pub shortened: bool,
 }
 
 pub fn build_prompt(req: &TransformRequest) -> Result<(String, String)> {
@@ -199,13 +202,14 @@ pub async fn run(req: &TransformRequest, terms: &[Term], ai: Option<&dyn ChatMod
         ask(ai, &TransformRequest { text: notes.join("\n"), ..req.clone() }).await?
     };
 
-    if mode.own_words && is_plain(req) && !fidelity::keeps_own_words(&req.text, &text) {
+    let shortened = mode.strict && is_plain(req) && fidelity::leaves_out(&req.text, &text);
+    if mode.own_words && is_plain(req) && (shortened || !fidelity::keeps_own_words(&req.text, &text)) {
         return Ok(offline(dictionary::apply(&cleanup::clean(&req.text), terms)));
     }
     let text = dictionary::apply(&enforce_guard(mode, &req.text, &text), terms);
     let unsupported = fidelity::unsupported(&req.text, &text, mode.translates || req.target_language.is_some());
     let (subject, text) = if mode.format == "email" { split_subject(&text) } else { (None, text) };
-    Ok(TransformOutput { text, subject, provider: ai.name().into(), model: ai.model().into(), used_ai: true, unsupported })
+    Ok(TransformOutput { text, subject, provider: ai.name().into(), model: ai.model().into(), used_ai: true, unsupported, shortened })
 }
 
 /// True when nothing else was asked for that would change the wording.
@@ -273,15 +277,18 @@ fn unwrap_answer(s: &str) -> String {
     t.to_string()
 }
 
+/// Takes the subject line off an email. Small models sometimes repeat the instruction above it, so that is dropped.
 fn split_subject(s: &str) -> (Option<String>, String) {
-    let (first, rest) = s.split_once('\n').unwrap_or((s, ""));
-    let line = first.trim().trim_matches('*').trim();
-    match line.get(..8) {
-        Some(p) if p.eq_ignore_ascii_case("subject:") => {
-            (Some(line[8..].trim_matches('*').trim().to_string()), rest.trim().to_string())
+    let mut rest = s;
+    for _ in 0..3 {
+        let (first, after) = rest.trim_start().split_once('\n').unwrap_or((rest.trim_start(), ""));
+        let line = first.trim().trim_matches('*').trim();
+        if line.get(..8).is_some_and(|p| p.eq_ignore_ascii_case("subject:")) {
+            return (Some(line[8..].trim_matches('*').trim().to_string()), after.trim().to_string());
         }
-        _ => (None, s.to_string()),
+        rest = after;
     }
+    (None, s.to_string())
 }
 
 /// Splits at paragraph or sentence ends, keeping every character of content.
@@ -447,6 +454,14 @@ mod tests {
         for c in cases {
             assert_eq!(enforce_guard(catalog().mode(&c.mode).unwrap(), &c.source, &c.output), c.expect, "{}", c.name);
         }
+    }
+
+    #[test]
+    fn finds_the_subject() {
+        let some = |a: &str, b: &str| (Some(a.to_string()), b.to_string());
+        assert_eq!(split_subject("**Subject:** Hi\n\nHello,"), some("Hi", "Hello,"));
+        assert_eq!(split_subject("Write the email the speaker describes.\n\nSubject: Hi\nHello,"), some("Hi", "Hello,"));
+        assert_eq!(split_subject("Hello,\n\nIt is late."), (None, "Hello,\n\nIt is late.".into()));
     }
 
     #[test]

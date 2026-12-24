@@ -17,14 +17,22 @@ const FORMAT_WORDS: &[&str] = &[
     "sir", "madam", "owner", "due", "not", "provided", "critical", "high", "medium", "low", "api", "ok",
 ];
 
+/// "Hundred", "thousand" and larger in Hindi and Telugu.
+const INDIC_SCALES: &[&str] = &["सौ", "हज़ार", "हजार", "लाख", "करोड़", "వంద", "వేల", "వేలు", "వెయ్యి", "లక్ష", "కోట్ల", "కోటి"];
+
 pub fn unsupported(source: &str, output: &str, translated: bool) -> Vec<String> {
-    let src_words: Vec<String> = words(source).map(|w| w.to_lowercase()).collect();
+    let src_words: Vec<String> = words(source).map(|w| singular_owner(&w.to_lowercase()).to_string()).collect();
     let src_set: HashSet<&str> = src_words.iter().map(String::as_str).collect();
     let src_stems: HashSet<&str> = src_words.iter().map(|w| stem(w)).collect();
     let src_joined: String = src_words.concat();
     let src_numbers = numbers(&src_words);
     // Names change script or spelling in translation, so only numbers can be compared.
     let compare_names = !translated && source.chars().filter(|c| c.is_alphabetic()).all(|c| (c as u32) < 0x250);
+
+    // Number words are read in English only. In other languages "दस" becomes "10" rightly, so small numbers
+    // are not questioned there, nor larger ones when the speaker used such words.
+    let scale_words = INDIC_SCALES.iter().any(|w| source.contains(w));
+    let may_be_words = |digits: &str| !compare_names && (scale_words || digits.parse::<u64>().is_ok_and(|n| n <= 100));
 
     let mut found: Vec<String> = Vec::new();
     let mut report = |w: &str| {
@@ -45,11 +53,11 @@ pub fn unsupported(source: &str, output: &str, translated: bool) -> Vec<String> 
                 continue;
             }
             let lower = w.to_lowercase();
-            let base = lower.trim_end_matches("'s").trim_end_matches("’s");
+            let base = singular_owner(&lower);
             let capital = w.chars().next().is_some_and(char::is_uppercase);
             if w.chars().any(char::is_numeric) {
                 let digits = digits_of(w);
-                if !src_numbers.contains(&digits) && !src_joined.contains(&lower.replace([',', '-'], "")) {
+                if !src_numbers.contains(&digits) && !may_be_words(&digits) && !src_joined.contains(&lower.replace([',', '-'], "")) {
                     report(w);
                 }
             } else if DATE_WORDS.contains(&base) && !(base == "march" && !capital) {
@@ -72,6 +80,11 @@ pub fn unsupported(source: &str, output: &str, translated: bool) -> Vec<String> 
     found
 }
 
+/// "Priya's" is "priya".
+fn singular_owner(w: &str) -> &str {
+    w.strip_suffix("'s").or_else(|| w.strip_suffix("’s")).unwrap_or(w)
+}
+
 /// Whether a cleaned-up text is still the speaker's own words, and not a reply to them or a new composition.
 pub fn keeps_own_words(source: &str, output: &str) -> bool {
     let src: Vec<String> = words(source).map(str::to_lowercase).collect();
@@ -80,6 +93,18 @@ pub fn keeps_own_words(source: &str, output: &str) -> bool {
     let new = out.iter().filter(|w| !stems.contains(stem(w)) && !numbers.contains(&digits_of(w))).count();
     // Grammar fixes change a few words, so a few are always allowed.
     out.len() <= src.len() * 13 / 10 + 3 && new <= 2 + out.len() * 3 / 10
+}
+
+/// Whether a noticeable part of what was said is absent from a text that should keep all of it.
+pub fn leaves_out(source: &str, output: &str) -> bool {
+    // As stems. Short words, corrections and spoken commands such as "new paragraph" may go.
+    const COMMANDS: &[&str] = &["head", "paragraph", "bullet", "point", "actually", "basically", "sorry", "lik", "know", "mean"];
+    let long = |s: &str| -> HashSet<String> {
+        words(s).map(str::to_lowercase).filter(|w| w.chars().count() > 3).map(|w| stem(&w).to_string()).filter(|w| !COMMANDS.contains(&w.as_str())).collect()
+    };
+    let (said, kept) = (long(source), long(output));
+    let absent = said.iter().filter(|w| !kept.contains(*w) && numbers(&[w.to_string()]).is_empty()).count();
+    absent >= 4 && absent * 4 > said.len()
 }
 
 /// "returning", "returns" and "returned" share a stem.
@@ -172,6 +197,8 @@ mod tests {
         name: String,
         source: String,
         output: String,
+        #[serde(default)]
+        translated: bool,
         expect: Vec<String>,
     }
 
@@ -179,7 +206,7 @@ mod tests {
     fn shared_cases() {
         let cases: Vec<Case> = serde_json::from_str(include_str!("../../../../packages/shared/fidelity_cases.json")).unwrap();
         for c in cases {
-            assert_eq!(unsupported(&c.source, &c.output, false), c.expect, "{}", c.name);
+            assert_eq!(unsupported(&c.source, &c.output, c.translated), c.expect, "{}", c.name);
         }
     }
 
@@ -195,6 +222,21 @@ mod tests {
         let cases: Vec<Case> = serde_json::from_str(include_str!("../../../../packages/shared/own_words_cases.json")).unwrap();
         for c in cases {
             assert_eq!(keeps_own_words(&c.source, &c.output), c.kept, "{}", c.name);
+        }
+    }
+
+    #[test]
+    fn left_out() {
+        #[derive(Deserialize)]
+        struct Case {
+            name: String,
+            source: String,
+            output: String,
+            shortened: bool,
+        }
+        let cases: Vec<Case> = serde_json::from_str(include_str!("../../../../packages/shared/shortened_cases.json")).unwrap();
+        for c in cases {
+            assert_eq!(leaves_out(&c.source, &c.output), c.shortened, "{}", c.name);
         }
     }
 

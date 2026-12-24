@@ -29,7 +29,7 @@ export const idle: Session = { take: 0, phase: "idle", stage: null, progress: 0,
 
 export const outcome: Outcome = {
   transcription_id: "t1", raw_text: "um send it to Priya", text: "Send it to Priya.", subject: null, mode: "clean", language: "en", duration_ms: 2100,
-  provider: "On this computer", used_ai: false, unsupported: [], transform_error: null, delivery: null, delivered: false,
+  provider: "On this computer", used_ai: false, unsupported: [], shortened: false, transform_error: null, delivery: null, delivered: false,
 };
 
 type Handler = (args: Record<string, unknown>) => unknown;

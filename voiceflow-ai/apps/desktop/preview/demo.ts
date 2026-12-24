@@ -33,7 +33,7 @@ const boot = (): Bootstrap => ({
 
 const SAID = "um hi Priya so the release is uh ready for testing I fixed the login timeout and the the export bug could you check it on staging before Friday and let me know if anything looks off thanks";
 const EMAIL = "Hi Priya,\n\nThe release is ready for testing. I fixed the login timeout and the export bug.\n\nCould you check it on staging before Friday and let me know if anything looks off?\n\nThanks";
-const outcome: Outcome = { transcription_id: "t0", raw_text: SAID, text: EMAIL, subject: "Release ready for testing", mode: "email", language: "en", duration_ms: 14_200, provider: "On this computer", used_ai: true, unsupported: [], transform_error: null, delivery: null, delivered: false };
+const outcome: Outcome = { transcription_id: "t0", raw_text: SAID, text: EMAIL, subject: "Release ready for testing", mode: "email", language: "en", duration_ms: 14_200, provider: "On this computer", used_ai: true, unsupported: [], shortened: false, transform_error: null, delivery: null, delivered: false };
 
 const row = (id: number, h: number, mode: string, text: string, app: string | null, language = "en"): Transcription => ({
   id: `t${id}`, raw_text: SAID, final_text: text, mode, language, segments: [{ start_ms: 0, end_ms: 4000, text: "Hi Priya, so the release is ready for testing." }, { start_ms: 4200, end_ms: 11_000, text: "I fixed the login timeout and the export bug." }],
@@ -124,7 +124,7 @@ const handlers: Record<string, (a: any) => unknown> = {
   mic_test_start: () => speak(true),
   mic_test_stop: () => speak(false),
   analytics: () => ({ words: 48_213, sessions: 612, audio_ms: 19_800_000, minutes_saved_estimate: 875, typing_wpm: 40, languages: [{ key: "en", value: 471 }, { key: "hi", value: 118 }, { key: "te", value: 23 }], modes: [{ key: "clean", value: 262 }, { key: "email", value: 148 }, { key: "whatsapp", value: 91 }, { key: "jira_ticket", value: 64 }, { key: "translate", value: 47 }], daily: days, monthly: months }),
-  transform: (a) => new Promise((r) => setTimeout(() => r({ text: a.request.mode === "bullets" ? "- The release is ready for testing.\n- The login timeout is fixed.\n- The export bug is fixed.\n- Please check it on staging before Friday." : "The release is ready for testing. I fixed the login timeout and the export bug. Please check it on staging before Friday, and tell me if anything looks off.", subject: null, provider: "Ollama", model: "llama3.1", used_ai: true, unsupported: [] }), 1800)),
+  transform: (a) => new Promise((r) => setTimeout(() => r({ text: a.request.mode === "bullets" ? "- The release is ready for testing.\n- The login timeout is fixed.\n- The export bug is fixed.\n- Please check it on staging before Friday." : "The release is ready for testing. I fixed the login timeout and the export bug. Please check it on staging before Friday, and tell me if anything looks off.", subject: null, provider: "Ollama", model: "llama3.1", used_ai: true, unsupported: [], shortened: false }), 1800)),
 };
 
 export function installDemo() {

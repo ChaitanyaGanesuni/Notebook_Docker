@@ -28,7 +28,7 @@ export function Dictate() {
   const mine = owner === "dictate" || !session;
   const phase = mine ? (session?.phase ?? "idle") : "idle";
   const outcome = mine && phase === "completed" ? session?.outcome : null;
-  const initial = useMemo(() => outcome && { text: outcome.text, subject: outcome.subject, mode: outcome.mode, unsupported: outcome.unsupported }, [session?.take, !!outcome]); // eslint-disable-line
+  const initial = useMemo(() => outcome && { text: outcome.text, subject: outcome.subject, mode: outcome.mode, unsupported: outcome.unsupported, shortened: outcome.shortened }, [session?.take, !!outcome]); // eslint-disable-line
   const sky = SKY[phase]!;
   const live = phase === "recording" || phase === "paused";
   // While the words are being found, the sun sets as the work progresses.

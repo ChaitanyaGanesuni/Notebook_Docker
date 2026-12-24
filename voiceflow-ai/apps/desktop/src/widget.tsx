@@ -177,7 +177,7 @@ function Sent({ text }: { text: string | null }) {
 
 function Done({ s }: { s: Session }) {
   const o = s.outcome!;
-  const note = o.delivery ?? o.transform_error?.message ?? (o.unsupported.length ? `Check ${o.unsupported.join(", ")}. You didn’t say ${o.unsupported.length === 1 ? "it" : "them"}.` : null);
+  const note = o.delivery ?? o.transform_error?.message ?? (o.unsupported.length ? `Check ${o.unsupported.join(", ")}. You didn’t say ${o.unsupported.length === 1 ? "it" : "them"}.` : o.shortened ? "Some of what you said may be missing here." : null);
   return (
     <Card>
       <div className="-mt-1 -mr-1 flex items-center">
@@ -193,7 +193,7 @@ function Done({ s }: { s: Session }) {
       <div className="max-h-48 overflow-y-auto pt-1 pr-1 pb-5 [mask-image:linear-gradient(black_calc(100%-1.5rem),transparent)]">
         <InkText text={joinSubject(o.subject, o.text)} className="font-serif text-[1.12rem] leading-relaxed" />
       </div>
-      {note && <p className={cx("mb-3 rounded-xl px-3 py-2 text-sm", o.transform_error ? "bg-voice-wash" : o.unsupported.length && !o.delivery ? "bg-marker" : "bg-accent-wash")}>{note}</p>}
+      {note && <p className={cx("mb-3 rounded-xl px-3 py-2 text-sm", o.transform_error ? "bg-voice-wash" : (o.unsupported.length || o.shortened) && !o.delivery ? "bg-marker" : "bg-accent-wash")}>{note}</p>}
       <div className="flex items-center gap-1">
         {s.target && (
           <Action main onClick={() => run(api.insert)}>

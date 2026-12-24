@@ -1,0 +1,32 @@
+[
+  {
+    "name": "a sentence is gone",
+    "source": "heading why voice matters people speak about three times faster than they type new paragraph the hard part is not the speed it is the cleanup nobody wants to read a raw transcript bullet point remove the fillers bullet point keep the meaning",
+    "output": "## Why Voice Matters\nThe hard part is not the speed, it is the cleanup. Nobody wants to read a raw transcript. Remove the fillers. Keep the meaning.",
+    "shortened": true
+  },
+  {
+    "name": "only commands are gone",
+    "source": "heading why voice matters people speak about three times faster than they type new paragraph the hard part is not the speed it is the cleanup nobody wants to read a raw transcript bullet point remove the fillers bullet point keep the meaning",
+    "output": "## Why voice matters\n\nPeople speak about 3 times faster than they type.\n\nThe hard part is not the speed. It is the cleanup. Nobody wants to read a raw transcript.\n\n- Remove the fillers\n- Keep the meaning",
+    "shortened": false
+  },
+  {
+    "name": "fillers and a correction are gone",
+    "source": "um so let's meet on Tuesday no sorry actually Wednesday at the office you know after lunch",
+    "output": "Let's meet on Wednesday at the office after lunch.",
+    "shortened": false
+  },
+  {
+    "name": "Hindi kept",
+    "source": "नमस्ते कल की मीटिंग दस बजे है सबको अपना अपडेट तैयार रखना है",
+    "output": "नमस्ते, कल की मीटिंग दस बजे है। सबको अपना अपडेट तैयार रखना है।",
+    "shortened": false
+  },
+  {
+    "name": "Hindi summarised",
+    "source": "नमस्ते कल की मीटिंग दस बजे है सबको अपना अपडेट तैयार रखना है और ग्राहक के सवालों की सूची साथ लानी है",
+    "output": "नमस्ते, कल मीटिंग है।",
+    "shortened": true
+  }
+]

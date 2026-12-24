@@ -177,7 +177,9 @@ def remove(id: uuid.UUID, user: CurrentUser, db: Db) -> None:
 
 @router.post("/transformations", tags=["Transformation"], dependencies=[limit_user("transform", 60)])
 def transform(body: TransformationIn, user: CurrentUser, db: Db, request: Request) -> TransformationOut:
-    """Rewrites text in one of the modes. `unsupported` lists names and numbers in the result that are not in the text."""
+    """Rewrites text in one of the modes. `unsupported` lists names and numbers in the result that are not in the text.
+
+    `shortened` is true when a mode that keeps everything has left a noticeable part out."""
     mode = CATALOG.mode(body.mode)
     req = engine.Request(**body.model_dump())
     # Refuses missing instructions and unknown languages before anything is counted.

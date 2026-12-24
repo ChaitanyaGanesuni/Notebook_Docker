@@ -42,6 +42,7 @@ pub struct Outcome {
     pub provider: String,
     pub used_ai: bool,
     pub unsupported: Vec<String>,
+    pub shortened: bool,
     /// Set when the transcript is good but the AI step failed, so the user still gets their words.
     pub transform_error: Option<VfError>,
     /// What happened to the text: "Inserted into Notepad", "Copied. Press Ctrl+V to paste."
