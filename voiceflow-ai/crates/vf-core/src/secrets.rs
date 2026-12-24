@@ -17,7 +17,10 @@ const SERVICE: &str = "VoiceFlow AI";
 pub struct SystemStore;
 
 fn fail(e: keyring::Error) -> VfError {
-    VfError::SecretStore(e.to_string())
+    VfError::SecretStore(match e {
+        keyring::Error::NoDefaultStore => "no keyring service is running.".into(),
+        e => e.to_string(),
+    })
 }
 
 impl SecretStore for SystemStore {

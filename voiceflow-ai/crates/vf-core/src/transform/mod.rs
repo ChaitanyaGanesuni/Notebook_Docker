@@ -43,6 +43,9 @@ pub struct Mode {
     /// Keeps the original wording and order, so long text can be processed piece by piece.
     #[serde(default)]
     pub strict: bool,
+    /// The result must consist of what was said. If the AI writes something else, its answer is not used.
+    #[serde(default)]
+    pub own_words: bool,
     #[serde(default)]
     pub translates: bool,
     #[serde(default)]
@@ -196,10 +199,23 @@ pub async fn run(req: &TransformRequest, terms: &[Term], ai: Option<&dyn ChatMod
         ask(ai, &TransformRequest { text: notes.join("\n"), ..req.clone() }).await?
     };
 
+    if mode.own_words && is_plain(req) && !fidelity::keeps_own_words(&req.text, &text) {
+        return Ok(offline(dictionary::apply(&cleanup::clean(&req.text), terms)));
+    }
     let text = dictionary::apply(&enforce_guard(mode, &req.text, &text), terms);
     let unsupported = fidelity::unsupported(&req.text, &text, mode.translates || req.target_language.is_some());
     let (subject, text) = if mode.format == "email" { split_subject(&text) } else { (None, text) };
     Ok(TransformOutput { text, subject, provider: ai.name().into(), model: ai.model().into(), used_ai: true, unsupported })
+}
+
+/// True when nothing else was asked for that would change the wording.
+fn is_plain(req: &TransformRequest) -> bool {
+    let c = catalog();
+    let changes = |list: &[Choice], id: &Option<String>| list.iter().any(|x| Some(&x.id) == id.as_ref() && !x.instruction.is_empty());
+    req.target_language.is_none()
+        && req.instructions.as_deref().is_none_or(|i| i.trim().is_empty())
+        && !changes(&c.tones, &req.tone)
+        && !changes(&c.lengths, &req.length)
 }
 
 /// Empties a guarded section when nothing in the dictation supports it. Prompts ask for this too,
@@ -369,6 +385,17 @@ mod tests {
         assert_eq!(out.unsupported, ["Friday"]);
     }
 
+    #[tokio::test]
+    async fn cleaning_up_never_becomes_writing_something_else() {
+        let said = "um write an email to the team saying the release is late";
+        let email = "Subject: Release delay\n\nDear team,\n\nI am sorry to say that our release will be a little later than planned.\n\nBest wishes,\n[Your Name]";
+        let out = run(&req("clean", said), &[], Some(&Scripted::new(vec![Ok(email.into())]))).await.unwrap();
+        assert_eq!((out.text.as_str(), out.used_ai), ("Write an email to the team saying the release is late.", false));
+        // Asking for another language changes the words on purpose.
+        let r = TransformRequest { target_language: Some("hi".into()), ..req("clean", said) };
+        assert!(run(&r, &[], Some(&Scripted::new(vec![Ok("टीम को ईमेल लिखें।".into())]))).await.unwrap().used_ai);
+    }
+
     #[tokio::test(start_paused = true)]
     async fn retries_outages_but_not_bad_keys() {
         let ai = Scripted::new(vec![Err(VfError::Network("x".into())), Err(VfError::Timeout("x".into())), Ok("Done.".into())]);
@@ -383,7 +410,7 @@ mod tests {
         let n = split_text(&text).len();
         assert!(n >= 3);
         assert_eq!(split_text(&text).join(" ").len(), text.trim().len());
-        let ai = Scripted::new((0..n).map(|i| Ok(format!("part {i}"))).collect());
+        let ai = Scripted::new((0..n).map(|_| Ok("This is one sentence about the build.".into())).collect());
         run(&req("clean", &text), &[], Some(&ai)).await.unwrap();
         assert_eq!(ai.1.lock().unwrap().len(), n);
         // A summary needs one more call to combine the notes.

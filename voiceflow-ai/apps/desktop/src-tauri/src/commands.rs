@@ -170,7 +170,7 @@ pub fn session_stop(app: AppHandle) -> Result<()> {
     dictation::stop(&app)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn session_pause(app: AppHandle, state: S) -> Result<()> {
     lock(&state.session).pause()?;
     if let Some(r) = lock(&state.recorder).as_ref() {
@@ -180,7 +180,7 @@ pub fn session_pause(app: AppHandle, state: S) -> Result<()> {
     Ok(())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn session_resume(app: AppHandle, state: S) -> Result<()> {
     lock(&state.session).resume()?;
     if let Some(r) = lock(&state.recorder).as_ref() {
@@ -196,7 +196,7 @@ pub fn session_cancel(app: AppHandle) {
 }
 
 /// Runs the last recording again, optionally on this computer instead of the usual service.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn session_retry(app: AppHandle, state: S, on_device: bool) -> Result<()> {
     if on_device {
         let mut s = state.db.settings()?;

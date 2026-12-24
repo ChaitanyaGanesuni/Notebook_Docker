@@ -1,5 +1,5 @@
 {
   "extends": "../../packages/ui/tsconfig.json",
-  "compilerOptions": { "resolveJsonModule": true, "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"] },
+  "compilerOptions": { "resolveJsonModule": true, "types": ["node", "vite/client"] },
   "include": ["src", "e2e", "*.config.ts"]
 }

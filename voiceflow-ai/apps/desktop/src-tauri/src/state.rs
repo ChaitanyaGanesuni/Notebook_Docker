@@ -28,6 +28,8 @@ pub struct AppState {
     pub last_clip: Mutex<Option<Arc<AudioClip>>>,
     pub target: Mutex<Option<WindowRef>>,
     pub inserter: Option<SystemInserter>,
+    /// The registered dictation shortcut, or why it could not be registered.
+    pub shortcut: Mutex<Option<tauri_plugin_global_shortcut::Shortcut>>,
     pub shortcut_error: Mutex<Option<String>>,
     pub download_cancel: Mutex<Option<Arc<AtomicBool>>>,
     pub file_job: AtomicU64,
@@ -51,6 +53,7 @@ impl AppState {
             last_clip: Default::default(),
             target: Default::default(),
             inserter: vf_platform::system(),
+            shortcut: Default::default(),
             shortcut_error: Default::default(),
             download_cancel: Default::default(),
             file_job: Default::default(),

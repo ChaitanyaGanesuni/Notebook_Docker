@@ -6,7 +6,7 @@ use vf_core::db::{LlmSource, ProviderConfig, ProviderKind, Settings, SttSource};
 use vf_core::llm::{ChatModel, OpenAiChat};
 use vf_core::stt::{models, openai::OpenAiTranscriber, Transcriber};
 use vf_core::transform::{self, TransformOutput, TransformRequest};
-use vf_core::{Result, VfError};
+use vf_core::{http, Result, VfError};
 
 /// Services with known addresses. "custom" covers everything else.
 pub const PRESETS: &[(&str, &str, &str, &str, &str)] = &[
@@ -28,7 +28,14 @@ pub fn label(p: &ProviderConfig) -> String {
 fn configured(state: &AppState, kind: ProviderKind) -> Result<(ProviderConfig, Option<String>)> {
     let what = if kind == ProviderKind::Stt { "A transcription service" } else { "An AI provider" };
     let p = state.db.provider(kind)?.ok_or_else(|| VfError::ProviderNotConfigured(what.into()))?;
-    let key = state.secrets.get(kind.secret())?;
+    let key = match state.secrets.get(kind.secret()) {
+        // A model on this computer usually has no key, so it must work without a credential store too.
+        Err(e) if http::is_this_computer(&p.base_url) => {
+            tracing::warn!("{e}");
+            None
+        }
+        r => r?,
+    };
     Ok((p, key))
 }
 
@@ -70,12 +77,8 @@ pub fn speech_destination(state: &AppState, s: &Settings) -> Option<String> {
     match s.stt_source {
         SttSource::Local => None,
         SttSource::Cloud => Some("VoiceFlow Cloud".into()),
-        SttSource::Api => state.db.provider(ProviderKind::Stt).ok().flatten().filter(|p| !is_this_computer(&p.base_url)).map(|p| label(&p)),
+        SttSource::Api => state.db.provider(ProviderKind::Stt).ok().flatten().filter(|p| !http::is_this_computer(&p.base_url)).map(|p| label(&p)),
     }
-}
-
-fn is_this_computer(url: &str) -> bool {
-    ["http://localhost", "http://127.0.0.1", "http://[::1]"].iter().any(|p| url.starts_with(p))
 }
 
 pub fn has_ai(state: &AppState, s: &Settings) -> bool {
@@ -95,7 +98,9 @@ pub async fn transform(state: &AppState, s: &Settings, mut req: TransformRequest
             if req.text.trim().is_empty() {
                 return Err(VfError::InvalidInput("There is no text to work with yet.".into()));
             }
-            cloud(state, s)?.transform(&req).await
+            let out = cloud(state, s)?.transform(&req).await?;
+            // The service rejected what its AI wrote, so tidy the words here.
+            if out.used_ai { Ok(out) } else { transform::run(&req, &terms, None).await }
         }
         LlmSource::Api if needs_ai => {
             let (p, key) = configured(state, ProviderKind::Llm)?;

@@ -8,6 +8,8 @@ use std::time::Duration;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{App, AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition};
+use std::sync::mpsc::{channel, Sender};
+use std::sync::OnceLock;
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Shortcut, ShortcutState};
 use vf_core::session::Phase;
 
@@ -68,34 +70,53 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
 /// because this also runs at startup when no window is listening yet.
 pub fn register_shortcut(app: &AppHandle, keys: &str) -> bool {
     let gs = app.global_shortcut();
-    let _ = gs.unregister_all();
+    let state = app.state::<AppState>();
+    // Not `unregister_all`: it keeps the plugin's lock while it waits for the thread that delivers key presses.
+    if let Some(old) = lock(&state.shortcut).take() {
+        let _ = gs.unregister(old);
+    }
     let result = keys.parse::<Shortcut>().map_err(|_| format!("“{keys}” is not a valid shortcut.")).and_then(|s| {
         gs.on_shortcut(s, |app, _, e| {
             if e.state == ShortcutState::Pressed {
-                dictation::toggle(app);
+                on_key(app, dictation::toggle);
             }
         })
+        .map(|()| s)
         .map_err(|e| {
             tracing::warn!("shortcut: {e}");
             format!("{keys} is already used by another app. Choose a different shortcut.")
         })
     });
     let ok = result.is_ok();
-    *lock(&app.state::<AppState>().shortcut_error) = result.err();
+    *lock(&state.shortcut_error) = result.as_ref().err().cloned();
+    *lock(&state.shortcut) = result.ok();
     ok
+}
+
+/// Runs what a key press asks for, one after another, on a thread of its own. The thread that delivers key
+/// presses must stay free: the main thread waits for it when Escape is registered, and the action waits for
+/// the main thread when it shows the widget.
+fn on_key(app: &AppHandle, action: fn(&AppHandle)) {
+    static QUEUE: OnceLock<Sender<fn(&AppHandle)>> = OnceLock::new();
+    let queue = QUEUE.get_or_init(|| {
+        let (tx, rx) = channel::<fn(&AppHandle)>();
+        let app = app.clone();
+        std::thread::spawn(move || rx.iter().for_each(|action| action(&app)));
+        tx
+    });
+    let _ = queue.send(action);
 }
 
 /// Escape cancels, but only while recording, so other apps keep it the rest of the time.
 pub fn grab_escape(app: &AppHandle, on: bool) {
     let app = app.clone();
-    // Not from inside a shortcut handler, which holds the plugin's lock.
     std::thread::spawn(move || {
         let esc = Shortcut::new(None, Code::Escape);
         let gs = app.global_shortcut();
         if on && !gs.is_registered(esc) {
             let r = gs.on_shortcut(esc, |app, _, e| {
                 if e.state == ShortcutState::Pressed {
-                    dictation::cancel(app);
+                    on_key(app, dictation::cancel);
                 }
             });
             if let Err(e) = r {

@@ -72,6 +72,16 @@ pub fn unsupported(source: &str, output: &str, translated: bool) -> Vec<String> 
     found
 }
 
+/// Whether a cleaned-up text is still the speaker's own words, and not a reply to them or a new composition.
+pub fn keeps_own_words(source: &str, output: &str) -> bool {
+    let src: Vec<String> = words(source).map(str::to_lowercase).collect();
+    let out: Vec<String> = words(output).map(str::to_lowercase).collect();
+    let (stems, numbers) = (src.iter().map(|w| stem(w)).collect::<HashSet<_>>(), numbers(&src));
+    let new = out.iter().filter(|w| !stems.contains(stem(w)) && !numbers.contains(&digits_of(w))).count();
+    // Grammar fixes change a few words, so a few are always allowed.
+    out.len() <= src.len() * 13 / 10 + 3 && new <= 2 + out.len() * 3 / 10
+}
+
 /// "returning", "returns" and "returned" share a stem.
 fn stem(w: &str) -> &str {
     ["ing", "ed", "es", "s", "e"].iter().find_map(|x| w.strip_suffix(x).filter(|r| r.len() >= 3)).unwrap_or(w)
@@ -170,6 +180,21 @@ mod tests {
         let cases: Vec<Case> = serde_json::from_str(include_str!("../../../../packages/shared/fidelity_cases.json")).unwrap();
         for c in cases {
             assert_eq!(unsupported(&c.source, &c.output, false), c.expect, "{}", c.name);
+        }
+    }
+
+    #[test]
+    fn own_words() {
+        #[derive(Deserialize)]
+        struct Case {
+            name: String,
+            source: String,
+            output: String,
+            kept: bool,
+        }
+        let cases: Vec<Case> = serde_json::from_str(include_str!("../../../../packages/shared/own_words_cases.json")).unwrap();
+        for c in cases {
+            assert_eq!(keeps_own_words(&c.source, &c.output), c.kept, "{}", c.name);
         }
     }
 

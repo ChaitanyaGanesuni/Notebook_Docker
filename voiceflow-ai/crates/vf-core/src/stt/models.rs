@@ -30,15 +30,15 @@ pub const MODELS: &[ModelInfo] = &[
         bytes: 147_951_465, sha256: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
     },
     ModelInfo {
-        id: "small-q5_1", label: "Small", note: "Good English and usable Hindi on most laptops.",
+        id: "small-q5_1", label: "Small", note: "Accurate English. Hindi is understandable, with mistakes.",
         bytes: 190_085_487, sha256: "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
     },
     ModelInfo {
-        id: "medium-q5_0", label: "Medium", note: "More accurate Hindi and Telugu. Slow without a fast processor.",
+        id: "medium-q5_0", label: "Medium", note: "Better Hindi than Small, but slower than Large turbo on most computers.",
         bytes: 539_212_467, sha256: "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
     },
     ModelInfo {
-        id: "large-v3-turbo-q5_0", label: "Large turbo", note: "Most accurate for Hindi, Telugu and mixed speech.",
+        id: "large-v3-turbo-q5_0", label: "Large turbo", note: "The best choice for Hindi and Telugu. Needs a fast processor, and Telugu chosen as the spoken language.",
         bytes: 574_041_195, sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
     },
 ];

@@ -80,10 +80,18 @@ def run(req: Request, ai: ChatModel | None) -> Output:
         notes = [_ask(ai, Request(mode="custom", text=p, instructions=NOTES, vocabulary=req.vocabulary)) for p in split_text(req.text)]
         text = _ask(ai, replace(req, text="\n".join(notes)))
 
+    if mode.own_words and _is_plain(req) and not fidelity.keeps_own_words(req.text, text):
+        return Output(text=req.text.strip())
     text = enforce_guard(mode, req.text, text)
     unsupported = fidelity.unsupported(req.text, text, mode.translates or bool(req.target_language))
     subject, text = _split_subject(text) if mode.format == "email" else (None, text)
     return Output(text=text, subject=subject, provider=ai.name, model=ai.model, used_ai=True, unsupported=unsupported)
+
+
+def _is_plain(req: Request) -> bool:
+    """True when nothing else was asked for that would change the wording."""
+    c = CATALOG
+    return not (req.target_language or (req.instructions or "").strip() or c.tones.get(req.tone or "") or c.lengths.get(req.length or ""))
 
 
 def _ask(ai: ChatModel, req: Request) -> str:

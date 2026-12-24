@@ -20,11 +20,15 @@ pub fn client() -> reqwest::Client {
         .clone()
 }
 
+pub fn is_this_computer(url: &str) -> bool {
+    reqwest::Url::parse(url).is_ok_and(|u| matches!(u.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "::1")))
+}
+
 /// Accepts HTTPS anywhere, and plain HTTP only on this machine, so keys and speech are never sent in the clear.
 pub fn validate_base_url(url: &str) -> Result<String> {
     let trimmed = url.trim().trim_end_matches('/');
     let parsed = reqwest::Url::parse(trimmed).map_err(|_| VfError::InvalidInput(format!("“{trimmed}” is not a valid address.")))?;
-    let local = matches!(parsed.host_str(), Some("localhost" | "127.0.0.1" | "[::1]" | "::1"));
+    let local = is_this_computer(trimmed);
     match parsed.scheme() {
         "https" => Ok(trimmed.to_string()),
         "http" if local => Ok(trimmed.to_string()),

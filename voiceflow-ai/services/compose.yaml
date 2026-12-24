@@ -1,0 +1,24 @@
+# VoiceFlow Cloud with PostgreSQL. From the voiceflow-ai folder:
+#   docker compose -f services/compose.yaml --env-file .env up -d --build
+services:
+  api:
+    build: { context: .., dockerfile: services/Dockerfile }
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      VOICEFLOW_ENV: production
+      VOICEFLOW_HOST: 0.0.0.0
+      VOICEFLOW_PORT: 8000
+      VOICEFLOW_CORS_ORIGINS: ""
+      VOICEFLOW_DATABASE_URL: postgresql://voiceflow:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env, letters and digits only}@db:5432/voiceflow
+    # Reached only through your HTTPS proxy on the same machine.
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { POSTGRES_USER: voiceflow, POSTGRES_DB: voiceflow, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "voiceflow"], interval: 3s, retries: 20 }
+volumes:
+  db:

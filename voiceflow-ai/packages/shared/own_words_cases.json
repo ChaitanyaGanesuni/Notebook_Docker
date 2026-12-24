@@ -1,0 +1,56 @@
+[
+  {
+    "name": "an email instead of the sentence",
+    "source": "Write an email to the deployment team saying the production deployment is delayed because API validation failed. Ask them to investigate.",
+    "output": "Subject: Production Deployment Delayed - API Validation Failed\nDear Deployment Team,\nI hope this email finds you well.\nThe production deployment scheduled for today has been delayed due to an issue with API validation. Could you please investigate and let me know when we can expect the deployment to proceed?\nThank you,\n[Your Name]",
+    "kept": false
+  },
+  {
+    "name": "an answer instead of the question",
+    "source": "um what is the capital of France",
+    "output": "The capital of France is Paris, a city on the river Seine with more than two million people.",
+    "kept": false
+  },
+  {
+    "name": "fillers and stutters removed",
+    "source": "um so the the build is uh done and and we can ship it on Friday I think",
+    "output": "So the build is done, and we can ship it on Friday, I think.",
+    "kept": true
+  },
+  {
+    "name": "corrected grammar",
+    "source": "he don't knows when the reports was send to them clients",
+    "output": "He doesn't know when the reports were sent to the clients.",
+    "kept": true
+  },
+  {
+    "name": "number words written as digits",
+    "source": "we sold two hundred and fifty units in twenty twenty five",
+    "output": "We sold 250 units in 2025.",
+    "kept": true
+  },
+  {
+    "name": "self correction",
+    "source": "let's meet on Tuesday no sorry Wednesday at the office",
+    "output": "Let's meet on Wednesday at the office.",
+    "kept": true
+  },
+  {
+    "name": "Hindi punctuation",
+    "source": "नमस्ते कल की मीटिंग दस बजे है",
+    "output": "नमस्ते, कल की मीटिंग दस बजे है।",
+    "kept": true
+  },
+  {
+    "name": "translated instead of cleaned",
+    "source": "नमस्ते कल की मीटिंग दस बजे है और सबको आना है",
+    "output": "Hello, tomorrow's meeting is at ten o'clock and everyone has to come.",
+    "kept": false
+  },
+  {
+    "name": "very short",
+    "source": "ok thanks",
+    "output": "Okay, thanks.",
+    "kept": true
+  }
+]

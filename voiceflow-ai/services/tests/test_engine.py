@@ -8,7 +8,7 @@ import pytest
 from voiceflow_ai import AiError, OpenAiChat, Request, UnknownChoice, build_prompt, run
 from voiceflow_ai.catalog import CATALOG, shared_dir
 from voiceflow_ai.engine import enforce_guard, split_text
-from voiceflow_ai.fidelity import unsupported
+from voiceflow_ai.fidelity import keeps_own_words, unsupported
 
 from .conftest import FakeAi
 
@@ -30,6 +30,15 @@ def test_empties_sections_without_support(case):
 @pytest.mark.parametrize("case", shared("prompt_cases"), ids=lambda c: c["name"])
 def test_sends_the_same_prompt_as_the_desktop(case):
     assert list(build_prompt(Request(**case["request"]))) == [case["system"], case["user"]]
+
+
+@pytest.mark.parametrize("case", shared("own_words_cases"), ids=lambda c: c["name"])
+def test_cleaning_up_keeps_the_words(case):
+    assert keeps_own_words(case["source"], case["output"]) == case["kept"]
+    ai = FakeAi()
+    ai.answer = case["output"]
+    out = run(Request(mode="clean", text=case["source"]), ai)
+    assert (out.text, out.used_ai) == ((case["output"], True) if case["kept"] else (case["source"], False))
 
 
 def test_every_mode_builds_a_prompt():

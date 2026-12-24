@@ -24,6 +24,7 @@ class Mode:
     format: str
     instruction: str
     strict: bool = False
+    own_words: bool = False
     translates: bool = False
     needs_instructions: bool = False
     guard: dict | None = None

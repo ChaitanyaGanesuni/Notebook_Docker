@@ -1,0 +1,83 @@
+# Tests VoiceFlow AI and builds the Windows installer. It runs only when something in voiceflow-ai changes.
+name: VoiceFlow AI
+
+on:
+  push:
+    paths: ["voiceflow-ai/**", ".github/workflows/voiceflow.yml"]
+  pull_request:
+    paths: ["voiceflow-ai/**", ".github/workflows/voiceflow.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voiceflow-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: voiceflow-ai
+
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: voiceflow-ai/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: voiceflow-ai/pnpm-lock.yaml }
+      - uses: astral-sh/setup-uv@v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build:web
+      - run: uv sync --project services
+      - run: pnpm --filter @voiceflow/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @voiceflow/web e2e
+
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --project services
+      - run: uv run ruff check . && uv run ruff format --check .
+        working-directory: voiceflow-ai/services
+      - run: uv run pytest -n auto
+        working-directory: voiceflow-ai/services
+      - run: uv run pytest -n auto
+        working-directory: voiceflow-ai/services
+        env: { VOICEFLOW_TEST_DATABASE_URL: "postgresql://postgres:test@localhost:5432" }
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: voiceflow-ai/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: voiceflow-ai/pnpm-lock.yaml }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: voiceflow-ai }
+      - run: pnpm install --frozen-lockfile
+      - run: cargo test --workspace
+      # Types into the real Notepad and reads the text back.
+      - run: cargo test -p vf-platform --test desktop -- --ignored --test-threads=1
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: voiceflow-ai/target/release/bundle/nsis/*.exe
+          if-no-files-found: error

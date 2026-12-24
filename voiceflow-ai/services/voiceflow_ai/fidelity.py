@@ -91,6 +91,15 @@ def unsupported(source: str, output: str, translated: bool) -> list[str]:
     return found
 
 
+def keeps_own_words(source: str, output: str) -> bool:
+    """Whether a cleaned-up text is still the speaker's own words, and not a reply to them or a new composition."""
+    src, out = ([w.lower() for w in _words(s)] for s in (source, output))
+    stems, numbers = set(map(_stem, src)), _numbers(src)
+    new = sum(_stem(w) not in stems and _digits(w) not in numbers for w in out)
+    # Grammar fixes change a few words, so a few are always allowed.
+    return len(out) <= len(src) * 13 // 10 + 3 and new <= 2 + len(out) * 3 // 10
+
+
 def _trim(w: str) -> str:
     start, end = 0, len(w)
     while start < end and not w[start].isalnum():
