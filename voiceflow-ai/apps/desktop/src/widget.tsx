@@ -240,4 +240,8 @@ function Failed({ s }: { s: Session }) {
 }
 
 const mount = document.getElementById("root");
-if (mount) createRoot(mount).render(<Widget />);
+if (mount) {
+  const show = () => createRoot(mount).render(<Widget />);
+  // The size follows the text, so the font comes first. Otherwise the widget changes its width a moment after it appears.
+  document.fonts.load('600 1rem "Hanken Grotesk Variable"').then(show, show);
+}
