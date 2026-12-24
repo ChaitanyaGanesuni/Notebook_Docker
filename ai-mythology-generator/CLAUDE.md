@@ -9,6 +9,7 @@ Run from this folder with the virtual environment active.
 - `python -m src.main doctor`: what works on this computer
 - `python -m src.main dashboard`: open the dashboard
 - `python -m src.main make "topic" --duration 30 --scenes 6 --approve`: whole video without the dashboard
+- `python -m src.main cut config/films/nandanar.yaml --clips folder`: finished video from ready-made clips
 - `python -m pytest -q`: all tests (several minutes; `-m "not render"` skips the ones that encode video)
 - `ruff check .` and `python scripts/validate_project.py`: run both before committing
 
@@ -45,6 +46,12 @@ at once, so that the models load once. Results are kept in `data/film_cache` und
 
 `src/music_engine.py` mixes. A sound is looked up in the user's `assets/sound_effects`, then `assets/sound_library` (CC0 recordings), then
 `src/audio_synth.py`. `boom@2` starts with the second shot of its scene. Sounds listed in `HITS` also shake the picture (`VideoEditor`).
+
+## Films from ready-made clips
+
+`src/film_cutter.py` works without a job or a database: a film file in `config/films/` names shots, lines, sounds and music, all placed
+relative to a shot. It reuses the voices, the mixing functions of `MusicEngine` and the captions of `SubtitleEngine`. The clips themselves
+are never committed. See `docs/own_clips.md`.
 
 ## Rules
 

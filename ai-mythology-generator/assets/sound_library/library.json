@@ -110,5 +110,68 @@
     "licence": "CC0 1.0 (public domain)",
     "title": "Fire",
     "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/422742 (Fire_Crackle_1.wav by KieranKeegan), freesound.org/s/422851 (Fire_Crackle_01.wav by IPaddeh), freesound.org/s/386379 (Torch - Ignite flame on by ldezem)"
+  },
+  "rain": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Heavy rain",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/380153 (Heavy rain.wav by BonnyOrbit)"
+  },
+  "birds": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Morning birds",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/392635 (birds.wav by romabelenya)"
+  },
+  "temple_bells": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Temple bells",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/271626 (2HinduTemplesBells1.wav by LoopUdu), freesound.org/s/400605 (Harmony Bell by newagesoup)"
+  },
+  "stone_grind": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Heavy stone sliding over stone",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/390858 (RockScrape03.wav by nickyg11p), freesound.org/s/431390 (Short Increasing Rumble by epicdude959), freesound.org/s/132929 (Explosion and Rubble/Debris by CkSned)"
+  },
+  "wood_clack": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Wooden staffs knocking together",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/406272 (hit - wooden 02.wav by Anthousai), freesound.org/s/406273 (hit - wooden 01.wav by Anthousai), freesound.org/s/406278 (hit - wooden 09.wav by Anthousai)"
+  },
+  "splash": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Splash in a puddle",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/249911 (footsteps in a water puddle by hintringer)"
+  },
+  "running": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Running barefoot",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/397332 (Barefoot runwav by Splushionsindasky)"
+  },
+  "flame_out": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "A flame going out in water",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/237406 (Match Sizzle 03 by squareal)"
+  },
+  "wings": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Birds taking off",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/414671 (short pigeon wing flap by zouzmusic)"
   }
 }

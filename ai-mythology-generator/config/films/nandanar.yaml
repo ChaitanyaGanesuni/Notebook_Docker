@@ -1,0 +1,93 @@
+# A 59-second short cut from four 15-second clips. See docs/own_clips.md.
+# Clips: part1.mp4 to part4.mp4. `start` and `end` are seconds inside the clip, `seconds` is the time on screen.
+title: "पत्थर का नंदी क्यों हट गया?"
+language: hi
+source_type: traditional_retelling
+source_note: >-
+  Nandanar (Tirunalaippovar) is one of the 63 Nayanars of the Tamil Periya Puranam. Tradition says that Shiva asked the stone Nandi of
+  Tirupunkur to move aside so that Nandanar, who was not allowed in, could see him, and Nandi still sits off-centre there. The guards,
+  the lamp, the spoken words, and Shiva walking out into the rain were added for this film.
+captions: {size: 132, words: 5}
+
+shots:
+  - {name: stone,   clip: part1.mp4, start: 0,      end: 2.083,  seconds: 2.1}
+  - {name: tears,   clip: part2.mp4, start: 9.917,  end: 11.333, seconds: 1.5}
+  - {name: grind,   clip: part1.mp4, start: 1.75,   end: 3.208,  seconds: 1.9}
+  - {name: field,   clip: part1.mp4, start: 3.25,   end: 6.375,  seconds: 3.8}
+  - {name: dream,   clip: part1.mp4, start: 6.417,  end: 9.042,  seconds: 3.0}
+  - {name: road,    clip: part1.mp4, start: 9.083,  end: 11.833, seconds: 2.5}
+  - {name: gate,    clip: part1.mp4, start: 12.417, end: 15.083, seconds: 2.6}
+  - {name: refused, clip: part2.mp4, start: 0.583,  end: 3.042,  seconds: 2.3}
+  - {name: blocked, clip: part2.mp4, start: 3.125,  end: 6.542,  seconds: 3.9}
+  - {name: falls,   clip: part2.mp4, start: 6.583,  end: 9.042,  seconds: 2.3}
+  - {name: begs,    clip: part2.mp4, start: 9.25,   end: 12.667, seconds: 3.1}
+  - {name: flame,   clip: part2.mp4, start: 12.875, end: 15.083, seconds: 1.9, fade_out: 0.25}
+  - {name: glow,    clip: part4.mp4, start: 0.167,  end: 4.25,   seconds: 3.5, fade_in: 0.3}
+  - {name: eyes,    clip: part3.mp4, start: 0,      end: 2.792,  seconds: 2.6}
+  - {name: slide,   clip: part3.mp4, start: 2.875,  end: 6.667,  seconds: 3.6}
+  - {name: joy,     clip: part3.mp4, start: 6.75,   end: 9.25,   seconds: 2.5}
+  - {name: walk,    clip: part3.mp4, start: 9.333,  end: 12.542, seconds: 3.0}
+  - {name: embrace, clip: part3.mp4, start: 12.625, end: 15.042, seconds: 3.2}
+  - {name: enter,   clip: part4.mp4, start: 4.292,  end: 7.708,  seconds: 4.6}
+  - {name: aside,   clip: part4.mp4, start: 7.792,  end: 11.542, seconds: 5.5}
+
+lines:
+  - {shot: stone, at: 0.12, speed: 1.12, text: "पत्थर का नंदी... एक ग़रीब के लिए, अपनी जगह से हट गया।",
+     tone: "whispering, mysterious, awestruck, slow", recording: voice/n1.wav}
+  - {shot: field, at: 0.1, speed: 1.08, text: "नंदनार... खेतों में काम करने वाला, एक ग़रीब मज़दूर।",
+     tone: "warm, storytelling, slow", recording: voice/n2.wav}
+  - {shot: dream, at: 0.75, speed: 1.06, text: "उसका बस एक सपना था... शिव को एक बार देखना।",
+     tone: "warm, tender, full of longing", recording: voice/n3.wav}
+  - {shot: gate, at: 1.15, voice: temple_guard, db: -0.5, text: "रुको! तुम अंदर नहीं आ सकते!",
+     tone: "shouting a command", recording: voice/g1.wav}
+  - {shot: refused, at: 1.75, speed: 1.08, text: "उसने बाहर से देखना चाहा... पर बीच में नंदी बैठे थे।",
+     tone: "sad, soft, slow", recording: voice/n4.wav}
+  - {shot: begs, at: 0.55, voice: nandanar, db: -1.5, longest_pause: 0.4, text: "प्रभु... बस एक बार।",
+     tone: "crying, begging, whispering with a breaking voice", recording: voice/d1.wav}
+  - {shot: glow, at: 1.4, voice: shiva, db: 1, longest_pause: 0.5, text: "नंदी... थोड़ा हट जाओ। मेरा भक्त आया है।",
+     tone: "very deep, calm, gentle, full of compassion, slow", recording: voice/s1.wav}
+  - {shot: joy, at: 0.35, voice: nandanar, db: -2, text: "महादेव...",
+     tone: "whispering in wonder, overwhelmed with joy, crying", recording: voice/d2.wav}
+  - {shot: embrace, at: 2.3, speed: 1.06, text: "दुनिया दरवाज़ा बंद कर दे... तो भी महादेव, रास्ता बना देते हैं।",
+     tone: "warm, wise, uplifting, deeply moved, slow", recording: voice/n6.wav}
+  - {shot: aside, at: 0.35, speed: 1.08, text: "कहते हैं... उस मंदिर में नंदी, आज भी एक ओर हटकर बैठे हैं।",
+     tone: "calm, full of wonder, storytelling", recording: voice/n5.wav}
+
+sounds:
+  - {sound: boom, shot: stone, db: -5}
+  - {sound: stone_grind, shot: stone, at: 0.45, db: -8, seconds: 1.65}
+  - {sound: rain, shot: tears, db: -9, seconds: 1.5}
+  - {sound: stone_grind, shot: grind, start: 0.3, db: -5, seconds: 2.0}
+  - {sound: birds, shot: field, db: -24, seconds: 6.5}
+  - {sound: splash, shot: field, at: 0.9, db: -17}
+  - {sound: wind, shot: dream, at: 2.2, db: -11, seconds: 5}
+  - {sound: running, shot: road, at: 0.05, db: -14, seconds: 3.5}
+  - {sound: wood_clack, shot: gate, at: 1.22, db: -4}
+  - {sound: step, shot: gate, at: 1.24, db: -14}
+  - {sound: heartbeat, shot: refused, at: 0.1, db: -14, seconds: 2.6}
+  - {sound: rain, shot: blocked, db: 0, seconds: 30, loop: true, levels: [[blocked, 0, -24], [falls, 0.6, -16], [falls, 1.3, -6], [begs, 0, -10],
+     [flame, 0, -10], [glow, 0, -20], [glow, 1.5, -30], [eyes, 0, -21], [slide, 0, -18], [walk, 0, -20], [embrace, 3, -32], [enter, 0.3, -70]]}
+  - {sound: splash, shot: falls, at: 0.92, db: -6}
+  - {sound: step, shot: falls, at: 0.9, db: -13}
+  - {sound: thunder, shot: falls, at: 1.12, db: -4}
+  - {sound: heartbeat, shot: flame, at: 0.3, db: -9, seconds: 4.2}
+  - {sound: flame_out, shot: flame, at: 0.95, db: -13}
+  - {sound: bowl, shot: glow, at: 0.55, db: -13}
+  - {sound: choir, shot: glow, at: 0.9, db: -19}
+  - {sound: chimes, shot: glow, at: 1.2, db: -19}
+  - {sound: rumble, shot: eyes, at: 0.3, db: -8}
+  - {sound: gong, shot: eyes, at: 0.75, db: -9}
+  - {sound: stone_break, shot: eyes, at: 0.8, db: -17, seconds: 1.6}
+  - {sound: riser, shot: slide, at: -1.05, db: -13}
+  - {sound: stone_grind, shot: slide, at: 0.15, db: -4}
+  - {sound: boom, shot: slide, at: 1.55, db: -4}
+  - {sound: choir, shot: slide, at: 1.5, db: -13}
+  - {sound: temple_bells, shot: slide, at: 1.7, db: -14}
+  - {sound: splash, shot: walk, at: 0.75, db: -13}
+  - {sound: splash, shot: walk, at: 1.75, db: -10}
+  - {sound: splash, shot: walk, at: 2.6, db: -9}
+  - {sound: whoosh, shot: embrace, at: 0.1, db: -21}
+  - {sound: birds, shot: enter, start: 2, db: -15, seconds: 10}
+  - {sound: temple_bells, shot: enter, at: 0.2, db: -13}
+  - {sound: wings, shot: aside, at: 0.05, db: -11}
+  - {sound: bowl, shot: aside, at: 3.6, db: -17}

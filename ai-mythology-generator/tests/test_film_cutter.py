@@ -1,0 +1,134 @@
+"""Cutting ready-made clips into a finished video."""
+
+import json
+
+import numpy as np
+import pytest
+import yaml
+
+from src.config import PROJECT_ROOT
+from src.errors import InputError, MissingVoiceModelError
+from src.ffmpeg_utils import decode_errors, probe, read_audio, run_ffmpeg, write_wav
+from src.film_cutter import Film, load_film
+from src.main import main
+
+RATE = 48000
+
+
+def small_film(**changes) -> dict:
+    film = {"title": "Test film", "language": "hi", "source_type": "original_fiction", "source_note": "A test.",
+            "shots": [{"name": "one", "clip": "a.mp4", "start": 0.5, "end": 1.5, "seconds": 1.25}, {"name": "two", "clip": "a.mp4", "end": 1.0}],
+            "lines": [{"shot": "two", "at": 0.1, "text": "प्रभु... बस एक बार।", "recording": "line.wav"}],
+            "sounds": [{"sound": "boom", "shot": "two"},
+                       {"sound": "rain", "shot": "one", "seconds": 2.2, "loop": True, "levels": [["one", 0, -30], ["two", 0.5, -6]]}],
+            "music": [{"file": "music.wav", "shot": "one", "seconds": 2.0, "fade_in": 0.2, "fade_out": 0.3}]}
+    return {**film, **changes}
+
+
+@pytest.fixture
+def clips(tmp_path):
+    """A clip in Canva's size and speed, two spoken "words" with a pause, and a piece of music."""
+    folder = tmp_path / "clips"
+    folder.mkdir()
+    run_ffmpeg(["-f", "lavfi", "-i", "testsrc2=size=192x336:rate=24:duration=2", "-f", "lavfi", "-i", "sine=1000:duration=2", "-pix_fmt", "yuv420p", folder / "a.mp4"])
+    time = np.arange(RATE) / RATE
+    voice = np.sin(2 * np.pi * 180 * time) * (((time > 0.1) & (time < 0.3)) | ((time > 0.6) & (time < 0.9))) * 0.4
+    write_wav(folder / "line.wav", voice, RATE)
+    write_wav(folder / "music.wav", np.sin(2 * np.pi * 330 * np.arange(3 * RATE) / RATE) * 0.3, RATE)
+    return folder
+
+
+def test_every_film_file_is_valid_and_its_sounds_exist(app):
+    files = sorted((PROJECT_ROOT / "config" / "films").glob("*.yaml"))
+    assert files
+    for path in files:
+        film = load_film(path)
+        app.cutter._subtitles(film).check_text("".join(line.text for line in film.lines))
+        assert {line.voice for line in film.lines} <= {"narrator", *app.characters.all()}
+        assert all(app.music._recording(sound.sound)[0] for sound in film.sounds)
+
+
+def test_shots_are_counted_in_whole_frames(app):
+    film = Film.model_validate(small_film(shots=[{"name": n, "clip": "a.mp4", "end": 0.35} for n in ("one", "two", "three")]))
+    assert [c.start_frame for c in app.cutter.cuts(film)] == [0, 10, 21]  # 10.5, 21, 31.5 frames: the error never adds up
+    assert app.cutter.timeline(Film.model_validate({**small_film(), "lines": []}), []).total_frames == round(2.25 * 30)
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ({"lines": [{"shot": "three", "text": "नंदी"}]}, "no shot called three"),
+    ({"shots": [{"name": "one", "clip": "a.mp4", "end": 1}, {"name": "one", "clip": "a.mp4", "end": 1}]}, "same name"),
+    ({"shots": [{"name": "one", "clip": "a.mp4", "end": 1, "seconds": 3}, {"name": "two", "clip": "a.mp4", "end": 1}]}, "0.33x speed"),
+    ({"shots": [{"name": "one", "clip": "a.mp4", "start": 2, "end": 1}, {"name": "two", "clip": "a.mp4", "end": 1}]}, "ends before it starts"),
+    ({"sounds": [{"sound": "rain", "shot": "one", "loop": True}]}, "needs `seconds`"),
+    ({"shotz": []}, "shotz"),
+])
+def test_mistakes_in_a_film_file_are_explained(tmp_path, change, message):
+    path = tmp_path / "film.yaml"
+    path.write_text(yaml.safe_dump({**small_film(), **change}, allow_unicode=True), encoding="utf-8")
+    with pytest.raises(InputError, match=message):
+        load_film(path)
+
+
+def test_lines_that_do_not_fit_are_reported(app, clips):
+    lines = [{"shot": "one", "at": 1.0, "text": "प्रभु... बस एक बार।", "recording": "line.wav"}, {"shot": "two", "at": 0.6, "text": "महादेव", "recording": "line.wav"}]
+    film = Film.model_validate(small_film(lines=lines))
+    problems = app.cutter.timing_problems(app.cutter.timeline(film, app.cutter.speak(film, clips, lambda share: None)))
+    assert len(problems) == 2
+    assert "still being spoken" in problems[0]
+    assert "cut off at the end" in problems[1]
+
+
+def test_missing_clips_and_clips_that_are_too_short_are_reported(app, clips):
+    with pytest.raises(InputError, match="b.mp4"):
+        app.cutter.check_clips(Film.model_validate(small_film(shots=[{"name": "one", "clip": "b.mp4", "end": 1}, {"name": "two", "clip": "a.mp4", "end": 1}])), clips)
+    with pytest.raises(InputError, match="only 2.0 s long"):
+        app.cutter.check_clips(Film.model_validate(small_film(shots=[{"name": "one", "clip": "a.mp4", "end": 4}, {"name": "two", "clip": "a.mp4", "end": 1}])), clips)
+    with pytest.raises(InputError, match="missing"):
+        app.cutter._file(clips, "../outside.mp4")
+
+
+def test_a_line_without_recording_or_voice_model_is_never_silent(app, clips):
+    (clips / "line.wav").unlink()
+    with pytest.raises(MissingVoiceModelError):
+        app.cutter.cut(Film.model_validate(small_film()), clips, clips / "out.mp4", "draft")
+
+
+def test_volume_curve_loop_and_music_length(app, clips):
+    film = Film.model_validate(small_film())
+    rain = app.cutter._sound(film.sounds[1], {"one": 0.0, "two": 1.25})
+    assert len(rain) == round(2.2 * RATE)
+    assert np.abs(rain[:RATE // 4]).max() < 0.05 < np.abs(rain[round(1.75 * RATE):]).max()
+    with pytest.raises(InputError, match="too short"):
+        app.cutter._music(film.music[0].model_copy(update={"seconds": 5.0}), clips)
+
+
+@pytest.mark.render
+@pytest.mark.parametrize(("footage", "frames"), [(1.0, 38), (1.5, 31), (0.7, 21), (1.2, 37)])
+def test_a_shot_has_exactly_the_wanted_frames(app, clips, footage, frames):
+    """One frame too many per shot, and after 20 shots the voices no longer fit the pictures."""
+    shot = Film.model_validate(small_film()).shots[0].model_copy(update={"end": 0.5 + footage})
+    small, large = app.cutter.picture(shot, frames, clips, (96, 168)), app.cutter.picture(shot, frames, clips, (270, 480))
+    assert (probe(small).frames, probe(large).frames) == (frames, frames)
+    assert probe(large).duration == pytest.approx(frames / 30, abs=0.001)
+    assert (probe(large).width, probe(large).height) == (270, 480)
+    before = large.stat().st_mtime_ns
+    assert app.cutter.picture(shot, frames, clips, (270, 480)).stat().st_mtime_ns == before, "a finished shot is drawn only once"
+
+
+@pytest.mark.render
+def test_clips_become_a_finished_video(app, clips, monkeypatch, capsys):
+    film, target = clips / "film.yaml", clips / "out" / "film.mp4"
+    film.write_text(yaml.safe_dump(small_film(), allow_unicode=True), encoding="utf-8")
+    monkeypatch.setattr("src.main.build_app", lambda settings: app)
+    assert main(["cut", str(film), "--clips", str(clips), "--output", str(target), "--quality", "draft"]) == 0, capsys.readouterr().err
+    info = probe(target)
+    assert (info.width, info.height, info.fps, info.video_codec, info.audio_codec) == (270, 480, 30, "h264", "aac")
+    assert info.frames == round(2.25 * 30)
+    assert decode_errors(target) == ""
+    record = json.loads(target.with_suffix(".json").read_text(encoding="utf-8"))
+    assert record["loudness_lufs"] == pytest.approx(-14, abs=1.5)
+    assert all(credit["licence"] for credit in record["sounds"])
+    assert "प्रभु" in target.with_suffix(".srt").read_text(encoding="utf-8")
+    sound = read_audio(target, RATE)[:, 0]
+    tone = np.abs(np.fft.rfft(sound[:RATE] * np.hanning(RATE)))
+    assert tone[995:1006].max() < tone[325:336].max() / 5, "the clip's own sound must not be in the video, the music must"

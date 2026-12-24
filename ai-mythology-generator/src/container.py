@@ -17,6 +17,7 @@ from src.character_engine import CharacterEngine
 from src.config import PROJECT_ROOT, Settings, load_settings
 from src.database import Database
 from src.errors import AppError
+from src.film_cutter import FilmCutter
 from src.image_engine import ImageEngine
 from src.metadata_engine import MetadataEngine
 from src.music_engine import MusicEngine, sound_names
@@ -49,6 +50,7 @@ class App:
     comfyui: ComfyUIImageProvider
     film: FilmStudio
     wan: WanAnimationProvider
+    cutter: FilmCutter
     orchestrator: Orchestrator
 
     def default_look(self) -> tuple[str, str]:
@@ -90,4 +92,4 @@ def build_app(settings: Settings | None = None) -> App:
         SubtitleEngine(settings, store), VideoEditor(settings, store, style), QualityChecker(settings, store),
         MetadataEngine(settings, store, style))
     return App(settings, style, db, store, characters, images, animation, voice, music, templates, local_llm, piper, studio_voice, blender, comfyui, film, wan,
-               orchestrator)
+               FilmCutter(settings, store, studio_voice, music, characters), orchestrator)

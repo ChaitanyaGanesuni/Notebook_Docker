@@ -4,7 +4,7 @@ Type a topic, approve the story, and get a narrated vertical short: 1080x1920, 3
 music, sound effects, subtitles, a YouTube title, description, hashtags and a thumbnail. Everything runs on your own computer with free
 tools.
 
-**What to expect.** There are three looks:
+**What to expect.** There are three looks, and a way to use clips made elsewhere:
 
 - **Realistic film.** People, temples and fire look filmed and really move, and every character has an acted voice. Works without a
   graphics card, but needs 16 GB of memory, about 40 GB of model files and about 5 hours for 52 seconds of video.
@@ -13,6 +13,8 @@ tools.
   seconds of video on a 4-core computer.
 - **Drawn placeholders** for the other stories, labelled as such by the app. You can also upload your own picture for any shot, or use AI
   pictures if you have an NVIDIA graphics card.
+- **Your own clips** from Canva, Kling or a phone, cut into a finished short with acted voices, music, real sounds and captions.
+  See [docs/own_clips.md](docs/own_clips.md).
 
 ## Install
 

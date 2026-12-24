@@ -4,11 +4,13 @@ import argparse
 import logging
 import subprocess
 import sys
+from pathlib import Path
 
 from src.config import PROJECT_ROOT, load_settings
 from src.container import App, build_app
 from src.errors import AppError, InputError
 from src.ffmpeg_utils import ffmpeg_version
+from src.film_cutter import load_film
 from src.hardware import detect_hardware
 from src.logging_setup import setup_logging
 from src.models import AssetKind, Job, JobConfig, JobStatus, Language, StoryCategory
@@ -120,6 +122,16 @@ def _dashboard(app: App, args: argparse.Namespace) -> int:
     return subprocess.call(command, cwd=PROJECT_ROOT)
 
 
+def _cut(app: App, args: argparse.Namespace) -> int:
+    film = load_film(args.film)
+    target = args.output or app.settings.data_path("output/films") / f"{args.film.stem}.mp4"
+    report = app.cutter.cut(film, args.clips, target, args.quality, lambda share, step: print(f"{share:4.0%} {step}", flush=True))
+    for warning in report.warnings:
+        print(f"Warning: {warning}")
+    print(f"{report.video} ({report.seconds:.1f} s, {report.loudness:.1f} LUFS)")
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m src.main", description="Topic in, narrated mythology short out.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -150,6 +162,11 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("job_id")
         if name == "run":
             command.add_argument("--until", type=JobStatus, default=JobStatus.QUALITY_CHECK)
+    cut = commands.add_parser("cut", help="turn your own clips into a finished video, following a film file")
+    cut.add_argument("film", type=Path, help="for example config/films/nandanar.yaml")
+    cut.add_argument("--clips", type=Path, required=True, help="folder with the clips, music and recordings the film file names")
+    cut.add_argument("--output", type=Path, help="the finished MP4")
+    cut.add_argument("--quality", choices=["draft", "preview", "final"], default="final")
     voices = commands.add_parser("voices", help="list narration voices and their licences")
     voices.add_argument("--install", metavar="VOICE")
     commands.add_parser("wan-test", help="render a few Wan 2.1 frames to see whether this computer can")
@@ -182,6 +199,8 @@ def _run(app: App, args: argparse.Namespace) -> int:
             return 0
         case "run":
             return _report(app, app.orchestrator.run(args.job_id, args.until))
+        case "cut":
+            return _cut(app, args)
         case "voices":
             return _voices(app, args)
         case "wan-test":
