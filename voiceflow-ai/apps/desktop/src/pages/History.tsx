@@ -1,13 +1,11 @@
-import { Button, Dialog, Empty, IconButton, ModeGlyph, SearchField } from "@voiceflow/ui";
+import { Button, Dialog, Empty, IconButton, ModeGlyph, PageHead, SearchField, Sheet } from "@voiceflow/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { save } from "@tauri-apps/plugin-dialog";
 import { ArrowLeft, Copy, Download, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, type Transcription } from "../api";
-import { PageHead } from "../App";
-import { Sheet } from "../components/Sheet";
 import { Workbench } from "../components/Workbench";
-import { clock, languageLabel, plural, splitSubject, when } from "../format";
+import { byDay, clock, languageLabel, plural, preview, splitSubject, timeOf, when } from "../format";
 import { attempt, useApp, useBoot } from "../store";
 
 const PAGE = 50;
@@ -53,8 +51,6 @@ export function History() {
       if (path) say(`Exported ${plural(await api.exportHistory(path), "dictation")}`);
     });
 
-  const byDay = new Map<string, Transcription[]>();
-  for (const t of items ?? []) byDay.set(day(t.created_at), [...(byDay.get(day(t.created_at)) ?? []), t]);
   let place = 0;
 
   return (
@@ -79,7 +75,7 @@ export function History() {
           </Empty>
         )
       ) : (
-        [...byDay].map(([name, list]) => (
+        byDay(items ?? []).map(([name, list]) => (
           <section key={name} className="grid gap-x-8 border-t border-rule py-5 md:grid-cols-[10rem_minmax(0,1fr)]">
             <h2 className="pt-3 pb-2 text-2xl md:sticky md:top-20 md:self-start">{name}</h2>
             <ul>
@@ -144,16 +140,6 @@ export function History() {
       </Dialog>
     </>
   );
-}
-
-const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-const day = (iso: string) => when(iso).split(",")[0]!;
-/** The text on one line, without Markdown marks. Lines without a full stop get a comma, so lists stay readable. */
-function preview(text: string): string {
-  const { subject, body } = splitSubject(text);
-  const lines = body.split("\n").flatMap((l) => l.replace(/^\s*(#+|[-*])\s*(\[.\]\s*)?/, "").trim() || []);
-  const line = lines.map((l, i) => (i === lines.length - 1 || /[.,:;!?।]$/.test(l) ? l : `${l},`)).join(" ");
-  return subject ? `${subject}. ${line}` : line;
 }
 
 function Entry({ item, onBack }: { item: Transcription; onBack: () => void }) {

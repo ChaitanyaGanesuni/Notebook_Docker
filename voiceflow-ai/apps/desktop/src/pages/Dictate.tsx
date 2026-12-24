@@ -1,11 +1,10 @@
-import { Button, Notice, Scene, Sun, cx, type RidgeMode } from "@voiceflow/ui";
+import { Button, Notice, Scene, Sheet, Sun, cx, type RidgeMode } from "@voiceflow/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { Copy, CornerDownLeft, Laptop, Mic, Pause, Play, RotateCcw, Send, Square, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, levels, type Session, type Template } from "../api";
 import { FixButton, SessionError } from "../components/ErrorNotice";
 import { stageText, useElapsed } from "../components/Recorder";
-import { Sheet } from "../components/Sheet";
 import { Keys, Token } from "../components/Token";
 import { Workbench } from "../components/Workbench";
 import { clock, languageLabel, splitSubject } from "../format";

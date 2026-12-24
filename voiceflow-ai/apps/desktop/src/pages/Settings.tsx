@@ -1,6 +1,5 @@
-import { Button, Dialog, Field, Input, Notice, SPRING, Scene, Segmented, Select, Switch, cx, turnTheme, type Theme } from "@voiceflow/ui";
+import { Button, Dialog, Field, Input, Notice, SPRING, Segmented, Select, Switch, ThemePicker, cx, turnTheme } from "@voiceflow/ui";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { api, toError, type Settings as S } from "../api";
 import { MicTest } from "../components/MicTest";
@@ -57,47 +56,8 @@ function Group({ title, hint, children }: { title: string; hint?: ReactNode; chi
   );
 }
 
-const THEMES: { id: Theme; label: string }[] = [
-  { id: "paper", label: "Warm Paper" },
-  { id: "dark", label: "Modern Dark" },
-  { id: "system", label: "Match system" },
-];
 
 /** Each theme shown as itself. */
-function ThemePicker({ value, onChange }: { value: Theme; onChange: (t: Theme, at: { x: number; y: number }) => void }) {
-  const view = (dark: boolean) => (
-    <Scene
-      mode="idle"
-      horizon={0.6}
-      scale={0.34}
-      className={cx("size-full", dark ? "theme-dark" : "theme-paper")}
-      middle={<span className="sun !absolute top-[26%] left-[62%] z-[1] size-9" aria-hidden="true" />}
-    />
-  );
-  return (
-    <div role="radiogroup" aria-label="Theme" className="grid gap-4 sm:grid-cols-3">
-      {THEMES.map((t) => (
-        <button key={t.id} type="button" role="radio" aria-checked={value === t.id} aria-label={t.label} onClick={(e) => onChange(t.id, { x: e.clientX, y: e.clientY })} className="group grid gap-2.5 rounded-2xl text-left">
-          <span className={cx("relative block h-32 overflow-hidden rounded-2xl ring-2 transition duration-300 ease-out group-hover:-translate-y-1", value === t.id ? "shadow-lift ring-accent" : "ring-rule")}>
-            {t.id === "system" ? (
-              <>
-                {view(false)}
-                <span className="absolute inset-0 [clip-path:polygon(56%_0,100%_0,100%_100%,44%_100%)]">{view(true)}</span>
-              </>
-            ) : (
-              view(t.id === "dark")
-            )}
-          </span>
-          <span className="flex items-center gap-2 px-1 font-semibold">
-            {t.label}
-            {value === t.id && <Check size={16} className="text-accent" aria-hidden="true" />}
-          </span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 /** One radio choice with an explanation. */
 function Option<T extends string>({ name, value, current, label, hint, disabled, onChange }: { name: string; value: T; current: T; label: string; hint: ReactNode; disabled?: boolean; onChange: (v: T) => void }) {
   return (

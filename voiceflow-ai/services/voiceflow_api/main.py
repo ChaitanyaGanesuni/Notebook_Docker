@@ -173,7 +173,7 @@ def create_app(
     app.include_router(router, prefix=PREFIX, responses={code: {"model": Error, "description": d} for code, d in failures.items()})
 
     # The built web dashboard, when there is one.
-    web = web_dir or s.web_dir
-    if web and (web / "index.html").is_file():
+    web = web_dir or s.web_dir or Path(__file__).resolve().parents[2] / "apps" / "web" / "dist"
+    if (web / "index.html").is_file():
         app.mount("/", StaticFiles(directory=web, html=True), name="web")
     return app

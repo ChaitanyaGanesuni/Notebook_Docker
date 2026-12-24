@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="VOICEFLOW_", env_file=".env", extra="ignore")
 
     env: Literal["development", "production"] = "development"
+    # Used by `python -m voiceflow_api`. In a container the host must be 0.0.0.0.
+    host: str = "127.0.0.1"
+    port: int = 8000
     database_url: str = "sqlite:///voiceflow-cloud.db"
     secret_key: SecretStr = SecretStr(DEV_SECRET)
     access_token_minutes: int = 15

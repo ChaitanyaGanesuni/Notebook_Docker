@@ -1,8 +1,7 @@
-import { Button, Empty, IconButton, cx } from "@voiceflow/ui";
+import { Button, Empty, IconButton, PageHead, cx } from "@voiceflow/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PageHead } from "../App";
 import { api, toError, type Term } from "../api";
 import { attempt, useApp } from "../store";
 

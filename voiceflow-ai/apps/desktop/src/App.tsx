@@ -1,6 +1,6 @@
-import { Button, Mark, SPRING, applyTheme, cx, isDark, turnTheme } from "@voiceflow/ui";
+import { Button, Mark, SPRING, ThemeButton, Toasts, VoiceMark, applyTheme, cx } from "@voiceflow/ui";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { MoonStar, Settings as Cog, Square, SunMedium, X } from "lucide-react";
+import { Settings as Cog, Square } from "lucide-react";
 import { useEffect, type ComponentType } from "react";
 import { api } from "./api";
 import { useElapsed } from "./components/Recorder";
@@ -27,7 +27,7 @@ const PAGES: { id: Page; label: string; view: ComponentType }[] = [
 ];
 
 export function App() {
-  const { boot, bootError, refresh, page } = useApp();
+  const { boot, bootError, refresh, page, toast, clearToast } = useApp();
   useEffect(connect, []);
   const theme = boot?.settings.theme ?? "paper";
   // The title bar belongs to Windows, so it is coloured from there.
@@ -70,21 +70,8 @@ export function App() {
       ) : (
         <Onboarding />
       )}
-      <Toasts />
+      <Toasts toast={toast} onClear={clearToast} />
     </MotionConfig>
-  );
-}
-
-/** The heading of a page. */
-export function PageHead({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
-  return (
-    <header className="rise flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-7">
-      <div>
-        <h1 className="text-5xl tracking-[-0.025em]">{title}</h1>
-        {children && <p className="mt-2 max-w-[58ch] text-soft">{children}</p>}
-      </div>
-      {action}
-    </header>
   );
 }
 
@@ -113,7 +100,7 @@ function Bar() {
       </nav>
       <div className="ml-auto flex items-center gap-1">
         <AnimatePresence>{live && page !== "dictate" && <NowRecording key="live" />}</AnimatePresence>
-        <ThemeButton />
+        <Theme />
         <button
           type="button"
           aria-label="Settings"
@@ -126,24 +113,6 @@ function Bar() {
         </button>
       </div>
     </header>
-  );
-}
-
-/** The voice line under the open page. It slides to the next page and redraws itself. */
-function VoiceMark() {
-  return (
-    <motion.svg layoutId="voice-mark" className="absolute inset-x-3 bottom-0 h-2 w-[calc(100%-1.5rem)] text-accent" viewBox="0 0 60 8" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <motion.path
-        d="M1 4c3 0 3-3 6-3s4 6 8 6 4-5.5 7.5-5.5S26.5 6 30 6s4-4 7-4 3.5 3 6 3 3-1 5.5-1H59"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    </motion.svg>
   );
 }
 
@@ -165,56 +134,15 @@ function NowRecording() {
   );
 }
 
-function ThemeButton() {
-  const patch = useApp((s) => s.patch);
-  const theme = useApp((s) => s.boot?.settings.theme);
-  const dark = theme === "dark" || (theme === "system" && isDark());
-  const Icon = dark ? SunMedium : MoonStar;
-  const label = dark ? "Use Warm Paper" : "Use Modern Dark";
-  const turn = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const next = dark ? "paper" : "dark";
-    turnTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, () => {
-      const boot = useApp.getState().boot!;
-      useApp.setState({ boot: { ...boot, settings: { ...boot.settings, theme: next } } });
-    });
-    void patch({ theme: next });
-  };
+function Theme() {
+  const { boot, patch } = useApp();
   return (
-    <button type="button" aria-label={label} title={label} onClick={turn} className="grid size-10 place-items-center overflow-hidden rounded-full transition-colors hover:bg-raised/70">
-      <motion.span key={label} initial={{ rotate: -80, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }}>
-        <Icon size={19} />
-      </motion.span>
-    </button>
-  );
-}
-
-function Toasts() {
-  const { toast, clearToast } = useApp();
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(clearToast, toast.tone === "error" ? 9000 : 2600);
-    return () => clearTimeout(t);
-  }, [toast, clearToast]);
-  return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-6">
-      <AnimatePresence mode="popLayout">
-        {toast && (
-          <motion.div
-            key={toast.id}
-            initial={{ opacity: 0, y: 34, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 14, scale: 0.96, transition: { duration: 0.16 } }}
-            role={toast.tone === "error" ? "alert" : "status"}
-            className={cx("pointer-events-auto flex max-w-[60ch] items-center gap-3 rounded-full py-2.5 pr-3 pl-5 text-sm font-semibold shadow-lift", toast.tone === "error" ? "bg-voice text-voice-ink" : "bg-ink text-sheet")}
-          >
-            {toast.text}
-            <button type="button" aria-label="Dismiss" onClick={clearToast} className="grid size-6 place-items-center rounded-full opacity-70 transition hover:opacity-100">
-              <X size={15} />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    <ThemeButton
+      theme={boot?.settings.theme ?? "system"}
+      onTheme={(theme) => {
+        useApp.setState((s) => ({ boot: { ...s.boot!, settings: { ...s.boot!.settings, theme } } }));
+        void patch({ theme });
+      }}
+    />
   );
 }

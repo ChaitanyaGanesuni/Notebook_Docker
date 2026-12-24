@@ -1,8 +1,7 @@
-import { Button, Dialog, Empty, Field, IconButton, Input, ModeGlyph, Select, TextArea, cx } from "@voiceflow/ui";
+import { Button, Dialog, Empty, Field, IconButton, Input, ModeGlyph, PageHead, Select, TextArea, cx } from "@voiceflow/ui";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Pencil, Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { PageHead } from "../App";
 import { api, toError, type Template } from "../api";
 import { modeLabel } from "../format";
 import { attempt, useApp, useBoot } from "../store";

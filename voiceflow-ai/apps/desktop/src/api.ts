@@ -1,3 +1,4 @@
+import type { CloudUsage } from "@voiceflow/ui";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
@@ -203,24 +204,6 @@ export interface Analytics {
   monthly: Count[];
 }
 
-export interface PlanInfo {
-  id: string;
-  name: string;
-  /** `null` means no limit. */
-  limits: { transcription_minutes: number | null; transformations: number | null };
-  /** Set only when the server has a payment provider. */
-  price: string | null;
-}
-
-export interface CloudUsage {
-  plan: string;
-  status: string;
-  period_start: string;
-  period_end: string;
-  used: { transcription_minutes: number; transformations: number };
-  plans: PlanInfo[];
-  payments_available: boolean;
-}
 
 export interface TransformRequest {
   mode: string;
@@ -322,3 +305,5 @@ export function on<T>(event: string, cb: (payload: T) => void): () => void {
 }
 
 export const levels = { subscribe: (cb: (l: number) => void) => on<number>("level", cb) };
+
+export type { CloudUsage };

@@ -1,15 +1,10 @@
+import type { Toast } from "@voiceflow/ui";
 import { create } from "zustand";
 import { api, on, toError, type Bootstrap, type Session, type Settings } from "./api";
 
 export type Page = "dictate" | "history" | "documents" | "meetings" | "templates" | "dictionary" | "usage" | "settings";
 /** The page that started an in-app take and will use its result. */
 export type Owner = "dictate" | "document" | "meeting";
-
-export interface Toast {
-  id: number;
-  text: string;
-  tone: "info" | "error";
-}
 
 interface State {
   boot: Bootstrap | null;

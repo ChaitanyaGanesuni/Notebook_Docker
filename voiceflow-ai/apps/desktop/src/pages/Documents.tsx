@@ -1,14 +1,11 @@
-import { Button, Dialog, Empty, IconButton, Notice, SearchField, cx } from "@voiceflow/ui";
+import { Button, Dialog, Empty, IconButton, Notice, PageCard, PageHead, SearchField, Sheet, cx } from "@voiceflow/ui";
 import { AnimatePresence } from "framer-motion";
 import { ArrowLeft, Copy, Download, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PageHead } from "../App";
 import { api, toError, type Doc } from "../api";
 import { SessionError } from "../components/ErrorNotice";
 import { exportText } from "../components/exporting";
-import { PageCard } from "../components/PageCard";
 import { RecorderControls } from "../components/Recorder";
-import { Sheet } from "../components/Sheet";
 import { TransformPanel } from "../components/TransformPanel";
 import { useUndo } from "../components/useUndo";
 import { Writing } from "../components/Workbench";

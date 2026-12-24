@@ -392,6 +392,21 @@ mod tests {
     }
 
     #[test]
+    fn prompts_match_the_cloud_service() {
+        #[derive(Deserialize)]
+        struct Case {
+            name: String,
+            request: TransformRequest,
+            system: String,
+            user: String,
+        }
+        let cases: Vec<Case> = serde_json::from_str(include_str!("../../../../packages/shared/prompt_cases.json")).unwrap();
+        for c in cases {
+            assert_eq!(build_prompt(&c.request).unwrap(), (c.system, c.user), "{}", c.name);
+        }
+    }
+
+    #[test]
     fn guarded_sections() {
         #[derive(Deserialize)]
         struct Case {

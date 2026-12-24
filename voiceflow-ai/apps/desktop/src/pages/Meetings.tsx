@@ -1,13 +1,10 @@
-import { Button, Notice, ProgressBar, Scene } from "@voiceflow/ui";
+import { Button, Notice, PageCard, PageHead, ProgressBar, Scene, Sheet } from "@voiceflow/ui";
 import { open } from "@tauri-apps/plugin-dialog";
 import { ArrowLeft, FileAudio } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PageHead } from "../App";
 import { api, levels, on, toError, type AppError, type Doc, type Segment, type TransformOutput } from "../api";
 import { FixButton, SessionError } from "../components/ErrorNotice";
-import { PageCard } from "../components/PageCard";
 import { RecorderControls, sceneMode } from "../components/Recorder";
-import { Sheet } from "../components/Sheet";
 import { Workbench, Writing } from "../components/Workbench";
 import { attempt, busy, useApp, useBoot } from "../store";
 
