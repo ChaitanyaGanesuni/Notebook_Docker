@@ -231,6 +231,7 @@ try {
   key("ctrl+shift+space");
   const silent = await phase("error", 20_000);
   check("silence is reported, not invented", silent.error.code === "no_speech", JSON.stringify(silent.error));
+  await sleep(900);
   shot("9-silence");
   key("Escape");
   await sleep(300);
@@ -243,6 +244,7 @@ try {
   await click("History");
   await until("the history", () => js((ws) => ws.every((w) => document.body.innerText.toLowerCase().includes(w)), WORDS.map((w) => w.toLowerCase())));
   check("history is still there", true);
+  await sleep(1500);
   shot("10-history");
   console.log(`\n${checks} checks passed.`);
 } catch (e) {

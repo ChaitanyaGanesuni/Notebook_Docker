@@ -9,6 +9,11 @@ Press a shortcut in any Windows app, say what you mean, and get finished text: c
 - **Does not make things up.** The app compares every AI result with what you said, and points out names, numbers and dates that you did not say.
 - **Your choice of AI.** Use OpenAI, Groq, a model on your own computer, or any other OpenAI-compatible service.
 
+| | |
+| --- | --- |
+| ![The Dictate page](docs/images/dictate.jpg) | ![A result, ready to insert](docs/images/result.jpg) |
+| ![Recording in the dark theme](docs/images/recording-dark.jpg) | ![Usage in the dark theme](docs/images/usage-dark.jpg) |
+
 What has been tested, and what has not, is in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Install on Windows
