@@ -77,9 +77,16 @@ async function launch() {
   session = (await wd("POST", "/session", { capabilities: { alwaysMatch: { "tauri:options": { application: APP } } } })).sessionId;
 }
 async function quit() {
+  // Closing the window leaves the app in the tray, so it is ended by its process.
+  let pid;
+  try { pid = Number(x("getwindowpid", x("search", "--name", "^VoiceFlow AI$").split("\n")[0])); } catch { /* it is not running */ }
   await wd("DELETE", `/session/${session}`).catch(() => {});
   driver.kill();
-  await sleep(500);
+  if (pid) {
+    const running = () => { try { return process.kill(pid, 0); } catch { return false; } };
+    if (running()) process.kill(pid);
+    await until("the app to end", () => !running(), 5000);
+  }
 }
 
 let pad;

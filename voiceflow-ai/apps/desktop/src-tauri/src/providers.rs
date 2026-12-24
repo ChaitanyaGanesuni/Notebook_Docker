@@ -56,6 +56,7 @@ pub fn transcriber(state: &AppState, s: &Settings) -> Result<Box<dyn Transcriber
 
 #[cfg(feature = "local-whisper")]
 fn local(state: &AppState, s: &Settings) -> Result<Box<dyn Transcriber>> {
+    vf_core::stt::local::check_processor()?;
     let m = models::find(&s.local_model)?;
     if !models::is_installed(&state.models_dir(), m) {
         return Err(VfError::ModelMissing(m.label.into()));

@@ -360,6 +360,8 @@ pub async fn test_provider(state: S<'_>, kind: ProviderKind, config: ProviderCon
 
 #[tauri::command]
 pub async fn download_model(app: AppHandle, state: S<'_>, id: String) -> Result<()> {
+    #[cfg(feature = "local-whisper")]
+    vf_core::stt::local::check_processor()?;
     let cancel = Arc::new(AtomicBool::new(false));
     {
         let mut slot = lock(&state.download_cancel);

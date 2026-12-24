@@ -8,6 +8,15 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters};
 
+/// whisper.cpp is built with instructions that a few low-cost processors lack. There it would crash the app.
+pub fn check_processor() -> Result<()> {
+    #[cfg(target_arch = "x86_64")]
+    if !(is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") && is_x86_feature_detected!("f16c")) {
+        return Err(VfError::Model("this processor is too old or too simple for it. Choose a transcription service in Settings > Providers.".into()));
+    }
+    Ok(())
+}
+
 /// Holds the loaded model between dictations. Loading takes far longer than a short transcription.
 #[derive(Clone, Default)]
 pub struct ModelCache(Arc<Mutex<Option<(PathBuf, Arc<WhisperContext>)>>>);
@@ -20,6 +29,7 @@ impl ModelCache {
                 return Ok(ctx.clone());
             }
         }
+        check_processor()?;
         whisper_rs::install_logging_hooks();
         *slot = None;
         let ctx = WhisperContext::new_with_params(path, WhisperContextParameters::default())
