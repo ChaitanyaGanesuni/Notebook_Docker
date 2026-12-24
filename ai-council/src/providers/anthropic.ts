@@ -17,11 +17,13 @@ interface AnthropicModel {
   effort: boolean;
   /** Accepts the server-side refusal fallback parameter. */
   fallbacks: boolean;
+  /** Prompts above this many tokens cost this many times the listed prices. */
+  longPrompt?: { above: number; times: number };
 }
 export const ANTHROPIC_MODELS: Record<string, AnthropicModel> = {
   "claude-opus-5-6": { label: "Claude Opus 5.6", input: 4, output: 20, cacheRead: 0.2, context: 1_000_000, effort: true, fallbacks: true },
   "claude-sonnet-5-6": { label: "Claude Sonnet 5.6", input: 2, output: 10, cacheRead: 0.1, context: 1_000_000, effort: true, fallbacks: true },
-  "claude-haiku-5-5": { label: "Claude Haiku 5.5", input: 0.1, output: 0.5, cacheRead: 0.01, context: 1_000_000, effort: true, fallbacks: false },
+  "claude-haiku-5-5": { label: "Claude Haiku 5.5", input: 0.1, output: 0.5, cacheRead: 0.01, context: 1_000_000, effort: true, fallbacks: false, longPrompt: { above: 100_000, times: 5 } },
   "claude-fable-5-2": { label: "Claude Fable 5.2", input: 8, output: 40, cacheRead: 0.2, context: 1_000_000, effort: true, fallbacks: true },
 };
 export const DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-6";

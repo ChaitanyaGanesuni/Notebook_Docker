@@ -10,7 +10,10 @@ export async function costOf(provider: LlmProvider, model: string, result: LlmRe
   if (provider.id === "anthropic") {
     const price = ANTHROPIC_MODELS[result.servedModel] ?? ANTHROPIC_MODELS[model];
     if (!price) return null;
+    const { longPrompt } = price;
+    const long = longPrompt && inputTokens + cacheReadTokens + cacheWriteTokens > longPrompt.above ? longPrompt.times : 1;
     return (
+      long *
       (inputTokens * price.input +
         cacheWriteTokens * price.input * 1.25 +
         cacheReadTokens * price.cacheRead +

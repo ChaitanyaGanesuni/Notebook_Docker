@@ -4,10 +4,26 @@ import { readSettings, settingsSchema } from "@/lib/settings";
 import { BudgetTracker } from "@/orchestration/budget";
 import type { CallRecord } from "@/providers/gateway";
 import { CallLimiter } from "@/providers/limiter";
+import { costOf } from "@/providers/pricing";
+import type { LlmProvider, LlmResult } from "@/providers/types";
 
 const limits = readSettings(null).limits;
 const call = (patch: Partial<CallRecord> = {}): CallRecord => ({ sessionId: "s", agentId: "a", stage: "brief", round: 0, provider: "p", model: "m", servedModel: "m", inputTokens: 1000, outputTokens: 500, costUsd: 0.5, latencyMs: 1, status: "ok", error: null, ...patch });
 const tracker = (patch: Partial<typeof limits>) => new BudgetTracker({ ...limits, ...patch }, { calls: 0, failedCalls: 0, inputTokens: 0, outputTokens: 0, costUsd: 0, unpricedCalls: 0 });
+
+describe("what a call costs", () => {
+  const cost = (model: string, inputTokens: number) =>
+    costOf({ id: "anthropic" } as LlmProvider, model, {
+      servedModel: model, reportedCostUsd: null, usage: { inputTokens, outputTokens: 1000, cacheReadTokens: 0, cacheWriteTokens: 0 },
+    } as unknown as LlmResult);
+
+  test("follows the list price, including the higher one for long prompts", async () => {
+    expect(await cost("claude-opus-5-6", 10_000)).toBeCloseTo(0.06, 6);
+    expect(await cost("claude-haiku-5-5", 100_000)).toBeCloseTo(0.0105, 6);
+    expect(await cost("claude-haiku-5-5", 100_001)).toBeCloseTo(0.0525, 5);
+    expect(await cost("a-model-nobody-listed", 10)).toBeNull();
+  });
+});
 
 describe("spending limits", () => {
   test.each([

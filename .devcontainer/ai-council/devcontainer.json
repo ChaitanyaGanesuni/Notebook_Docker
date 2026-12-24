@@ -2,9 +2,9 @@
 {
   "name": "AI Council",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/ai-council",
-  "onCreateCommand": "npm ci && npm run setup && npm run build",
-  "postAttachCommand": "npm run setup && npm start",
+  // Codespaces starts these in the repository's top folder, whatever workspaceFolder says.
+  "onCreateCommand": "cd ai-council && npm ci && npm run setup && npm run build",
+  "postAttachCommand": "cd ai-council && npm run setup && npm start",
   "forwardPorts": [3000],
-  "portsAttributes": { "3000": { "label": "AI Council", "onAutoForward": "openPreview" } }
+  "portsAttributes": { "3000": { "label": "AI Council", "onAutoForward": "openBrowser" } }
 }

@@ -45,5 +45,11 @@
   "description": "AI Council: a multi-agent decision platform. Experts analyse, debate, vote and turn a decision into a plan.",
   "engines": {
     "node": ">=22.13"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "^0.12.5",
+      "uuid": "^11.1.1"
+    }
   }
 }
