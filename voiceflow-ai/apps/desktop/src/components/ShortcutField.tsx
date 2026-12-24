@@ -1,7 +1,8 @@
-import { Button } from "@voiceflow/ui";
+import { Button, cx } from "@voiceflow/ui";
 import { useState } from "react";
 import { plainShortcut } from "../format";
 import { useApp, useBoot } from "../store";
+import { Keys } from "./Token";
 
 const NAMED: Record<string, string> = { " ": "Space", ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right" };
 
@@ -42,9 +43,9 @@ export function ShortcutField() {
           onClick={() => (setRecording(true), setProblem(null))}
           onBlur={() => setRecording(false)}
           onKeyDown={(e) => void press(e)}
-          className="min-w-56 rounded-xl border border-control bg-raised px-5 py-3 text-left font-semibold"
+          className={cx("grid min-h-14 min-w-64 place-items-center rounded-2xl border-2 border-dashed px-6 py-2.5 transition-colors duration-200", recording ? "border-voice bg-voice-wash" : "border-control/50 hover:border-accent")}
         >
-          {recording ? <span className="text-voice">Press the new keys…</span> : plainShortcut(settings.shortcut)}
+          {recording ? <span className="font-semibold">Press the new keys</span> : <span className="text-lg"><Keys shortcut={settings.shortcut} /></span>}
         </button>
         {settings.shortcut !== "Ctrl+Shift+Space" && (
           <Button kind="plain" onClick={() => void patch({ shortcut: "Ctrl+Shift+Space" })}>

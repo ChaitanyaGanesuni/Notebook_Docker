@@ -129,9 +129,12 @@ importers:
       '@fontsource-variable/hanken-grotesk':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/literata':
+      '@fontsource-variable/newsreader':
         specifier: ^5.3.1
         version: 5.3.1
+      framer-motion:
+        specifier: ^12.43.0
+        version: 12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@testing-library/jest-dom':
         specifier: ^6
@@ -443,8 +446,8 @@ packages:
   '@fontsource-variable/hanken-grotesk@5.3.1':
     resolution: {integrity: sha512-ySeVPck2WO9F12RQchVM102SIfKWVR7mnP0cMBMO9XN2hKduqluDJkZ3mCVKRcWP9YaZj4ZZ9gKNitzGc9izFA==}
 
-  '@fontsource-variable/literata@5.3.1':
-    resolution: {integrity: sha512-7RoXGs8zRVm1XR8YIkRrc07hTm+63elDGzMLqBpxI4k99USlITpRBhAYUK7gpl/rNY1ZrMGAdHbi9yg7omPthA==}
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1691,7 +1694,7 @@ snapshots:
 
   '@fontsource-variable/hanken-grotesk@5.3.1': {}
 
-  '@fontsource-variable/literata@5.3.1': {}
+  '@fontsource-variable/newsreader@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

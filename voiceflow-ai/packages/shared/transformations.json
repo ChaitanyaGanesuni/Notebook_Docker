@@ -31,67 +31,67 @@
   ],
   "modes": [
     {
-      "id": "raw", "label": "Raw transcript", "group": "Transcript", "needs_ai": false, "format": "text",
+      "id": "raw", "label": "Raw transcript", "phrase": "every word", "group": "Transcript", "needs_ai": false, "format": "text",
       "description": "Exactly what was heard, with your dictionary spellings applied.",
       "instruction": ""
     },
     {
-      "id": "clean", "label": "Clean up", "group": "Transcript", "needs_ai": true, "format": "text", "strict": true,
+      "id": "clean", "label": "Clean up", "phrase": "clean text", "group": "Transcript", "needs_ai": true, "format": "text", "strict": true,
       "description": "Removes fillers and false starts, fixes punctuation and grammar.",
       "instruction": "Clean up the dictation. Remove filler words, stutters, repeated words and false starts. Fix punctuation, capitalisation and grammar. Keep the speaker's own wording, tone, order and language. Do not summarise, and do not translate."
     },
     {
-      "id": "professional", "label": "Professional", "group": "Rewrite", "needs_ai": true, "format": "text",
+      "id": "professional", "label": "Professional", "phrase": "polished text", "group": "Rewrite", "needs_ai": true, "format": "text",
       "description": "Clear, polished business writing.",
       "instruction": "Rewrite the dictation as clear, polished professional writing suitable for a workplace message. If the speaker greets people, open with a matching greeting on its own line. Do not add a signature."
     },
     {
-      "id": "formal", "label": "Formal", "group": "Rewrite", "needs_ai": true, "format": "text",
+      "id": "formal", "label": "Formal", "phrase": "formal text", "group": "Rewrite", "needs_ai": true, "format": "text",
       "description": "Formal register for letters and official messages.",
       "instruction": "Rewrite the dictation in a formal register suitable for official correspondence. Avoid contractions, slang and exclamation marks. Do not add a signature."
     },
     {
-      "id": "casual", "label": "Casual", "group": "Rewrite", "needs_ai": true, "format": "text",
+      "id": "casual", "label": "Casual", "phrase": "a casual note", "group": "Rewrite", "needs_ai": true, "format": "text",
       "description": "Relaxed, friendly phrasing.",
       "instruction": "Rewrite the dictation in relaxed, friendly, everyday language. Keep it natural. Do not add emoji unless the speaker asked for them."
     },
     {
-      "id": "email", "label": "Email", "group": "Compose", "needs_ai": true, "format": "email",
+      "id": "email", "label": "Email", "phrase": "an email", "group": "Compose", "needs_ai": true, "format": "email",
       "description": "Subject line and body, ready to send.",
       "instruction": "Write the email the speaker describes. The first line must be 'Subject: ' followed by a specific subject. Leave one blank line, then write the body. Greet the recipients the speaker named; if none were named, use 'Hello,'. State the situation and the request in the speaker's meaning. End with 'Regards,' and no name, because the speaker adds their own. Do not write 'I hope this finds you well' or similar padding."
     },
     {
-      "id": "whatsapp", "label": "WhatsApp message", "group": "Compose", "needs_ai": true, "format": "text",
+      "id": "whatsapp", "label": "WhatsApp message", "phrase": "a WhatsApp message", "group": "Compose", "needs_ai": true, "format": "text",
       "description": "Short chat message, no subject or sign-off.",
       "instruction": "Write the dictation as a short chat message for WhatsApp. No subject, no sign-off, no headings. Use short sentences. Plain text only."
     },
     {
-      "id": "long_form", "label": "Long-form draft", "group": "Compose", "needs_ai": true, "format": "markdown", "strict": true,
+      "id": "long_form", "label": "Long-form draft", "phrase": "a long draft", "group": "Compose", "needs_ai": true, "format": "markdown", "strict": true,
       "description": "Paragraphs, headings and lists for articles and documents.",
       "instruction": "Format the dictation as a long-form document in Markdown. Split it into paragraphs. Add '## ' headings where the topic changes, using the speaker's own words. Use lists when the speaker lists things. Obey spoken formatting commands such as 'new paragraph', 'heading' or 'bullet point' and do not print them. Reorder only when the speaker asks for it. Do not shorten."
     },
     {
-      "id": "summary", "label": "Summary", "group": "Condense", "needs_ai": true, "format": "text",
+      "id": "summary", "label": "Summary", "phrase": "a summary", "group": "Condense", "needs_ai": true, "format": "text",
       "description": "The key points in a few sentences.",
       "instruction": "Summarise the dictation in one to four sentences. Include the main point, any decision and any request."
     },
     {
-      "id": "bullets", "label": "Bullet points", "group": "Condense", "needs_ai": true, "format": "markdown",
+      "id": "bullets", "label": "Bullet points", "phrase": "bullet points", "group": "Condense", "needs_ai": true, "format": "markdown",
       "description": "One idea per bullet.",
       "instruction": "Convert the dictation into a Markdown bullet list using '- '. Put one idea in each bullet, in the order spoken. No heading, no introduction."
     },
     {
-      "id": "tasks", "label": "Task list", "group": "Condense", "needs_ai": true, "format": "markdown",
+      "id": "tasks", "label": "Task list", "phrase": "a task list", "group": "Condense", "needs_ai": true, "format": "markdown",
       "description": "A checklist of what you said you need to do.",
       "instruction": "Extract the tasks the speaker said need doing as a Markdown checklist. Each line is '- [ ] ' followed by one task. Start every task with a verb, never with a day or 'I need to'. If the speaker gave a day, time or person for a task, put it only at the end, in parentheses, in the speaker's words. A day stated once for several tasks applies to all of them. For example, 'on Sunday I have to paint the fence and wash the car' becomes '- [ ] Paint the fence (Sunday)' and '- [ ] Wash the car (Sunday)'. Do not add tasks, priorities or dates the speaker did not state."
     },
     {
-      "id": "meeting_notes", "label": "Meeting notes", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
+      "id": "meeting_notes", "label": "Meeting notes", "phrase": "meeting notes", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
       "description": "Summary, decisions, action items and open questions.",
       "instruction": "Write meeting notes in Markdown with exactly these sections in this order: '## Summary', '## Participants', '## Decisions', '## Action items', '## Open questions'. Under Participants list only people who are named as taking part. Under Action items use '- [ ] task (Owner: name; Due: date)', and write 'Owner: [Not provided]' or 'Due: [Not provided]' when it was not explicitly said. A suggestion is not a decision. If a section has nothing, write only '[Not provided]' under its heading."
     },
     {
-      "id": "jira_ticket", "label": "Jira ticket", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
+      "id": "jira_ticket", "label": "Jira ticket", "phrase": "a Jira ticket", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
       "guard": {
         "section": "Steps to reproduce",
         "cues": ["step", "steps", "reproduce", "reproduced", "repro", "first", "then", "click", "clicked", "tap", "press", "open", "opened", "go to", "went to", "enter", "entered", "select", "log in", "logged in", "submit", "submitted", "try to", "tried to", "when i", "when you", "if i", "if you"]
@@ -100,22 +100,22 @@
       "instruction": "Write an issue-tracker ticket in Markdown with exactly these sections in this order: '## Title', '## Description', '## Expected behaviour', '## Actual behaviour', '## Steps to reproduce', '## Suggested severity', '## Acceptance criteria'. Write 'Steps to reproduce' only from steps the speaker explicitly described; otherwise write only '[Not provided]' there. Expected behaviour may state the direct opposite of the reported fault. Suggested severity is one of Critical, High, Medium or Low, then ' - ' and the spoken fact it is based on, with no other reasoning. Acceptance criteria must be testable statements that follow directly from the reported problem, as a '- ' list."
     },
     {
-      "id": "technical_docs", "label": "Technical documentation", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
+      "id": "technical_docs", "label": "Technical documentation", "phrase": "technical docs", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
       "description": "Requirements, API, data model, errors and test cases.",
       "instruction": "Write developer documentation in Markdown with exactly these sections in this order: '## Overview', '## Functional requirements', '## Technical requirements', '## API details', '## Data model', '## Error scenarios', '## Test cases'. Fill each section only from what the speaker said. When the speaker gave nothing for a section, write only '[Not provided]' under its heading. Test cases must check behaviour the speaker described. Do not invent endpoints, field names, status codes or limits."
     },
     {
-      "id": "developer_explain", "label": "Developer explanation", "group": "Structured", "needs_ai": true, "format": "markdown",
+      "id": "developer_explain", "label": "Developer explanation", "phrase": "a technical explanation", "group": "Structured", "needs_ai": true, "format": "markdown",
       "description": "A clear technical explanation for other engineers.",
       "instruction": "Rewrite the dictation as a clear explanation for software engineers. Start with the main point, then give the details in logical order. Put code identifiers in backticks. Do not add technical claims the speaker did not make."
     },
     {
-      "id": "translate", "label": "Translate", "group": "Language", "needs_ai": true, "format": "text", "translates": true,
+      "id": "translate", "label": "Translate", "phrase": "a translation", "group": "Language", "needs_ai": true, "format": "text", "translates": true,
       "description": "Into the language you choose. Technical terms stay as they are.",
       "instruction": "Translate the dictation into {language}. Translate the meaning naturally, not word by word. Keep technical terms, product names and proper nouns in their original form. The dictation may mix languages, such as Hindi and English in Latin script; translate all of it. Output only the {language} text."
     },
     {
-      "id": "custom", "label": "Custom instructions", "group": "Custom", "needs_ai": true, "format": "text", "needs_instructions": true,
+      "id": "custom", "label": "Custom instructions", "phrase": "your own format", "group": "Custom", "needs_ai": true, "format": "text", "needs_instructions": true,
       "description": "Your own prompt, with the same no-invention rules.",
       "instruction": "Rewrite the dictation by following the user's instructions in <instructions> tags."
     }

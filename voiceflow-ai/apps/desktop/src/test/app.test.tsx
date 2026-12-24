@@ -7,6 +7,8 @@ import { Widget } from "../widget";
 import { backend, boot, outcome, session, settings } from "./backend";
 
 const user = userEvent.setup();
+/** Finds a paragraph by its whole text, because results appear word by word in separate elements. */
+const paragraph = (text: string) => screen.getByText((_, e) => e?.tagName === "P" && e.textContent === text);
 const open = async (page: string) => user.click(await screen.findByRole("button", { name: page }));
 
 describe("Dictate", () => {
@@ -41,7 +43,7 @@ describe("Dictate", () => {
     await waitFor(() => expect(saved()).toMatchObject({ id: "t1", text: "Send it to Priya.", mode: "clean" }), { timeout: 2000 });
 
     await user.click(screen.getByRole("radio", { name: "Compare" }));
-    expect(screen.getByText(outcome.raw_text)).toBeInTheDocument();
+    expect(paragraph(outcome.raw_text)).toBeInTheDocument();
   });
 
   it("keeps the words when the AI step fails", async () => {
@@ -193,13 +195,13 @@ describe("Widget", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Writing…");
 
     await session({ phase: "completed", target: { app: "Notepad", title: "x" }, outcome, can_retry: true });
-    expect(screen.getByText("Send it to Priya.")).toBeInTheDocument();
+    expect(paragraph("Send it to Priya.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Insert" }));
     expect(b.called("session_insert")).toHaveLength(1);
     for (const name of ["Copy", "Retry"]) expect(screen.getByRole("button", { name })).toBeInTheDocument();
 
     await session({ phase: "completed", outcome: { ...outcome, delivered: true, delivery: "Inserted into Notepad" } });
-    expect(screen.getByRole("status")).toHaveTextContent("Inserted into Notepad");
+    expect(screen.getByText("Inserted into Notepad")).toHaveAttribute("role", "status");
 
     await session({ phase: "error", error: { code: "no_microphone", message: "No microphone was found.", transient: false } });
     expect(screen.getByRole("alert")).toHaveTextContent("No microphone was found.");

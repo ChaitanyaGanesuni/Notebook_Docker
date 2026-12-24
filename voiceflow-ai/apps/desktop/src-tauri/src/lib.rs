@@ -95,6 +95,7 @@ pub fn run() {
             commands::erase_everything,
             commands::show_main,
             commands::resize_widget,
+            commands::tint_frame,
         ])
         .build(tauri::generate_context!())
         .expect("the application could not start");

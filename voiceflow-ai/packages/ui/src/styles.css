@@ -1,47 +1,99 @@
-@import "@fontsource-variable/literata/wght.css";
-@import "@fontsource-variable/literata/wght-italic.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
 @import "@fontsource-variable/hanken-grotesk/wght.css";
 
+/* Registered, so that a change of sky or hills fades instead of jumping. */
+@property --sky-1 { syntax: "<color>"; inherits: true; initial-value: #f9f2e1; }
+@property --sky-2 { syntax: "<color>"; inherits: true; initial-value: #f3dfba; }
+@property --hill-1 { syntax: "<color>"; inherits: true; initial-value: #d3d3ae; }
+@property --hill-2 { syntax: "<color>"; inherits: true; initial-value: #a9ba92; }
+@property --hill-3 { syntax: "<color>"; inherits: true; initial-value: #739676; }
+@property --hill-4 { syntax: "<color>"; inherits: true; initial-value: #3a6a52; }
+@property --hill-5 { syntax: "<color>"; inherits: true; initial-value: #163a2b; }
+
 /* Design tokens. Every colour in both apps comes from here. */
-:root {
-  --desk: #e9e1cc;
-  --sheet: #fbf7ec;
+:root,
+.theme-paper {
+  --desk: #f3ead5;
+  --sheet: #fcf8ed;
   --raised: #fffdf6;
-  --ink: #1b382d;
-  --ink-soft: #52665b;
-  --rule: #d9cfb6;
-  --control: #8d957f;
+  --ink: #16352a;
+  --ink-soft: #50655a;
+  --rule: #ddd2b8;
+  --control: #8a927c;
   --accent: #1f5a43;
-  --accent-ink: #fbf7ec;
-  --accent-wash: #dfe8d6;
-  --voice: #b8482a;
+  --accent-ink: #fcf8ed;
+  --accent-wash: #e3ead6;
+  --voice: #b8432a;
   --voice-ink: #fffaf3;
-  --voice-wash: #f6dfd2;
-  --marker: #f3df97;
+  --voice-wash: #f8dfd1;
+  --marker: #f6dd8c;
   --bar: #1f8a5f;
-  --shadow: 0 1px 1px rgb(60 48 20 / 0.06), 0 8px 24px -10px rgb(60 48 20 / 0.22);
+
+  /* The landscape. Far hills are paler and closer to the sky. */
+  --sky-1: #f9f2e1;
+  --sky-2: #f3dfba;
+  --hill-1: #d3d3ae;
+  --hill-2: #a9ba92;
+  --hill-3: #739676;
+  --hill-4: #3a6a52;
+  --hill-5: #163a2b;
+  --hill-ink: #f7efda;
+  --hill-soft: #b9cbb4;
+  --sun: #eaa83c;
+  --sun-edge: #f6cf7d;
+  --sun-ink: #16352a;
+  --ember: #d04a2b;
+  --ember-edge: #ec7b4f;
+  --ember-ink: #fffaf3;
+  --stars: 0;
+
+  --shadow: 0 1px 2px rgb(70 52 18 / 0.07), 0 10px 28px -12px rgb(70 52 18 / 0.24);
+  --lift: 0 2px 4px rgb(70 52 18 / 0.08), 0 26px 60px -22px rgb(70 52 18 / 0.42);
   --grain: 0.5;
+  /* A quick start and a soft landing. */
+  --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --desk: #0d1412;
-  --sheet: #16201c;
-  --raised: #1e2a25;
-  --ink: #e9ecdf;
-  --ink-soft: #a0b0a5;
-  --rule: #2f3e37;
-  --control: #6c7f74;
-  --accent: #86caa6;
-  --accent-ink: #0d1412;
-  --accent-wash: #24392f;
-  --voice: #f08a66;
-  --voice-ink: #1c0e08;
-  --voice-wash: #41271d;
-  --marker: #5e5120;
+:root[data-theme="dark"],
+.theme-dark {
+  --desk: #0e1613;
+  --sheet: #17221d;
+  --raised: #1f2c26;
+  --ink: #ecefe2;
+  --ink-soft: #a3b4a8;
+  --rule: #2f3f37;
+  --control: #6f8378;
+  --accent: #8ccfab;
+  --accent-ink: #0d1713;
+  --accent-wash: #253a30;
+  --voice: #f28c67;
+  --voice-ink: #1d0f09;
+  --voice-wash: #43291f;
+  --marker: #625420;
   --bar: #3fae7c;
-  --shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 28px -10px rgb(0 0 0 / 0.6);
-  --grain: 0.18;
+
+  --sky-1: #0a1210;
+  --sky-2: #20362d;
+  --hill-1: #2b463b;
+  --hill-2: #22392f;
+  --hill-3: #1a2d25;
+  --hill-4: #12211b;
+  --hill-5: #0a1411;
+  --hill-ink: #ecefe2;
+  --hill-soft: #93a89a;
+  --sun: #efe3c3;
+  --sun-edge: #fffaea;
+  --sun-ink: #16241e;
+  --ember: #e9683f;
+  --ember-edge: #ffa27c;
+  --ember-ink: #1d0f09;
+  --stars: 1;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 30px -12px rgb(0 0 0 / 0.6);
+  --lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 30px 70px -22px rgb(0 0 0 / 0.85);
+  --grain: 0.16;
   color-scheme: dark;
 }
 
@@ -61,9 +113,14 @@
   --color-voice-wash: var(--voice-wash);
   --color-marker: var(--marker);
   --color-bar: var(--bar);
+  --color-hill: var(--hill-5);
+  --color-hill-ink: var(--hill-ink);
+  --color-hill-soft: var(--hill-soft);
   --shadow-sheet: var(--shadow);
+  --shadow-lift: var(--lift);
+  --ease-out: var(--ease);
   /* Nirmala UI is the Windows font for Devanagari and Telugu. */
-  --font-serif: "Literata Variable", "Nirmala UI", "Noto Serif Devanagari", "Noto Serif Telugu", Georgia, serif;
+  --font-serif: "Newsreader Variable", "Nirmala UI", "Noto Serif Devanagari", "Noto Serif Telugu", Georgia, serif;
   --font-sans: "Hanken Grotesk Variable", "Nirmala UI", "Segoe UI", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
 }
 
@@ -81,35 +138,37 @@
     color: var(--ink);
     background: var(--desk);
     -webkit-font-smoothing: antialiased;
+    overflow: hidden;
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 500;
     text-wrap: balance;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
   }
   button:not(:disabled),
-  select,
-  summary {
+  select:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)) {
     cursor: pointer;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 6px;
+    outline-offset: 3px;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
   }
   ::selection {
     background: var(--marker);
   }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    ::before,
-    ::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--control) 55%, transparent) transparent;
   }
 }
 
@@ -120,7 +179,8 @@
     isolation: isolate;
     background-color: var(--sheet);
   }
-  .paper::before {
+  .paper::before,
+  .grain::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -129,5 +189,457 @@
     opacity: var(--grain);
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grain::after {
+    z-index: 3;
+  }
+
+  /* The landscape behind the voice. Its hills are drawn by Ridges. */
+  .scene {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-1), var(--sky-2) var(--horizon, 72%));
+    transition:
+      --sky-1 1.1s,
+      --sky-2 1.1s,
+      --hill-1 1.1s,
+      --hill-2 1.1s;
+  }
+  .scene[data-mode="live"] {
+    --sky-2: #f3bd8f;
+    --hill-1: #dcbf98;
+  }
+  .scene[data-mode="working"] {
+    --sky-1: #f3e3c8;
+    --sky-2: #e9a57c;
+    --hill-1: #cfa98a;
+    --hill-2: #a9a586;
+  }
+  :is([data-theme="dark"], .theme-dark) .scene[data-mode="live"] {
+    --sky-2: #4a2f25;
+    --hill-1: #45362c;
+  }
+  :is([data-theme="dark"], .theme-dark) .scene[data-mode="working"] {
+    --sky-1: #0c100f;
+    --sky-2: #3a2c2a;
+    --hill-1: #3a3835;
+    --hill-2: #28352f;
+  }
+  /* The theme changes at once. A slow sky would spoil the reveal. */
+  [data-switching] .scene {
+    transition: none;
+  }
+
+  /* The sun is the microphone button. */
+  .sun {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--sun-ink);
+    background: radial-gradient(circle at 50% 22%, var(--sun-edge), var(--sun) 62%);
+    transition:
+      color 0.5s,
+      filter 0.25s,
+      scale 0.35s var(--ease);
+  }
+  .sun::before {
+    /* Fades in over the gold, because gradients can't be animated. */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 50% 22%, var(--ember-edge), var(--ember) 62%);
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .sun > * {
+    position: relative;
+  }
+  .sun[data-live]::before {
+    opacity: 1;
+  }
+  .sun[data-live] {
+    color: var(--ember-ink);
+  }
+  .sun:hover:not(:disabled) {
+    scale: 1.045;
+  }
+  .sun:active:not(:disabled) {
+    scale: 0.96;
+  }
+  .sun:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 5px;
+  }
+  .halo {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--sun);
+    opacity: 0.2;
+    pointer-events: none;
+    transition: background 0.6s;
+  }
+  .halo[data-live] {
+    background: var(--ember);
+  }
+
+  /* Lists. Where the engine allows it (WebView2 on Windows) the open list is styled as well. */
+  .select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23809080' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    text-overflow: ellipsis;
+  }
+  .select option {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-style: normal;
+    color: var(--ink);
+    background-color: var(--raised);
+  }
+  @supports (appearance: base-select) {
+    .select,
+    .select::picker(select) {
+      appearance: base-select;
+    }
+    .select::picker-icon {
+      display: none;
+    }
+    .select::picker(select) {
+      max-height: min(24rem, 70vh);
+      min-width: max(anchor-size(width), 13rem);
+      margin-block: 6px;
+      padding: 6px;
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      background: var(--raised);
+      box-shadow: var(--lift);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      transform-origin: top left;
+      transition:
+        opacity 0.16s,
+        transform 0.26s var(--ease),
+        overlay 0.26s allow-discrete,
+        display 0.26s allow-discrete;
+    }
+    .select:open::picker(select) {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .select:open::picker(select) {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+      }
+    }
+    .select option {
+      display: flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      background-color: transparent;
+    }
+    .select option:is(:hover, :focus-visible):not(:disabled) {
+      outline: none;
+      background-color: var(--accent-wash);
+    }
+    .select option:checked {
+      font-weight: 650;
+    }
+    .select option:disabled {
+      color: var(--ink-soft);
+      opacity: 0.7;
+    }
+    .select option::checkmark {
+      order: 1;
+      margin-left: auto;
+      padding-left: 1rem;
+      color: var(--accent);
+    }
+    .select optgroup {
+      padding-top: 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+  }
+
+  /* A choice inside a sentence: "get *an email* in *English*". */
+  .token {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+  .token::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.02em;
+    height: 0.16em;
+    background: var(--accent);
+    opacity: 0.55;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4c3 0 3-3 6-3s3 6 6 6 3-6 6-6 3 3 6 3' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E");
+    mask: var(--wave) 0 50% / 0.52em 100% repeat-x;
+    transition: opacity 0.2s;
+  }
+  .token:is(:hover, :focus-within):not(:has(:disabled))::after {
+    opacity: 1;
+    animation: wave 0.7s linear infinite;
+  }
+  .token:focus-within:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .token select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    font-size: 1rem;
+    color: transparent;
+    background: none;
+  }
+  .token:has(:disabled) {
+    color: inherit;
+  }
+  .token:has(:disabled)::after {
+    opacity: 0.2;
+  }
+
+  /* Something typed into a sentence. */
+  .blank {
+    field-sizing: content;
+    min-width: 6ch;
+    max-width: 100%;
+    padding: 0 0.1em;
+    border: 0;
+    border-bottom: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    font-style: italic;
+    color: var(--accent);
+    background: none;
+    transition: border-color 0.2s;
+  }
+  .blank::placeholder {
+    color: color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+  .blank:is(:hover, :focus) {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .tick {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: 0.05rem 0 0;
+    border: 1.5px solid var(--control);
+    border-radius: 0.45rem;
+    background: var(--raised);
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .tick[type="radio"] {
+    border-radius: 999px;
+  }
+  .tick::after {
+    content: "";
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--accent-ink);
+    clip-path: polygon(12% 48%, 0 62%, 40% 98%, 100% 18%, 86% 6%, 39% 70%);
+    scale: 0;
+    transition: scale 0.28s var(--ease);
+  }
+  .tick[type="radio"]::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    clip-path: none;
+  }
+  .tick:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .tick:checked::after {
+    scale: 1;
+  }
+
+  /* Keys as they look on the keyboard. */
+  .key {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9em;
+    padding: 0.2em 0.6em 0.26em;
+    border-radius: 0.5em;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--ink);
+    background: var(--raised);
+    box-shadow:
+      0 0 0 1px var(--rule),
+      0 2.5px 0 1px var(--rule);
+    transition:
+      translate 0.12s,
+      box-shadow 0.12s;
+  }
+  .key[data-down] {
+    translate: 0 2px;
+    color: var(--accent-ink);
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  /* Things on a page arrive one after another. `--i` is their place in the row. */
+  .rise {
+    animation: rise 0.5s var(--ease) backwards;
+    animation-delay: calc(min(var(--i, 0), 14) * 38ms);
+  }
+
+  /* New text appears word by word, as if the ink were still wet. */
+  .ink > span {
+    animation: ink 0.55s var(--ease) backwards;
+    animation-delay: calc(var(--i) * var(--gap));
+  }
+
+  /* Shown on the sheet while the AI writes. */
+  .writing-line {
+    height: 2px;
+    border-radius: 2px;
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--accent) 55%, transparent);
+    animation: write 1.9s var(--ease) infinite;
+    animation-delay: calc(var(--i) * 0.17s);
+  }
+
+  .dialog {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    transition:
+      opacity 0.2s,
+      transform 0.34s var(--ease),
+      overlay 0.34s allow-discrete,
+      display 0.34s allow-discrete;
+  }
+  .dialog::backdrop {
+    background: color-mix(in srgb, var(--hill-5) 55%, transparent);
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+  .dialog[open],
+  .dialog[open]::backdrop {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .check-draw path {
+    stroke-dasharray: 24;
+    animation: draw 0.45s 0.1s var(--ease) backwards;
+  }
+  .fill-x {
+    transform-origin: left;
+    animation: fill-x 0.8s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(0.28em);
+  }
+}
+@keyframes wave {
+  to {
+    mask-position: 0.52em 50%;
+  }
+}
+@keyframes write {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.55;
+  }
+  55% {
+    transform: none;
+    opacity: 0.45;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--from-x) var(--from-y));
+  }
+}
+
+/* Day turns to night outward from the button that was pressed. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

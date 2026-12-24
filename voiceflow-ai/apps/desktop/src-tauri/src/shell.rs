@@ -167,6 +167,23 @@ pub fn resize_widget(app: &AppHandle, width: f64, height: f64) {
     let _ = w.set_position(PhysicalPosition::new(pos.x + (old.width as i32 - nw) / 2, pos.y + old.height as i32 - nh));
 }
 
+/// Gives the main window's title bar the colour of the page below it.
+pub fn tint_frame(app: &AppHandle, dark: bool) {
+    let Some(w) = app.get_webview_window("main") else { return };
+    let _ = w.set_theme(Some(if dark { tauri::Theme::Dark } else { tauri::Theme::Light }));
+    #[cfg(windows)]
+    if let Ok(hwnd) = w.hwnd() {
+        use windows::Win32::Foundation::HWND;
+        use windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR};
+        // The colours are 0x00BBGGRR. Windows 10 does not know these attributes and keeps its own title bar.
+        let (caption, text): (u32, u32) = if dark { (0x0010_120a, 0x00e4_efec) } else { (0x00e1_f2f9, 0x0029_3a16) };
+        for (attribute, colour) in [(DWMWA_CAPTION_COLOR, caption), (DWMWA_TEXT_COLOR, text)] {
+            // SAFETY: the handle belongs to a live window of this app and the value is a COLORREF.
+            let _ = unsafe { DwmSetWindowAttribute(HWND(hwnd.0), attribute, (&raw const colour).cast(), 4) };
+        }
+    }
+}
+
 /// The widget shows during dictation into other apps, and at rest if the user keeps it on screen.
 pub fn refresh_widget(app: &AppHandle) {
     let state = app.state::<AppState>();

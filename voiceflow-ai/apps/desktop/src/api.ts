@@ -78,6 +78,8 @@ export interface Choice {
 }
 
 export interface Mode extends Choice {
+  /** Completes the sentence “Speak, and get …”. */
+  phrase: string;
   group: string;
   description: string;
   needs_ai: boolean;
@@ -309,6 +311,7 @@ export const api = {
   eraseEverything: () => invoke<void>("erase_everything"),
 
   showMain: () => invoke<void>("show_main"),
+  tintFrame: (dark: boolean) => invoke<void>("tint_frame", { dark }),
   resizeWidget: (width: number, height: number) => invoke<void>("resize_widget", { width, height }),
 };
 

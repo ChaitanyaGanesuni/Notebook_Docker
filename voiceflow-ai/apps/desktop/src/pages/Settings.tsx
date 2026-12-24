@@ -1,4 +1,6 @@
-import { Button, Dialog, Field, Input, Notice, Segmented, Select, Switch, cx, type Theme } from "@voiceflow/ui";
+import { Button, Dialog, Field, Input, Notice, SPRING, Scene, Segmented, Select, Switch, cx, turnTheme, type Theme } from "@voiceflow/ui";
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { api, toError, type Settings as S } from "../api";
 import { MicTest } from "../components/MicTest";
@@ -23,19 +25,20 @@ export function Settings() {
   const { version } = useBoot();
   const section = SECTIONS.find((s) => s.id === settingsSection) ?? SECTIONS[0]!;
   return (
-    <div className="grid gap-6 md:grid-cols-[12rem_minmax(0,44rem)]">
-      <div className="md:sticky md:top-0 md:self-start">
-        <h1 className="mb-4 text-3xl">Settings</h1>
-        <nav aria-label="Settings" className="grid gap-0.5">
+    <div className="grid gap-x-14 gap-y-6 md:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="rise md:sticky md:top-24 md:self-start">
+        <h1 className="mb-6 text-5xl tracking-[-0.025em]">Settings</h1>
+        <nav aria-label="Settings" className="-ml-4 grid">
           {SECTIONS.map((s) => (
-            <button key={s.id} type="button" aria-current={s === section ? "true" : undefined} onClick={() => go("settings", s.id)} className={cx("rounded-lg px-3 py-1.5 text-left font-semibold", s === section ? "bg-sheet shadow-sheet" : "text-soft hover:text-ink")}>
-              {s.label}
+            <button key={s.id} type="button" aria-current={s === section ? "true" : undefined} onClick={() => go("settings", s.id)} className={cx("relative rounded-full px-4 py-2 text-left font-semibold transition-colors duration-200", s === section ? "text-ink" : "text-soft hover:text-ink")}>
+              {s === section && <motion.span layoutId="settings-section" transition={SPRING} className="absolute inset-0 rounded-full bg-sheet shadow-sheet" />}
+              <span className="relative">{s.label}</span>
             </button>
           ))}
         </nav>
-        <p className="mt-6 px-3 text-sm text-soft">Version {version}</p>
+        <p className="mt-5 text-sm text-soft">Version {version}</p>
       </div>
-      <div className="grid content-start gap-8 pb-10 md:pt-14">
+      <div key={section.id} className="grid max-w-3xl content-start gap-9 md:pt-3">
         <section.view />
       </div>
     </div>
@@ -44,21 +47,62 @@ export function Settings() {
 
 function Group({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) {
   return (
-    <section className="grid gap-4 border-b border-rule pb-8 last:border-0">
+    <section className="rise grid gap-5 border-b border-rule pb-9 last:border-0">
       <div>
-        <h2 className="text-xl">{title}</h2>
-        {hint && <p className="mt-1 max-w-[62ch] text-sm text-soft">{hint}</p>}
+        <h2 className="text-[1.7rem]">{title}</h2>
+        {hint && <p className="mt-1.5 max-w-[62ch] text-soft">{hint}</p>}
       </div>
       {children}
     </section>
   );
 }
 
+const THEMES: { id: Theme; label: string }[] = [
+  { id: "paper", label: "Warm Paper" },
+  { id: "dark", label: "Modern Dark" },
+  { id: "system", label: "Match system" },
+];
+
+/** Each theme shown as itself. */
+function ThemePicker({ value, onChange }: { value: Theme; onChange: (t: Theme, at: { x: number; y: number }) => void }) {
+  const view = (dark: boolean) => (
+    <Scene
+      mode="idle"
+      horizon={0.6}
+      scale={0.34}
+      className={cx("size-full", dark ? "theme-dark" : "theme-paper")}
+      middle={<span className="sun !absolute top-[26%] left-[62%] z-[1] size-9" aria-hidden="true" />}
+    />
+  );
+  return (
+    <div role="radiogroup" aria-label="Theme" className="grid gap-4 sm:grid-cols-3">
+      {THEMES.map((t) => (
+        <button key={t.id} type="button" role="radio" aria-checked={value === t.id} aria-label={t.label} onClick={(e) => onChange(t.id, { x: e.clientX, y: e.clientY })} className="group grid gap-2.5 rounded-2xl text-left">
+          <span className={cx("relative block h-32 overflow-hidden rounded-2xl ring-2 transition duration-300 ease-out group-hover:-translate-y-1", value === t.id ? "shadow-lift ring-accent" : "ring-rule")}>
+            {t.id === "system" ? (
+              <>
+                {view(false)}
+                <span className="absolute inset-0 [clip-path:polygon(56%_0,100%_0,100%_100%,44%_100%)]">{view(true)}</span>
+              </>
+            ) : (
+              view(t.id === "dark")
+            )}
+          </span>
+          <span className="flex items-center gap-2 px-1 font-semibold">
+            {t.label}
+            {value === t.id && <Check size={16} className="text-accent" aria-hidden="true" />}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** One radio choice with an explanation. */
 function Option<T extends string>({ name, value, current, label, hint, disabled, onChange }: { name: string; value: T; current: T; label: string; hint: ReactNode; disabled?: boolean; onChange: (v: T) => void }) {
   return (
-    <label className={cx("flex items-start gap-3", disabled && "opacity-60")}>
-      <input type="radio" name={name} className="mt-1 size-4 accent-[var(--accent)]" checked={value === current} disabled={disabled} onChange={() => onChange(value)} />
+    <label className={cx("flex items-start gap-3.5 rounded-2xl p-4 ring-1 transition duration-200 ring-inset", value === current ? "bg-sheet shadow-sheet ring-accent/50" : "ring-rule enabled:hover:ring-control", disabled && "opacity-60")}>
+      <input type="radio" name={name} className="tick" checked={value === current} disabled={disabled} onChange={() => onChange(value)} />
       <span>
         <span className="font-semibold">{label}</span>
         <span className="block max-w-[58ch] text-sm text-soft">{hint}</span>
@@ -91,7 +135,16 @@ function General() {
   return (
     <>
       <Group title="Appearance">
-        <Segmented<Theme> label="Theme" value={s.theme} onChange={(theme) => patch({ theme })} options={[{ id: "paper", label: "Warm Paper" }, { id: "dark", label: "Modern Dark" }, { id: "system", label: "Match system" }]} />
+        <ThemePicker
+          value={s.theme}
+          onChange={(theme, at) => {
+            turnTheme(theme, at, () => {
+              const boot = useApp.getState().boot!;
+              useApp.setState({ boot: { ...boot, settings: { ...boot.settings, theme } } });
+            });
+            patch({ theme });
+          }}
+        />
         <Switch label="Keep the widget on screen" hint="It always appears while you dictate. Turn this on to keep it there in between, so you can start with a click." checked={s.widget_at_rest} onChange={(widget_at_rest) => patch({ widget_at_rest })} />
       </Group>
       <Group title="Starting up">
@@ -180,7 +233,7 @@ function CustomInstructions() {
   const [text, setText] = useState(s.custom_instructions);
   return (
     <Field label="Custom instructions" hint="Fill this in to add “Custom instructions” to the list of forms on the Dictate page.">
-      {(p) => <textarea {...p} rows={4} maxLength={4000} className="w-full rounded-lg border border-control/60 bg-raised px-3 py-2" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => text !== s.custom_instructions && patch({ custom_instructions: text, ...(s.mode === "custom" && !text.trim() ? { mode: "clean" } : {}) })} />}
+      {(p) => <textarea {...p} rows={4} maxLength={4000} className="w-full rounded-xl border border-control/45 bg-raised px-3.5 py-2.5" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => text !== s.custom_instructions && patch({ custom_instructions: text, ...(s.mode === "custom" && !text.trim() ? { mode: "clean" } : {}) })} />}
     </Field>
   );
 }
@@ -218,7 +271,7 @@ function Providers() {
 function Connected({ kind, label }: { kind: "stt" | "llm"; label?: string }) {
   const say = useApp((s) => s.say);
   return (
-    <div className="grid gap-4 rounded-xl border border-rule bg-sheet p-5">
+    <div className="rise grid gap-4 rounded-2xl border border-rule bg-sheet p-6">
       <ProviderForm kind={kind} />
       {label && (
         <Button kind="plain" className="-ml-3 justify-self-start text-voice" onClick={() => void attempt(async () => { await api.removeProvider(kind); say("Removed the service and its key"); })}>

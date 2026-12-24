@@ -1,10 +1,10 @@
-import { Button, Field, Notice, Select, VoiceLine } from "@voiceflow/ui";
+import { Button, Field, Notice, Scene, Select } from "@voiceflow/ui";
 import { useCallback, useEffect, useState } from "react";
 import { api, levels, toError, type AppError, type Microphone } from "../api";
 import { useApp, useBoot } from "../store";
 
 /** Chooses a microphone and shows its live level. The sound is measured and dropped. */
-export function MicTest({ autoStart = false, onHeard }: { autoStart?: boolean; onHeard?: () => void }) {
+export function MicTest({ autoStart = false, onHeard, onListening }: { autoStart?: boolean; onHeard?: () => void; /** Set when the page shows the level itself. */ onListening?: (on: boolean) => void }) {
   const { settings } = useBoot();
   const patch = useApp((s) => s.patch);
   const [mics, setMics] = useState<Microphone[]>([]);
@@ -34,6 +34,8 @@ export function MicTest({ autoStart = false, onHeard }: { autoStart?: boolean; o
     else api.microphones().then(setMics, (e) => setError(toError(e)));
     return () => void api.micTestStop();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => onListening?.(listening), [listening, onListening]);
 
   // Several loud moments, so that one click of the desk does not count as speech.
   useEffect(() => {
@@ -70,12 +72,10 @@ export function MicTest({ autoStart = false, onHeard }: { autoStart?: boolean; o
           </Select>
         )}
       </Field>
-      <div className="paper grid gap-2 rounded-xl border border-rule px-5 py-4">
-        <VoiceLine source={levels} active={listening} className="block h-16 w-full" />
-        <p className="text-sm" role="status">
-          {!listening ? "The microphone is off." : heard ? <span className="font-semibold text-accent">We can hear you.</span> : "Say something. The line should move."}
-        </p>
-      </div>
+      {!onListening && <Scene source={levels} mode={listening ? "live" : "flat"} horizon={0.8} scale={0.5} className="h-32 rounded-2xl" />}
+      <p className="text-lg" role="status">
+        {!listening ? (error ? "" : "The microphone is off.") : heard ? <span className="font-semibold text-accent">We can hear you.</span> : "Say something. The hills should rise."}
+      </p>
       {error && (
         <Notice tone="error" action={<Button onClick={() => void start(settings.microphone_id)}>Try again</Button>}>
           {error.message}

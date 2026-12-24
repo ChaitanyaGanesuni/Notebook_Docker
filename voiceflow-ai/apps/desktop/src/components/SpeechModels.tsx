@@ -1,4 +1,4 @@
-import { Button, cx } from "@voiceflow/ui";
+import { Button, ProgressBar, cx } from "@voiceflow/ui";
 import { Check, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, on, toError, type SpeechModel } from "../api";
@@ -29,12 +29,12 @@ export function SpeechModels() {
   };
 
   return (
-    <ul className="divide-y divide-rule rounded-xl border border-rule bg-raised">
+    <ul className="divide-y divide-rule rounded-2xl border border-rule bg-raised">
       {models.map((m) => {
         const chosen = settings.local_model === m.id && m.installed;
         const loading = progress?.id === m.id;
         return (
-          <li key={m.id} className="grid gap-2 px-4 py-3">
+          <li key={m.id} className="grid gap-2 px-5 py-3.5">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <div className="min-w-0 flex-1 basis-64">
                 <span className={cx("font-semibold", chosen && "text-accent")}>{m.label}</span> <span className="text-sm text-soft tabular-nums">{megabytes(m.bytes)}</span>
@@ -65,7 +65,7 @@ export function SpeechModels() {
             </div>
             {loading && (
               <div className="flex items-center gap-3 text-sm tabular-nums">
-                <progress className="h-2 flex-1 accent-[var(--accent)]" value={progress.done} max={progress.total} aria-label={`Downloading ${m.label}`} />
+                <ProgressBar className="flex-1" value={progress.done / progress.total} label={`Downloading ${m.label}`} />
                 {megabytes(progress.done)} of {megabytes(progress.total)}
               </div>
             )}

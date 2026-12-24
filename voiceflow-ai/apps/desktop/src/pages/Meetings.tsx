@@ -1,12 +1,14 @@
-import { Button, Notice, Spinner } from "@voiceflow/ui";
+import { Button, Notice, ProgressBar, Scene } from "@voiceflow/ui";
 import { open } from "@tauri-apps/plugin-dialog";
 import { ArrowLeft, FileAudio } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { api, on, toError, type AppError, type Doc, type Segment, type TransformOutput } from "../api";
+import { PageHead } from "../App";
+import { api, levels, on, toError, type AppError, type Doc, type Segment, type TransformOutput } from "../api";
 import { FixButton, SessionError } from "../components/ErrorNotice";
-import { RecorderControls, RecorderLine } from "../components/Recorder";
-import { Workbench } from "../components/Workbench";
-import { when } from "../format";
+import { PageCard } from "../components/PageCard";
+import { RecorderControls, sceneMode } from "../components/Recorder";
+import { Sheet } from "../components/Sheet";
+import { Workbench, Writing } from "../components/Workbench";
 import { attempt, busy, useApp, useBoot } from "../store";
 
 interface Heard {
@@ -79,10 +81,14 @@ export function Meetings() {
   if (heard) {
     if (notes === "writing") {
       return (
-        <div className="m-auto grid justify-items-center gap-3" role="status">
-          <Spinner />
-          <p className="font-serif text-xl">Writing the notes…</p>
-        </div>
+        <Sheet>
+          <div className="mx-auto w-full max-w-[44rem] pt-10" role="status">
+            <p className="font-serif text-4xl tracking-[-0.02em]">Writing the notes</p>
+            <div className="relative mt-8 h-72">
+              <Writing lines={8} />
+            </div>
+          </div>
+        </Sheet>
       );
     }
     return (
@@ -101,44 +107,46 @@ export function Meetings() {
 
   const active = busy(mine);
   return (
-    <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_16rem]">
-      <div className="grid content-start gap-5">
-        <h1 className="text-3xl">Meetings</h1>
-        <section className="paper grid gap-6 rounded-2xl border border-rule p-8 shadow-sheet">
-          {active ? (
-            <RecorderLine session={mine} className="h-28" />
-          ) : (
-            <>
-              <p className="max-w-[56ch] font-serif text-xl leading-snug">Record a conversation or choose an audio file. You get a transcript with times, then a summary, decisions, action items and open questions.</p>
-              <label className="flex max-w-[62ch] items-start gap-3">
-                <input type="checkbox" className="mt-1 size-4 accent-[var(--accent)]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                <span>
-                  <span className="font-semibold">Everyone in this meeting has agreed to be recorded.</span>
-                  <span className="block text-sm text-soft">Many places require this by law. VoiceFlow never starts a recording by itself, and records only your microphone, not the sound of a call.</span>
-                </span>
-              </label>
-            </>
+    <>
+      <PageHead title="Meetings" />
+      <section className="rise overflow-hidden rounded-3xl border border-rule shadow-sheet">
+        <Scene source={levels} mode={sceneMode(mine)} horizon={0.62} origin={0.76} scale={0.66} ground={14} className="h-72" middle={<span className="sun !absolute z-[1] size-24 -translate-1/2 !transition-[top] !duration-1000" data-live={mine?.phase === "recording" ? "" : undefined} style={{ top: mine?.phase === "processing" ? "66%" : "36%", left: "76%" }} aria-hidden="true" />}>
+          <p className="absolute top-9 left-9 z-[4] max-w-[17ch] font-serif text-[2.35rem] leading-[1.08] tracking-[-0.025em]">
+            {active ? (mine?.phase === "processing" ? "Finding the words." : "Listening to the room.") : "Record the talk, keep the decisions."}
+          </p>
+        </Scene>
+        <div className="paper grid gap-6 px-9 py-7">
+          {!active && (
+            <label className="flex max-w-[66ch] items-start gap-3.5">
+              <input type="checkbox" className="tick" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              <span>
+                <span className="font-semibold">Everyone in this meeting has agreed to be recorded.</span>
+                <span className="block text-sm text-soft">Many places require this by law. VoiceFlow never starts a recording by itself, and records only your microphone, not the sound of a call.</span>
+              </span>
+            </label>
           )}
           {file ? (
-            <div className="grid gap-2" role="status">
+            <div className="grid gap-3" role="status">
               <div className="flex items-center justify-between gap-4">
                 <span className="truncate font-semibold">{file.progress > 0 ? `Transcribing ${file.name}` : `Reading ${file.name}`}</span>
                 <Button onClick={() => void api.cancelFile()}>Cancel</Button>
               </div>
-              <progress className="h-2 w-full accent-[var(--accent)]" value={file.progress || undefined} max={1} aria-label="Transcription progress" />
+              <ProgressBar value={file.progress || null} label="Transcription progress" />
             </div>
           ) : (
-            <div className="flex flex-wrap items-center gap-3">
-              <RecorderControls session={mine} onStart={record} disabled={!consent || (busy(session) && !active)} idleLabel="Record meeting" />
+            <div className="flex flex-wrap items-center gap-4">
+              <RecorderControls session={mine} onStart={record} disabled={!consent || (busy(session) && !active)} idleLabel="Record meeting" strip={false} />
               {!active && (
-                <Button className="min-h-11 rounded-full px-5" disabled={!consent} onClick={() => void upload()}>
-                  <FileAudio size={17} /> Choose a file
+                <Button className="min-h-14 !px-6 !text-base" disabled={!consent} onClick={() => void upload()}>
+                  <FileAudio size={19} /> Choose a file
                 </Button>
               )}
             </div>
           )}
-          <p className="border-t border-rule pt-4 text-sm text-soft">{speech_goes_to ? `The audio is sent to ${speech_goes_to} to be transcribed.` : "The audio is transcribed on this computer and is not sent anywhere."} Files can be up to 500 MB.</p>
-        </section>
+          <p className="text-sm text-soft">You get a transcript with times, then a summary, decisions, action items and open questions. {speech_goes_to ? `The audio is sent to ${speech_goes_to} to be transcribed.` : "The audio is transcribed on this computer and is not sent anywhere."} Files can be up to 500 MB.</p>
+        </div>
+      </section>
+      <div className="grid gap-4 pt-5">
         {mine?.phase === "error" && <SessionError session={mine} />}
         {error && (
           <Notice tone="error" action={<FixButton error={error} />}>
@@ -147,28 +155,24 @@ export function Meetings() {
         )}
       </div>
       {past.length > 0 && (
-        <aside className="grid content-start gap-2 xl:pt-14">
-          <h2 className="text-lg">Saved notes</h2>
-          <ul className="grid gap-0.5">
-            {past.slice(0, 12).map((d) => (
-              <li key={d.id}>
-                <button
-                  type="button"
-                  className="w-full rounded-lg px-3 py-2 text-left hover:bg-accent-wash"
-                  onClick={() => {
-                    useApp.setState({ openDocument: d.id });
-                    go("documents");
-                  }}
-                >
-                  <span className="block truncate font-semibold">{d.title}</span>
-                  <span className="text-sm text-soft">{when(d.updated_at)}</span>
-                </button>
-              </li>
+        <section className="pt-6">
+          <h2 className="pb-5 text-3xl">Saved notes</h2>
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-x-7 gap-y-9">
+            {past.slice(0, 12).map((d, i) => (
+              <PageCard
+                key={d.id}
+                doc={d}
+                index={i}
+                onOpen={() => {
+                  useApp.setState({ openDocument: d.id });
+                  go("documents");
+                }}
+              />
             ))}
           </ul>
-        </aside>
+        </section>
       )}
-    </div>
+    </>
   );
 }
 
@@ -177,7 +181,9 @@ function Result({ heard, notes, error, onBack }: { heard: Heard; notes: Transfor
   const go = useApp((s) => s.go);
   const initial = useMemo(() => ({ text: notes?.text ?? heard.text, subject: null, mode: notes ? "meeting_notes" : "raw", unsupported: notes?.unsupported ?? [] }), [heard, notes]);
   return (
+    <Sheet>
     <Workbench
+      fresh
       original={heard.text}
       initial={initial}
       transcriptionId={heard.transcriptionId}
@@ -199,5 +205,6 @@ function Result({ heard, notes, error, onBack }: { heard: Heard; notes: Transfor
         </div>
       }
     />
+    </Sheet>
   );
 }

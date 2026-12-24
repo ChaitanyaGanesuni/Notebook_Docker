@@ -1,10 +1,13 @@
-import { Button, Dialog, Empty, IconButton, Input } from "@voiceflow/ui";
+import { Button, Dialog, Empty, IconButton, ModeGlyph, SearchField } from "@voiceflow/ui";
+import { AnimatePresence, motion } from "framer-motion";
 import { save } from "@tauri-apps/plugin-dialog";
-import { ArrowLeft, Download, Trash2 } from "lucide-react";
+import { ArrowLeft, Copy, Download, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, type Transcription } from "../api";
+import { PageHead } from "../App";
+import { Sheet } from "../components/Sheet";
 import { Workbench } from "../components/Workbench";
-import { clock, languageLabel, modeLabel, plural, splitSubject, when } from "../format";
+import { clock, languageLabel, plural, splitSubject, when } from "../format";
 import { attempt, useApp, useBoot } from "../store";
 
 const PAGE = 50;
@@ -50,46 +53,67 @@ export function History() {
       if (path) say(`Exported ${plural(await api.exportHistory(path), "dictation")}`);
     });
 
+  const byDay = new Map<string, Transcription[]>();
+  for (const t of items ?? []) byDay.set(day(t.created_at), [...(byDay.get(day(t.created_at)) ?? []), t]);
+  let place = 0;
+
   return (
-    <div className="grid max-w-5xl gap-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl">History</h1>
-        <div className="flex items-center gap-2">
-          <Input type="search" aria-label="Search history" placeholder="Search what you said" className="!w-64" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <Button disabled={!items?.length} onClick={() => void exportAll()}>
-            <Download size={15} /> Export all
-          </Button>
-        </div>
-      </header>
+    <>
+      <PageHead
+        title="History"
+        action={
+          <div className="flex items-center gap-2">
+            <SearchField label="Search history" placeholder="Search what you said" value={query} onChange={setQuery} />
+            <Button className="min-h-11" disabled={!items?.length} onClick={() => void exportAll()}>
+              <Download size={15} /> Export all
+            </Button>
+          </div>
+        }
+      />
       {items && items.length === 0 ? (
         query ? (
-          <Empty title="Nothing matches">No dictation contains “{query}”.</Empty>
+          <Empty art={false} title="Nothing matches">No dictation contains “{query}”.</Empty>
         ) : (
-          <Empty title={settings.save_history ? "Your dictations will be kept here" : "History is off"} action={settings.save_history ? <Button kind="primary" onClick={() => go("dictate")}>Start dictating</Button> : <Button onClick={() => go("settings", "privacy")}>Open Privacy</Button>}>
+          <Empty title={settings.save_history ? "Your dictations will be kept here" : "History is off"} action={settings.save_history ? <Button kind="primary" onClick={() => go("dictate")}>Go and say something</Button> : <Button onClick={() => go("settings", "privacy")}>Open Privacy</Button>}>
             {settings.save_history ? "They stay on this computer. You can search, edit and export them." : "New dictations are not saved. You can turn history on in Settings."}
           </Empty>
         )
       ) : (
-        <ul className="paper divide-y divide-rule rounded-2xl border border-rule">
-          {items?.map((t) => (
-            <li key={t.id} className="group flex items-start gap-2 pr-3 hover:bg-accent-wash/50">
-              <button type="button" className="grid min-w-0 flex-1 gap-1 px-5 py-4 text-left" onClick={() => setOpen(t)}>
-                <span className="line-clamp-2 font-serif text-[1.05rem]">{t.final_text}</span>
-                <span className="text-sm text-soft">
-                  {when(t.created_at)}. {modeLabel(catalog, t.mode)}, {clock(t.duration_ms)}, {plural(t.word_count, "word")}
-                  {t.language && `, ${languageLabel(catalog, t.language)}`}
-                  {t.target_app && `, for ${t.target_app}`}
-                </span>
-              </button>
-              <IconButton label="Delete" className="mt-3.5 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100" onClick={() => setRemoving(t)}>
-                <Trash2 size={16} />
-              </IconButton>
-            </li>
-          ))}
-        </ul>
+        [...byDay].map(([name, list]) => (
+          <section key={name} className="grid gap-x-8 border-t border-rule py-5 md:grid-cols-[10rem_minmax(0,1fr)]">
+            <h2 className="pt-3 pb-2 text-2xl md:sticky md:top-20 md:self-start">{name}</h2>
+            <ul>
+              <AnimatePresence initial={false}>
+                {list.map((t) => (
+                  <motion.li key={t.id} exit={{ opacity: 0, height: 0, x: -40 }} transition={{ duration: 0.3 }} className="rise group flex items-center gap-1 rounded-2xl pr-3 transition-colors duration-200 hover:bg-sheet hover:shadow-sheet" style={{ "--i": place++ } as React.CSSProperties}>
+                    <button type="button" className="flex min-w-0 flex-1 items-start gap-4 rounded-2xl px-3 py-3 text-left" onClick={() => setOpen(t)}>
+                      <ModeGlyph mode={t.mode} size={32} className="shrink-0 transition-transform duration-300 ease-out group-hover:-rotate-6" />
+                      <span className="grid min-w-0 gap-0.5">
+                        <span className="line-clamp-2 font-serif text-[1.18rem] leading-snug">{preview(t.final_text)}</span>
+                        <span className="text-sm text-soft">
+                          {timeOf(t.created_at)}, {clock(t.duration_ms)} long, {plural(t.word_count, "word")}
+                          {t.language && t.language !== "en" && `, ${languageLabel(catalog, t.language)}`}
+                          {t.target_app && `, for ${t.target_app}`}
+                        </span>
+                      </span>
+                    </button>
+                    <span className="flex opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
+                      <IconButton label="Copy" onClick={() => void attempt(() => api.copy(t.final_text)).then(() => say("Copied"))}>
+                        <Copy size={17} />
+                      </IconButton>
+                      <IconButton label="Delete" onClick={() => setRemoving(t)}>
+                        <Trash2 size={17} />
+                      </IconButton>
+                    </span>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+          </section>
+        ))
       )}
       {more && (
-        <Button className="justify-self-center" onClick={() => void load(query, items?.length ?? 0)}>
+        <Button className="mt-4 self-center" onClick={() => void load(query, items?.length ?? 0)}>
           Show older
         </Button>
       )}
@@ -118,8 +142,18 @@ export function History() {
       >
         <p>The text{removing?.has_audio ? " and its recording are" : " is"} removed from this computer. You can’t undo this.</p>
       </Dialog>
-    </div>
+    </>
   );
+}
+
+const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+const day = (iso: string) => when(iso).split(",")[0]!;
+/** The text on one line, without Markdown marks. Lines without a full stop get a comma, so lists stay readable. */
+function preview(text: string): string {
+  const { subject, body } = splitSubject(text);
+  const lines = body.split("\n").flatMap((l) => l.replace(/^\s*(#+|[-*])\s*(\[.\]\s*)?/, "").trim() || []);
+  const line = lines.map((l, i) => (i === lines.length - 1 || /[.,:;!?।]$/.test(l) ? l : `${l},`)).join(" ");
+  return subject ? `${subject}. ${line}` : line;
 }
 
 function Entry({ item, onBack }: { item: Transcription; onBack: () => void }) {
@@ -129,25 +163,27 @@ function Entry({ item, onBack }: { item: Transcription; onBack: () => void }) {
     return { text: body, subject, mode: item.mode, unsupported: [] };
   }, [item]);
   return (
-    <Workbench
-      original={item.raw_text}
-      initial={initial}
-      transcriptionId={item.id}
-      segments={item.segments}
-      header={
-        <div className="flex items-center gap-3">
-          <IconButton label="Back to history" onClick={onBack}>
-            <ArrowLeft size={18} />
-          </IconButton>
-          <div>
-            <h1 className="text-xl">{when(item.created_at)}</h1>
-            <p className="text-sm text-soft">
-              {languageLabel(catalog, item.language)}, {clock(item.duration_ms)}, transcribed by {item.provider}
-              {item.model && ` (${item.model})`}
-            </p>
+    <Sheet>
+      <Workbench
+        original={item.raw_text}
+        initial={initial}
+        transcriptionId={item.id}
+        segments={item.segments}
+        header={
+          <div className="flex items-center gap-3">
+            <IconButton label="Back to history" onClick={onBack} className="-ml-2 !size-11 bg-ink/[0.06]">
+              <ArrowLeft size={19} />
+            </IconButton>
+            <div>
+              <h1 className="text-2xl">{when(item.created_at)}</h1>
+              <p className="text-sm text-soft">
+                {languageLabel(catalog, item.language)}, {clock(item.duration_ms)}, transcribed by {item.provider}
+                {item.model && ` (${item.model})`}
+              </p>
+            </div>
           </div>
-        </div>
-      }
-    />
+        }
+      />
+    </Sheet>
   );
 }

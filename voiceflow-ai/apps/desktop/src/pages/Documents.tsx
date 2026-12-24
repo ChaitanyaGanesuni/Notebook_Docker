@@ -1,13 +1,18 @@
-import { Button, Dialog, Empty, IconButton, Input, Notice, cx } from "@voiceflow/ui";
-import { Copy, Download, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
+import { Button, Dialog, Empty, IconButton, Notice, SearchField, cx } from "@voiceflow/ui";
+import { AnimatePresence } from "framer-motion";
+import { ArrowLeft, Copy, Download, Plus, Redo2, Trash2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PageHead } from "../App";
 import { api, toError, type Doc } from "../api";
 import { SessionError } from "../components/ErrorNotice";
 import { exportText } from "../components/exporting";
-import { RecorderControls, RecorderLine } from "../components/Recorder";
+import { PageCard } from "../components/PageCard";
+import { RecorderControls } from "../components/Recorder";
+import { Sheet } from "../components/Sheet";
 import { TransformPanel } from "../components/TransformPanel";
 import { useUndo } from "../components/useUndo";
-import { joinSubject, plural, when, words } from "../format";
+import { Writing } from "../components/Workbench";
+import { joinSubject, plural, words } from "../format";
 import { attempt, busy, useApp } from "../store";
 
 export function Documents() {
@@ -37,7 +42,7 @@ export function Documents() {
   if (docs && docs.length === 0 && !query) {
     return (
       <>
-        <h1 className="text-3xl">Documents</h1>
+        <PageHead title="Documents" />
         <Empty title="Write something longer" action={<Button kind="primary" onClick={() => void create()}><Plus size={16} /> New document</Button>}>
           Dictate a document piece by piece, edit it, and export it to Word, Markdown or plain text. Drafts save as you go.
         </Empty>
@@ -45,33 +50,30 @@ export function Documents() {
     );
   }
   return (
-    <div className="grid min-h-0 flex-1 gap-6 md:grid-cols-[14rem_minmax(0,1fr)]">
-      <div className="flex min-h-0 flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl">Documents</h1>
-          <IconButton label="New document" onClick={() => void create()}>
-            <Plus size={19} />
-          </IconButton>
-        </div>
-        <Input type="search" aria-label="Search documents" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <ul className="grid content-start gap-0.5 overflow-y-auto">
-          {docs?.map((d) => (
-            <li key={d.id}>
-              <button type="button" aria-current={d.id === openDocument || undefined} onClick={() => select(d.id)} className={cx("w-full rounded-lg px-3 py-2 text-left transition", d.id === openDocument ? "bg-sheet shadow-sheet" : "hover:bg-accent-wash")}>
-                <span className="block truncate font-semibold">{d.title || "Untitled"}</span>
-                <span className="text-sm text-soft">{d.kind === "meeting" ? "Meeting, " : ""}{when(d.updated_at)}</span>
-              </button>
-            </li>
-          ))}
-          {docs?.length === 0 && <li className="px-3 py-2 text-soft">Nothing matches “{query}”.</li>}
-        </ul>
-      </div>
-      {selected ? (
-        <Editor key={selected.id} doc={selected} onChange={(d) => setDocs((l) => l?.map((x) => (x.id === d.id ? d : x)) ?? null)} onDeleted={() => (setDocs((l) => l?.filter((x) => x.id !== selected.id) ?? null), select(null))} />
-      ) : (
-        <Empty title="Choose a document">Or start a new one with the plus button.</Empty>
-      )}
-    </div>
+    <>
+      <PageHead title="Documents" action={<SearchField label="Search documents" placeholder="Search" value={query} onChange={setQuery} />} />
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-x-7 gap-y-9">
+        <li className="rise">
+          <button type="button" onClick={() => void create()} className="group grid w-full gap-3 rounded-2xl text-left">
+            <span className="grid aspect-[4/5] place-items-center rounded-xl border-2 border-dashed border-control/50 transition duration-300 ease-out group-hover:-translate-y-2 group-hover:border-accent group-hover:bg-sheet">
+              <span className="sun size-16 transition-transform duration-500 ease-out group-hover:rotate-90">
+                <Plus size={26} />
+              </span>
+            </span>
+            <span className="px-1 font-serif text-lg font-medium">New document</span>
+          </button>
+        </li>
+        {docs?.map((d, i) => <PageCard key={d.id} doc={d} index={i + 1} onOpen={() => select(d.id)} />)}
+      </ul>
+      {docs?.length === 0 && <p className="pt-6 text-soft">Nothing matches “{query}”.</p>}
+      <AnimatePresence>
+        {selected && (
+          <Sheet key={selected.id}>
+            <Editor doc={selected} onBack={() => select(null)} onChange={(d) => setDocs((l) => l?.map((x) => (x.id === d.id ? d : x)) ?? null)} onDeleted={() => (setDocs((l) => l?.filter((x) => x.id !== selected.id) ?? null), select(null))} />
+          </Sheet>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 
@@ -80,12 +82,13 @@ interface Draft {
   content: string;
 }
 
-function Editor({ doc, onChange, onDeleted }: { doc: Doc; onChange: (d: Doc) => void; onDeleted: () => void }) {
+function Editor({ doc, onBack, onChange, onDeleted }: { doc: Doc; onBack: () => void; onChange: (d: Doc) => void; onDeleted: () => void }) {
   const { session, owner, setOwner, say } = useApp();
   const { value: v, set, undo, redo, canUndo, canRedo } = useUndo<Draft>({ title: doc.title, content: doc.content });
   const [state, setState] = useState<"saved" | "saving" | { error: string }>("saved");
   const [removing, setRemoving] = useState(false);
   const [mode, setMode] = useState<string | null>(null);
+  const [writing, setWriting] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
   const caret = useRef<number | null>(null);
   const stored = useRef(v);
@@ -146,37 +149,54 @@ function Editor({ doc, onChange, onDeleted }: { doc: Doc; onChange: (d: Doc) => 
     else if (k === "y" || (k === "z" && e.shiftKey)) (e.preventDefault(), redo());
   };
 
+  const away = busy(session) && owner !== "document";
   return (
-    <div className="grid min-h-0 gap-6 xl:grid-cols-[minmax(0,1fr)_15.5rem]" onKeyDown={keys}>
-      <div className="flex min-h-0 min-w-0 flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-soft" role="status">
+    <div className="grid flex-1 gap-x-7 gap-y-6 md:min-h-0 md:grid-cols-[minmax(0,1fr)_15.5rem] lg:gap-x-10 lg:grid-cols-[minmax(0,1fr)_19.5rem]" onKeyDown={keys}>
+      <div className="flex min-h-0 min-w-0 flex-col">
+        <div className="flex items-center gap-3">
+          <IconButton label="All documents" onClick={onBack} className="-ml-2 !size-11 bg-ink/[0.06]"><ArrowLeft size={19} /></IconButton>
+          <p className="flex-1 text-sm text-soft" role="status">
             {typeof state === "object" ? <span className="text-voice">Not saved. {state.error}</span> : state === "saving" ? "Saving…" : "Saved on this computer"}
           </p>
+          <span className="text-sm text-soft tabular-nums">{plural(words(v.content), "word")}</span>
           <div className="flex items-center">
-            <IconButton label="Undo (Ctrl+Z)" disabled={!canUndo} onClick={undo}><Undo2 size={17} /></IconButton>
-            <IconButton label="Redo (Ctrl+Y)" disabled={!canRedo} onClick={redo}><Redo2 size={17} /></IconButton>
-            <IconButton label="Copy" disabled={!v.content} onClick={() => void attempt(() => api.copy(v.content)).then(() => say("Copied"))}><Copy size={17} /></IconButton>
-            <IconButton label="Export" disabled={!v.content} onClick={() => void exportText(v.title, v.content)}><Download size={17} /></IconButton>
-            <IconButton label="Delete" onClick={() => setRemoving(true)}><Trash2 size={17} /></IconButton>
+            <IconButton label="Undo (Ctrl+Z)" disabled={!canUndo} onClick={undo}><Undo2 size={18} /></IconButton>
+            <IconButton label="Redo (Ctrl+Y)" disabled={!canRedo} onClick={redo}><Redo2 size={18} /></IconButton>
+            <IconButton label="Copy" disabled={!v.content} onClick={() => void attempt(() => api.copy(v.content)).then(() => say("Copied"))}><Copy size={18} /></IconButton>
+            <IconButton label="Export" disabled={!v.content} onClick={() => void exportText(v.title, v.content)}><Download size={18} /></IconButton>
+            <IconButton label="Delete" onClick={() => setRemoving(true)}><Trash2 size={18} /></IconButton>
           </div>
         </div>
-        <section className="paper flex min-h-96 flex-1 flex-col rounded-2xl border border-rule px-9 py-8 shadow-sheet">
-          <input aria-label="Title" className="mb-4 w-full bg-transparent font-serif text-3xl font-semibold outline-none" value={v.title} placeholder="Untitled" onChange={(e) => set({ ...v, title: e.target.value }, "typed")} />
-          <textarea ref={area} aria-label="Document text" spellCheck className="w-full flex-1 resize-none bg-transparent font-serif text-[1.08rem] leading-[1.75] outline-none" value={v.content} placeholder="Place the cursor and dictate, or type." onChange={(e) => set({ ...v, content: e.target.value }, "typed")} />
-          {mine && busy(mine) && <RecorderLine session={mine} className="mt-3 h-14" />}
-        </section>
-        {mine?.phase === "error" && <SessionError session={mine} />}
-        {session && busy(session) && owner !== "document" && <Notice>Another recording is in progress.</Notice>}
-        <div className="flex flex-wrap items-center gap-4 pb-1">
-          <RecorderControls session={mine} onStart={start} disabled={busy(session) && owner !== "document"} idleLabel="Dictate here" />
-          <span className="ml-auto text-sm text-soft tabular-nums">{plural(words(v.content), "word")}</span>
+        <div className="mx-auto flex w-full max-w-[44rem] flex-1 flex-col pt-7">
+          <textarea
+            aria-label="Title"
+            rows={1}
+            className="mb-5 w-full shrink-0 resize-none [field-sizing:content] bg-transparent font-serif text-4xl leading-tight font-medium tracking-[-0.025em] outline-none lg:text-[2.7rem]"
+            value={v.title}
+            placeholder="Untitled"
+            onChange={(e) => set({ ...v, title: e.target.value.replace(/\n+/g, " ") }, "typed")}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter") return;
+              e.preventDefault();
+              area.current?.focus();
+            }}
+          />
+          <div className="relative flex min-h-64 flex-1">
+            {writing && <Writing lines={Math.min(9, Math.max(3, Math.ceil(v.content.length / 74)))} />}
+            <textarea ref={area} aria-label="Document text" spellCheck readOnly={writing} className={cx("w-full flex-1 resize-none bg-transparent font-serif text-[1.25rem] leading-[1.7] outline-none transition-[opacity,filter] duration-500", writing && "opacity-20 blur-[3px]")} value={v.content} placeholder="Place the cursor and dictate, or type." onChange={(e) => set({ ...v, content: e.target.value }, "typed")} />
+          </div>
+          <div className="grid justify-items-center gap-3 pt-3 pb-1">
+            {mine?.phase === "error" && <SessionError session={mine} />}
+            {away && <Notice>Another recording is in progress.</Notice>}
+            <RecorderControls session={mine} onStart={start} disabled={away} idleLabel="Dictate here" />
+          </div>
         </div>
       </div>
-      <div className="min-h-0 overflow-y-auto pb-4 xl:border-l xl:border-rule xl:pl-5">
+      <div className="pb-4 md:-mx-3 md:min-h-0 md:overflow-y-auto md:px-3">
         <TransformPanel
           source={v.content}
           current={mode}
+          onBusy={setWriting}
           onResult={(out, m) => {
             set({ ...v, content: joinSubject(out.subject, out.text) });
             setMode(m);
