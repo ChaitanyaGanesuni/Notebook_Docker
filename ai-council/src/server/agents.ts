@@ -20,6 +20,9 @@ export function toDefinition(id: string, input: CustomAgentInput): AgentDefiniti
     ...rest,
     id,
     custom: true,
+    person: null,
+    voice: null,
+    seat: id,
     evidenceRequirements: ["Back claims with a cited source, a calculation or an honest label.", "Say what would change your mind."],
     limitations: ["An AI model with no work history, licence or personal experience.", "Written by the user, so its focus reflects what they asked for."],
     // The first topic is the speciality, the others count for less.

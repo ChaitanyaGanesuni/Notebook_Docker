@@ -1,6 +1,7 @@
 // Starts Next.js on a safe address. Without a passcode the app listens only on
 // this device. With one, it also listens on the local network.
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
 import { networkInterfaces } from "node:os";
 
 const mode = process.argv[2] === "dev" ? "dev" : "start";
@@ -23,20 +24,22 @@ if (!open && !loopback) {
 }
 
 console.log(`\n  AI Council\n  On this device:  http://localhost:${port}`);
-if (!loopback) {
+if (!loopback && !existsSync("server.js")) {
   for (const list of Object.values(networkInterfaces())) {
     for (const address of list ?? []) {
       if (address.family === "IPv4" && !address.internal) console.log(`  On your network: http://${address.address}:${port}`);
     }
   }
-} else {
+} else if (loopback) {
   console.log("  Other devices are blocked. Set APP_PASSCODE to allow them.");
 }
 console.log("");
 
-const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", mode, "--hostname", host, "--port", port], {
+// Containers hold only the traced build, which brings its own small server.
+const args = existsSync("server.js") ? ["server.js"] : ["node_modules/next/dist/bin/next", mode, "--hostname", host, "--port", port];
+const next = spawn(process.execPath, args, {
   stdio: "inherit",
-  env: { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --disable-warning=ExperimentalWarning`.trim() },
+  env: { ...process.env, HOSTNAME: host, PORT: port, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --disable-warning=ExperimentalWarning`.trim() },
 });
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => next.kill(signal));
 next.on("exit", (code) => process.exit(code ?? 0));

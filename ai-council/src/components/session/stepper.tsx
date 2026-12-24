@@ -22,11 +22,11 @@ export function Stepper({ stage, done = false }: { stage: Stage | null; done?: b
         const state = done || i < current ? "past" : i === current ? "now" : "next";
         return (
           <li key={step.label} aria-current={state === "now" ? "step" : undefined} className={`flex items-center gap-2 ${state === "now" ? "" : "flex-1 sm:flex-none"}`}>
-            <span className={`hidden rounded-full border px-3 py-1 text-sm sm:block ${state === "now" ? "border-gold bg-gold font-semibold text-[#1a1408]" : state === "past" ? "border-line-strong text-soft" : "border-line text-faint"}`}>{step.label}</span>
+            <span className={`hidden rounded-full border px-3 py-1 text-sm sm:block ${state === "now" ? "border-accent bg-accent font-semibold text-print" : state === "past" ? "border-line-strong text-soft" : "border-line text-faint"}`}>{step.label}</span>
             {state === "now" ? (
-              <span className="rounded-full bg-gold px-3 py-1 text-sm font-semibold text-[#1a1408] sm:hidden">{step.label}</span>
+              <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-print sm:hidden">{step.label}</span>
             ) : (
-              <span className={`h-1 flex-1 rounded-full sm:hidden ${state === "past" ? "bg-gold/60" : "bg-line"}`}>
+              <span className={`h-1 flex-1 rounded-full sm:hidden ${state === "past" ? "bg-accent/60" : "bg-line"}`}>
                 <span className="sr-only">
                   {step.label}
                   {state === "past" ? ", finished" : ""}

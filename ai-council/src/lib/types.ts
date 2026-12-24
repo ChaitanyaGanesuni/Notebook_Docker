@@ -186,6 +186,19 @@ export interface CouncilMember {
   addedBy: "engine" | "user";
 }
 
+/** The real person a seat is modelled on, as shown in the app. Public material only. */
+export interface Person {
+  knownFor: string;
+  /** Only for someone who has died. */
+  years?: string;
+  /** The question this person tends to ask first. */
+  lens: string;
+  principles: string[];
+  /** Word-for-word quotations, each with the page it was found on. */
+  phrases: { text: string; source: string; url: string }[];
+  sources: { title: string; url: string }[];
+}
+
 export interface AgentProfile {
   id: string;
   name: string;
@@ -195,6 +208,8 @@ export interface AgentProfile {
   personality: string;
   limitations: string[];
   custom: boolean;
+  /** Null for experts the user created. */
+  person: Person | null;
 }
 
 export type PublicErrorKind =

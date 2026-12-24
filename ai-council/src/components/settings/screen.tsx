@@ -81,7 +81,7 @@ export function SettingsScreen({ initial, agents, templates, tab: firstTab }: { 
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="mb-4 font-serif text-[2rem] leading-tight">Settings</h1>
+      <h1 className="mb-4 display text-[clamp(2.6rem,11vw,4rem)]">Settings</h1>
       <div ref={tabs} role="tablist" aria-label="Settings" className="-mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-line px-4">
         {TABS.map((t) => (
           <button
@@ -94,7 +94,7 @@ export function SettingsScreen({ initial, agents, templates, tab: firstTab }: { 
               setTab(t.id);
               window.history.replaceState(null, "", `?tab=${t.id}`);
             }}
-            className={`-mb-px min-h-12 border-b-2 px-3 whitespace-nowrap ${tab === t.id ? "border-gold font-semibold" : "border-transparent text-soft hover:text-ink"}`}
+            className={`-mb-px min-h-12 border-b-2 px-3 whitespace-nowrap ${tab === t.id ? "border-accent font-semibold" : "border-transparent text-soft hover:text-ink"}`}
           >
             {t.label}
           </button>

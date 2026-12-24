@@ -17,12 +17,12 @@ export function Shell({ children }: { children: ReactNode }) {
   const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-night">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-print">
         Skip to content
       </a>
-      <header className="border-b border-line">
+      <header>
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/" className="font-serif text-xl tracking-tight">
+          <Link href="/" className="display py-2 text-[1.7rem]">
             AI Council
           </Link>
           <nav aria-label="Main" className="hidden gap-1 sm:flex">
@@ -37,10 +37,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <main id="main" className="mx-auto max-w-6xl px-4 pt-6 pb-28 sm:pb-16">
         {children}
       </main>
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-navy pb-[env(safe-area-inset-bottom)] sm:hidden">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sunk pb-[env(safe-area-inset-bottom)] sm:hidden">
         <div className="mx-auto flex max-w-md">
           {ITEMS.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={current(item.href) ? "page" : undefined} className={`flex min-h-15 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium ${current(item.href) ? "text-gold" : "text-soft"}`}>
+            <Link key={item.href} href={item.href} aria-current={current(item.href) ? "page" : undefined} className={`flex min-h-15 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium ${current(item.href) ? "text-accent" : "text-soft"}`}>
               <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={item.icon} />
               </svg>

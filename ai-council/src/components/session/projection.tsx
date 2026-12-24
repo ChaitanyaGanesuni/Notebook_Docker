@@ -61,7 +61,7 @@ export function Projection({ data }: { data: ProjectionContent }) {
         ))}
       </div>
       <details>
-        <summary className="inline-flex min-h-10 list-none items-center text-sm font-medium text-cyan">Month by month</summary>
+        <summary className="inline-flex min-h-10 list-none items-center text-sm font-medium text-link">Month by month</summary>
         <div className="overflow-x-auto">
           <table className="w-full min-w-130 text-right text-sm tabular-nums">
             <thead className="text-faint">

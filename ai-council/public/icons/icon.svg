@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <radialGradient id="g" cx="50%" cy="38%" r="58%"><stop offset="0" stop-color="#d8ae62" stop-opacity=".5"/><stop offset="1" stop-color="#d8ae62" stop-opacity="0"/></radialGradient>
-    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3c28"/><stop offset="1" stop-color="#101725"/></linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="#0f1624"/>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <g stroke-linejoin="round">
-    <g fill="#16202f" stroke="#6fb7c9" stroke-width="7"><circle cx="128" cy="232" r="38"/><path d="M58 372c2-62 28-88 70-88s68 26 70 88Z"/><circle cx="384" cy="232" r="38"/><path d="M314 372c2-62 28-88 70-88s68 26 70 88Z"/></g>
-    <g fill="url(#b)" stroke="#e8c07a" stroke-width="9"><path d="M148 384c3-92 44-128 108-128s105 36 108 128Z"/><circle cx="256" cy="182" r="58"/></g>
+  <clipPath id="c"><rect width="512" height="512" rx="108"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="#f0b13c"/>
+    <rect x="171" width="171" height="512" fill="#ff7a45"/>
+    <rect x="341" width="171" height="512" fill="#43b99b"/>
+    <g fill="#0b1413">
+      <circle cx="104" cy="262" r="50"/><path d="M12 420c4-66 36-94 92-94s88 28 92 94v100H12Z"/>
+      <circle cx="408" cy="262" r="50"/><path d="M316 420c4-66 36-94 92-94s88 28 92 94v100H316Z"/>
+      <g stroke-width="16"><circle cx="256" cy="208" r="66" stroke="#ff7a45"/><path d="M130 420c6-84 50-122 126-122s120 38 126 122v110H130Z" stroke="#ff7a45"/></g>
+    </g>
   </g>
-  <path d="M40 400Q256 320 472 400" fill="none" stroke="#d8ae62" stroke-width="13" stroke-linecap="round"/>
 </svg>

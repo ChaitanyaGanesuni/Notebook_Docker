@@ -35,7 +35,7 @@ export const riskSchema = z.object({
 const voteEnum = z.enum(VOTES);
 
 export const briefSchema = z.object({
-  statement: text(1500).describe("What you say to open the meeting, 40 to 80 words."),
+  statement: text(1500).describe("What you say to open the meeting, 35 to 70 words."),
   title: text(120).describe("Short name for this decision, at most 8 words."),
   restated_problem: text(2000),
   success_definition: text(800),
@@ -72,7 +72,7 @@ export const briefSchema = z.object({
 export type Brief = z.infer<typeof briefSchema>;
 
 export const analysisSchema = z.object({
-  statement: text(2400).describe("Your opening position as spoken aloud, 60 to 120 words."),
+  statement: text(2400).describe("Your opening position as spoken aloud, 45 to 85 words."),
   recommendation: voteEnum,
   proposal: z.object({
     title: text(160),
@@ -95,7 +95,7 @@ export const analysisSchema = z.object({
 export type AnalysisOutput = z.infer<typeof analysisSchema>;
 
 export const faultLinesSchema = z.object({
-  statement: text(1800).describe("What you say to frame the debate, 40 to 90 words."),
+  statement: text(1800).describe("What you say to frame the debate, 35 to 75 words."),
   leading_proposal: z.object({
     title: text(160),
     summary: text(1200),
@@ -117,7 +117,7 @@ export const faultLinesSchema = z.object({
 export type FaultLinesOutput = z.infer<typeof faultLinesSchema>;
 
 export const debateSchema = z.object({
-  statement: text(2400).describe("What you say aloud this turn, 40 to 110 words."),
+  statement: text(2400).describe("What you say aloud this turn, 30 to 75 words."),
   responses: z
     .array(
       z.object({
@@ -148,7 +148,7 @@ export const debateSchema = z.object({
 export type DebateOutput = z.infer<typeof debateSchema>;
 
 export const alternativesSchema = z.object({
-  statement: text(1800).describe("What you say to put the options to the vote, 40 to 90 words."),
+  statement: text(1800).describe("What you say to put the options to the vote, 30 to 70 words."),
   options: z
     .array(
       z.object({
@@ -169,7 +169,7 @@ export const alternativesSchema = z.object({
 export type AlternativesOutput = z.infer<typeof alternativesSchema>;
 
 export const ballotSchema = z.object({
-  statement: text(1200).describe("How you explain your vote aloud, 20 to 60 words."),
+  statement: text(1200).describe("How you explain your vote aloud, 12 to 35 words."),
   ratings: z
     .array(
       z.object({
@@ -191,7 +191,7 @@ export const ballotSchema = z.object({
 export type BallotOutput = z.infer<typeof ballotSchema>;
 
 export const verdictSchema = z.object({
-  statement: text(2400).describe("The verdict as spoken aloud, 60 to 120 words."),
+  statement: text(2400).describe("The verdict as spoken aloud, 50 to 95 words."),
   outcome: z.enum(OUTCOMES),
   headline: text(500).describe("The decision in one or two plain sentences with real numbers."),
   recommended_option_id: z.union([z.string(), z.null()]),

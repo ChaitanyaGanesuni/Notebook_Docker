@@ -82,7 +82,9 @@ export function authorise(request: { method: string; headers: Headers; cookie: s
   }
 
   if (!authRequired()) {
-    if (process.env.ALLOW_UNAUTHENTICATED === "true" || LOOPBACK.test(host)) return { ok: true, owner: LOCAL_OWNER };
+    // A proxy or tunnel on this device can pass on requests from the internet as "localhost". It names the real address here.
+    const local = LOOPBACK.test(host) && (!forwarded || LOOPBACK.test(forwarded));
+    if (process.env.ALLOW_UNAUTHENTICATED === "true" || local) return { ok: true, owner: LOCAL_OWNER };
     return {
       ok: false,
       status: 403,

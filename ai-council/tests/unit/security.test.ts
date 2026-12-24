@@ -87,6 +87,9 @@ describe("who may use the server", () => {
     for (const host of ["localhost:3000", "127.0.0.1:3000", "[::1]:3000"]) expect(ask(host)).toEqual({ ok: true, owner: "local" });
     // A hostile page can point its own name at 127.0.0.1. The host name gives it away.
     for (const host of ["192.168.1.5:3000", "evil.example", "localhost.evil.example", ""]) expect(ask(host)).toMatchObject({ ok: false, code: "not_local" });
+    // A tunnel on this computer passes the internet on as "localhost".
+    const tunnelled = new Headers({ host: "localhost:3000", "x-forwarded-host": "my-app.example.dev" });
+    expect(authorise({ method: "GET", cookie: undefined, headers: tunnelled })).toMatchObject({ ok: false, code: "not_local" });
     vi.stubEnv("ALLOW_UNAUTHENTICATED", "true");
     expect(ask("192.168.1.5:3000")).toMatchObject({ ok: true });
   });

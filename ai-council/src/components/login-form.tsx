@@ -12,8 +12,8 @@ export function LoginForm({ next, askName, nameOptional }: { next: string; askNa
   const [error, setError] = useState<string | null>(null);
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-5 py-10">
-      <Avatar agentId="chairman" chair className="mx-auto mb-4 w-28" />
-      <h1 className="mb-6 text-center font-serif text-3xl">AI Council</h1>
+      <Avatar agentId="chairman" className="mx-auto mb-4 size-28" />
+      <h1 className="display mb-6 text-center text-5xl">AI Council</h1>
       <form
         className="space-y-4"
         onSubmit={async (e) => {

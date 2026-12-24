@@ -24,7 +24,7 @@ export function ScoringSection({ draft, set }: SectionProps) {
               </div>
               <p className="text-sm text-faint">{c.guide}</p>
               <div className="mt-2 flex items-center gap-3">
-                <input type="range" min={0} max={5} step={0.5} value={c.weight} aria-label={`Weight of ${c.label}`} onChange={(e) => update(c.id, { weight: Number(e.target.value) })} className="h-11 flex-1 accent-gold" />
+                <input type="range" min={0} max={5} step={0.5} value={c.weight} aria-label={`Weight of ${c.label}`} onChange={(e) => update(c.id, { weight: Number(e.target.value) })} className="h-11 flex-1 accent-accent" />
                 <span className="w-8 text-right font-semibold tabular-nums">{c.weight}</span>
                 <Button variant="quiet" className="px-3" disabled={criteria.length <= 2} aria-label={`Remove ${c.label}`} onClick={() => set({ criteria: criteria.filter((x) => x.id !== c.id) })}>
                   Remove

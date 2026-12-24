@@ -1,6 +1,6 @@
 // Keeps the app's own files on the phone, so it opens fast on a weak connection.
 // Pages and data always come from the server: a decision is never shown out of date.
-const CACHE = "ai-council-v1";
+const CACHE = "ai-council-v2";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (event) => {

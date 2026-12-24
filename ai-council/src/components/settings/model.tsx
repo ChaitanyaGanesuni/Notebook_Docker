@@ -30,7 +30,7 @@ export function ModelSection({ view, draft, set, applied, save, dirty }: Section
         <legend className="mb-2 font-medium">Provider</legend>
         <div className="grid gap-2 sm:grid-cols-3">
           {PROVIDERS.map((p) => (
-            <label key={p.id} className={`rounded-card border p-3.5 has-focus-visible:outline-2 has-focus-visible:outline-cyan ${provider === p.id ? "border-gold bg-gold/10" : "border-line-strong"}`}>
+            <label key={p.id} className={`rounded-card border p-3.5 has-focus-visible:outline-2 has-focus-visible:outline-link ${provider === p.id ? "border-accent bg-accent/10" : "border-line-strong"}`}>
               <input type="radio" name="provider" className="sr-only" checked={provider === p.id} onChange={() => set({ provider: p.id })} />
               <span className="block font-semibold">{PROVIDER_NAMES[p.id]}</span>
               <span className="block text-sm text-soft">{p.note}</span>

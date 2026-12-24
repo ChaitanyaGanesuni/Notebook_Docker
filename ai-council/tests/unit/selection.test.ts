@@ -53,6 +53,19 @@ describe("choosing the council", () => {
     expect(new Set(members.map((m) => m.reason)).size).toBe(members.length);
   });
 
+  test("two people who share a seat are never chosen together, and the one known for the topic gets it", () => {
+    const seat = new Map(candidates.map((c) => [c.id, c.seat]));
+    for (const category of CATEGORIES) {
+      for (const domain of DOMAINS) {
+        const council = ids({ category, complexity: "high", stakes: "high", required_expertise: need([domain, 5]) });
+        const seats = council.map((id) => seat.get(id));
+        expect(new Set(seats).size).toBe(seats.length);
+      }
+    }
+    expect(ids({ category: "incident" })).toContain("werner_vogels");
+    expect(ids({ category: "software_engineering" })).toContain("technical_architect");
+  });
+
   test("a hand-edited council is checked", () => {
     const known = new Set(candidates.map((c) => c.id));
     expect(councilProblem(["strategist", "risk_analyst", "financial_analyst"], known)).toBeNull();

@@ -22,7 +22,7 @@ function ask(provider: LlmProvider, patch: Partial<StructuredCall<unknown>> = {}
   const retries: string[] = [];
   const done = generateStructured({
     provider, limiter: new CallLimiter(4, 100), model: provider.id === "anthropic" ? "claude-opus-5-6" : `model-${Math.random()}`, effort: "medium",
-    system: "You are Meridian, the Chairman on AI Council.", context: "<case_file>\nProblem, in the person's words: Should I sell pickles online?\n</case_file>", prompt: "Open the meeting.",
+    system: "You are Nandan Nilekani, the Chairman on AI Council.", context: "<case_file>\nProblem, in the person's words: Should I sell pickles online?\n</case_file>", prompt: "Open the meeting.",
     schema: briefSchema, schemaName: "brief", maxOutputTokens: 4000, timeoutMs: 5000, signal: new AbortController().signal,
     meta: { sessionId: "s", agentId: "chairman", stage: "brief", round: 0 },
     onRecord: (r) => void records.push(r),

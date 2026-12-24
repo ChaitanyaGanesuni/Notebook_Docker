@@ -1,14 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { CHAIRMAN_ID } from "@/agents/types";
-import { Stage, type Seat } from "@/components/stage";
-import { Button, Card, Notice, Sheet } from "@/components/ui";
+import { Faces } from "@/components/avatar";
+import { whoStyle } from "@/components/poster";
+import { Caption, Cells, Floor, Seats, type Seat, type Tile } from "@/components/scene";
+import { Button, Heading, Notice, Sheet, Tag } from "@/components/ui";
 import type { CouncilEvent } from "@/database/records";
+import { addressed } from "@/lib/addressed";
 import { api, describeError } from "@/lib/client";
 import { compact, plural, usd } from "@/lib/format";
+import { SIMULATION_NOTE } from "@/lib/simulation";
 import type { AgentProfile, Stage as StageName, UsageTotals } from "@/lib/types";
 import { DebateState } from "@/orchestration/debate";
+import { calledName, CHAIR_NOTES, toLines, type Line } from "./lines";
 import { Stepper } from "./stepper";
 import { Transcript } from "./transcript";
 import type { Live } from "./use-live";
@@ -18,21 +23,20 @@ import { LiveWords } from "./words";
 const DOING: Record<StageName, string> = {
   brief: "The Chairman is studying your case",
   research: "Searching for sources",
-  independent_analysis: "Experts are working alone. None of them can see the others' answers",
+  independent_analysis: "Everyone is working alone. Nobody can see another member's answer",
   fault_lines: "The Chairman is looking for real disagreement",
   debate: "The debate is open",
   right_of_reply: "Last replies to open objections",
   alternatives: "The Chairman is drafting the options",
-  ballot: "Experts are voting in secret",
+  ballot: "Everyone is voting, without seeing the other votes",
   verdict: "The Chairman is writing the verdict",
 };
 
-export function councilSeats(live: Live["view"], events: CouncilEvent[], agents: Map<string, AgentProfile>): Seat[] {
+function councilSeats(council: string[], events: CouncilEvent[], agents: Map<string, AgentProfile>): Seat[] {
   const votes = new Map(events.flatMap((e) => (e.type === "ballot" ? [[e.agentId!, e.payload.cast.vote] as const] : [])));
   const gone = new Set(events.flatMap((e) => (e.type === "agent_failed" ? [e.agentId!] : [])));
   for (const e of events) if (e.agentId && e.type !== "agent_failed" && e.type !== "notice") gone.delete(e.agentId);
-  const ids = [CHAIRMAN_ID, ...live.session.council.map((m) => m.agentId)];
-  return ids.flatMap((id) => {
+  return [CHAIRMAN_ID, ...council].flatMap((id) => {
     const agent = agents.get(id);
     return agent ? [{ agent, vote: votes.get(id), absent: gone.has(id) }] : [];
   });
@@ -42,15 +46,44 @@ export function councilSeats(live: Live["view"], events: CouncilEvent[], agents:
 export function LiveRoom({ live, agents }: { live: Live; agents: Map<string, AgentProfile> }) {
   const { view, state, turns, connection } = live;
   const { events, sources, session } = view;
-  const [chosen, setChosen] = useState<string | null>(null);
+  const { stage } = state;
+  const [picked, setPicked] = useState<{ stage: StageName | null; id: string } | null>(null);
   const [confirmStop, setConfirmStop] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const writing = turns.filter((t) => !t.ended);
-  const focus = turns.find((t) => t.agentId === chosen) ?? writing.find((t) => t.text) ?? turns[0] ?? null;
-  const others = turns.filter((t) => t !== focus);
-  const speaker = focus ? agents.get(focus.agentId) : undefined;
-  const target = focus?.stage === "debate" ? nextTarget(events, focus.agentId) : null;
+  const seats = councilSeats(session.council.map((m) => m.agentId), events, agents);
+  const called = (id: string) => calledName(agents, id);
+  const lines = useMemo(() => toLines(events, (id) => calledName(agents, id)), [events, agents]);
+  const writing = turns.filter((t) => !t.ended && t.text);
+  const thinking = turns.filter((t) => !t.ended && !t.text);
+
+  // Openings and ballots happen side by side. Everything else has one speaker at a time.
+  const together = stage === "independent_analysis" || stage === "ballot" || writing.length > 1;
+  const tiles: Tile[] = seats
+    .filter((s) => s.agent.id !== CHAIRMAN_ID)
+    .map(({ agent, vote, absent }) => {
+      const said = lines.findLast((l) => l.agentId === agent.id && l.stage === stage);
+      const turn = turns.find((t) => t.agentId === agent.id);
+      return { agent, vote, text: said?.text ?? turn?.text ?? "", state: said ? "done" : absent ? "absent" : turn?.text ? "writing" : "waiting" };
+    });
+  const alone = together && picked?.stage === stage ? tiles.find((t) => t.agent.id === picked?.id) : undefined;
+
+  const now = writing[0];
+  const last = lines.at(-1);
+  const floor: (Line & { arriving: boolean }) | null = alone
+    ? { agentId: alone.agent.id, stage: stage!, text: alone.text, note: alone.agent.role, target: null, arriving: alone.state === "writing" }
+    : now
+      ? { ...speakingNow(now.agentId, now.stage, now.text), arriving: true }
+      : last
+        ? { ...last, target: last.target ?? addressed(last.text, seats.map((s) => s.agent), last.agentId), arriving: false }
+        : null;
+
+  function speakingNow(agentId: string, at: StageName, text: string): Line {
+    const owed = at === "debate" || at === "right_of_reply" ? nextTarget(events, agentId) : null;
+    const target = addressed(text, seats.map((s) => s.agent), agentId) ?? owed;
+    const note = CHAIR_NOTES[at] ?? (owed && target === owed ? `answers ${called(owed)}` : target ? `turns to ${called(target)}` : agents.get(agentId)!.role);
+    return { agentId, stage: at, text, note, target };
+  }
 
   async function stop() {
     setConfirmStop(false);
@@ -61,54 +94,62 @@ export function LiveRoom({ live, agents }: { live: Live; agents: Map<string, Age
     }
   }
 
-  return (
-    <div className="space-y-5">
-      <Stepper stage={state.stage} />
-      <Card className="relative overflow-hidden bg-navy px-2 pt-3 pb-5 sm:px-5">
-        <Stage seats={councilSeats(view, events, agents)} speaking={writing.map((t) => t.agentId)} target={target} focus={turns.length > 1 ? (focus?.agentId ?? null) : null} onSelect={turns.length > 1 ? setChosen : undefined} />
-        <div className="mx-auto mt-7 min-h-52 max-w-2xl px-2" aria-live="off">
-          {focus && speaker ? (
-            <>
-              <p className="kicker">
-                <span className="text-gold">{speaker.name}</span>, {speaker.role}
-                {target && agents.get(target) && `, answering ${agents.get(target)!.name}`}
-              </p>
-              {focus.text ? (
-                <p className="mt-2 font-serif text-[1.35rem] leading-[1.45] text-pretty sm:text-[1.6rem]">
-                  <LiveWords key={focus.key} text={focus.text} writing={!focus.ended} />
-                </p>
-              ) : (
-                <p className="mt-2 text-soft">
-                  Waiting for the first words from the model
-                  <span className="caret" aria-hidden="true" />
-                </p>
-              )}
-              {others.length > 0 && (
-                <ul className="mt-5 space-y-1 border-t border-line pt-3">
-                  {others.map((t) => (
-                    <li key={t.key}>
-                      <button type="button" onClick={() => setChosen(t.agentId)} className="flex min-h-10 w-full items-baseline gap-2 rounded-lg px-1 text-left text-sm hover:bg-raised">
-                        <span className="w-20 shrink-0 font-semibold text-soft">{agents.get(t.agentId)?.name}</span>
-                        <span className="min-w-0 truncate text-faint" dir="auto">
-                          {t.text ? t.text.slice(-90) : "waiting for the model"}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          ) : (
-            <p className="text-soft">{state.stage ? `${DOING[state.stage]}.` : "Opening the meeting."}</p>
-          )}
-        </div>
-      </Card>
+  const speaker = floor && agents.get(floor.agentId);
+  const cells = together && !alone;
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-faint" role="status">
-          {connection === "reconnecting" ? "Connection lost. The council carries on and this page will catch up." : state.stage && `${DOING[state.stage]}.`}
+  return (
+    <div className="space-y-10">
+      <section aria-label="The meeting" className="room mx-[calc(50%-50vw)] -mt-6" style={!cells && speaker ? whoStyle(speaker.id) : undefined}>
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 lg:py-4">
+          <div className="min-w-0 flex-1">
+            <Stepper stage={stage} />
+          </div>
+          {session.isDemo && <Tag>Sample script</Tag>}
+        </div>
+
+        {cells ? (
+          <div className="mx-auto max-w-[96rem]">
+            <Cells tiles={tiles} onSelect={(id) => setPicked({ stage, id })} />
+          </div>
+        ) : floor && speaker ? (
+          <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10 lg:px-4">
+            <Floor speaker={speaker} target={floor.target ? agents.get(floor.target) : null} talking={floor.arriving} className="h-[34dvh] max-h-96 min-h-56 lg:h-[32rem] lg:max-h-none" />
+            <div className="min-h-[17rem] px-4 pt-4 pb-4 lg:px-0 lg:py-6">
+              <Caption speaker={speaker} note={floor.note}>
+                <p className="font-serif text-[1.4rem] leading-[1.42] text-pretty sm:text-[1.7rem]">
+                  {floor.text ? <LiveWords key={`${floor.agentId}:${floor.stage}`} text={floor.text} writing={floor.arriving} /> : <span className="font-sans text-base text-soft">Waiting for the first words from the model.</span>}
+                </p>
+              </Caption>
+              {alone && (
+                <Button className="mt-6" onClick={() => setPicked(null)}>
+                  Show everyone
+                </Button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="mx-auto max-w-6xl px-4 py-16 text-center">
+            <Faces ids={seats.map((s) => s.agent.id)} className="size-11 sm:size-20" />
+            <p className="mt-5 font-serif text-2xl">{stage ? DOING[stage] : "Opening the meeting"}</p>
+          </div>
+        )}
+
+        {!cells && (
+          <div className="mx-auto max-w-6xl px-4 pt-3 pb-4">
+            <Seats seats={seats} speaking={floor?.arriving ? [floor.agentId] : []} target={floor?.target} onSelect={together ? (id) => id !== CHAIRMAN_ID && setPicked({ stage, id }) : undefined} />
+          </div>
+        )}
+      </section>
+
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0 flex-1 basis-72 text-sm text-soft">
+          <p role="status">
+            {connection === "reconnecting" ? "Connection lost. The council carries on and this page will catch up." : stage && `${DOING[stage]}.`}
+            {connection !== "reconnecting" && !together && thinking[0] && ` ${called(thinking[0].agentId)} is thinking.`}
+          </p>
           {state.usage && !session.isDemo && <UsageLine usage={state.usage} />}
-        </p>
+          <p className="mt-1 text-faint">{SIMULATION_NOTE}</p>
+        </div>
         <Button variant="danger" onClick={() => setConfirmStop(true)}>
           Stop the meeting
         </Button>
@@ -117,7 +158,7 @@ export function LiveRoom({ live, agents }: { live: Live; agents: Map<string, Age
 
       {events.length > 0 && (
         <section aria-label="Record so far">
-          <h2 className="mb-4 font-serif text-[1.45rem]">Record so far</h2>
+          <Heading note="Newest first">Record so far</Heading>
           <Transcript events={[...events].reverse()} agents={agents} sources={sources} />
         </section>
       )}

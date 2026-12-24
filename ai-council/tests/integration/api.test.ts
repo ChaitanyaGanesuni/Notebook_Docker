@@ -217,7 +217,7 @@ describe("experts and templates of your own", () => {
     const input = { name: "Saffron", role: "Food Safety Expert", description: "Knows the rules for selling food.", expertise: ["Food law"], instructions: "Check licences first, then storage, then labels. Be strict.", domains: ["legal", "risk"] };
     const { json, status } = await call(agents.POST, { body: input });
     expect(status).toBe(201);
-    expect((await call(agents.POST, { body: { ...input, name: "atlas" } })).json.error.code).toBe("name_taken");
+    expect((await call(agents.POST, { body: { ...input, name: "kunal shah" } })).json.error.code).toBe("name_taken");
     const id = json.agent.id as string;
 
     const template = await call(templates.POST, { body: { name: "Food", agentIds: [id, "strategist", "risk_analyst"], maxDebateRounds: 2 } });

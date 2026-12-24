@@ -3,11 +3,13 @@
 import type { ReactNode } from "react";
 import { CHAIRMAN_ID } from "@/agents/types";
 import { Avatar } from "@/components/avatar";
+import { colorOf } from "@/components/portrait";
 import { VoteChip } from "@/components/votes";
 import type { CouncilEvent, DebateTurn } from "@/database/records";
 import { percent, plural } from "@/lib/format";
 import { VOTE_LABELS, type AgentProfile, type Source } from "@/lib/types";
 import { EvidenceList } from "./evidence";
+import { calledName } from "./lines";
 
 interface Props {
   events: CouncilEvent[];
@@ -21,6 +23,7 @@ const SEVERITY = { minor: "Minor", material: "Serious", critical: "Critical" } a
 /** The full record of the meeting, in the order it happened. */
 export function Transcript({ events, agents, sources }: Props) {
   const name = (id: string) => agents.get(id)?.name ?? id;
+  const called = (id: string) => calledName(agents, id);
   const objections = new Map(
     events.flatMap((e) => (e.type === "debate_turn" ? e.payload.objections.map((o) => [o.id, { ...o, from: e.agentId! }] as const) : [])),
   );
@@ -134,11 +137,14 @@ export function Transcript({ events, agents, sources }: Props) {
   function Entry({ agentId, note, text, aside, children }: { agentId: string; note: string; text: string; aside?: ReactNode; children?: ReactNode }) {
     return (
       <article className="flex gap-3">
-        <Avatar agentId={agentId} chair={agentId === CHAIRMAN_ID} className="mt-0.5 h-13 w-11 shrink-0 rounded-md bg-navy" />
+        <Avatar agentId={agentId} className="mt-0.5 size-13" />
         <div className="min-w-0 flex-1">
           <p className="kicker flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>
-              <span className={agentId === CHAIRMAN_ID ? "text-gold" : "text-ink"}>{name(agentId)}</span> {note}
+              <span className="text-base font-bold" style={{ color: colorOf(agentId) }}>
+                {name(agentId)}
+              </span>{" "}
+              {note}
             </span>
             {aside}
           </p>
@@ -150,14 +156,14 @@ export function Transcript({ events, agents, sources }: Props) {
   }
 
   function Turn({ agentId, turn, reply }: { agentId: string; turn: DebateTurn; reply: boolean }) {
-    const targets = [...new Set(turn.objections.map((o) => name(o.target_agent_id)))];
-    const answers = [...new Set(turn.responses.map((r) => objections.get(r.objection_id)?.from).filter((x): x is string => Boolean(x)))].map(name);
+    const targets = [...new Set(turn.objections.map((o) => called(o.target_agent_id)))];
+    const answers = [...new Set(turn.responses.map((r) => objections.get(r.objection_id)?.from).filter((x): x is string => Boolean(x)))].map(called);
     const note = targets.length ? `pushes back on ${targets.join(" and ")}` : answers.length ? `${reply ? "replies to" : "answers"} ${answers.join(" and ")}` : "speaks";
     return (
       <Entry agentId={agentId} note={note} text={turn.statement}>
         {turn.position.changed && (
-          <p className="prose-line mt-2 rounded-lg border border-gold/40 bg-gold/8 px-3 py-2">
-            <span className="font-semibold text-gold">Changed position.</span> {turn.position.reason}
+          <p className="prose-line mt-2 rounded-lg border border-accent/40 bg-accent/8 px-3 py-2">
+            <span className="font-semibold text-accent">Changed position.</span> {turn.position.reason}
           </p>
         )}
         {(turn.responses.length > 0 || turn.objections.length > 0 || turn.evidence.length > 0) && (
@@ -189,7 +195,7 @@ export function Transcript({ events, agents, sources }: Props) {
 function Details({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details className="group mt-2">
-      <summary className="-ml-2 inline-flex min-h-10 list-none items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-cyan hover:bg-raised">
+      <summary className="-ml-2 inline-flex min-h-10 list-none items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-link hover:bg-raised">
         <svg viewBox="0 0 12 12" className="size-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <path d="m4 2 4 4-4 4" />
         </svg>
@@ -223,5 +229,5 @@ function List({ title, items }: { title: string; items: string[] }) {
 }
 
 function Aside({ children, warn = false }: { children: ReactNode; warn?: boolean }) {
-  return <p className={`prose-line border-l-2 py-0.5 pl-4 text-sm ${warn ? "border-gold text-soft" : "border-line-strong text-faint"}`}>{children}</p>;
+  return <p className={`prose-line border-l-2 py-0.5 pl-4 text-sm ${warn ? "border-accent text-soft" : "border-line-strong text-faint"}`}>{children}</p>;
 }

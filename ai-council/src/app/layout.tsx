@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "AI Council", template: "%s | AI Council" },
-  description: "Your personal board of AI experts. They study a decision, argue it out, vote and hand you a plan.",
+  description: "Your personal board of experts, simulated by AI. They study a decision, argue it out, vote and hand you a plan.",
   applicationName: "AI Council",
   appleWebApp: { capable: true, title: "AI Council", statusBarStyle: "black-translucent" },
   icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0f19",
+  themeColor: "#06191b",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

@@ -14,7 +14,7 @@ const CATEGORY_PRIORS: Record<Category, Partial<Record<Domain, number>>> = {
   career: { people: 4, strategy: 3, execution: 3, customer: 2 },
   marketing: { marketing: 5, customer: 4, market: 3 },
   product_management: { customer: 5, technology: 2, execution: 3, market: 2 },
-  finance: { finance: 5, risk: 4, strategy: 1 },
+  finance: { finance: 5, risk: 4, strategy: 2 },
   sales: { customer: 4, marketing: 3, market: 3, finance: 2 },
   incident: { technology: 5, risk: 4, execution: 4, customer: 1 },
   research: { market: 4, strategy: 3, critique: 3 },
@@ -79,8 +79,9 @@ export function selectCouncil({ brief, candidates, size }: SelectionInput): Sele
     })
     .sort((a, b) => b.score - a.score || a.agentId.localeCompare(b.agentId));
 
-  const count = councilSize(brief, candidates.length, size);
-  const picked = ranking.slice(0, count);
+  const seated = ranking.filter(({ agentId }) => holdsSeat(agentId, brief.category, candidates));
+  const count = councilSize(brief, seated.length, size);
+  const picked = seated.slice(0, count);
 
   // Consensus needs an opponent once the room is big enough or the stakes are high.
   const devil = ranking.find((r) => r.agentId === DEVILS_ADVOCATE_ID);
@@ -104,6 +105,17 @@ export function selectCouncil({ brief, candidates, size }: SelectionInput): Sele
 
 function capitalise(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+/**
+ * Two experts who cover the same ground would mostly agree with each other, so
+ * the engine seats one of them: whoever is known for this kind of problem,
+ * otherwise the usual holder. The user can still seat both.
+ */
+function holdsSeat(agentId: string, category: Category, candidates: AgentDefinition[]): boolean {
+  const sharing = candidates.filter((c) => c.seat === candidates.find((x) => x.id === agentId)!.seat);
+  const holder = sharing.find((c) => c.standsInFor?.includes(category)) ?? sharing.find((c) => c.id === c.seat) ?? sharing[0];
+  return holder.id === agentId;
 }
 
 /** Problems with a hand-edited council, or null when it can sit. */

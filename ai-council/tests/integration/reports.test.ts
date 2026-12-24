@@ -32,7 +32,7 @@ test("PDF is a real multi-page document with the rupee sign embedded", async () 
 
 test("Markdown holds the verdict, dissent, scores, plan, documents and sample label", async () => {
   const md = (await render("md")).toString();
-  for (const text of ["## Verdict", "Go, with conditions", "### Dissent", "Gadfly, Devil's Advocate", "Weighted score", "## Execution plan", "needs approval", "## Three-month budget", "₹12,100", "built-in sample", "No web research was used"]) {
+  for (const text of ["## Verdict", "Go, with conditions", "### Dissent", "Charlie Munger (simulated), Devil's Advocate", "Weighted score", "## Execution plan", "needs approval", "## Three-month budget", "₹12,100", "built-in sample", "AI simulations of public figures", "No web research was used"]) {
     expect(md).toContain(text);
   }
 });
@@ -41,6 +41,7 @@ test("JSON is complete and leaves out internal lease data", async () => {
   const data = JSON.parse((await render("json")).toString());
   expect(data.events.length).toBe(bundle.events.length);
   expect(data.session).not.toHaveProperty("leaseUntil");
+  expect(data.notice).toContain("not the people themselves");
   expect(data.tasks).toHaveLength(12);
 });
 

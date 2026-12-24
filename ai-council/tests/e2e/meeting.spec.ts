@@ -14,13 +14,21 @@ test("from a problem to a finished plan, on a phone", async ({ page, app }) => {
     await fitsTheScreen(page);
   });
 
-  const members = await test.step("the person changes the council", async () => {
-    await page.getByRole("button", { name: "Remove Compass" }).click();
-    await page.getByRole("button", { name: "Add an expert" }).click();
-    await page.getByRole("button", { name: "Add Prism" }).click();
+  await test.step("a poster opens to show how that person thinks, and that this is a simulation", async () => {
+    await page.getByRole("button", { name: "About Charlie Munger" }).click();
+    const sheet = page.getByRole("dialog", { name: "Charlie Munger" });
+    await expect(sheet.getByRole("heading", { name: "How Charlie Munger thinks" })).toBeVisible();
+    await expect(sheet.getByText(/real people take no part in this app/)).toBeAttached();
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: "Remove Prism" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Remove Compass" })).toHaveCount(0);
+    await expect(sheet).toBeHidden();
+  });
+
+  const members = await test.step("the person changes the council", async () => {
+    await page.getByRole("button", { name: "Remove Kunal Shah" }).click();
+    await page.getByRole("button", { name: "Add an expert" }).click();
+    await page.getByRole("button", { name: "Add Elon Musk" }).click();
+    await expect(page.getByRole("button", { name: "Remove Elon Musk" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Remove Kunal Shah" })).toHaveCount(0);
     return (await page.getByRole("button", { name: /^Remove / }).evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")!.slice(7)))).sort();
   });
 
@@ -36,7 +44,9 @@ test("from a problem to a finished plan, on a phone", async ({ page, app }) => {
   await test.step("the verdict arrives with votes and dissent", async () => {
     await expect(page.getByRole("tab", { name: "Verdict" })).toBeVisible({ timeout: 45_000 });
     await expect(page.getByText(/Run a capped test of Should I sell homemade pickles/).first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "The vote" })).toBeVisible();
+    const verdict = page.getByRole("region", { name: "The council's verdict" });
+    await expect(verdict.getByRole("listitem")).toHaveCount(members.length);
+    await expect(verdict.getByText(/^(Yes|Yes, if|No|Need info)$/)).toHaveCount(members.length);
     await expect(page.getByRole("heading", { name: "Dissent" })).toBeVisible();
     await expect(page.getByText("was decided by the size of the first step").first()).toBeVisible();
     await fitsTheScreen(page);

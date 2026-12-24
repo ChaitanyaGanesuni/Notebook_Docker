@@ -59,7 +59,7 @@ export function ResearchSection({ view, draft, set, applied, save, dirty }: Sect
             </Field>
           </div>
           <label className="flex min-h-11 items-start gap-3">
-            <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-cyan" checked={research.followUps} onChange={(e) => change({ followUps: e.target.checked })} />
+            <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={research.followUps} onChange={(e) => change({ followUps: e.target.checked })} />
             <span>
               Let experts ask for more searches
               <span className="block text-sm text-faint">One extra round after the openings, to check claims they disagree on.</span>

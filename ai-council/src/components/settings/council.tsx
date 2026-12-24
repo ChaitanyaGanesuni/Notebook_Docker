@@ -6,6 +6,7 @@ import type { Template } from "@/database/records";
 import { api, describeError } from "@/lib/client";
 import { DOMAINS, type Domain } from "@/lib/types";
 import { Avatar } from "../avatar";
+import { Persona } from "../persona";
 import { Button, Field, Heading, Notice, Sheet, Tag } from "../ui";
 import { PROVIDER_NAMES } from "./model";
 import { ModelPicker, type RealProvider } from "./model-picker";
@@ -77,14 +78,14 @@ export function CouncilSection({ draft, set, initialAgents, initialTemplates }: 
             return (
               <li key={a.id}>
                 <button type="button" onClick={() => setOpen(a)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-raised">
-                  <Avatar agentId={a.id} chair={a.id === "chairman"} className="h-13 w-11 shrink-0 rounded-md bg-navy" />
+                  <Avatar agentId={a.id} className="size-13" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">
                       {a.name}, <span className="text-soft">{a.role}</span>
                     </span>
                     <span className="block truncate text-sm text-faint">{choice ? `${PROVIDER_NAMES[choice.provider]}: ${choice.model}` : "Uses the main model"}</span>
                   </span>
-                  {a.custom && <Tag tone="gold">Yours</Tag>}
+                  {a.custom && <Tag tone="accent">Yours</Tag>}
                 </button>
               </li>
             );
@@ -128,17 +129,17 @@ export function CouncilSection({ draft, set, initialAgents, initialTemplates }: 
         {error && <Notice tone="error">{error}</Notice>}
       </section>
 
-      <Sheet open={open !== null} onClose={() => setOpen(null)} title={open ? `${open.name}, ${open.role}` : ""}>
+      <Sheet open={open !== null} onClose={() => setOpen(null)} title={open?.name ?? ""}>
         {open && (
-          <div className="space-y-5">
-            <p>{open.description}</p>
+          <div className="space-y-6">
+            <Persona agent={open} />
+            <h3 className="display text-2xl">At this table</h3>
             <dl className="space-y-3">
               {[
                 ["Knows about", open.expertise.join(", ")],
                 ["Manner", open.personality],
                 ["Instructions", open.instructions],
                 ["Must show", open.evidenceRequirements.join(" ")],
-                ["Limits", open.limitations.join(" ")],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-sm font-semibold">{label}</dt>
@@ -179,7 +180,7 @@ export function CouncilSection({ draft, set, initialAgents, initialTemplates }: 
 function AgentModel({ choice, fallback, onChange }: { choice: { provider: RealProvider; model: string } | null; fallback: { provider: RealProvider; model: string }; onChange: (choice: { provider: RealProvider; model: string } | null) => void }) {
   const [provider, setProvider] = useState<RealProvider | "main">(choice?.provider ?? "main");
   return (
-    <div className="space-y-4 rounded-card border border-line bg-navy p-4">
+    <div className="space-y-4 rounded-card border border-line bg-sunk p-4">
       <Field label="Model for this expert" hint="Different models for different experts can bring out real disagreement.">
         {({ id, describedBy }) => (
           <select
@@ -273,7 +274,7 @@ function AgentForm({ agent, onDone }: { agent: AgentDefinition | null; onDone: (
           {DOMAINS.map((d) => {
             const at = domains.indexOf(d);
             return (
-              <button key={d} type="button" aria-pressed={at >= 0} disabled={at < 0 && domains.length >= 4} onClick={() => setDomains(at >= 0 ? domains.filter((x) => x !== d) : [...domains, d])} className={`min-h-10 rounded-full border px-3.5 text-sm disabled:opacity-40 ${at >= 0 ? "border-gold bg-gold/12 font-semibold text-gold" : "border-line-strong text-soft"}`}>
+              <button key={d} type="button" aria-pressed={at >= 0} disabled={at < 0 && domains.length >= 4} onClick={() => setDomains(at >= 0 ? domains.filter((x) => x !== d) : [...domains, d])} className={`min-h-10 rounded-full border px-3.5 text-sm disabled:opacity-40 ${at >= 0 ? "border-accent bg-accent/12 font-semibold text-accent" : "border-line-strong text-soft"}`}>
                 {at >= 0 && `${at + 1}. `}
                 {DOMAIN_LABELS[d]}
               </button>

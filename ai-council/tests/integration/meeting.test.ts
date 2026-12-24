@@ -78,12 +78,12 @@ describe("a whole meeting", () => {
       expect(answered).toContainEqual({ id: o.id, by: o.target_agent_id });
     }
     // What was put to the agent is the other agent's own words.
-    const reply = server.calls.find((c) => c.step === "debate_turn" && /- O1 from Gadfly/.test(c.user))!;
+    const reply = server.calls.find((c) => c.step === "debate_turn" && /- O1 from Charlie Munger/.test(c.user))!;
     expect(reply.user).toContain("devils_advocate says the time spent cannot be recovered.");
   });
 
   test.each([
-    ["Our payment API outage has lasted two hours and orders are failing. What do we do?", "incident", "technical_architect"],
+    ["Our payment API outage has lasted two hours and orders are failing. What do we do?", "incident", "werner_vogels"],
     ["Which database and architecture should I use for a clinic booking app?", "software_engineering", "technical_architect"],
     ["Should I leave my job for a lower salary at a robotics lab?", "career", "strategist"],
   ])("a different problem gets a different council: %s", async (problem, category, expected) => {

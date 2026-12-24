@@ -9,7 +9,7 @@ import { Button, Field, Notice, Sheet } from "../ui";
 
 const STATUS_LABEL: Record<Task["status"], string> = { todo: "To do", in_progress: "In progress", blocked: "Blocked", done: "Done" };
 const PRIORITY_LABEL: Record<Task["priority"], string> = { critical: "Critical", high: "High", medium: "Medium", low: "Low" };
-const PRIORITY_TONE: Record<Task["priority"], string> = { critical: "text-reject", high: "text-gold", medium: "text-soft", low: "text-faint" };
+const PRIORITY_TONE: Record<Task["priority"], string> = { critical: "text-reject", high: "text-accent", medium: "text-soft", low: "text-faint" };
 
 interface Props {
   sessionId: string;
@@ -66,7 +66,7 @@ export function Tracker({ sessionId, tasks, onChange, onRewrite }: Props) {
                   <li key={task.id} className="rounded-card border border-line bg-panel">
                     <details className="group">
                       <summary className="flex min-h-14 list-none items-center gap-3 px-4 py-3">
-                        <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${task.status === "done" ? "border-approve bg-approve text-night" : task.status === "in_progress" ? "border-cyan" : task.status === "blocked" ? "border-reject" : "border-line-strong"}`}>
+                        <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${task.status === "done" ? "border-approve bg-approve text-night" : task.status === "in_progress" ? "border-link" : task.status === "blocked" ? "border-reject" : "border-line-strong"}`}>
                           {task.status === "done" && (
                             <svg viewBox="0 0 12 12" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                               <path d="m2.5 6.5 2.5 2.5 4.5-6" />
@@ -83,7 +83,7 @@ export function Tracker({ sessionId, tasks, onChange, onRewrite }: Props) {
                               </>
                             )}
                           </span>
-                          {task.externalAction && !task.approvedAt && <span className="block text-sm text-gold">Needs your approval</span>}
+                          {task.externalAction && !task.approvedAt && <span className="block text-sm text-accent">Needs your approval</span>}
                         </span>
                         <span className="text-sm tabular-nums text-soft">{task.progress}%</span>
                       </summary>
@@ -95,7 +95,7 @@ export function Tracker({ sessionId, tasks, onChange, onRewrite }: Props) {
                           </p>
                         )}
                         {waiting.length > 0 && (
-                          <p className="text-sm text-gold">
+                          <p className="text-sm text-accent">
                             Waits for: {waiting.map((w) => w.name).join("; ")}
                           </p>
                         )}
@@ -227,7 +227,7 @@ function ProgressField({ task, onSave }: { task: Task; onSave: (progress: number
   const commit = () => value !== task.progress && onSave(value);
   return (
     <Field label={`Progress: ${value}%`}>
-      {({ id }) => <input id={id} type="range" min={0} max={100} step={5} value={value} onChange={(e) => setValue(Number(e.target.value))} onPointerUp={commit} onKeyUp={commit} onBlur={commit} className="h-11 w-full accent-cyan" />}
+      {({ id }) => <input id={id} type="range" min={0} max={100} step={5} value={value} onChange={(e) => setValue(Number(e.target.value))} onPointerUp={commit} onKeyUp={commit} onBlur={commit} className="h-11 w-full accent-accent" />}
     </Field>
   );
 }
@@ -287,10 +287,10 @@ function TaskForm({ task, others, save, remove }: { task: Task | null; others: T
       {others.length > 0 && (
         <fieldset>
           <legend className="mb-1.5 font-medium">Waits for</legend>
-          <div className="max-h-44 space-y-0.5 overflow-y-auto rounded-[10px] border border-line-strong bg-navy p-2">
+          <div className="max-h-44 space-y-0.5 overflow-y-auto rounded-[10px] border border-line-strong bg-sunk p-2">
             {others.map((o) => (
               <label key={o.id} className="flex min-h-10 items-center gap-3 rounded px-1.5">
-                <input type="checkbox" className="size-5 shrink-0 accent-cyan" checked={form.dependsOn.includes(o.id)} onChange={(e) => set({ dependsOn: e.target.checked ? [...form.dependsOn, o.id] : form.dependsOn.filter((d) => d !== o.id) })} />
+                <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={form.dependsOn.includes(o.id)} onChange={(e) => set({ dependsOn: e.target.checked ? [...form.dependsOn, o.id] : form.dependsOn.filter((d) => d !== o.id) })} />
                 <span className="text-sm">{o.name}</span>
               </label>
             ))}
@@ -298,7 +298,7 @@ function TaskForm({ task, others, save, remove }: { task: Task | null; others: T
         </fieldset>
       )}
       <label className="flex min-h-11 items-start gap-3">
-        <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-cyan" checked={form.externalAction} onChange={(e) => set({ externalAction: e.target.checked })} />
+        <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={form.externalAction} onChange={(e) => set({ externalAction: e.target.checked })} />
         <span>
           Needs approval first
           <span className="block text-sm text-faint">It spends money, contacts people or changes something live.</span>

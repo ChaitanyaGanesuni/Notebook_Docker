@@ -41,7 +41,7 @@ export function Pwa() {
 
   if (!online) {
     return (
-      <p role="status" className="fixed inset-x-0 top-0 z-40 bg-gold px-4 py-1.5 text-center text-sm font-semibold text-[#1a1408]">
+      <p role="status" className="fixed inset-x-0 top-0 z-40 bg-accent px-4 py-1.5 text-center text-sm font-semibold text-print">
         You are offline. A meeting in progress carries on without you.
       </p>
     );

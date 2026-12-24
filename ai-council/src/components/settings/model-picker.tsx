@@ -69,7 +69,7 @@ export function ModelPicker({ provider, value, onChange, refreshKey = "" }: { pr
             <div className="mb-2 flex gap-2">
               <input type="search" aria-label="Search models" placeholder="Search models" value={search} onChange={(e) => setSearch(e.target.value)} className="field" />
               {hasZero && (
-                <Button aria-pressed={onlyZero} className={onlyZero ? "border-gold! text-gold" : ""} onClick={() => setOnlyZero(!onlyZero)}>
+                <Button aria-pressed={onlyZero} className={onlyZero ? "border-accent! text-accent" : ""} onClick={() => setOnlyZero(!onlyZero)}>
                   $0 only
                 </Button>
               )}
@@ -78,8 +78,8 @@ export function ModelPicker({ provider, value, onChange, refreshKey = "" }: { pr
           <ul className="overflow-hidden rounded-card border border-line">
             {matches.slice(0, limit).map((m) => (
               <li key={m.id} className="border-b border-line last:border-b-0">
-                <button type="button" onClick={() => onChange(m.id)} aria-pressed={m.id === value} className={`flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left ${m.id === value ? "bg-gold/12" : "bg-panel hover:bg-raised"}`}>
-                  <span className={`size-4 shrink-0 rounded-full border-2 ${m.id === value ? "border-gold bg-gold" : "border-line-strong"}`} />
+                <button type="button" onClick={() => onChange(m.id)} aria-pressed={m.id === value} className={`flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left ${m.id === value ? "bg-accent/12" : "bg-panel hover:bg-raised"}`}>
+                  <span className={`size-4 shrink-0 rounded-full border-2 ${m.id === value ? "border-accent bg-accent" : "border-line-strong"}`} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{m.label}</span>
                     <span className="block text-sm text-faint">

@@ -1,3 +1,4 @@
+import { EXPORT_NOTE } from "@/lib/simulation";
 import { buildReport } from "./blocks";
 import type { ReportBundle } from "./bundle";
 import { toMarkdown } from "./markdown";
@@ -23,7 +24,7 @@ export async function renderReport(bundle: ReportBundle, format: ReportFormat): 
     case "json": {
       const { session, events, sources, queries, tasks, deliverables, usage } = bundle;
       const { leaseUntil: _lease, ...publicSession } = session;
-      return Buffer.from(JSON.stringify({ format: "ai-council-session", version: 1, exportedAt: new Date().toISOString(), session: publicSession, events, sources, researchQueries: queries, tasks, deliverables, usage }, null, 2));
+      return Buffer.from(JSON.stringify({ format: "ai-council-session", version: 1, notice: EXPORT_NOTE, exportedAt: new Date().toISOString(), session: publicSession, events, sources, researchQueries: queries, tasks, deliverables, usage }, null, 2));
     }
   }
 }

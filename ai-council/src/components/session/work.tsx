@@ -186,7 +186,7 @@ function Reader({ item, author, onClose, onDelete }: { item: Deliverable | null;
 /** Shows how much the model has really written, not a made-up percentage. */
 function Writing({ job, name, what }: { job: Job; name: string; what: string }) {
   return (
-    <p role="status" className="py-2 text-sm text-cyan">
+    <p role="status" className="py-2 text-sm text-link">
       {job.written === 0 ? `${name} is thinking about ${what}` : `${name} is writing ${what}: ${job.written.toLocaleString("en")} characters so far`}
       <span className="caret" aria-hidden="true" />
     </p>

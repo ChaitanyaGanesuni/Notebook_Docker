@@ -4,9 +4,12 @@ import type { BudgetContent, DocumentContent, PlanOutput, ProjectionContent } fr
 import type { Intake } from "@/lib/types";
 
 /**
- * The sample meeting. Written by hand to show how the council works before an
+ * The sample meeting. Written in advance to show how the council works before an
  * API key exists. It answers one fixed case and is labelled as a sample
  * wherever it appears. No other problem can ever reach this content.
+ *
+ * The lines are written for this app in the manner of each person. They are
+ * not quotations, and nobody named here said them.
  */
 export const DEMO_INTAKE: Intake = {
   problem:
@@ -21,7 +24,7 @@ export const DEMO_INTAKE: Intake = {
 
 const brief: Brief = {
   statement:
-    "Good evening. Someone has fifty thousand rupees, ten hours a week and a phone, and wants an online business in India that actually makes a profit. The money is modest, but the scarce thing is time: about forty-three hours a month. So I want each of you to back one idea, show me the arithmetic, and tell me how we find out cheaply if you are wrong.",
+    "Good evening. So we have fifty thousand rupees, ten hours a week, one phone, and an honest question: what can this person start that actually makes a profit? There are really two constraints here, and money is the smaller one. Everything has to run on those ten hours. I would like each of you to back one idea, show the arithmetic, and tell us how we find out cheaply that you are wrong.",
   title: "First online business with ₹50,000",
   restated_problem:
     "Choose one online business that one person can start with ₹50,000 and about 43 hours a month, and plan how to reach profit without risking the whole amount on an untested idea.",
@@ -48,7 +51,7 @@ const brief: Brief = {
 const analyses: Record<string, AnalysisOutput> = {
   market_researcher: {
     statement:
-      "Look at any market street. The kirana store, the tailor, the coaching centre: they sell to people who search on a phone, and many of them have a wrong map pin, no photos and no catalogue on WhatsApp. I would sell them one finished thing: get your shop found and ready to take orders on WhatsApp, for twenty-five hundred rupees. The buyer is easy to meet, and you find out in days whether they will pay.",
+      "Dekho, nobody wakes up wanting a better map pin. They want the phone to ring. Walk down any market: the tailor, the coaching class, the kirana. If nobody can find them on a phone, the customer goes next door. So sell that one outcome, found and taking orders on WhatsApp, for twenty-five hundred rupees. And your buyer is standing at the counter. You can test this by Thursday.",
     recommendation: "APPROVE_WITH_CONDITIONS",
     proposal: {
       title: "Paid online setup for local shops",
@@ -77,7 +80,7 @@ const analyses: Record<string, AnalysisOutput> = {
   },
   financial_analyst: {
     statement:
-      "I priced the popular answer first, a small product store. Sell at five ninety-nine, take away the product, shipping, fees and two hundred rupees of ads, and about fifty-nine rupees are left before a single return. A service has no stock. At twenty-five hundred a setup and eight hundred a month, twelve care clients and two new ones bring in fourteen thousand six hundred. That is the only version I can fund and still keep thirty thousand in reserve.",
+      "I did the sum on the little product store first, since that's the one everybody loves. Sell at five ninety-nine. Take out the goods, the postage, the fees and two hundred for ads, and there's about fifty-nine rupees left in the till, before the first return comes back. A service has nothing sitting on a shelf. Twelve shops on monthly care and two new ones make fourteen thousand six hundred. I'd lock away thirty thousand and never look at it.",
     recommendation: "APPROVE_WITH_CONDITIONS",
     proposal: {
       title: "Service first, with ₹30,000 locked away",
@@ -106,7 +109,7 @@ const analyses: Record<string, AnalysisOutput> = {
   },
   strategist: {
     statement:
-      "I disagree with my colleagues about where this leads. Setting up shops one by one sells your hours, and you only have ten a week. In two years you own a tiring job. I would rather build something once and sell it many times: ready-made templates for small Indian businesses, such as quotation sheets, stock trackers and price lists. The start is slower, but every sale after the first costs almost nothing.",
+      "Here's the question I'd ask first. What does this look like when it works? If you set up shops one at a time, success is a tiring job you can't leave. You're selling hours, and you have ten. I'd rather build something once and sell it a thousand times: quotation sheets, stock trackers, price lists for small businesses. It's slower at the start. I'm fine with being slow in the right direction.",
     recommendation: "APPROVE",
     proposal: {
       title: "Digital templates for small businesses",
@@ -129,7 +132,7 @@ const analyses: Record<string, AnalysisOutput> = {
   },
   execution_specialist: {
     statement:
-      "Ten hours a week is forty-three hours a month, and that decides more than anything else tonight. A shop setup is about five hours of work plus two hours of selling. Monthly care is ninety minutes. So two new clients and twelve care clients come to thirty-two hours, plus six for admin. It fits, just. A product store does not: packing, returns and messages alone would eat the week.",
+      "Forty-three hours a month. That's it. A setup is five hours of work and two of selling. Monthly care is ninety minutes a shop. Two new shops, twelve on care, six hours of admin: thirty-eight hours. It fits. Barely. A product store doesn't, yaar. Packing and returns will eat the week. So do this one. Start with one shop, free, and time everything.",
     recommendation: "APPROVE",
     proposal: {
       title: "A 21-day test that fits the calendar",
@@ -155,7 +158,7 @@ const analyses: Record<string, AnalysisOutput> = {
   },
   devils_advocate: {
     statement:
-      "Everyone is assuming that because shops have poor listings, owners want them fixed. I see the opposite. Those listings are free to fix. The owner has had years to do it and has not. That might mean they cannot, or it might mean they do not care. Nobody at this table knows which, and the entire plan rests on it.",
+      "Let's turn it around. How would I make sure this fails? I'd find a problem I could see, and assume somebody wants to pay to fix it. Those listings are free to fix. The owner has had years and has done nothing. Maybe they can't. Maybe they don't care. Nobody here knows which, and the whole plan is sitting on it. That isn't analysis. That's hope with a spreadsheet.",
     recommendation: "NEED_MORE_INFORMATION",
     proposal: {
       title: "Prove payment before planning anything",
@@ -180,7 +183,7 @@ const analyses: Record<string, AnalysisOutput> = {
 
 const faultLines: FaultLinesOutput = {
   statement:
-    "I hear one leading idea, a paid setup service for local shops, and two serious doubts about it. First, does the shop owner care enough to pay? Second, is this a business, or simply a second job? Atlas would build templates instead. Ledger and Tempo have shown me that a product store does not fit the money or the hours, and nobody disagreed. Gadfly, you have the floor.",
+    "Thank you. Let us step back. One idea is leading: a paid setup for local shops. Two doubts sit underneath it. Will an owner pay for something that is free to do? And is this a business, or a second job? On the product store we all agree: neither the money nor the hours allow it. Charlie, yours is the strongest doubt. Please begin.",
   leading_proposal: {
     title: "Paid online setup for local shops",
     summary: "₹2,500 to get a shop found on maps and ready for WhatsApp orders, then ₹800 a month to keep it current.",
@@ -208,7 +211,7 @@ const faultLines: FaultLinesOutput = {
 const debate: Record<string, DebateOutput> = {
   "debate:2:devils_advocate": {
     statement:
-      "Compass, you said the owner is easy to meet. Easy to meet is not eager to pay. They have ignored a free fix for years, and you have not explained why your invoice changes that. And Ledger, your fourteen thousand six hundred leans on twelve shops paying every single month. Take away half of those and show me the number again.",
+      "Kunal, you say the buyer is standing at the counter. So is the cat. Easy to meet is not the same as willing to pay. An owner who has ignored a free fix for years is telling you something. And Warren, your fourteen thousand six hundred needs twelve shops to pay every single month. Cut that in half and read it to me again.",
     responses: [],
     objections: [
       {
@@ -230,7 +233,7 @@ const debate: Record<string, DebateOutput> = {
   },
   "debate:2:strategist": {
     statement:
-      "Gadfly is testing whether it sells. I am asking what happens if it does. Compass, suppose you win. Ten hours a week gives you two new shops a month, for ever. You cannot raise that without hiring, and you cannot hire on eight hundred rupees. Tell me how this ever becomes more than pocket money.",
+      "Charlie's asking whether it sells. Let me ask what happens if it does. Kunal, suppose you're right. Ten hours a week gives you two new shops a month, this year and every year after. You can't hire anyone on eight hundred rupees. So what's the second act? If there isn't one, I'd rather find that out tonight than in month nine.",
     responses: [],
     objections: [
       {
@@ -246,7 +249,7 @@ const debate: Record<string, DebateOutput> = {
   },
   "debate:2:execution_specialist": {
     statement:
-      "Atlas, your idea has its own arithmetic. To match thirteen thousand a month you need forty-six template sales. If two visitors in a hundred buy, that is twenty-three hundred visitors every month, and today there are none. Building that audience is the real work, and it does not fit in ten hours a week alongside making the product.",
+      "Jeff, your idea has a number too. You just didn't say it. To match thirteen thousand a month you need forty-six sales. If two visitors in a hundred buy, that's twenty-three hundred visitors. Every month. Today there are zero. Finding them is the real job, and that job doesn't fit in ten hours.",
     responses: [],
     objections: [
       {
@@ -265,7 +268,7 @@ const debate: Record<string, DebateOutput> = {
   },
   "debate:2:market_researcher": {
     statement:
-      "Gadfly, you are right, and I am changing the test. No interest forms. The owner pays fifteen hundred in advance or it does not count. Three payments from thirty shops, or we stop. Atlas, I accept that it caps out. But fourteen shops will tell you which template they would actually buy, and that is the audience you are missing.",
+      "Charlie is right, and it's useful that it happened this early. Interest is free, so it tells you nothing. New test: fifteen hundred in advance, or it doesn't count. Three payments out of thirty shops, otherwise we stop. And Jeff, yes, it caps out. Theek hai. Fourteen shopkeepers complaining to you every week is product research you could never afford to buy.",
     responses: [
       {
         objection_id: "O1",
@@ -285,7 +288,7 @@ const debate: Record<string, DebateOutput> = {
   },
   "debate:2:financial_analyst": {
     statement:
-      "Here is the harder number. Six care clients instead of twelve gives nine thousand eight hundred a month, and eighty-six hundred after costs. Smaller, still positive, because setup pays for itself. But Compass, you have not said what the test may spend. If printing, travel and tools creep up to twenty thousand, we have lost the argument for doing this at all.",
+      "Well, Charlie, I read it again. Six shops on care instead of twelve brings in ninety-eight hundred, and eighty-six hundred after costs. It's a smaller business. It's still a business. But Kunal, I notice nobody has put a lock on the cash box. If this little test runs up twenty thousand, that's an awfully expensive way to get a no.",
     responses: [
       {
         objection_id: "O2",
@@ -307,7 +310,7 @@ const debate: Record<string, DebateOutput> = {
   },
   "right_of_reply:2:strategist": {
     statement:
-      "Tempo, I cannot answer the twenty-three hundred visitors. I have no way to find them on this budget, and I would be asking someone to build for an audience that does not exist. So I am changing my mind. Do the service first. But write down every question a shop asks twice, because that list is the product.",
+      "Deepinder, you got me. Twenty-three hundred visitors, and I can't tell you where the first hundred come from on this budget. I was working backwards from the product when I should have started with the customer. So I'm changing my mind. Do the service first. Just write down every question a shop asks you twice. That list is the product.",
     responses: [
       {
         objection_id: "O4",
@@ -322,7 +325,7 @@ const debate: Record<string, DebateOutput> = {
   },
   "right_of_reply:2:market_researcher": {
     statement:
-      "That is fair, Ledger. Six thousand rupees, not one more, until three shops have paid. Printing, travel, a phone tripod and a contingency all come out of that. If the money runs out before the three payments arrive, that is an answer too.",
+      "Fair, Warren. Six thousand rupees, not one more, until three shops have paid. Printing, travel, the tripod, all of it sits inside that. And if the money finishes before the payments arrive, that is also an insight. A cheap one.",
     responses: [
       { objection_id: "O5", stance: "concede", response: "The test is capped at ₹6,000 in total. Reaching the cap without three advance payments counts as a fail." },
     ],
@@ -335,7 +338,7 @@ const debate: Record<string, DebateOutput> = {
 
 const alternatives: AlternativesOutput = {
   statement:
-    "The debate has moved. The service now has a real test, a pass line and a spending cap, and Atlas has come across to it. I will put four options to you: the capped service, templates, a product store, or keeping the money and only interviewing for a month. The motion is the first one. Vote on what you now believe, not on what you said an hour ago.",
+    "The debate has done its job. The service now has a real test, a pass line and a lid on spending, and Jeff has come across to it. I am putting four options before you: the capped service, templates, a product store, or keep the money and only interview for a month. The motion is the first one. Please vote on what you believe now, not on what you said when we sat down.",
   options: [
     {
       id: "A",
@@ -386,18 +389,18 @@ const ratings = (agentId: string): BallotOutput["ratings"] =>
 
 const ballots: Record<string, BallotOutput> = {
   market_researcher: {
-    statement: "Yes, if the money comes first. Three advance payments, or we stop. That condition is Gadfly's, and it made my own proposal better.",
+    statement: "Yes, if the money comes first. Three advance payments or we stop. That is Charlie's condition, and it made my own idea better. This is why you keep one person in the room who disagrees.",
     ratings: ratings("market_researcher"),
     preferred_option_id: "A",
     vote: "APPROVE_WITH_CONDITIONS",
-    reason: "Gadfly's objection turned a survey into a real test. With advance payment required, a pass means something.",
+    reason: "Charlie's objection turned a survey into a real test. With advance payment required, a pass means something.",
     conditions: ["Three shops pay ₹1,500 in advance within 21 days.", "The offer is written down so extra work is priced."],
     confidence: 0.7,
     missing_expertise: ["Someone who has sold to local shops"],
     conflict_of_interest: "This was my own proposal.",
   },
   financial_analyst: {
-    statement: "Yes, on two conditions. The test stops at six thousand rupees, and thirty thousand is not touched at all. On the lower figure it still pays.",
+    statement: "Yes, on two conditions. The test stops at six thousand, and nobody touches the thirty. A person can sleep at night on that.",
     ratings: ratings("financial_analyst"),
     preferred_option_id: "A",
     vote: "APPROVE_WITH_CONDITIONS",
@@ -408,18 +411,18 @@ const ballots: Record<string, BallotOutput> = {
     conflict_of_interest: null,
   },
   strategist: {
-    statement: "Yes, and I did not expect to say that. The visitor numbers beat my templates. But keep the list of repeated questions, or you will still be setting up shops in three years.",
+    statement: "Yes, with one condition. This is a two-way door, so walk through it. But keep the list of repeated questions, or you'll still be setting up shops in three years.",
     ratings: ratings("strategist"),
     preferred_option_id: "A",
     vote: "APPROVE_WITH_CONDITIONS",
-    reason: "Tempo's arithmetic showed that templates need an audience first. The service can find it.",
+    reason: "Deepinder's arithmetic showed that templates need an audience first. The service can find it.",
     conditions: ["Record what shops repeatedly ask for and review it at day 90."],
     confidence: 0.64,
     missing_expertise: [],
     conflict_of_interest: null,
   },
   execution_specialist: {
-    statement: "Yes. It fits the hours, the first step takes one evening, and we will know in three weeks.",
+    statement: "Yes. It fits the hours. The first step takes one evening. We'll know in three weeks. Bas.",
     ratings: ratings("execution_specialist"),
     preferred_option_id: "A",
     vote: "APPROVE",
@@ -430,7 +433,7 @@ const ballots: Record<string, BallotOutput> = {
     conflict_of_interest: null,
   },
   devils_advocate: {
-    statement: "I will not vote yes to a guess, even a cheap one. The test is good. Run it, and then ask me again. Until three strangers have paid, this council does not know whether there is a business here.",
+    statement: "I won't vote yes to a guess, even a cheap one. It's a sound test. Run it, and then ask me. Until three strangers have paid, nobody at this table knows a thing.",
     ratings: ratings("devils_advocate"),
     preferred_option_id: "D",
     vote: "NEED_MORE_INFORMATION",
@@ -444,7 +447,7 @@ const ballots: Record<string, BallotOutput> = {
 
 const verdict: VerdictOutput = {
   statement:
-    "The council says go, with conditions. Start a paid setup service for local shops, but treat the first three weeks as a test and not as a launch. Spend at most six thousand rupees. If three shops pay fifteen hundred in advance, continue. If they do not, stop, and you still have forty-four thousand. Gadfly is right that we are deciding before the evidence is in. That is exactly why the test comes first.",
+    "So, the council says go, with conditions. Start the setup service for local shops, but treat the first three weeks as a test and not as a launch. Spend at most six thousand rupees. If three shops pay fifteen hundred in advance, continue. If they do not, stop, and forty-four thousand is still yours. Charlie is right that we are deciding before the evidence is in. That is exactly why the evidence comes first.",
   outcome: "PROCEED_WITH_CONDITIONS",
   headline: "Start a paid online setup service for local shops, but spend no more than ₹6,000 until three shops have paid you in advance, within 21 days.",
   recommended_option_id: "A",

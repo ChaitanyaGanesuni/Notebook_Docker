@@ -4,9 +4,9 @@ import type { FaultLinesOutput } from "@/orchestration/schemas";
 import { makeTurn } from "../helpers/make";
 
 const members = [
-  { id: "strategist", name: "Atlas", role: "Strategist" },
-  { id: "financial_analyst", name: "Ledger", role: "Financial Analyst" },
-  { id: "devils_advocate", name: "Gadfly", role: "Devil's Advocate" },
+  { id: "strategist", name: "Jeff Bezos", role: "Strategist" },
+  { id: "financial_analyst", name: "Warren Buffett", role: "Financial Analyst" },
+  { id: "devils_advocate", name: "Charlie Munger", role: "Devil's Advocate" },
 ];
 const objection = (target_agent_id: string, severity: "minor" | "material" | "critical" = "material") => ({ target_agent_id, challenged_claim: "It is cheap.", objection: "It is not.", severity });
 
@@ -18,7 +18,7 @@ function stateWith(...objections: ReturnType<typeof objection>[]): DebateState {
 
 describe("recording a debate turn", () => {
   test("names and roles are resolved to agents, and objections are numbered", () => {
-    const state = stateWith(objection("Ledger"), objection("Financial Analyst"), objection("devil's advocate"), objection("somebody else"));
+    const state = stateWith(objection("Warren Buffett"), objection("Financial Analyst"), objection("devil's advocate"), objection("somebody else"));
     expect(state.objections.map((o) => [o.id, o.from, o.target_agent_id])).toEqual([
       ["O1", "devils_advocate", "financial_analyst"],
       ["O2", "devils_advocate", "financial_analyst"],

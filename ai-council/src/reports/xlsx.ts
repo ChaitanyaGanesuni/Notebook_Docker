@@ -2,6 +2,7 @@ import ExcelJS from "exceljs";
 import type { EventOf } from "@/database/records";
 import { SCENARIO_LABELS, projectScenario, summariseBudget, type ScenarioName } from "@/execution/finance";
 import type { BudgetContent, ProjectionContent } from "@/execution/schemas";
+import { EXPORT_NOTE, exportName } from "@/lib/simulation";
 import { VOTE_LABELS } from "@/lib/types";
 import type { ReportBundle } from "./bundle";
 
@@ -27,7 +28,8 @@ export async function toXlsx(bundle: ReportBundle): Promise<Buffer> {
     ["Decision", safe(session.title)],
     ["Verdict", safe(session.verdict?.headline ?? "Not finished")],
     ["Exported", new Date().toISOString().slice(0, 10)],
-    ["Note", session.isDemo ? "This is the built-in sample. It was written by hand, not by an AI model." : "Figures are estimates written by AI models. Check them before you spend money."],
+    ["Note", session.isDemo ? "This is the built-in sample. It was written in advance, not by an AI model." : "Figures are estimates written by AI models. Check them before you spend money."],
+    ["Council", EXPORT_NOTE],
     ["Colours", "Blue numbers are inputs you can change. Black numbers are formulas."],
   ]);
   about.getColumn(1).font = { bold: true };
@@ -62,10 +64,10 @@ export async function toXlsx(bundle: ReportBundle): Promise<Buffer> {
     sheet.addRow([scoreboard.method]);
 
     const votes = book.addWorksheet("Votes");
-    header(votes, ["Member", "Role", "Vote", "Confidence", "Reason", "Conditions"], [16, 22, 26, 12, 70, 60]);
+    header(votes, ["Member", "Role", "Vote", "Confidence", "Reason", "Conditions"], [30, 22, 26, 12, 70, 60]);
     for (const v of tally.votes) {
       const agent = agents.get(v.agentId);
-      votes.addRow([safe(agent?.name ?? v.agentId), safe(agent?.role ?? ""), VOTE_LABELS[v.vote], v.confidence, safe(v.reason), safe(v.conditions.join(" "))]);
+      votes.addRow([safe(agent ? exportName(agent) : v.agentId), safe(agent?.role ?? ""), VOTE_LABELS[v.vote], v.confidence, safe(v.reason), safe(v.conditions.join(" "))]);
     }
     votes.getColumn(4).numFmt = "0%";
     wrap(votes);

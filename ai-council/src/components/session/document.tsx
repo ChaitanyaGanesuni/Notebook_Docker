@@ -31,7 +31,7 @@ export function DocumentView({ item, author }: { item: Deliverable; author: stri
 function Sections({ data }: { data: DocumentContent }) {
   return data.sections.map((s, i) => (
     <section key={i} className="space-y-3">
-      <h3 className="font-serif text-xl">{s.heading}</h3>
+      <h3 className="text-lg font-semibold">{s.heading}</h3>
       {s.paragraphs.map((p, j) => (
         <p key={j} className="prose-line">
           {p}

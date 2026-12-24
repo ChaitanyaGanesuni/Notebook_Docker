@@ -3,9 +3,9 @@ import { EVIDENCE_LABELS, type EvidenceType, type Source } from "@/lib/types";
 import { shortDate } from "@/lib/format";
 
 const TONE: Record<EvidenceType, string> = {
-  verified_fact: "border-cyan/50 text-cyan",
+  verified_fact: "border-link/50 text-link",
   interpretation: "border-line-strong text-soft",
-  estimate: "border-gold/45 text-gold",
+  estimate: "border-accent/45 text-accent",
   unverified_assumption: "border-reject/45 text-reject",
 };
 
@@ -19,7 +19,7 @@ export function EvidenceList({ items, sources }: { items: AnalysisOutput["eviden
           {item.source_ids.map((ref) => {
             const source = sources.find((s) => s.ref === ref);
             return source ? (
-              <a key={ref} href={source.url} target="_blank" rel="noopener noreferrer nofollow" title={source.title} className="ml-1.5 text-cyan underline underline-offset-2">
+              <a key={ref} href={source.url} target="_blank" rel="noopener noreferrer nofollow" title={source.title} className="ml-1.5 text-link underline underline-offset-2">
                 {ref}
               </a>
             ) : null;
@@ -36,8 +36,8 @@ export function SourceList({ sources }: { sources: Source[] }) {
       {sources.map((s) => (
         <li key={s.ref} className="py-3 first:pt-0 last:pb-0">
           <p>
-            <span className="mr-2 font-semibold text-cyan">{s.ref}</span>
-            <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="font-medium underline decoration-line-strong underline-offset-4 hover:decoration-cyan">
+            <span className="mr-2 font-semibold text-link">{s.ref}</span>
+            <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="font-medium underline decoration-line-strong underline-offset-4 hover:decoration-accent">
               {s.title}
             </a>
           </p>

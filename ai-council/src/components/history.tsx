@@ -82,11 +82,11 @@ export function HistoryScreen({ initial, searches }: { initial: Page; searches: 
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="mb-5 font-serif text-[2rem] leading-tight">History</h1>
+      <h1 className="mb-5 display text-[clamp(2.6rem,11vw,4rem)]">History</h1>
       <input type="search" aria-label="Search meetings" placeholder="Search questions and verdicts" value={search} onChange={(e) => setSearch(e.target.value)} className="field" />
       <div role="group" aria-label="Filter" className="my-4 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
-          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={`min-h-10 rounded-full border px-4 ${filter === f.id ? "border-gold bg-gold/12 font-semibold text-gold" : "border-line-strong text-soft"}`}>
+          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={`min-h-10 rounded-full border px-4 ${filter === f.id ? "border-accent bg-accent/12 font-semibold text-accent" : "border-line-strong text-soft"}`}>
             {f.label}
           </button>
         ))}
@@ -108,7 +108,7 @@ export function HistoryScreen({ initial, searches }: { initial: Page; searches: 
               session={s}
               action={
                 <span className="flex flex-col justify-between py-1.5 pr-1.5">
-                  <button type="button" onClick={() => star(s)} aria-pressed={s.starred} aria-label={`Star ${s.title}`} className={`grid size-11 place-items-center rounded-lg hover:bg-raised ${s.starred ? "text-gold" : "text-faint"}`}>
+                  <button type="button" onClick={() => star(s)} aria-pressed={s.starred} aria-label={`Star ${s.title}`} className={`grid size-11 place-items-center rounded-lg hover:bg-raised ${s.starred ? "text-accent" : "text-faint"}`}>
                     <svg viewBox="0 0 24 24" className="size-5.5" fill={s.starred ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
                       <path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9Z" />
                     </svg>
@@ -132,7 +132,7 @@ export function HistoryScreen({ initial, searches }: { initial: Page; searches: 
 
       {searches.length > 0 && (
         <details className="mt-10">
-          <summary className="flex min-h-12 list-none items-center font-serif text-xl">Web searches the council made ({searches.length})</summary>
+          <summary className="flex min-h-12 list-none items-center text-lg font-semibold">Web searches the council made ({searches.length})</summary>
           <ul className="divide-y divide-line">
             {searches.map((q, i) => (
               <li key={i} className="py-2.5">

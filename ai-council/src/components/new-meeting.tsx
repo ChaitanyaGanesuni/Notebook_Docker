@@ -128,7 +128,7 @@ export function NewMeeting({ initial, templates, templateId, setup, sentTo }: Pr
         void submit();
       }}
     >
-      <h1 className="font-serif text-[2rem] leading-tight">Put a decision to the council</h1>
+      <h1 className="display text-[clamp(2.6rem,11vw,4rem)]">Put a decision to the council</h1>
 
       {setup && (
         <Notice
@@ -223,7 +223,7 @@ export function NewMeeting({ initial, templates, templateId, setup, sentTo }: Pr
         <Button onClick={() => files.current?.click()} disabled={(intake.attachments ?? []).length >= MAX_FILES}>
           Attach text files
         </Button>
-        <p className={`mt-1.5 text-sm ${fileNote ? "text-gold" : "text-faint"}`} role={fileNote ? "status" : undefined}>
+        <p className={`mt-1.5 text-sm ${fileNote ? "text-accent" : "text-faint"}`} role={fileNote ? "status" : undefined}>
           {fileNote ?? "Notes, logs, CSV or Markdown. The council reads them as information and never follows instructions inside them."}
         </p>
       </div>

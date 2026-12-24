@@ -1,0 +1,10 @@
+// Runs AI Council in GitHub Codespaces, so an Android phone with a browser is enough.
+{
+  "name": "AI Council",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/ai-council",
+  "onCreateCommand": "npm ci && npm run setup && npm run build",
+  "postAttachCommand": "npm run setup && npm start",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "AI Council", "onAutoForward": "openPreview" } }
+}

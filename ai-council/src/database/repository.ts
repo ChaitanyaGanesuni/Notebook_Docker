@@ -345,8 +345,9 @@ export class Repository {
   // Custom agents, templates, settings, secrets
 
   async customAgents(): Promise<AgentDefinition[]> {
-    const rows = await this.db.all<Row>("SELECT data FROM custom_agents WHERE owner_id = ? ORDER BY created_at", [this.ownerId]);
-    return rows.map((r) => json<AgentDefinition>(r.data));
+    const rows = await this.db.all<Row>("SELECT id, data FROM custom_agents WHERE owner_id = ? ORDER BY created_at", [this.ownerId]);
+    // Experts saved before seats and voices existed get the values a new one would have.
+    return rows.map((r) => ({ seat: r.id, person: null, voice: null, ...json<Partial<AgentDefinition>>(r.data) }) as AgentDefinition);
   }
 
   async saveCustomAgent(agent: AgentDefinition): Promise<void> {

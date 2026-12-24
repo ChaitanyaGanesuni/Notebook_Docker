@@ -35,8 +35,8 @@ export function sensitiveIn(intake: Intake): string[] {
   return findSensitive(all.filter(Boolean).join("\n"));
 }
 
-export function profile({ id, name, role, description, expertise, personality, limitations, custom }: AgentDefinition): AgentProfile {
-  return { id, name, role, description, expertise, personality, limitations, custom };
+export function profile({ id, name, role, description, expertise, personality, limitations, custom, person }: AgentDefinition): AgentProfile {
+  return { id, name, role, description, expertise, personality, limitations, custom, person };
 }
 
 export async function requireSession(repo: Repository, id: string): Promise<SessionRecord> {

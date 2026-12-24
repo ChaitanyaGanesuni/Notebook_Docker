@@ -1,64 +1,28 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CHAIRMAN_ID } from "@/agents/types";
 import type { CouncilEvent } from "@/database/records";
-import { VOTE_LABELS, type AgentProfile, type CouncilMember, type Source, type Stage as StageName, type Vote } from "@/lib/types";
-import { Stage } from "../stage";
+import { addressed } from "@/lib/addressed";
+import { SIMULATION_NOTE } from "@/lib/simulation";
+import type { AgentProfile, CouncilMember } from "@/lib/types";
+import { whoStyle } from "../poster";
+import { Caption, Floor, Seats } from "../scene";
 import { Button } from "../ui";
-import { OutcomeBadge } from "../votes";
+import { calledName, toLines } from "./lines";
 import { Stepper } from "./stepper";
-
-interface Line {
-  agentId: string;
-  stage: StageName;
-  text: string;
-  /** What the speaker is doing, for example "pushes back on Atlas". */
-  note: string;
-  target: string | null;
-  vote?: Vote;
-}
+import { VerdictHero } from "./verdict-hero";
 
 const SPEEDS = [1, 1.5, 2];
 /** Comfortable reading pace for captions, in words a minute at normal speed. */
 const WORDS_PER_MINUTE = 190;
 
-export function toLines(events: CouncilEvent[], name: (id: string) => string): Line[] {
-  const askedBy = new Map(events.flatMap((e) => (e.type === "debate_turn" ? e.payload.objections.map((o) => [o.id, e.agentId!] as const) : [])));
-  return events.flatMap((e): Line[] => {
-    const line = (note: string, text: string, extra: Partial<Line> = {}): Line[] => [{ agentId: e.agentId ?? CHAIRMAN_ID, stage: e.stage, text, note, target: null, ...extra }];
-    switch (e.type) {
-      case "brief":
-        return line("opens the meeting", e.payload.statement);
-      case "analysis":
-        return line("gives an opening position", e.payload.statement);
-      case "fault_lines":
-        return line("names the fault lines", e.payload.statement);
-      case "debate_turn": {
-        const target = e.payload.objections[0]?.target_agent_id ?? null;
-        const answers = askedBy.get(e.payload.responses[0]?.objection_id ?? "") ?? null;
-        if (target) return line(`pushes back on ${name(target)}`, e.payload.statement, { target });
-        return line(answers ? `answers ${name(answers)}` : "speaks", e.payload.statement, { target: answers });
-      }
-      case "alternatives":
-        return line("puts the options to the vote", e.payload.statement);
-      case "ballot":
-        return line(`votes: ${VOTE_LABELS[e.payload.cast.vote].toLowerCase()}`, e.payload.ballot.statement, { vote: e.payload.cast.vote });
-      case "verdict":
-        return line("gives the verdict", e.payload.verdict.statement);
-      default:
-        return [];
-    }
-  });
-}
-
 const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
 const never = () => () => {};
 
 /** Plays a finished meeting back on a full screen, with the words the experts actually said. */
-export function Presenter({ events, agents, council, onClose }: { events: CouncilEvent[]; agents: Map<string, AgentProfile>; sources: Source[]; council: CouncilMember[]; onClose: () => void }) {
-  const lines = useMemo(() => toLines(events, (id) => agents.get(id)?.name ?? id), [events, agents]);
+export function Presenter({ events, agents, council, onClose }: { events: CouncilEvent[]; agents: Map<string, AgentProfile>; council: CouncilMember[]; onClose: () => void }) {
+  const lines = useMemo(() => toLines(events, (id) => calledName(agents, id)), [events, agents]);
   const verdict = useMemo(() => events.find((e) => e.type === "verdict"), [events]);
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(0);
@@ -129,7 +93,16 @@ export function Presenter({ events, agents, council, onClose }: { events: Counci
     const agent = agents.get(id);
     return agent ? [{ agent, vote: votes.get(id) }] : [];
   });
-  const visible = voice && shown === 0 ? words : words.slice(0, shown);
+  const speaker = line && agents.get(line.agentId);
+  const target = line && (addressed(words.slice(0, shown).join(" "), seats.map((seat) => seat.agent), line.agentId) ?? line.target);
+  const upNext = lines[index + 1];
+
+  // Keeps the word being spoken in view when a statement is longer than the screen.
+  const cursor = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    // Newer browsers return a promise here, which must not reach React as a clean-up function.
+    void cursor.current?.scrollIntoView({ block: "nearest" });
+  }, [shown]);
 
   return (
     <dialog
@@ -142,47 +115,45 @@ export function Presenter({ events, agents, council, onClose }: { events: Counci
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none bg-night p-0 text-ink"
     >
-      <div className="flex h-full flex-col px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8">
-        <div className="flex items-center gap-4">
-          <div className="min-w-0 flex-1 sm:flex sm:justify-center">
+      <div className="room flex h-full flex-col" style={speaker ? whoStyle(speaker.id) : undefined}>
+        <div className="flex items-center gap-4 px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 sm:px-8">
+          <div className="min-w-0 flex-1">
             <Stepper stage={line?.stage ?? "verdict"} done={!line} />
           </div>
-          <Button variant="quiet" className="px-3" onClick={() => dialog.current?.close()}>
+          <Button variant="quiet" className="-mr-3 px-3" onClick={() => dialog.current?.close()}>
             Close
           </Button>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col justify-center gap-10 overflow-y-auto py-4">
-          <Stage large seats={seats} speaking={line ? [line.agentId] : [CHAIRMAN_ID]} target={line?.target} />
-          <div className="mx-auto min-h-56 w-full max-w-4xl text-center">
-            <AnimatePresence mode="wait">
-              {line ? (
-                <motion.div key={index} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-                  <p className="kicker mb-2">
-                    <span className="text-gold">{agents.get(line.agentId)?.name}</span> {line.note}
-                  </p>
-                  <p className="font-serif text-[1.45rem] leading-[1.4] text-pretty sm:text-[2.2rem]" aria-label={line.text}>
-                    {visible.map((word, i) => (
-                      <span key={i} className="word" aria-hidden="true">
+        {line && speaker ? (
+          <>
+            <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-8">
+              <Floor speaker={speaker} target={target ? agents.get(target) : null} talking={playing && !spoken} className="h-[36dvh] shrink-0 lg:h-full" />
+              <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-2 lg:self-center lg:px-0">
+                <Caption speaker={speaker} note={line.note}>
+                  <p className={`font-serif leading-[1.42] text-pretty lg:text-[2.1rem] ${line.text.length > 380 ? "text-[1.15rem] sm:text-[1.5rem]" : "text-[1.35rem] sm:text-[1.8rem]"}`} aria-label={line.text}>
+                    {words.map((word, i) => (
+                      <span key={i} ref={i === shown ? cursor : undefined} aria-hidden="true" className={`transition-opacity duration-300 ${i < shown ? "" : "opacity-35"}`}>
                         {word}{" "}
                       </span>
                     ))}
                   </p>
-                </motion.div>
-              ) : (
-                verdict?.type === "verdict" && (
-                  <motion.div key="end" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                    <p className="mb-4 font-semibold text-gold">The council&apos;s verdict</p>
-                    <OutcomeBadge outcome={verdict.payload.verdict.outcome} large />
-                    <p className="mt-5 font-serif text-[1.7rem] leading-[1.25] text-balance sm:text-[2.8rem]">{verdict.payload.verdict.headline}</p>
-                  </motion.div>
-                )
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
+                </Caption>
+              </div>
+            </div>
+            <div className="px-4 py-3 sm:px-8">
+              <Seats seats={seats} speaking={[line.agentId]} target={target} />
+            </div>
+          </>
+        ) : (
+          verdict?.type === "verdict" && (
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <VerdictHero verdict={verdict.payload.verdict} tally={verdict.payload.tally} agents={agents} />
+            </div>
+          )
+        )}
 
-        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-center gap-2">
+        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-center gap-2 px-4 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
           <Button onClick={() => go(index - 1)} disabled={index === 0}>
             Back
           </Button>
@@ -206,7 +177,10 @@ export function Presenter({ events, agents, council, onClose }: { events: Counci
               {voice ? "Voice on" : "Voice off"}
             </Button>
           )}
-          <span className="w-full text-center text-sm tabular-nums text-faint">{line ? `${index + 1} of ${lines.length}` : "End of the meeting"}</span>
+          <span className="w-full truncate text-center text-sm tabular-nums text-soft">
+            {line ? `${index + 1} of ${lines.length}${upNext ? `. Next, ${calledName(agents, upNext.agentId)}` : ""}` : "End of the meeting"}
+          </span>
+          <span className="w-full text-center text-xs text-faint max-sm:line-clamp-1">{SIMULATION_NOTE}</span>
         </div>
       </div>
     </dialog>

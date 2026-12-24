@@ -30,7 +30,28 @@ test("the sample meeting works without a key and is labelled on every screen", a
   await expect(page.getByRole("tab", { name: "Verdict" })).toBeVisible({ timeout: 50_000 });
   await expect(page.getByText(/sample/i).first()).toBeVisible();
   await fitsTheScreen(page);
+
+  await test.step("and it can be played back to the end", async () => {
+    await page.getByRole("button", { name: "Play the meeting" }).click();
+    const player = page.getByRole("dialog", { name: "Meeting playback" });
+    await expect(player.getByText(/^1 of 21/)).toBeVisible();
+    // Long enough for several words to be shown one after another.
+    await expect(player.locator("p[aria-label] .opacity-35").first()).toBeVisible();
+    await page.waitForTimeout(1500);
+    for (let i = 0; i < 21; i++) await page.keyboard.press("ArrowRight");
+    await expect(player.getByRole("region", { name: "The council's verdict" })).toBeVisible();
+    await player.getByRole("button", { name: "Close" }).click();
+    await expect(player).toHaveCount(0);
+  });
   expect(app.model.calls).toHaveLength(0);
+});
+
+test("the home screen introduces the council and says they are simulations", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("list", { name: "The council" }).getByRole("button")).toHaveCount(10);
+  await expect(page.getByText(/real people take no part in this app and have not endorsed it/)).toBeVisible();
+  await page.getByRole("button", { name: "Warren Buffett, Financial Analyst" }).click();
+  await expect(page.getByRole("dialog", { name: "Warren Buffett" }).getByRole("link").first()).toHaveAttribute("href", /^https:/);
 });
 
 test("every main screen opens and fits the phone", async ({ page }) => {

@@ -18,3 +18,6 @@ export function compact(n: number): string {
 }
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** How members address each other, and what fits under a small portrait. */
+export const shortName = (name: string) => name.split(/\s+/)[0];

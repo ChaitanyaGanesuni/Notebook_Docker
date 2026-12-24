@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CHAIRMAN_ID } from "@/agents/types";
 import type { DeliverableType } from "@/execution/catalog";
 import { api, describeError } from "@/lib/client";
 import type { AgentProfile } from "@/lib/types";
@@ -34,7 +35,7 @@ interface Props {
 export function SessionScreen({ initial, work: firstWork, sampleDocuments, tab: firstTab }: Props) {
   const live = useLive(initial);
   const { view, state } = live;
-  const { session, events, sources } = view;
+  const { session, events } = view;
   const agents = useMemo(() => new Map(view.agents.map((a) => [a.id, a])), [view.agents]);
   const [tab, setTab] = useState<Tab>(firstTab);
   const [work, setWork] = useState(firstWork);
@@ -56,15 +57,15 @@ export function SessionScreen({ initial, work: firstWork, sampleDocuments, tab: 
 
   return (
     <div>
-      {session.isDemo && (
-        <p className="mb-5 rounded-card border border-cyan/35 bg-cyan/8 px-4 py-2.5 text-sm text-soft">
-          <span className="font-semibold text-cyan">Sample meeting.</span> This script was written by hand to show how the app works. No AI model is being called.
+      {session.isDemo && status !== "running" && (
+        <p className="mb-6 text-sm text-soft">
+          <span className="font-semibold text-ink">Sample meeting.</span> The script was written in advance to show how the app works. No AI model is being called.
         </p>
       )}
 
       {status === "running" && <LiveRoom live={live} agents={agents} />}
 
-      {status === "needs_input" && session.brief && <FollowUps sessionId={session.id} brief={session.brief} onStarted={live.follow} />}
+      {status === "needs_input" && session.brief && <FollowUps sessionId={session.id} brief={session.brief} chairman={agents.get(CHAIRMAN_ID)!} onStarted={live.follow} />}
 
       {status === "council_ready" && session.brief && <CouncilPicker view={view} agents={agents} onStarted={live.follow} />}
 
@@ -83,7 +84,7 @@ export function SessionScreen({ initial, work: firstWork, sampleDocuments, tab: 
                   aria-selected={tab === t.id}
                   aria-controls="tab-panel"
                   onClick={() => openTab(t.id)}
-                  className={`-mb-px min-h-12 border-b-2 px-3 whitespace-nowrap ${tab === t.id ? "border-gold font-semibold text-ink" : "border-transparent text-soft hover:text-ink"}`}
+                  className={`-mb-px min-h-12 border-b-2 px-3 whitespace-nowrap ${tab === t.id ? "border-accent font-semibold text-ink" : "border-transparent text-soft hover:text-ink"}`}
                 >
                   {t.label}
                 </button>
@@ -98,7 +99,7 @@ export function SessionScreen({ initial, work: firstWork, sampleDocuments, tab: 
           </div>
         </>
       )}
-      {presenting && <Presenter events={events} agents={agents} sources={sources} council={session.council} onClose={closePresenter} />}
+      {presenting && <Presenter events={events} agents={agents} council={session.council} onClose={closePresenter} />}
     </div>
   );
 }
@@ -200,7 +201,7 @@ function Record({ view, agents }: { view: SessionView; agents: Map<string, Agent
   return (
     <div className="space-y-8">
       <section className="rounded-card border border-line bg-panel p-4 sm:p-5">
-        <h2 className="mb-1 font-serif text-xl">The question</h2>
+        <h2 className="mb-2 font-semibold">The question</h2>
         <p className="prose-line whitespace-pre-wrap text-soft">{intake.problem}</p>
         {facts.length > 0 && (
           <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
@@ -240,7 +241,7 @@ function Paused({ view, agents, onStarted }: { view: SessionView; agents: Map<st
     <div className="space-y-8">
       <div>
         <h1 className="mb-3 max-w-3xl font-serif text-3xl leading-tight text-balance">{session.title}</h1>
-        <Tag tone={failed ? "plain" : "gold"}>{failed ? "Stopped by a problem" : "Paused"}</Tag>
+        <Tag tone={failed ? "plain" : "accent"}>{failed ? "Stopped by a problem" : "Paused"}</Tag>
       </div>
       <Notice
         tone={failed ? "error" : "warning"}

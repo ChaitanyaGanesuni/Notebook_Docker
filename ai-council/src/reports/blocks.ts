@@ -2,6 +2,7 @@ import type { CouncilEvent, Deliverable, EventOf } from "@/database/records";
 import { formatMoney, projectScenario, SCENARIO_LABELS, summariseBudget, type ScenarioName } from "@/execution/finance";
 import { DELIVERABLES } from "@/execution/catalog";
 import { CATEGORY_LABELS, EVIDENCE_LABELS, OUTCOME_LABELS, VOTE_LABELS, type Category } from "@/lib/types";
+import { EXPORT_NOTE, exportName } from "@/lib/simulation";
 import type { ReportBundle } from "./bundle";
 
 /** A report is a flat list of blocks. Markdown and PDF both render this list, so they always agree. */
@@ -22,9 +23,13 @@ export function buildReport(bundle: ReportBundle): Block[] {
   const { session, events, agents, tasks, deliverables, options, sources } = bundle;
   const blocks: Block[] = [];
   const of = <T extends CouncilEvent["type"]>(type: T) => events.filter((e): e is EventOf<T> => e.type === type);
+  const name = (id: string) => {
+    const agent = agents.get(id);
+    return agent ? exportName(agent) : id;
+  };
   const who = (id: string) => {
     const agent = agents.get(id);
-    return agent ? `${agent.name}, ${agent.role}` : id;
+    return agent ? `${exportName(agent)}, ${agent.role}` : id;
   };
   const heading = (level: 1 | 2 | 3, text: string) => blocks.push({ type: "heading", level, text });
   const paragraph = (text: string | null | undefined, tone?: "strong" | "muted") => text && blocks.push({ type: "paragraph", text, tone });
@@ -36,8 +41,10 @@ export function buildReport(bundle: ReportBundle): Block[] {
   };
 
   blocks.push({ type: "title", text: session.title, subtitle: `AI Council report, ${day(session.completedAt ?? session.updatedAt)}` });
-  if (session.isDemo) paragraph("This is the built-in sample. Its content was written by hand and no AI model was used.", "strong");
+  if (session.isDemo) paragraph("This is the built-in sample. Its content was written in advance and no AI model was used.", "strong");
   paragraph("Written by AI models to support a decision. It is not professional advice, and it can be wrong. Check important facts before you act.", "muted");
+
+  paragraph(EXPORT_NOTE, "muted");
 
   const verdictEvent = of("verdict")[0];
   if (session.verdict && verdictEvent) {
@@ -48,7 +55,7 @@ export function buildReport(bundle: ReportBundle): Block[] {
     paragraph(v.guard_note);
     paragraph(v.executive_summary);
     heading(2, "Why");
-    bullets(v.reasoning.map((r) => (r.agent_ids.length ? `${r.point} (${r.agent_ids.map((id) => agents.get(id)?.name ?? id).join(", ")})` : r.point)));
+    bullets(v.reasoning.map((r) => (r.agent_ids.length ? `${r.point} (${r.agent_ids.map(name).join(", ")})` : r.point)));
     paragraph(v.majority_note);
     if (v.dissent.length) {
       heading(2, "Dissent");
@@ -165,7 +172,7 @@ export function buildReport(bundle: ReportBundle): Block[] {
         blocks.push({ type: "quote", text: e.payload.statement, by: `${who(e.agentId!)} (${e.stage === "right_of_reply" ? "right of reply" : `round ${e.round}`})` });
         bullets([
           ...e.payload.responses.map((r) => `Answers ${r.objection_id} (${r.stance.replace("_", " ")}): ${r.response}`),
-          ...e.payload.objections.map((o) => `Objection ${o.id} to ${agents.get(o.target_agent_id)?.name ?? o.target_agent_id} (${o.severity}): ${o.objection}`),
+          ...e.payload.objections.map((o) => `Objection ${o.id} to ${name(o.target_agent_id)} (${o.severity}): ${o.objection}`),
         ]);
       } else if (e.type === "ballot") {
         blocks.push({ type: "quote", text: e.payload.ballot.statement, by: `${who(e.agentId!)} (vote: ${VOTE_LABELS[e.payload.cast.vote]})` });

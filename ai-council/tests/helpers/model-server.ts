@@ -55,8 +55,9 @@ export interface ModelServer {
 }
 
 const NAMES: Record<string, string> = {
-  Meridian: "chairman", Atlas: "strategist", Ledger: "financial_analyst", Keystone: "technical_architect", Compass: "market_researcher",
-  Sentinel: "risk_analyst", Echo: "customer_advocate", Tempo: "execution_specialist", Prism: "innovation_expert", Gadfly: "devils_advocate",
+  "Nandan Nilekani": "chairman", "Jeff Bezos": "strategist", "Warren Buffett": "financial_analyst", "Linus Torvalds": "technical_architect", "Kunal Shah": "market_researcher",
+  "Nassim Taleb": "risk_analyst", "Falguni Nayar": "customer_advocate", "Deepinder Goyal": "execution_specialist", "Elon Musk": "innovation_expert", "Charlie Munger": "devils_advocate",
+  "Nikhil Kamath": "nikhil_kamath", "Harsh Mariwala": "harsh_mariwala", "Satya Nadella": "satya_nadella", "Werner Vogels": "werner_vogels", "Shantanu Deshpande": "shantanu_deshpande", "Indra Nooyi": "indra_nooyi",
 };
 
 const STEP_MARKS: [Step, string][] = [

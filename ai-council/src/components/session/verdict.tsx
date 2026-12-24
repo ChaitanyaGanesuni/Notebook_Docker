@@ -2,18 +2,19 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { Avatar } from "@/components/avatar";
+import { Faces } from "@/components/avatar";
+import { Poster, whoStyle } from "@/components/poster";
 import { Card, Heading, Notice } from "@/components/ui";
-import { OutcomeBadge, VoteChip } from "@/components/votes";
 import type { CouncilEvent, EventOf } from "@/database/records";
-import { percent } from "@/lib/format";
-import { VOTE_LABELS, VOTES, type AgentProfile, type Criterion } from "@/lib/types";
+import { SIMULATION_NOTE } from "@/lib/simulation";
+import type { AgentProfile, Criterion } from "@/lib/types";
 import type { Scoreboard } from "@/scoring";
 import type { SessionView } from "@/server/sessions";
 import { EvidenceList, SourceList } from "./evidence";
 import { UsageLine } from "./live-room";
+import { VerdictHero } from "./verdict-hero";
 
-const LEVEL = { low: "text-soft", medium: "text-gold", high: "text-reject" } as const;
+const LEVEL = { low: "text-soft", medium: "text-accent", high: "text-reject" } as const;
 
 export function Verdict({ view, agents }: { view: SessionView; agents: Map<string, AgentProfile> }) {
   const find = <T extends CouncilEvent["type"]>(type: T) => view.events.find((e): e is EventOf<T> => e.type === type);
@@ -25,28 +26,30 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
 
   return (
     <div className="space-y-10">
-      <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}>
-        <p className="mb-3 font-semibold text-gold">The council&apos;s verdict</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <OutcomeBadge outcome={v.outcome} large />
-          <span className="tabular-nums text-soft">Confidence {percent(v.confidence)}</span>
-        </div>
-        <h1 className="mt-4 max-w-4xl font-serif text-[1.9rem] leading-[1.22] text-balance sm:text-[2.6rem]">{v.headline}</h1>
-        <p className="prose-line mt-4 text-lg text-soft">{v.executive_summary}</p>
-        <div className="mt-5 space-y-3">
-          {v.guard_note && <Notice tone="warning">{v.guard_note}</Notice>}
-          {v.departs_from_majority && v.majority_note && (
-            <Notice tone="warning" title="This verdict differs from the majority vote">
-              {v.majority_note}
-            </Notice>
-          )}
-          {v.human_verification.length > 0 && (
-            <Notice title="Have a person check this first">
-              <Items items={v.human_verification} />
-            </Notice>
-          )}
-        </div>
-      </motion.section>
+      <div className="mx-[calc(50%-50vw)] -mt-6">
+        <VerdictHero verdict={v} tally={tally} agents={agents}>
+          <p className="text-lg text-pretty">{v.executive_summary}</p>
+        </VerdictHero>
+      </div>
+
+      <section className="space-y-4 empty:hidden">
+        {v.guard_note && <Notice tone="warning">{v.guard_note}</Notice>}
+        {v.departs_from_majority && v.majority_note && (
+          <Notice tone="warning" title="This verdict differs from the majority vote">
+            {v.majority_note}
+          </Notice>
+        )}
+        {v.human_verification.length > 0 && (
+          <Notice title="Have a person check this first">
+            <Items items={v.human_verification} />
+          </Notice>
+        )}
+        {tally.absent.map((a) => (
+          <p key={a.agentId} className="text-sm text-faint">
+            {name(a.agentId)} did not vote. {a.reason}
+          </p>
+        ))}
+      </section>
 
       <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[1.25fr_1fr]">
         <div className="space-y-10">
@@ -55,7 +58,7 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
               <Heading note="Scored out of 10">The options</Heading>
               <Options options={alternatives.options} scoreboard={scoreboard} motionId={alternatives.motion.option_id} recommended={v.recommended_option_id} />
               <details className="mt-4">
-                <summary className="inline-flex min-h-10 list-none items-center text-sm font-medium text-cyan">How the scores were made</summary>
+                <summary className="inline-flex min-h-10 list-none items-center text-sm font-medium text-link">How the scores were made</summary>
                 <ScoreTable scoreboard={scoreboard} criteria={view.session.config.criteria} />
                 <p className="prose-line mt-3 text-sm text-faint">{scoreboard.method}</p>
               </details>
@@ -66,11 +69,7 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
             <ul className="space-y-4">
               {v.reasoning.map((r, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex shrink-0 -space-x-3">
-                    {r.agent_ids.slice(0, 3).map((id) => (
-                      <Avatar key={id} agentId={id} className="h-11 w-9 rounded-md border border-line bg-navy" />
-                    ))}
-                  </span>
+                  <Faces ids={r.agent_ids.slice(0, 3)} className="size-11" />
                   <p className="prose-line">
                     {r.point}
                     {r.agent_ids.length > 0 && <span className="block text-sm text-faint">{r.agent_ids.map(name).join(", ")}</span>}
@@ -82,36 +81,20 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
         </div>
 
         <div className="space-y-10">
-          <section>
-            <Heading note={VOTES.filter((x) => tally.counts[x]).map((x) => `${tally.counts[x]} ${VOTE_LABELS[x].toLowerCase()}`).join(". ")}>The vote</Heading>
-            <ul className="divide-y divide-line">
-              {tally.votes.map((x) => (
-                <li key={x.agentId} className="flex items-center gap-3 py-2">
-                  <Avatar agentId={x.agentId} className="h-11 w-9 shrink-0 rounded-md bg-navy" />
-                  <span className="min-w-0 flex-1">
-                    {name(x.agentId)} <span className="text-sm text-faint">{agents.get(x.agentId)?.role}</span>
-                  </span>
-                  <span className="text-sm tabular-nums text-faint">{percent(x.confidence)}</span>
-                  <VoteChip vote={x.vote} />
-                </li>
-              ))}
-              {tally.absent.map((a) => (
-                <li key={a.agentId} className="py-2 text-sm text-faint">
-                  {name(a.agentId)} did not vote. {a.reason}
-                </li>
-              ))}
-            </ul>
-          </section>
           {v.dissent.length > 0 && (
             <section>
               <Heading>Dissent</Heading>
               <div className="space-y-3">
                 {v.dissent.map((d, i) => (
-                  <Card key={i} className="border-gold/35">
-                    <p className="kicker mb-1 text-gold">{name(d.agent_id)}</p>
-                    <p className="font-serif text-lg leading-snug">“{d.opinion}”</p>
-                    <p className="mt-2 text-sm text-soft">{d.why_it_matters}</p>
-                  </Card>
+                  <figure key={i} className="room grid grid-cols-[2fr_3fr] overflow-hidden rounded-card" style={whoStyle(d.agent_id)}>
+                    {agents.has(d.agent_id) && <Poster agent={agents.get(d.agent_id)!} className="min-h-56" />}
+                    <div className="p-4">
+                      <blockquote className="font-serif text-lg leading-snug text-pretty">{d.opinion}</blockquote>
+                      <figcaption className="mt-3 text-sm text-soft">
+                        <span className="font-semibold text-ink">{name(d.agent_id)}.</span> {d.why_it_matters}
+                      </figcaption>
+                    </div>
+                  </figure>
                 ))}
               </div>
             </section>
@@ -123,8 +106,8 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
         <Block title="Next steps" show={v.next_actions.length}>
           <ol className="space-y-3">
             {v.next_actions.map((a, i) => (
-              <li key={i} className="border-l-2 border-gold/60 pl-4">
-                <span className="text-sm font-semibold text-gold">{a.when}</span>
+              <li key={i} className="border-l-2 border-accent/60 pl-4">
+                <span className="text-sm font-semibold text-accent">{a.when}</span>
                 <p>{a.action}</p>
               </li>
             ))}
@@ -161,8 +144,8 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
             {v.roadmap.map((phase, i) => (
               <li key={i}>
                 <Card className="h-full">
-                  <p className="text-sm font-semibold text-gold">{phase.timeframe}</p>
-                  <h3 className="font-serif text-xl">{phase.phase}</h3>
+                  <p className="text-sm font-semibold text-accent">{phase.timeframe}</p>
+                  <h3 className="text-lg font-semibold">{phase.phase}</h3>
                   <p className="mt-1 text-soft">{phase.goal}</p>
                   <Items items={phase.actions} className="mt-3 text-[0.95rem]" />
                 </Card>
@@ -232,7 +215,8 @@ export function Verdict({ view, agents }: { view: SessionView; agents: Map<strin
       </section>
 
       <p className="border-t border-line pt-4 text-sm text-faint">
-        {view.session.isDemo ? "This sample was written by hand. No AI model was used." : "Written by AI models to support your decision. It is not professional advice and it can be wrong."}
+        {view.session.isDemo ? "This sample was written in advance. No AI model was used." : "Written by AI models to support your decision. It is not professional advice and it can be wrong."}{" "}
+        {SIMULATION_NOTE}
         {!view.session.isDemo && <UsageLine usage={view.usage} />}
       </p>
     </div>
@@ -248,19 +232,19 @@ function Options({ options, scoreboard, motionId, recommended }: { options: { id
         return (
           <li key={o.id}>
             <div className="flex items-baseline gap-3">
-              <span className={`w-5 shrink-0 font-serif text-xl ${best ? "text-gold" : "text-faint"}`}>{o.id}</span>
+              <span className={`display w-5 shrink-0 text-2xl ${best ? "text-accent" : "text-faint"}`}>{o.id}</span>
               <h3 className="min-w-0 flex-1 font-semibold">
                 {o.title}
-                {(best || motionId === o.id) && <span className="ml-2 text-sm font-medium text-gold">{best ? "Recommended" : "Put to the vote"}</span>}
+                {(best || motionId === o.id) && <span className="ml-2 text-sm font-medium text-accent">{best ? "Recommended" : "Put to the vote"}</span>}
               </h3>
             </div>
             <div className="mt-2 ml-8 flex items-center gap-3">
               <div className="relative h-3 flex-1 border-l border-line-strong">
                 {score?.total != null && (
-                  <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.7, ease: "easeOut" }} style={{ width: `${score.total * 10}%` }} className={`h-full origin-left rounded-r ${best ? "bg-gold" : "bg-chart-expected"}`} />
+                  <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.7, ease: "easeOut" }} style={{ width: `${score.total * 10}%` }} className={`h-full origin-left rounded-r ${best ? "bg-accent" : "bg-faint"}`} />
                 )}
               </div>
-              <span className="w-9 text-right font-semibold tabular-nums">{score?.total?.toFixed(1) ?? "–"}</span>
+              <span className="display w-10 text-right text-2xl tabular-nums">{score?.total?.toFixed(1) ?? "–"}</span>
             </div>
             <div className="mt-2 ml-8 text-[0.95rem] text-soft">
               <p className="prose-line">{o.summary}</p>

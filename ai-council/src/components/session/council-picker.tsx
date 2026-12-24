@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Avatar } from "@/components/avatar";
-import { Button, Card, Heading, Notice, Sheet, Tag } from "@/components/ui";
+import { PersonaSheet } from "@/components/persona";
+import { Poster } from "@/components/poster";
+import { Button, Heading, Notice, Sheet, Tag } from "@/components/ui";
 import { CHAIRMAN_ID } from "@/agents/types";
 import { api, describeError } from "@/lib/client";
 import { estimateCost, estimateMeeting } from "@/lib/estimate";
 import { compact, usd } from "@/lib/format";
+import { SIMULATION_NOTE } from "@/lib/simulation";
 import { CATEGORY_LABELS, type AgentProfile, type Category } from "@/lib/types";
 import type { SessionView } from "@/server/sessions";
 
@@ -28,6 +30,7 @@ export function CouncilPicker({ view, agents, onStarted }: Props) {
   const [chosen, setChosen] = useState(session.council.map((m) => m.agentId));
   const [rounds, setRounds] = useState(session.config.maxDebateRounds);
   const [adding, setAdding] = useState(false);
+  const [reading, setReading] = useState<AgentProfile | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ message: string; hint?: string } | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
@@ -70,7 +73,7 @@ export function CouncilPicker({ view, agents, onStarted }: Props) {
         <div className="mb-3 flex flex-wrap gap-2">
           <Tag>{CATEGORY_LABELS[brief.category as Category]}</Tag>
           <Tag>{{ low: "Simple", moderate: "Moderately complex", high: "Complex" }[brief.complexity]}</Tag>
-          {brief.stakes === "high" && <Tag tone="gold">High stakes</Tag>}
+          {brief.stakes === "high" && <Tag tone="accent">High stakes</Tag>}
         </div>
         <h1 className="max-w-3xl font-serif text-3xl leading-tight text-balance">{session.title}</h1>
         <p className="prose-line mt-3 text-lg text-soft">{brief.restated_problem}</p>
@@ -79,7 +82,7 @@ export function CouncilPicker({ view, agents, onStarted }: Props) {
         </p>
         {brief.missing_information.length > 0 && (
           <details className="mt-3">
-            <summary className="inline-flex min-h-10 list-none items-center text-sm font-medium text-cyan">What the council will have to assume</summary>
+            <summary className="inline-flex min-h-10 list-none items-center text-sm font-medium text-link">What the council will have to assume</summary>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-soft">
               {brief.missing_information.map((m, i) => (
                 <li key={i}>{m.item}</li>
@@ -90,37 +93,51 @@ export function CouncilPicker({ view, agents, onStarted }: Props) {
       </section>
 
       <section>
-        <Heading note={fixed ? "The sample meeting has a fixed council." : `Chosen for this problem. Keep ${MIN} to ${MAX}.`} action={!fixed && <Button onClick={() => setAdding(true)} disabled={chosen.length >= MAX}>Add an expert</Button>}>
-          Your council
-        </Heading>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Heading note={fixed ? "The sample meeting has a fixed council." : `Chosen for this problem. Keep ${MIN} to ${MAX}. Tap someone to see how they think.`}>Your council</Heading>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           <AnimatePresence initial={false}>
             {chosen.map((id) => {
               const agent = agents.get(id);
               return (
                 agent && (
-                  <motion.li key={id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.22 }}>
-                    <Card className="flex h-full gap-4">
-                      <Avatar agentId={id} className="h-22 w-19 shrink-0 rounded-lg bg-navy" />
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-serif text-xl leading-tight">{agent.name}</h3>
-                        <p className="text-sm font-semibold text-gold">{agent.role}</p>
-                        <p className="mt-1.5 text-[0.95rem] text-soft">{reasons.get(id) ?? "Added by you."}</p>
-                        <p className="mt-1.5 text-sm text-faint">{agent.expertise.join(", ")}</p>
-                        {!fixed && (
-                          <Button variant="quiet" className="mt-1 -ml-3 min-h-10 px-3 text-sm" disabled={chosen.length <= MIN} onClick={() => setChosen(chosen.filter((c) => c !== id))} aria-label={`Remove ${agent.name}`}>
-                            Remove
-                          </Button>
-                        )}
-                      </div>
-                    </Card>
+                  <motion.li key={id} layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.22 }} className="relative">
+                    <button type="button" onClick={() => setReading(agent)} aria-label={`About ${agent.name}`} className="block w-full">
+                      <Poster agent={agent} className="h-52 rounded-card sm:h-60" />
+                    </button>
+                    {!fixed && (
+                      <button
+                        type="button"
+                        disabled={chosen.length <= MIN}
+                        onClick={() => setChosen(chosen.filter((c) => c !== id))}
+                        aria-label={`Remove ${agent.name}`}
+                        className="absolute top-41 right-0 grid size-11 place-items-center text-print disabled:hidden sm:top-49"
+                      >
+                        <svg viewBox="0 0 28 28" className="size-7 rounded-full bg-print" fill="none" stroke="var(--color-ink)" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                          <path d="m9.5 9.5 9 9m0-9-9 9" />
+                        </svg>
+                      </button>
+                    )}
+                    <h3 className="mt-2.5 leading-tight font-semibold">{agent.name}</h3>
+                    <p className="text-sm text-soft">{agent.role}</p>
+                    <p className="mt-1.5 text-sm leading-snug text-faint">{reasons.get(id) ?? "Added by you."}</p>
                   </motion.li>
                 )
               );
             })}
           </AnimatePresence>
+          {!fixed && chosen.length < MAX && (
+            <li>
+              <button type="button" onClick={() => setAdding(true)} className="flex h-52 w-full flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed border-line-strong text-soft hover:border-accent hover:text-ink sm:h-60">
+                <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Add an expert
+              </button>
+            </li>
+          )}
         </ul>
-        <p className="mt-3 text-sm text-faint">Meridian, the Chairman, runs the meeting and does not vote.</p>
+        <p className="mt-6 text-sm text-soft">{agents.get(CHAIRMAN_ID)?.name} chairs the meeting and does not vote.</p>
+        <p className="mt-1 text-sm text-faint">{SIMULATION_NOTE}</p>
       </section>
 
       {!fixed && (
@@ -129,7 +146,7 @@ export function CouncilPicker({ view, agents, onStarted }: Props) {
             <legend className="mb-1.5 font-medium">Most debate rounds</legend>
             <div className="flex gap-2">
               {[2, 3, 4, 5].map((n) => (
-                <label key={n} className={`flex min-h-11 flex-1 items-center justify-center rounded-[10px] border has-focus-visible:outline-2 has-focus-visible:outline-cyan ${rounds === n ? "border-gold bg-gold/12 font-semibold text-gold" : "border-line-strong text-soft"}`}>
+                <label key={n} className={`flex min-h-11 flex-1 items-center justify-center rounded-[10px] border has-focus-visible:outline-2 has-focus-visible:outline-link ${rounds === n ? "border-accent bg-accent/12 font-semibold text-accent" : "border-line-strong text-soft"}`}>
                   <input type="radio" name="rounds" value={n} checked={rounds === n} onChange={() => setRounds(n)} className="sr-only" />
                   {n}
                 </label>
@@ -178,32 +195,30 @@ export function CouncilPicker({ view, agents, onStarted }: Props) {
         </form>
       )}
 
-      <Sheet open={adding} onClose={() => setAdding(false)} title="Add an expert">
-        <ul className="divide-y divide-line">
+      <Sheet open={adding} onClose={() => setAdding(false)} title="Add an expert" wide>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
           {bench.map((agent) => (
-            <li key={agent.id} className="flex items-center gap-3 py-3">
-              <Avatar agentId={agent.id} className="h-15 w-13 shrink-0 rounded-md bg-navy" />
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold">
-                  {agent.name}, {agent.role}
-                </p>
-                <p className="text-sm text-soft">{agent.description}</p>
-              </div>
-              <Button
+            <li key={agent.id}>
+              <button
+                type="button"
+                className="block w-full text-left disabled:opacity-40"
                 aria-label={`Add ${agent.name}`}
                 onClick={() => {
                   setChosen([...chosen, agent.id]);
-                  if (chosen.length + 1 >= MAX) setAdding(false);
+                  setAdding(false);
                 }}
-                disabled={chosen.length >= MAX}
               >
-                Add
-              </Button>
+                <Poster agent={agent} className="h-40 rounded-card" />
+                <span className="mt-2 block leading-tight font-semibold">{agent.name}</span>
+                <span className="block text-sm text-soft">{agent.role}</span>
+                <span className="mt-1 block text-sm leading-snug text-faint">{agent.description}</span>
+              </button>
             </li>
           ))}
-          {bench.length === 0 && <li className="py-3 text-soft">Every expert is already on the council. You can create your own in Settings.</li>}
         </ul>
+        {bench.length === 0 && <p className="text-soft">Every expert is already on the council. You can create your own in Settings.</p>}
       </Sheet>
+      <PersonaSheet agent={reading} onClose={() => setReading(null)} />
     </div>
   );
 }

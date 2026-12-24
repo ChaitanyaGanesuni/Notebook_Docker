@@ -26,7 +26,7 @@ export function LimitsSection({ draft, set }: SectionProps) {
               <div className="flex flex-wrap items-center gap-4">
                 <NumberInput id={id} describedBy={describedBy} min={0.01} max={500} step="0.01" disabled={limits.maxCostUsd === null} value={limits.maxCostUsd ?? 5} onChange={(maxCostUsd) => change({ maxCostUsd })} className="field max-w-40" />
                 <label className="flex min-h-11 items-center gap-2.5">
-                  <input type="checkbox" className="size-5 shrink-0 accent-cyan" checked={limits.maxCostUsd === null} onChange={(e) => change({ maxCostUsd: e.target.checked ? null : 5 })} />
+                  <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={limits.maxCostUsd === null} onChange={(e) => change({ maxCostUsd: e.target.checked ? null : 5 })} />
                   No money limit
                 </label>
               </div>

@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "r
 type Variant = "primary" | "secondary" | "quiet" | "danger";
 
 const LOOK: Record<Variant, string> = {
-  primary: "bg-gold text-[#1a1408] font-semibold hover:bg-[#e6c07a] active:bg-[#c99d4f]",
+  primary: "bg-accent text-print font-semibold hover:bg-[#ff966b] active:bg-[#e8642f]",
   secondary: "border border-line-strong bg-raised text-ink hover:border-faint active:bg-line",
   quiet: "text-soft hover:text-ink hover:bg-raised active:bg-line",
   danger: "border border-reject/50 text-reject hover:bg-reject/10 active:bg-reject/20",
@@ -50,7 +50,7 @@ export function Field({ label, hint, error, children }: { label: string; hint?: 
 }
 
 export function Notice({ tone = "info", title, children, action }: { tone?: "info" | "warning" | "error"; title?: string; children?: ReactNode; action?: ReactNode }) {
-  const look = { info: "border-cyan/35 bg-cyan/8", warning: "border-gold/40 bg-gold/8", error: "border-reject/45 bg-reject/8" }[tone];
+  const look = { info: "border-line-strong bg-raised", warning: "border-accent/45 bg-accent/8", error: "border-reject/45 bg-reject/8" }[tone];
   return (
     <div role={tone === "error" ? "alert" : "status"} className={`rounded-card border p-4 ${look}`}>
       {title && <p className="font-semibold">{title}</p>}
@@ -60,8 +60,8 @@ export function Notice({ tone = "info", title, children, action }: { tone?: "inf
   );
 }
 
-export function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "gold" | "cyan" }) {
-  const look = { plain: "border-line-strong text-soft", gold: "border-gold/50 text-gold", cyan: "border-cyan/45 text-cyan" }[tone];
+export function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "accent" }) {
+  const look = { plain: "border-line-strong text-soft", accent: "border-accent/50 text-accent" }[tone];
   return <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.8rem] font-medium whitespace-nowrap ${look}`}>{children}</span>;
 }
 
@@ -86,7 +86,7 @@ export function Sheet({ open, onClose, title, children, wide = false }: { open: 
       {open && (
         <div className="max-h-[88dvh] overflow-y-auto p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <div className="mb-4 flex items-start justify-between gap-4">
-            <h2 id={titleId} className="font-serif text-2xl leading-tight">
+            <h2 id={titleId} className="display text-3xl">
               {title}
             </h2>
             <Button variant="quiet" className="-mt-1 -mr-2 px-3" onClick={onClose}>
@@ -104,8 +104,8 @@ export function Heading({ children, note, action }: { children: ReactNode; note?
   return (
     <div className="mb-3 flex items-end justify-between gap-3">
       <div>
-        <h2 className="font-serif text-[1.45rem] leading-tight">{children}</h2>
-        {note && <p className="mt-0.5 text-sm text-faint">{note}</p>}
+        <h2 className="display text-[1.9rem]">{children}</h2>
+        {note && <p className="mt-1 text-sm text-faint">{note}</p>}
       </div>
       {action}
     </div>

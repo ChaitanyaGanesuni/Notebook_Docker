@@ -154,7 +154,7 @@ export function DataSection({ view, draft, set }: SectionProps) {
 function Check({ checked, onChange, label, note }: { checked: boolean; onChange: (value: boolean) => void; label: string; note?: string }) {
   return (
     <label className="flex min-h-11 items-start gap-3">
-      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-cyan" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>
         {label}
         {note && <span className="block text-sm text-faint">{note}</span>}

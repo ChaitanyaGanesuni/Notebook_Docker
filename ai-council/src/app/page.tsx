@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { AgentRegistry } from "@/agents/registry";
-import { CHAIRMAN_ID } from "@/agents/types";
-import { Avatar } from "@/components/avatar";
+import { BUILT_IN_AGENTS } from "@/agents/registry";
+import { Faces } from "@/components/avatar";
+import { Lineup } from "@/components/lineup";
 import { QuickStart } from "@/components/quick-start";
 import { SampleButton } from "@/components/sample-button";
 import { SessionRow } from "@/components/session-row";
-import { Stage } from "@/components/stage";
 import { ButtonLink, Heading, Notice } from "@/components/ui";
 import { shortDate } from "@/lib/format";
+import { SIMULATION_NOTE } from "@/lib/simulation";
 import { pageRepo } from "@/server/page";
 import { applyRetention, profile } from "@/server/sessions";
 import { setupProblem, settingsView } from "@/server/settings";
@@ -25,17 +25,20 @@ export default async function Home() {
     repo.templates(),
   ]);
   const problem = setupProblem(view);
-  const registry = new AgentRegistry([]);
-  const seats = [CHAIRMAN_ID, "strategist", "financial_analyst", "market_researcher", "risk_analyst", "customer_advocate", "devils_advocate"].map((id) => ({ agent: profile(registry.require(id)) }));
+  // The ten usual seats. The other experts appear when a council is chosen.
+  const lineup = BUILT_IN_AGENTS.filter((a) => a.seat === a.id).slice(0, 10).map(profile);
   const plans = recent.items.filter((s) => s.taskProgress !== null && s.taskProgress < 100);
 
   return (
     <div className="space-y-12">
-      <section className="mx-[calc(50%-50vw)] -mt-6 border-b border-line bg-navy px-4 pt-6 pb-8">
-        <Stage seats={seats} speaking={[]} />
-        <h1 className="mx-auto mt-10 mb-5 max-w-2xl text-center font-serif text-[2.1rem] leading-[1.15] text-balance sm:text-5xl">What do you need to decide?</h1>
-        <QuickStart />
-        <p className="mx-auto mt-4 max-w-2xl text-sm text-faint">Three to seven AI experts study your problem alone, argue it out, vote, and leave you with a decision and a plan.</p>
+      <section className="mx-[calc(50%-50vw)] -mt-6">
+        <Lineup agents={lineup} />
+        <div className="mx-auto max-w-2xl px-4 pt-8 sm:pt-12">
+          <h1 className="display mb-5 text-[clamp(3.1rem,14vw,6rem)] leading-[0.84] sm:-mx-10 sm:text-center">What do you need to decide?</h1>
+          <QuickStart />
+          <p className="mt-5 text-soft">They study your problem alone, argue it out, vote, and hand you a decision with a plan.</p>
+          <p className="mt-2 text-sm text-faint">{SIMULATION_NOTE}</p>
+        </div>
       </section>
 
       {problem && (
@@ -112,11 +115,7 @@ export default async function Home() {
                 <li key={t.id}>
                   <Link href={`/new?template=${t.id}`} className="flex min-h-14 items-center gap-3 rounded-card border border-line bg-panel px-4 py-2 hover:border-line-strong">
                     <span className="min-w-0 flex-1 truncate font-medium">{t.name}</span>
-                    <span className="flex -space-x-2.5" aria-hidden="true">
-                      {t.agentIds.map((id) => (
-                        <Avatar key={id} agentId={id} className="h-9 w-8 rounded-md border border-line bg-navy" />
-                      ))}
-                    </span>
+                    <Faces ids={t.agentIds} className="size-9" />
                   </Link>
                 </li>
               ))}
