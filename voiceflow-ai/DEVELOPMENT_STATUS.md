@@ -12,22 +12,22 @@ Version 0.1.0. This page says what was checked, how, and what was not. “Checke
 | 4. Shortcut, widget, insertion | Done on X11 and with Notepad. Other Windows apps are not checked, see below |
 | 5. Meetings, documents, export, templates, usage | Done |
 | 6. Server, accounts, sync, plans, dashboard | Done. No payment provider is connected |
-| 7. Tests, installer, CI, guides | WINDOWS_STATE |
+| 7. Tests, installer, CI, guides | Done. Every push builds and checks the Windows installer |
 
 ## Definition of done
 
 | Requirement | Result | Evidence |
 | --- | --- | --- |
 | The desktop app starts | Checked | End-to-end test on Linux, install and start on Windows CI |
-| The microphone records real audio | Checked on Linux with a virtual microphone | The same words come out that were played in |
-| Real transcription | Checked with whisper.cpp on the device | English, Hindi and Telugu speech from the FLEURS set |
+| The microphone records real audio | Checked on Linux with a virtual microphone, not on Windows | The same words come out that were played in |
+| Real transcription | Checked with whisper.cpp on the device | English, Hindi and Telugu speech from the FLEURS set. On Windows CI, an English sentence |
 | Real AI rewriting | Checked with Qwen 2.5 3B through the OpenAI-compatible client | Scenarios A to G below |
 | Data stays on the computer | Checked | History is there after a restart |
 | Global shortcut | Checked | Pressed in another app, on Linux and Windows CI |
 | Widget | Checked | It does not take the focus, stays where it is dragged, and is there again after a restart |
 | Text goes into another app | Checked with Mousepad on Linux and Notepad on Windows CI | The text is copied back out and compared |
 | Errors are handled | Checked | See the list of tests |
-| Windows installer | WINDOWS_INSTALLER | Installed, started and removed on Windows CI |
+| Windows installer | Checked | Installed, started and removed on Windows CI |
 
 ## Not checked
 
@@ -59,7 +59,8 @@ These need a person, an account or a machine that was not available. Please try 
 | Server | 109 | SQLite and PostgreSQL 16 |
 | Dashboard in a browser, with the real server | 11 | Linux, CI |
 | The real desktop app, from the first start to a restart | 23 checks | Linux |
-| The installed Windows app | 7 checks | Windows CI |
+| Speech recognition on Windows, with a sentence spoken by Windows | 1 | Windows CI |
+| The installed Windows app: start, widget, shortcut over Notepad, removal | 14 checks | Windows CI |
 
 The tests cover: a missing or refused microphone, starting, pausing, stopping and cancelling, empty, long and noisy recordings, failures of the speech and AI services, lost connections, timeouts, wrong keys, a shortcut that another app uses, a locked clipboard, a target window that was closed, exports, and one user not seeing another's data.
 

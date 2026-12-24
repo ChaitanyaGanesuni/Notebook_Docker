@@ -82,14 +82,6 @@ jobs:
         shell: powershell # the speech voices belong to the older one
       # Installs the result, starts it, presses the shortcut over Notepad and removes it again.
       - run: ./tests/desktop/windows-smoke.ps1 -Installer (Get-Item target/release/bundle/nsis/*.exe).FullName
-      - if: always()
-        run: |
-          Add-Type -AssemblyName System.Drawing
-          Get-ChildItem shots/*.png | ForEach-Object {
-            $i = [System.Drawing.Image]::FromFile($_.FullName); $m = New-Object System.IO.MemoryStream
-            (New-Object System.Drawing.Bitmap $i, ([int]($i.Width * 0.9)), ([int]($i.Height * 0.9))).Save($m, [System.Drawing.Imaging.ImageFormat]::Jpeg)
-            "SHOT $($_.BaseName) $([Convert]::ToBase64String($m.ToArray()))"
-          }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: windows-screenshots, path: voiceflow-ai/shots, if-no-files-found: ignore }
