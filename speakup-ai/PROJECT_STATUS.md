@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 23 December 2026
+Last updated: 24 December 2026
 
 All five milestones are built. The web app and the server work end to end with real speech. The Android app compiles its JavaScript and generates its native project, but **it has not yet run on a phone**.
 
@@ -10,9 +10,10 @@ All five milestones are built. The web app and the server work end to end with r
 |---|---|
 | Recording → transcript → reply → voice → feedback | In Chromium with a recorded voice as microphone, the real database, built-in Whisper, built-in Kokoro and a small local AI model |
 | 13 complete workflows | Browser tests, `npm run test:e2e`. The AI is a scripted stand-in here so that results repeat |
-| Pauses, fillers, scores, 30-day plan | 38 unit tests |
+| Pauses, fillers, scores, 30-day plan, the shape of a voice | 43 unit tests |
 | Server: sessions, sign-in, privacy, broken AI answers, provider failover, database | 63 tests against a real PostgreSQL |
-| App: microphone, conversation, offline queue, sign-in, screens | 57 tests with a simulated phone |
+| App: microphone, conversation, offline queue, sign-in, screens, readable text on every sky | 61 tests with a simulated phone |
+| Design | Looked at in light and dark on a 390-point phone and on a wide screen. Home, conversation, solo, practice, lesson and feedback also on a 320-point phone. The sky ran at about 60 frames a second in a browser without a graphics chip; not measured on a phone |
 | `npm run setup` | In a fresh copy, with and without a running PostgreSQL |
 | Docker | Image built, started with Compose, recording transcribed and analysed, voice produced. The `apt-get` step was replaced in the test because Debian's servers were blocked there |
 | Android project | `expo prebuild` succeeds. Permissions checked: internet, microphone, audio settings, vibration |

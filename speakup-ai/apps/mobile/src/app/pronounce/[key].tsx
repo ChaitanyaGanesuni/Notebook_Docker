@@ -116,7 +116,7 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
   const recording = mic.state === 'recording';
 
   return (
-    <>
+    <View style={{ gap: 24 }}>
       <OnSky>
       <View onLayout={(e) => setTall(e.nativeEvent.layout.height)} style={{ alignItems: 'center', gap: 16, paddingTop: 34, paddingBottom: 24, paddingHorizontal: 20, borderRadius: 32, overflow: 'hidden', backgroundColor: ROOM.bg }}>
         <Sky light={0.08} voice={recording ? 'me' : busy ? 'waiting' : 'none'} horizon={sunAt + 48} sunSize={52} style={{ minHeight: tall }} />
@@ -146,7 +146,7 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
       {error ? <Notice kind="bad" action={error.blocked && Platform.OS !== 'web' ? { label: 'Open settings', onPress: () => void Linking.openSettings() } : undefined}>{error.text}</Notice> : null}
       {busy && !error ? <Loading label="Checking" /> : null}
       {result ? <Rise key={result.id}><Result r={result} /></Rise> : null}
-    </>
+    </View>
   );
 }
 

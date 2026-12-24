@@ -33,7 +33,7 @@ export default function Talk() {
   const p = useLocalSearchParams<{ mode: SessionMode; subject: string; prompt?: string; day?: string; activity?: ActivityKind }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
   const refresh = useRefreshAll();
   const ask = useAsk();
   useScreenOn();
@@ -115,6 +115,7 @@ export default function Talk() {
   const controls = insets.bottom + 128;
   const horizon = height - controls - SUN_SIZE / 2;
   const short = height < 640;
+  const narrow = width < 360;
 
   return (
     <OnSky>
@@ -170,9 +171,9 @@ export default function Talk() {
             <Sun testID="orb" mode={SUN[phase]} level={talk.level} size={SUN_SIZE} icon={phase === 'failed' ? 'arrows-clockwise' : undefined} label={main.label} onPress={main.press ? () => void main.press!() : undefined} />
             <T testID="status" v="strong" accessibilityLiveRegion="polite" style={{ textAlign: 'center', marginTop: 22, paddingHorizontal: 20, fontFamily: font.medium }}>{main.status}</T>
             <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 'auto', paddingBottom: insets.bottom + 14 }}>
-              <Button small kind="secondary" icon="keyboard" label="Type" onPress={() => setTyping(true)} disabled={!canPause} />
-              <Button small kind="secondary" icon="arrow-counter-clockwise" label="Hear again" onPress={() => void say(lastPartner!.text)} disabled={!lastPartner || phase !== 'ready'} />
-              <Button testID="end" small kind="secondary" icon="stop" label="End" onPress={() => void talk.end()} disabled={phase === 'opening' || phase === 'sending' || phase === 'ending'} />
+              <Button small kind="secondary" icon={narrow ? undefined : 'keyboard'} label="Type" onPress={() => setTyping(true)} disabled={!canPause} />
+              <Button small kind="secondary" icon={narrow ? undefined : 'arrow-counter-clockwise'} label="Hear again" onPress={() => void say(lastPartner!.text)} disabled={!lastPartner || phase !== 'ready'} />
+              <Button testID="end" small kind="secondary" icon={narrow ? undefined : 'stop'} label="End" onPress={() => void talk.end()} disabled={phase === 'opening' || phase === 'sending' || phase === 'ending'} />
             </View>
           </View>
         )}

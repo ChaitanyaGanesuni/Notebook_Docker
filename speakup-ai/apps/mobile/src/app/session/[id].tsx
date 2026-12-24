@@ -47,7 +47,9 @@ function Hero({ s, f, back }: { s: SessionDetailDto; f: SessionFeedback | null; 
   const insets = useSafeAreaInsets();
   const { height: window } = useWindowDimensions();
   useStatusBar('dark');
-  const score = useCount(f?.overall ?? 0, 1500);
+  // Without a score, the number is something that is true: how much was said.
+  const words = f?.metrics.wordCount ?? 0;
+  const score = useCount(f?.overall ?? words, 1500);
   const height = Math.max(400, Math.min(500, window * 0.56)) + insets.top;
   const horizon = height - 128;
   return (
@@ -61,9 +63,9 @@ function Hero({ s, f, back }: { s: SessionDetailDto; f: SessionFeedback | null; 
           </View>
           {f ? (
             <Rise from={30} style={{ alignItems: 'center', paddingTop: 22 }}>
-              <View accessible accessibilityLabel={f.overall === null ? 'No overall score' : `Overall ${f.overall} out of 100`} style={{ alignItems: 'center' }}>
-                <T style={{ fontFamily: font.display, fontSize: 112, lineHeight: 116, letterSpacing: -4, fontVariant: ['tabular-nums'] }}>{f.overall === null ? '–' : Math.round(score)}</T>
-                <T v="strong" tone="inkSoft">Overall</T>
+              <View accessible accessibilityLabel={f.overall === null ? `${words} words. No overall score` : `Overall ${f.overall} out of 100`} style={{ alignItems: 'center' }}>
+                <T style={{ fontFamily: font.display, fontSize: 112, lineHeight: 116, letterSpacing: -4, fontVariant: ['tabular-nums'] }}>{Math.round(score)}</T>
+                <T v="strong" tone="inkSoft">{f.overall !== null ? 'Overall' : words < MIN_WORDS_TO_SCORE ? `words. A score needs ${MIN_WORDS_TO_SCORE}.` : 'words, without a score'}</T>
               </View>
             </Rise>
           ) : null}
@@ -78,7 +80,6 @@ function Hero({ s, f, back }: { s: SessionDetailDto; f: SessionFeedback | null; 
 const GAPS = {
   EVALUATION: 'No AI model answered, so this feedback uses only what was measured in your recording. Grammar and wording were not judged.',
   INTERVIEW_REPORT: 'The AI did not deliver the interview part of this report.',
-  WORDS: `You said fewer than ${MIN_WORDS_TO_SCORE} words, which is too little to judge grammar and wording.`,
 };
 /** Says what is missing from the feedback, and asks the AI for it again. */
 function Gap({ s, f }: { s: SessionDetailDto; f: SessionFeedback }) {
@@ -86,7 +87,8 @@ function Gap({ s, f }: { s: SessionDetailDto; f: SessionFeedback }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string>();
   const missing = s.messages.some((m) => m.text) ? missingFrom(s.mode, f) : null;
-  if (!missing) return null;
+  // Too few words is said by the number at the top already.
+  if (!missing || missing === 'WORDS') return null;
   const askAgain = async () => {
     setBusy(true);
     setProblem(undefined);
@@ -101,8 +103,8 @@ function Gap({ s, f }: { s: SessionDetailDto; f: SessionFeedback }) {
   };
   return (
     <>
-      <Notice kind={missing === 'WORDS' ? undefined : 'warn'}>{GAPS[missing]}</Notice>
-      {missing === 'WORDS' ? null : <Button kind="secondary" icon="arrows-clockwise" label="Ask the AI again" onPress={() => void askAgain()} busy={busy} />}
+      <Notice kind="warn">{GAPS[missing]}</Notice>
+      <Button kind="secondary" icon="arrows-clockwise" label="Ask the AI again" onPress={() => void askAgain()} busy={busy} />
       {problem ? <Notice kind="bad">{problem}</Notice> : null}
     </>
   );

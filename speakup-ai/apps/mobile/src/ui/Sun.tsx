@@ -7,6 +7,9 @@ import { Icon, type IconName } from './Icon';
 import { Pop, SPRING } from './motion';
 import { ON_SUN, PARTNER, YOU } from './theme';
 
+/** Signs made of lines stay lines; filled in they become blots. */
+const LINES: ReadonlySet<IconName> = new Set(['check', 'arrow-right', 'arrows-clockwise']);
+
 export type SunMode = 'idle' | 'listening' | 'speaking' | 'busy' | 'paused';
 
 function Wave({ size, delay, active }: { size: number; delay: number; active: boolean }) {
@@ -71,7 +74,7 @@ export function Sun({ mode, level, size = 116, icon, label, hint, onPress, disab
           <Animated.View style={[fill, coolStyle]}><LinearGradient colors={[PARTNER[1], '#46AEDD', PARTNER[0]]} start={{ x: 0.3, y: 0 }} end={{ x: 0.7, y: 1 }} style={fill} /></Animated.View>
           <Animated.View style={[fill, dimStyle]}><LinearGradient colors={['#2C5F6E', '#143D4B']} style={fill} /></Animated.View>
           <LinearGradient colors={['rgba(255,255,255,0.38)', 'rgba(255,255,255,0)']} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: size * 0.5 }} />
-          {mode === 'busy' ? <View style={{ flexDirection: 'row', gap: 7 }}>{[0, 1, 2].map((i) => <Dot key={i} index={i} />)}</View> : <Pop key={glyph}><Icon name={glyph} solid={glyph !== 'check'} size={size * (glyph === 'check' ? 0.42 : 0.38)} color={dark ? ON_SUN : mode === 'speaking' ? '#04202C' : '#fff'} /></Pop>}
+          {mode === 'busy' ? <View style={{ flexDirection: 'row', gap: 7 }}>{[0, 1, 2].map((i) => <Dot key={i} index={i} />)}</View> : <Pop key={glyph}><Icon name={glyph} solid={!LINES.has(glyph)} size={size * (LINES.has(glyph) ? 0.42 : 0.38)} color={dark ? ON_SUN : mode === 'speaking' ? '#04202C' : '#fff'} /></Pop>}
         </Pressable>
       </Animated.View>
     </View>

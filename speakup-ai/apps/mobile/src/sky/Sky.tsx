@@ -3,7 +3,7 @@ import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform, View, type StyleProp, type ViewStyle } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { css, inkOnSky, skyAt } from './light';
 import { FRAGMENT, VERTEX } from './shader';
 import { voiceLevel } from '@/voice/level';
@@ -140,21 +140,27 @@ export function Sky({ light, voice = 'none', horizon, sunSize = 60, onInk, style
   );
   useEffect(() => () => void (painter.current = null), []);
 
+  // The drawing takes a moment to start; it fades in over the plain gradient instead of jumping.
+  const seen = useSharedValue(0);
+  const fade = useAnimatedStyle(() => ({ opacity: seen.get() }));
   const c = skyAt(light);
   const at = size ? Math.min(0.98, horizon / size.height) : 0.7;
   return (
     <View aria-hidden pointerEvents="none" importantForAccessibility="no-hide-descendants" onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })} style={[{ position: 'absolute', inset: 0, overflow: 'hidden' }, style]}>
       <LinearGradient colors={[css(c.top), css(c.mid), css(c.low), css(c.ground), css(c.ground)]} locations={[0, at * 0.6, at, Math.min(0.99, at + 0.01), 1]} style={{ position: 'absolute', inset: 0 }} />
       {canPaint && size ? (
+        <Animated.View style={[{ position: 'absolute', inset: 0 }, fade]}>
         <GLView
           key={Platform.OS === 'web' ? `${Math.round(size.width)}x${Math.round(size.height)}` : 'sky'}
-          style={{ position: 'absolute', inset: 0 }}
+          style={{ flex: 1 }}
           onContextCreate={(gl) => {
             painter.current = prepare(gl);
             if (focused.current) run();
             else settle();
+            if (painter.current) seen.set(still ? 1 : withTiming(1, { duration: 420 }));
           }}
         />
+        </Animated.View>
       ) : null}
     </View>
   );

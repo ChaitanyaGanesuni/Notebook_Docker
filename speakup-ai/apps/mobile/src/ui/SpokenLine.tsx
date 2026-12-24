@@ -8,21 +8,22 @@ const weight = (w: string) => w.length + (/[,;:]$/.test(w) ? 4 : /[.!?]$/.test(w
 
 /** How many words of a line have been said so far, following the sentence that is sounding now. */
 export function useWordsHeard(voiced: { before: number; words: string[]; ms: number } | null): number {
-  const [heard, setHeard] = useState(0);
+  // The count belongs to one sentence. Without that, a new line would flash up lit by the count of the line before.
+  const [said, setSaid] = useState<{ of: typeof voiced; count: number }>({ of: null, count: 0 });
   useEffect(() => {
     if (!voiced) return;
-    setHeard(voiced.before);
     const total = voiced.words.reduce((s, w) => s + weight(w), 0);
     let sum = 0;
     // The first word lights up at once, so the text never trails the voice.
     const timers = voiced.words.map((w, i) => {
       const at = (sum / total) * voiced.ms;
       sum += weight(w);
-      return setTimeout(() => setHeard(voiced.before + i + 1), at);
+      return setTimeout(() => setSaid({ of: voiced, count: voiced.before + i + 1 }), at);
     });
     return () => timers.forEach(clearTimeout);
   }, [voiced]);
-  return voiced ? heard : Infinity;
+  if (!voiced) return Infinity;
+  return said.of === voiced ? said.count : voiced.before;
 }
 
 function Word({ text, lit, still }: { text: string; lit: boolean; still: boolean }) {

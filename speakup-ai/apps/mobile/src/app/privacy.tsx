@@ -47,6 +47,7 @@ export default function Privacy() {
       {note ? <Notice kind={note.kind}>{note.text}</Notice> : null}
       <Section title="Where your voice and words go">
         <WhoProcesses />
+        <T v="small" tone="inkFaint">The shape drawn for each session is a row of loudness numbers kept with your scores. It cannot be played or turned back into your voice.</T>
         <T v="small" tone="inkFaint">Third-party services have their own rules for what they keep. Your keys for them stay on the server and never reach this app.</T>
       </Section>
       <Section title="Recordings">

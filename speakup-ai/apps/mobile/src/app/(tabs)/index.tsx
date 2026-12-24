@@ -85,7 +85,9 @@ function Hero({ d, name, goal, question, topic, another, begin, settings }: { d?
   const [ink, setInk] = useState(() => inkOnSky(light));
   const bright = ink === 'ink';
   useStatusBar(bright ? 'bright' : 'dark');
-  const height = Math.max(590, Math.min(window * 0.82, 760)) + insets.top;
+  // A long question, a small phone or large text push the horizon down, so words and sun never meet.
+  const [words, setWords] = useState(0);
+  const height = Math.max(590 + insets.top, Math.min(window * 0.82, 760) + insets.top, words + SUN_SIZE / 2 + 26 + 232);
   const horizon = height - 232;
   const streak = d?.streak.current ?? 0;
 
@@ -101,6 +103,7 @@ function Hero({ d, name, goal, question, topic, another, begin, settings }: { d?
             ) : null}
             <IconButton filled icon="gear-six" label="Settings" onPress={settings} />
           </View>
+          <View onLayout={(e) => setWords(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
           <Rise key={question} from={24} style={{ paddingTop: 22, gap: 12 }}>
             <T v="display">{question}</T>
             {topic ? (
@@ -110,6 +113,7 @@ function Hero({ d, name, goal, question, topic, another, begin, settings }: { d?
               </View>
             ) : null}
           </Rise>
+          </View>
         </View>
         <View style={{ position: 'absolute', left: 0, right: 0, top: horizon - SUN_SIZE / 2, alignItems: 'center' }}>
           <Sun testID="start-speaking" mode="idle" level={quiet} size={SUN_SIZE} label="Start speaking" hint={topic ? `Talk about ${topic}` : 'Think aloud for a minute'} onPress={begin} />

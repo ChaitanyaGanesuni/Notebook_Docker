@@ -1,6 +1,7 @@
-import { lineSegments, niceMax } from '@/charts';
+import { gapsBetween, lineSegments, niceMax } from '@/charts';
 import { ndjson } from '@/lib/ndjson';
 import { normalizeServerUrl } from '@/lib/serverUrl';
+import { contrastOnSky, inkOnSky, restingLight } from '@/sky/light';
 import { createSentenceBuffer } from '@/voice/sentences';
 import { createVoiceGate, loudness } from '@/voice/voiceGate';
 
@@ -72,5 +73,28 @@ describe('charts', () => {
   it('breaks the line on days without practice', () => {
     const p = (x: number) => ({ x, y: 1 });
     expect(lineSegments([null, p(1), p(2), null, p(4), null])).toEqual([[p(1), p(2)], [p(4)]]);
+  });
+});
+
+describe('text on the sky', () => {
+  it('stays readable at every hour the sky can rest at', () => {
+    const worst = { small: 99, large: 99 };
+    for (let i = 0; i <= 100; i++) {
+      const light = restingLight(i / 100);
+      const ink = inkOnSky(light);
+      for (const height of [0, 0.1, 0.2, 0.3]) worst.small = Math.min(worst.small, contrastOnSky(light, height, ink));
+      for (const height of [0.4, 0.5]) worst.large = Math.min(worst.large, contrastOnSky(light, height, ink));
+    }
+    // WCAG AA: 4.5 for small text, 3 for large.
+    expect(worst.small).toBeGreaterThanOrEqual(4.5);
+    expect(worst.large).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('missed days in a chart', () => {
+  it('are bridged from the last known point to the next one, and only there', () => {
+    const [a, b, c] = [{ x: 0, y: 1 }, { x: 1, y: 2 }, { x: 4, y: 3 }];
+    expect(gapsBetween([[a!, b!], [c!]])).toEqual([[b, c]]);
+    expect(gapsBetween([[a!, b!]])).toEqual([]);
   });
 });

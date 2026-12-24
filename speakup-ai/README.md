@@ -4,7 +4,9 @@
 
 A personal English speaking coach for Android and the web. You talk, an AI partner answers aloud, and afterwards you see where you hesitated, what to say instead, and what to practise next. It is made for people who read and understand English well but freeze when they have to speak.
 
-![Home, a conversation, feedback and progress](docs/images/app.png)
+![Home, your turn, your partner's turn, feedback and the 30-day plan](docs/images/app.png)
+
+*Real screens with sample data. The microphone is a sun: it warms the sky and moves the lines with your voice while you speak, and turns blue while your partner does.*
 
 ## What you can do
 
@@ -16,7 +18,7 @@ A personal English speaking coach for Android and the web. You talk, an AI partn
 | **Mock interview** | HR, Java, Spring Boot, microservices, system design, behavioural, project and managerial. One question at a time. The report keeps how you spoke apart from what you know. |
 | **Stories and speeches** | From one minute to ten. |
 | **Pronunciation** | Listen, record, compare, and see which words came through. Sounds, stress and intonation. |
-| **Feedback** | Eight scores, your pauses drawn to scale, better sentences, new words, and the next challenge. |
+| **Feedback** | Eight scores, the shape of your voice with every long pause marked, better sentences with the changed words highlighted, new words, and the next challenge. |
 | **30-day plan** | A daily lesson that changes with your results. |
 | **Progress** | Charts for 7, 15 and 30 days, streak, history and export. |
 
@@ -102,6 +104,7 @@ e2e               Browser tests of complete workflows.
 ```
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how a spoken answer becomes feedback, and how to add a provider
+- [docs/DESIGN.md](docs/DESIGN.md): the idea behind the look, its rules, and where it lives in the code
 - [docs/PRIVACY.md](docs/PRIVACY.md): what goes where, and how to delete it
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): your own server, HTTPS, backups, several learners
 - [docs/ANDROID_BUILD.md](docs/ANDROID_BUILD.md): the phone app
