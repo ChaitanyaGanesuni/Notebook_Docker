@@ -63,7 +63,7 @@ class StoryEngine:
         hook = split_sentences(story.hook)[0]
         if estimate_seconds(hook, story.language, config.speaking_speed) > 4.5:
             fixed.append("Check: the first sentence is long. Shorts work best when it lands within two or three seconds.")
-        budget = speech_budget(config.duration_seconds, len(story.beats), self.narration)
+        budget = speech_budget(config.duration_seconds, len(story.beats), self.narration) - sum(b.hold for b in story.beats)
         spoken = sum(estimate_seconds(b.narration, story.language, config.speaking_speed) for b in story.beats)
         if spoken > budget * self.narration.max_speedup:
             fixed.append(f"Check: about {spoken:.0f} s of narration will not fit in {config.duration_seconds} s. "

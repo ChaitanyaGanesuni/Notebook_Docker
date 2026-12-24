@@ -125,7 +125,7 @@ class TemplateStoryProvider(StoryProvider):
             index = max(splittable, key=lambda i: len(beats[i]["extra"]))
             beat = beats[index]
             own = [_insert(text) for text in beat.get("detail", [])]  # what the story shows with its second line
-            second = dict(beat, lines=[beat["extra"]], extra="", role=f"{beat['role']}_detail", tones=beat["tones"][1:],
+            second = dict(beat, lines=[beat["extra"]], extra="", hold=0, role=f"{beat['role']}_detail", tones=beat["tones"][1:],
                           angle=_ALTERNATE_ANGLE.get(beat["angle"], "medium shot"),
                           move=_ALTERNATE_MOVE.get(beat["move"], "zoom_in"), sfx=[],
                           cuts=beat.get("cuts", [])[1:], stage="")
@@ -141,7 +141,7 @@ class TemplateStoryProvider(StoryProvider):
         def spoken(text: str) -> float:
             return estimate_seconds(text, language, request.speaking_speed) + 0.18
 
-        remaining = request.speech_seconds - sum(spoken(b["lines"][0]) for b in beats)
+        remaining = request.speech_seconds - sum(spoken(b["lines"][0]) + b.get("hold", 0) for b in beats)
         priority = {"climax": 0, "ending": 1, "setup": 2, "trial": 3, "hook": 9}
         for beat in sorted(beats, key=lambda b: priority.get(b["role"], 5)):
             if beat["extra"] and spoken(beat["extra"]) <= remaining:
@@ -150,11 +150,16 @@ class TemplateStoryProvider(StoryProvider):
         if spoken(cta) <= remaining:
             beats[-1]["lines"].append(cta)
 
+        # Silent moments shrink when time is short. Voices speak a little faster than the estimate, so they may borrow some.
+        silence = sum(b.get("hold", 0) for b in beats)
+        spare = 1.15 * request.speech_seconds - sum(spoken(line) for b in beats for line in b["lines"])
+        quiet = min(1.0, max(0.0, spare / silence)) if silence else 1.0
+
         return [
             StoryBeat(role=b["role"], narration=("\n" if b["tones"] else " ").join(b["lines"]), delivery="\n".join(b["tones"][:len(b["lines"])]), visual_description=b["visual"],
                       environment=b["env"], character_ids=b["who"], camera_angle=b["angle"],
                       camera_movement=b["move"], lighting=b["light"], animation_instructions=b["motion"],
-                      sound_effects=b["sfx"], stage=b.get("stage", ""), speaker=b.get("say"), inserts=[_insert(c) for c in b.get("cuts", [])])
+                      sound_effects=b["sfx"], stage=b.get("stage", ""), speaker=b.get("say"), hold=round(quiet * b.get("hold", 0), 2), inserts=[_insert(c) for c in b.get("cuts", [])])
             for b in beats
         ]
 
@@ -169,7 +174,7 @@ class TemplateStoryProvider(StoryProvider):
         elif request.template_id is None and match.unmatched:
             warnings.append("Not covered by the chosen built-in story: " + ", ".join(match.unmatched) + ".")
         spoken = sum(estimate_seconds(b.narration, story.language, request.speaking_speed) for b in story.beats)
-        if spoken < 0.6 * request.speech_seconds:
+        if spoken < 0.6 * (request.speech_seconds - sum(b.hold for b in story.beats)):
             warnings.append(
                 f"The story has about {spoken:.0f} s of narration for {request.duration_seconds} s of video, so there "
                 "will be long pauses. Choose a shorter duration or add lines."

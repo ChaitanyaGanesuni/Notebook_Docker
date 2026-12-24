@@ -1,0 +1,160 @@
+# Written for the painted cartoon look: few words, many close pictures, and silent moments (`hold`, in seconds) after a line.
+# The painful moment is only hinted at (birds, wind), never shown. The other marks are explained in shiva_film.yaml.
+- id: kannappa_painted
+  look: painted
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "तमिल शैव ग्रंथ पेरिय पुराणम् में मिलने वाली कण्णप्प नायनार की पारंपरिक कथा का संक्षिप्त रूपांतर। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional story of Kannappa Nayanar from the Tamil Periya Puranam. Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, shivling, kannappa, kannappan, thinnan, nayanar, hunter, eye, eyes, foot, arrow, love, sacrifice, devotion, devotee, bhakti, faith, शिव, महादेव, शिवलिंग, कण्णप्पा, कन्नप्पा, नायनार, शिकारी, आँख, आंख, पैर, प्रेम, त्याग, भक्ति, भक्त, श्रद्धा]
+  title:
+    hi: ["उसने शिवलिंग पर पैर रखा", "शिव का सबसे बड़ा भक्त"]
+    en: ["He Put His Foot on the Shivling", "Shiva's Greatest Devotee"]
+  story:
+    hi: "शिकारी कण्णप्पा न मंत्र जानता है, न पूजा। वह बस शिवलिंग से प्रेम करता है। एक रात शिवलिंग की आँख से लहू बहता है, और वह अपनी आँख दे देता है। जब दूसरी आँख भी रोती है, तो वह जगह पहचानने के लिए वहाँ अपना पैर रखता है। तभी महादेव स्वयं उसका हाथ थाम लेते हैं।"
+    en: "Kannappa the hunter knows no mantras and no rituals. He simply loves the Shivling. One night its eye begins to bleed, and he gives his own. When the second eye weeps too, he marks the place with his foot. Then Mahadev himself takes hold of his hand."
+  beats:
+    - role: hook
+      hi: ["उसने शिवलिंग पर पैर रखा...\nऔर महादेव ने उसे अपना सबसे बड़ा भक्त कहा।", ""]
+      en: ["He put his foot on the Shivling.\nAnd Mahadev called him his greatest devotee.", ""]
+      tone: ["whispering, shocked, full of suspense\nawestruck, slow", ""]
+      visual: "the strong muddy bare foot and ankle of a man with a leather anklet, set down against the side of a smooth black dome-topped sacred stone, wet earth on the toes, dust in the lamp light"
+      env: forest_shrine
+      light: night_lamps
+      who: []
+      angle: "extreme close-up"
+      move: zoom_in
+      motion: "the bare foot comes down from above and presses firmly against the black stone, the toes spread, mud and dust fall off, the lamp light flickers"
+      sfx: [heartbeat, boom@2]
+      cuts:
+        - "close-up | zoom_in | shiva | the face of Lord Shiva looking straight at the camera with calm, tender, wet eyes and a faint smile, soft golden light behind his head | | Lord Shiva slowly opens his eyes and looks at the viewer, he breathes in deeply, a faint smile appears, his long hair moves in the wind, golden dust floats past"
+    - role: setup
+      drop: 1
+      hi: ["कण्णप्पा... एक शिकारी था।\nन मंत्र जानता था, न पूजा। बस... प्रेम।", "हर सुबह वह जंगल से शिव के लिए एक फूल लाता था।"]
+      en: ["Kannappa was a hunter.\nHe knew no mantras, no rituals. Only love.", "Every morning he brought Shiva one flower from the forest."]
+      tone: ["warm, storytelling\nwarm, tender, slow", "warm, soft"]
+      detail:
+        - "close-up | zoom_in | kannappa | the hunter at dawn holding one small red wild flower carefully in both hands and smiling at it | | the hunter turns the red flower in his fingers and smiles, his hair moves in the wind, golden dust floats in the first sunlight"
+      visual: "the hunter striding out of the dark blue forest between giant hanging roots, a long wooden bow in his hand, warm lamp light on his face, mist around his legs"
+      env: forest_shrine
+      light: night_lamps
+      who: [kannappa]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "the hunter walks straight toward the camera with long strong steps, he comes closer and closer, his shawl swings, mist swirls around his legs"
+      sfx: [wind, step]
+      cuts:
+        - "medium shot | drift | kannappa | the hunter kneeling and pouring clear water from his two cupped hands over the top of a smooth black dome-topped sacred stone as high as his chest, water running down the stone, a happy, shy smile on his face | | water streams from his cupped hands and runs down the black stone in shining lines, he smiles and tilts his head, the lamp flames flicker"
+        - "extreme close-up | zoom_in | | a rough brown hand laying one small red wild flower on top of a wet, smooth black dome-topped stone, water drops, warm lamp light | | the hand gently lays the red flower on the stone and lets go, the fingers softly stroke the stone, water drops run down"
+    - role: trial
+      hold: 0.6
+      hi: ["फिर एक रात... शिवलिंग की आँख से लहू बहने लगा।", ""]
+      en: ["Then one night, the eye of the Shivling began to bleed.", ""]
+      tone: ["ominous, slow, shocked", ""]
+      visual: "a smooth black dome-topped sacred stone with two large calm golden eyes painted on its front, a single thin dark red tear running down from the left eye, a small red wild flower on top of the stone, lamp light"
+      env: forest_shrine
+      light: night_lamps
+      who: []
+      angle: "close-up"
+      move: zoom_in
+      motion: "a dark red tear wells up in the painted eye and runs down the black stone, a second drop follows, the lamp flames bend in the wind, their light trembles on the stone"
+      sfx: [riser, boom@2, wind@2]
+      cuts:
+        - "extreme close-up | zoom_in | kannappa | the shocked face of the hunter, eyes wide open, lips parted, a tear on his cheek | | the hunter gasps, his eyes open wide, his lips tremble, he shakes his head in disbelief, a tear runs down his cheek"
+    - role: refuge
+      say: kannappa
+      hold: 1.6
+      hi: ["प्रभु! आप मत रोइए...\nमेरी आँख ले लीजिए।", ""]
+      en: ["My Lord! Please, do not weep.\nTake my eye.", ""]
+      tone: ["desperate, crying\nsoft, loving, determined", ""]
+      visual: "the hunter kneeling and pressing both hands with green leaves against the front of a smooth black dome-topped sacred stone as high as his chest, his forehead leaning on the stone, crying"
+      env: forest_shrine
+      light: night_lamps
+      who: [kannappa]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "the hunter presses his hands on the stone and cries out, his mouth opens wide with every word, his shoulders shake, he strokes the stone and shakes his head"
+      sfx: [heartbeat, whoosh@3]
+      cuts:
+        - "close-up | zoom_in | kannappa | the face of the hunter looking up to the sky with a calm, loving smile, tears shining on his cheeks, one arrow with a shining iron tip held upright in his fist in front of his chest | | the hunter looks up and speaks softly, his lips move with every word, he smiles through his tears, he lifts the arrow in his fist, its iron tip flashes in the light"
+        - "wide shot | tilt_up | | a flock of dark birds bursting out of the crown of a giant banyan tree into the night sky, a huge pale full moon behind them, leaves flying, seen from below | | many startled birds fly up out of the tree at once and flap wildly across the full moon, branches shake, leaves whirl through the air"
+    - role: relief
+      hi: ["लहू रुक गया।\nपर तभी... दूसरी आँख भी रो पड़ी।", ""]
+      en: ["The bleeding stopped.\nBut then, the second eye wept too.", ""]
+      tone: ["relieved, soft\nshocked, heavy, slow", ""]
+      visual: "the hunter with a strip of brown cloth tied across his left eye, laughing with joy, his arms around a smooth black dome-topped sacred stone, his cheek pressed against it, golden light on his face"
+      env: forest_shrine
+      light: night_lamps
+      who: [kannappa]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "the hunter laughs with joy, his shoulders shake with laughter, he hugs the stone tightly and rocks from side to side, a tear runs down his cheek"
+      sfx: [bowl, boom@2]
+      cuts:
+        - "extreme close-up | zoom_in | | the right half of a smooth black sacred stone with one large calm golden eye painted on it, one thin dark red tear running down from the eye, trembling lamp light | | a dark red tear wells up in the golden painted eye and runs down the black stone, another drop follows, the light flickers"
+        - "extreme close-up | zoom_in | kannappa | the face of the hunter with a strip of brown cloth tied across his left eye, his smile gone, his one open eye wide with pain and love | | his smile fades, his one eye opens wide, his lips tremble, then he presses his lips together and nods with determination"
+    - role: trial_two
+      hi: ["अब वह देख नहीं पाएगा...\nइसलिए निशान के लिए, उसने वहाँ पैर रखा।", ""]
+      en: ["Now he would no longer see.\nSo he marked the place with his foot.", ""]
+      tone: ["whispering, heavy\nslow, deeply moved", ""]
+      visual: "the hunter with a strip of brown cloth tied across his left eye, feeling the front of a smooth black dome-topped sacred stone with his fingertips, his face very close to the stone, tears on his cheek"
+      env: forest_shrine
+      light: night_lamps
+      who: [kannappa]
+      angle: "close-up"
+      move: zoom_in
+      motion: "the hunter feels his way over the stone with trembling fingertips, he breathes hard, a tear runs down his cheek, he slowly nods"
+      sfx: [heartbeat, step@2]
+      cuts:
+        - "extreme close-up | drift | | the muddy bare foot of a man with a leather anklet resting against a smooth black sacred stone, right beside a large golden eye painted on the stone, warm lamp light | | the bare foot is set down on the black stone beside the painted eye and holds still, the toes press against the stone, dust falls"
+        - "low angle | zoom_in | kannappa | the hunter standing upright with a strip of brown cloth across his left eye, his face lifted to the sky, his fist with one arrow held high above his head, a huge full moon behind him, shawl and hair blown by the wind | | the hunter breathes in deeply and raises his fist with the arrow high into the sky, his shawl and hair whip in the strong wind, clouds race across the moon"
+    - role: climax
+      say: shiva
+      hold: 1.3
+      hi: ["रुको, कण्णप्पा!", ""]
+      en: ["Stop, Kannappa!", ""]
+      tone: ["very deep booming voice, urgent and loving, shouting", ""]
+      visual: "a big strong violet-blue arm with bead bracelets reaching out of a black sacred stone that blazes with golden light, its hand tightly gripping the brown wrist of a man whose fist holds an arrow, sparks and golden rays"
+      env: forest_shrine
+      light: divine_light
+      who: []
+      angle: "close-up"
+      move: zoom_in
+      motion: "the blue hand holds the wrist in a firm grip and pulls it down, the arrow falls out of the opening fist, golden light flares up, sparks fly past the camera"
+      sfx: [explosion, choir, chimes@2]
+      cuts:
+        - "low angle | tilt_up | shiva | Lord Shiva rising to his full height out of a burst of golden light behind a black sacred stone, long hair flying, his arms opened wide, kind and mighty, golden rays between the giant roots of the tree | | Lord Shiva rises up out of the golden light and steps forward, he opens his arms wide, his long hair flies in the wind, sparks and leaves whirl around him"
+    - role: blessing
+      drop: 2
+      say: shiva
+      hold: 0.8
+      hi: ["तुमसे बड़ा भक्त... मैंने नहीं देखा।", ""]
+      en: ["A greater devotee than you, I have never seen.", ""]
+      tone: ["gentle, deeply moved, deep fatherly voice, slow", ""]
+      visual: "Lord Shiva bending down and holding the face of the hunter tenderly between his two large violet-blue hands, the hunter kneeling before him with a strip of brown cloth across his left eye, looking up, soft golden light"
+      env: forest_shrine
+      light: divine_light
+      who: [shiva, kannappa]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "Lord Shiva holds the hunter's face in his hands and speaks to him, his lips move, he strokes the hunter's cheek with his thumb. The hunter looks up at him and cries, his shoulders shake. Golden dust floats in the light"
+      sfx: [bowl]
+      cuts:
+        - "extreme close-up | zoom_in | kannappa | the face of the hunter without any cloth, both dark eyes healed and wide open, shining with tears, golden light on his skin, full of wonder | | the hunter opens both eyes wide, golden light spreads over his face, he blinks, tears roll down his cheeks, he begins to smile with wonder"
+    - role: ending
+      drop: 3
+      hold: 0.8
+      hi: ["भगवान मंत्र नहीं गिनते।\nवे प्रेम देखते हैं।", ""]
+      en: ["God does not count mantras.\nHe sees love.", ""]
+      tone: ["warm, calm, wise\nsoft, deeply moved, slow", ""]
+      visual: "Lord Shiva and the hunter sitting side by side on the roots of a giant banyan tree, seen from behind, Shiva's arm around the hunter's shoulders, in front of them a golden sunrise over misty forest hills"
+      env: forest
+      light: dawn_rays
+      who: [shiva, kannappa]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "the hunter leans his head against Lord Shiva's shoulder, Shiva pats his shoulder with his hand, their hair moves in the wind, mist drifts over the hills, sun rays move through the trees"
+      sfx: [bowl, chimes@2]
+      cuts:
+        - "close-up | zoom_in | | a smooth black dome-topped sacred stone with two calm golden eyes painted on it in the light of the rising sun, a small red wild flower on top, and the brown mud print of a bare foot on its side, dew drops, soft golden rays | | sun rays wander over the black stone, the red flower trembles in the wind, dew drops run down, glowing dust floats through the light"

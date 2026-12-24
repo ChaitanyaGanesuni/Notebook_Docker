@@ -157,7 +157,7 @@ class FilmAnimationProvider(AnimationProvider):
         return {**self.studio.settings.motion.model_dump(), "style": self.motion_style}
 
     def shot_key(self, shot: Scene, picture: tuple, mouth: list[float]) -> tuple:
-        return (*picture, shot.animation_instructions, shot.camera_movement)
+        return (*picture, shot.animation_instructions, shot.camera_movement, shot.motion_style)
 
     def _item(self, request: AnimationRequest) -> dict:
         moves = request.shot.animation_instructions or "lively natural movements, wind in hair and cloth, drifting dust"
@@ -166,9 +166,10 @@ class FilmAnimationProvider(AnimationProvider):
             moves, movement = moves.removeprefix(BACKWARDS), OPPOSITE.get(movement, movement)
         camera = "The camera " + {"zoom_in": "pushes in", "zoom_out": "pulls back", "pan_left": "pans left", "pan_right": "pans right",
                                   "tilt_up": "rises", "tilt_down": "tilts down", "drift": "is handheld and drifts slightly"}[movement]
-        text = f"{moves[0].upper()}{moves[1:]}. {camera}. {self.motion_style}".strip()
+        style = request.shot.motion_style or self.motion_style
+        text = f"{moves[0].upper()}{moves[1:]}. {camera}. {style}".strip()
         frames = self._source_frames(request.frames / request.fps)
-        name = fingerprint(self.settings_key(), text, request.seed, frames, hashlib.sha256(request.image_path.read_bytes()).hexdigest())
+        name = fingerprint({**self.settings_key(), "style": style}, text, request.seed, frames, hashlib.sha256(request.image_path.read_bytes()).hexdigest())
         return {"text": text, "seed": request.seed, "image": str(request.image_path), "frames": frames, "output": str(self.studio.cache / f"{name}.mp4")}
 
     def _source_frames(self, seconds: float) -> int:

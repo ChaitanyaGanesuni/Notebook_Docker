@@ -8,6 +8,7 @@ from src.config import NarrationSettings
 from src.errors import InputError
 from src.models import (
     CAMERA_MOVEMENTS,
+    FILM_STYLES,
     MAX_SCENES,
     MIN_SCENES,
     CharacterProfile,
@@ -54,7 +55,7 @@ class ScenePlanner:
                 environment=beat.environment, camera_angle=beat.camera_angle,
                 camera_movement=beat.camera_movement if beat.camera_movement in CAMERA_MOVEMENTS else "zoom_in",
                 lighting=beat.lighting or "golden_hour",
-                animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects, speaker=beat.speaker, delivery=beat.delivery,
+                animation_instructions=beat.animation_instructions, sound_effects=beat.sound_effects, speaker=beat.speaker, delivery=beat.delivery, hold=beat.hold,
                 stage=beat.stage,
                 inserts=[i.model_copy() for i in (beat.inserts or self._default_inserts(beat, characters))[:self._insert_count(duration, config)]],
             )
@@ -87,6 +88,7 @@ class ScenePlanner:
 
     def write_prompts(self, scene: Scene, visual_style: str, characters: dict[str, CharacterProfile]) -> None:
         """Fill in the image prompt of the main shot and of every cutaway."""
+        scene.motion_style = self.style.visual_styles.get(visual_style, {}).get("motion", "")
         main, *cutaways = scene.shots
         scene.positive_prompt = self.build_prompt(main, visual_style, characters)
         for insert, shot in zip(scene.inserts, cutaways, strict=True):
@@ -96,8 +98,8 @@ class ScenePlanner:
         style = self.style.visual_styles.get(visual_style)
         if style is None:
             raise InputError(f"Unknown visual style '{visual_style}'.")
-        if style.get("realistic"):
-            return self._realistic_prompt(scene, style["prompt"], [characters[c] for c in scene.character_ids])
+        if visual_style in FILM_STYLES:
+            return self._film_prompt(scene, style, [characters[c] for c in scene.character_ids])
         return _join_prompt(self.prompt.substitute(
             camera_angle=scene.camera_angle, visual_description=scene.visual_description,
             characters=", ".join(characters[c].prompt_tag for c in scene.character_ids),
@@ -106,7 +108,7 @@ class ScenePlanner:
             visual_style=style["prompt"], base_prompt=self.style.base_prompt,
         ))
 
-    def _realistic_prompt(self, scene: Scene, look: str, cast: list[CharacterProfile]) -> str:
+    def _film_prompt(self, scene: Scene, style: dict, cast: list[CharacterProfile]) -> str:
         """Whole sentences, which newer picture models follow far better than lists of words."""
         extreme = "extreme" in scene.camera_angle
         near = extreme or not any(word in scene.camera_angle for word in ("wide", "medium"))
@@ -123,12 +125,13 @@ class ScenePlanner:
             where, light = f"Far behind, dark and out of focus: {place.split(',')[0]}.", re.sub(r" through [^,]*", "", light)
         if extreme:
             where = "The face or object is cropped by the edges of the picture and fills it completely. The background is black."
-        return " ".join([f"{scene.camera_angle.capitalize()} of {scene.visual_description}.", *people, where, f"The light: {light}.", look])
+        shot = f"{scene.camera_angle.capitalize()} of {scene.visual_description}."
+        return " ".join(filter(None, [style.get("opening"), shot, *people, where, f"The light: {light}.", style["prompt"]]))
 
     def _durations(self, story: Story, config: JobConfig) -> list[float]:
         """Share the requested duration in proportion to how long each narration takes to speak."""
         needs = [estimate_seconds(b.narration, story.language, config.speaking_speed) + self.narration.lead_seconds
-                 + self.narration.tail_seconds for b in story.beats]
+                 + self.narration.tail_seconds + b.hold for b in story.beats]
         needs[-1] += ENDING_HOLD_SECONDS
         total = float(config.duration_seconds)
         scale = total / sum(needs)

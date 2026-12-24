@@ -15,12 +15,13 @@ from src import music_engine
 from src.audio_fx import compress, echo, shape_tone
 from src.config import PROJECT_ROOT
 from src.container import build_app
-from src.errors import MediaError, MissingVoiceModelError, ProviderUnavailableError
+from src.errors import MediaError, MissingVoiceModelError, NarrationTooLongError, ProviderUnavailableError
 from src.ffmpeg_utils import probe, run_ffmpeg
 from src.models import AssetKind, Cut, JobConfig, JobStatus, NarrationSegment, Timeline, TimelineEntry
 from src.music_engine import SOUND_LIBRARY, MusicEngine, recordings
 from src.speech_timing import tighten_pauses, word_times
 from src.subtitle_engine import SubtitleEngine, visible_length
+from src.timeline import build_timeline
 from tests.conftest import make_settings
 
 FAKE = Path(__file__).with_name("fake_studio.py")
@@ -133,7 +134,7 @@ def test_a_backwards_shot_is_filmed_forwards_and_played_in_reverse(studio, tmp_p
         """Make the shot and return an early and a late frame of it."""
         clip, frames = tmp_path / f"{name}.mp4", []
         FilmAnimationProvider(app.film, "").animate(AnimationRequest(tmp_path / "start.png", clip, 30, 30, 160, 288, "zoom_out",
-                                                                     shot=SimpleNamespace(animation_instructions=words)))
+                                                                     shot=SimpleNamespace(motion_style="", animation_instructions=words)))
         for number in (1, 28):
             picture = tmp_path / f"{name}{number}.png"
             run_ffmpeg(["-i", clip, "-vf", f"select=eq(n\\,{number})", "-frames:v", 1, picture])
@@ -153,6 +154,40 @@ def test_realistic_prompts_are_sentences_and_close_ups_leave_clothes_out(app, ch
     assert eyes.startswith("Extreme close-up of the two terrified eyes and the nose bridge of the boy") and "He wears" not in eyes and "The place" not in eyes
     assert "He wears a long full-sleeved saffron cotton kurta" in wide and "The place" in wide
     assert "faceted" not in eyes and "photorealistic" not in plan.shots[0].negative_prompt
+
+
+def painted_config(**changes):
+    return film_config(**{"topic": "Shiva and Kannappa the hunter", "visual_style": "painted", "duration_seconds": 48, "scene_count": 9, **changes})
+
+
+def test_the_painted_look_has_its_own_story_words_and_movement(app, characters):
+    config = painted_config()
+    story = app.orchestrator.stories.generate(config)
+    assert story.provider == "template:kannappa_painted" and not story.warnings
+    plan = app.orchestrator.planner.plan(story, config, characters)
+    assert len(plan.shots) == 22 and not plan.warnings
+    look = app.style.visual_styles["painted"]
+    for shot in plan.shots:
+        assert shot.positive_prompt.startswith(look["opening"]) and "ARRI" not in shot.positive_prompt
+        assert shot.motion_style == look["motion"] and "Photorealistic" not in shot.motion_style
+    real = app.orchestrator.planner.plan(app.orchestrator.stories.generate(film_config()), film_config(), characters)
+    assert real.shots[0].motion_style.startswith("Photorealistic")
+    assert film_config(visual_style="golden_temple").visual_style == "realistic", "film pictures need a film look"
+
+
+def test_a_silent_moment_makes_its_scene_longer(app, characters):
+    story = app.orchestrator.stories.generate(painted_config())
+    held = [i for i, beat in enumerate(story.beats) if beat.hold]
+    assert len(held) == 5
+    plan = app.orchestrator.planner.plan(story, painted_config(), characters)
+    speech = {s.scene_id: (2.5, []) for s in plan.scenes}
+    narration, video = app.settings.narration, app.settings.video
+    timeline = build_timeline(plan, speech, video, narration)
+    for entry, scene in zip(timeline.entries, plan.scenes, strict=True):
+        quiet = (entry.start_frame + entry.frames) / timeline.fps - entry.narration_start - entry.narration_duration
+        assert quiet >= scene.hold + narration.tail_seconds - 0.05
+    with pytest.raises(NarrationTooLongError):
+        build_timeline(plan, {k: (4.6, []) for k in speech}, video, narration)
 
 
 def test_film_stories_are_only_for_the_film_look(app):

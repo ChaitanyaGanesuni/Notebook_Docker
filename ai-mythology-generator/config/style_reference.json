@@ -30,15 +30,23 @@
     },
     "realistic": {
       "label": "Realistic film",
-      "realistic": true,
       "prompt": "Photorealistic cinematic film still from an epic big-budget Indian mythological movie, shot on ARRI Alexa 65, anamorphic lens, natural skin texture with pores, volumetric light, dust in the air, deep shadows, shallow depth of field, rich contrast, no text.",
       "motion": "Photorealistic cinematic film, high detail.",
       "negative": "cartoon, 3d render, illustration, painting, anime, plastic skin, statue, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
       "grade": "eq=contrast=1.04:saturation=1.05,vignette=PI/7"
+    },
+    "painted": {
+      "label": "Painted cartoon film",
+      "opening": "A still from a dramatic, serious hand-painted animated feature film for adults. Stylized characters with realistic body proportions and chiselled, angular features, every face and body painted in hard-edged facets of light and shadow like cut wood, warm orange light on one side, dark cool shadow on the other, a thin glowing orange rim light along the edges, visible dry gouache brush strokes, no outlines.",
+      "prompt": "Muted palette of burnt orange, brown, slate and deep blue, strong contrast, deep shadows, moody cinematic light. Painted animation, no photo, no comic look, no text.",
+      "motion": "Hand-painted 2D animated film, stylized cartoon characters, painted light and shadow, consistent shapes.",
+      "negative": "photograph, photorealistic, realistic skin pores, 3d render, comic, anime, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
+      "grade": "eq=contrast=1.03:saturation=1.04"
     }
   },
   "lighting": {
     "lamp_and_moon": "warm orange lamp light on one side, cold blue moonlight through a tall doorway on the other, long shadows",
+    "night_lamps": "warm orange lamp light on one side, cold blue moonlight on the other, long shadows",
     "golden_hour": "warm golden hour sunlight, long shadows, glowing dust",
     "dawn_rays": "sunrise god rays through mist, soft golden light",
     "moonlit_night": "deep blue moonlit night, silver rim light",
@@ -52,6 +60,7 @@
     "temple_courtyard": "courtyard of an ancient indian temple with tall carved shikhara towers and stone steps",
     "himalaya": "snowy himalayan peaks above the clouds, rocky ledge",
     "forest": "dense ancient indian forest, giant banyan trees, hanging roots",
+    "forest_shrine": "small mossy stone platform under a giant banyan tree in a dense Indian forest at night, hanging roots, a few burning clay oil lamps on the stones, deep blue moonlit trees far behind",
     "village": "ancient indian village with mud huts and thatched roofs, distant hills",
     "ocean_shore": "vast ocean shore with giant boulders and rolling waves",
     "lotus_lake": "calm lake covered in pink lotus flowers, misty hills",

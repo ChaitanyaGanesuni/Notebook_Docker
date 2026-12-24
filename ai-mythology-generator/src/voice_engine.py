@@ -97,7 +97,7 @@ class VoiceEngine:
         directed = provider is not None and provider.follows_directions
         directions = {s.scene_id: Direction(s.delivery, speakers[s.scene_id]) for s in plan.scenes}
 
-        key = fingerprint(config.voice_provider, voice_id, base_speed, gap, plan.total_duration, narration.model_dump(),
+        key = fingerprint(config.voice_provider, voice_id, base_speed, gap, plan.total_duration - sum(s.hold for s in plan.scenes), narration.model_dump(),
                           [s.narration for s in plan.scenes], [a.fingerprint if a else None for a in imported.values()],
                           [(c.voice_pitch, c.voice_echo, c.voice_style) if c else None for c in speakers.values()],
                           [s.delivery for s in plan.scenes] if directed else None)
@@ -105,7 +105,7 @@ class VoiceEngine:
         if all(cached):
             return cached
 
-        budget = (plan.total_duration - ENDING_HOLD_SECONDS
+        budget = (plan.total_duration - ENDING_HOLD_SECONDS - sum(s.hold for s in plan.scenes)
                   - len(plan.scenes) * (narration.lead_seconds + narration.tail_seconds + 1 / self.settings.video.fps))
 
         if directed:

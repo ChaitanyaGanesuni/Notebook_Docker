@@ -62,7 +62,7 @@ def build_timeline(plan: ScenePlan, speech: dict[str, tuple[float, list[Narratio
     fps = video.fps
     planned = planned_frames(plan, fps)
     pads = narration.lead_seconds + narration.tail_seconds
-    needs = [math.ceil((speech[s.scene_id][0] + pads) * fps) for s in plan.scenes]
+    needs = [math.ceil((speech[s.scene_id][0] + pads + s.hold) * fps) for s in plan.scenes]
     needs[-1] += round(ENDING_HOLD_SECONDS * fps)
     total = sum(planned)
     if sum(needs) > total:

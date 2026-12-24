@@ -93,6 +93,10 @@ class AssetKind(StrEnum):
     REPORT = "report"
 
 
+# Looks made for the film pictures, which need whole sentences instead of a list of 3D words.
+FILM_STYLES = ("realistic", "painted")
+
+
 class JobConfig(BaseModel):
     """Everything the user picks on the Create Video form."""
 
@@ -126,7 +130,7 @@ class JobConfig(BaseModel):
     def _pictures_match_animation(self) -> "JobConfig":
         if self.animation_mode == "blender" and self.image_provider == "mock":
             self.image_provider = "blender"  # the same 3D scenes, as stills
-        if self.image_provider == "film":  # this model needs whole sentences about real people, not a list of 3D words
+        if self.image_provider == "film" and self.visual_style not in FILM_STYLES:
             self.visual_style = "realistic"
         return self
 
@@ -152,6 +156,7 @@ class StoryBeat(BaseModel):
     narration: str = Field(min_length=1)
     speaker: str | None = None  # a character who says the line aloud; None is the narrator
     delivery: str = ""  # how each line of the narration is said, one per line; only studio voices can follow it
+    hold: float = Field(0.0, ge=0, le=8)  # seconds after the words in which only pictures and sounds tell the story
     visual_description: str = Field(min_length=1)
     environment: str = "ancient_temple"
     character_ids: list[str] = Field(default_factory=list)
@@ -213,6 +218,7 @@ class Scene(BaseModel):
     narration: str = Field(min_length=1)
     speaker: str | None = None
     delivery: str = ""
+    hold: float = Field(0.0, ge=0, le=8)
     visual_description: str = Field(min_length=1)
     positive_prompt: str
     negative_prompt: str
@@ -222,6 +228,7 @@ class Scene(BaseModel):
     camera_movement: CameraMovement
     lighting: str
     animation_instructions: str
+    motion_style: str = ""  # the look in words for AI motion; filled in by the scene planner
     sound_effects: list[str]
     stage: str = ""
     inserts: list[Insert] = Field(default_factory=list, max_length=MAX_SHOTS_PER_SCENE - 1)
