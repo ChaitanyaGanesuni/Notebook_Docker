@@ -23,18 +23,14 @@ pub fn run() {
             };
             shell::start_logging(app, &dir);
             app.manage(AppState::open(dir)?);
-            shell::fit_main_window(app.handle());
+            // The pages ask for the settings at once, so the windows come after them.
+            shell::open_windows(app.handle(), std::env::args().any(|a| a == "--hidden"))?;
             shell::build_tray(app.handle())?;
             let state = app.state::<AppState>();
             state.purge_expired();
             shell::register_shortcut(app.handle(), &state.db.settings()?.shortcut);
             shell::restore_widget(app.handle());
             shell::refresh_widget(app.handle());
-            if std::env::args().any(|a| a == "--hidden") {
-                if let Some(w) = app.get_webview_window("main") {
-                    let _ = w.hide();
-                }
-            }
             dictation::preload_model(app.handle());
             shell::start_housekeeping(app.handle());
             Ok(())

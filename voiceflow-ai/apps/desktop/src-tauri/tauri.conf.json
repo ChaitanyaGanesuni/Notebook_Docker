@@ -13,6 +13,8 @@
     "windows": [
       {
         "label": "main",
+        "create": false,
+        "visible": false,
         "title": "VoiceFlow AI",
         "width": 1180,
         "height": 780,
@@ -22,6 +24,7 @@
       },
       {
         "label": "widget",
+        "create": false,
         "title": "VoiceFlow AI widget",
         "url": "widget.html",
         "width": 236,

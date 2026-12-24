@@ -132,8 +132,22 @@ pub fn grab_escape(app: &AppHandle, on: bool) {
     });
 }
 
+/// Creates the windows described in tauri.conf.json. `hidden` keeps VoiceFlow in the tray, as after starting with the system.
+pub fn open_windows(app: &AppHandle, hidden: bool) -> tauri::Result<()> {
+    for config in &app.config().app.windows {
+        tauri::WebviewWindowBuilder::from_config(app, config)?.build()?;
+        if config.label == "main" {
+            fit_main_window(app);
+            if !hidden {
+                show_main(app);
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Makes the main window fit on small screens, such as a 1080p laptop at 150% scaling, without lying under the taskbar.
-pub fn fit_main_window(app: &AppHandle) {
+fn fit_main_window(app: &AppHandle) {
     let Some(w) = app.get_webview_window("main") else { return };
     let (Ok(Some(monitor)), Ok(inner), Ok(outer)) = (w.current_monitor(), w.inner_size(), w.outer_size()) else { return };
     let area = monitor.work_area();
