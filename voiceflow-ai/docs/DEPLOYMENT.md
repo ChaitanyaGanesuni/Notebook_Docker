@@ -38,6 +38,7 @@ Without Docker, follow *Run VoiceFlow Cloud* in the [README](../README.md) with 
 | Update the tables after an upgrade | `uv run voiceflow-admin migrate` |
 | List accounts and plans | `uv run voiceflow-admin accounts` |
 | Change a plan, for example after an invoice was paid | `uv run voiceflow-admin set-plan person@example.com pro` |
+| Give someone who forgot their password a new one | `uv run voiceflow-admin reset-password person@example.com` |
 | Delete expired data now, which also happens daily | `uv run voiceflow-admin cleanup` |
 
 With Docker, start each command with `docker compose -f services/compose.yaml exec api .venv/bin/python -m voiceflow_api.cli` in place of `uv run voiceflow-admin`, from the `voiceflow-ai` folder.

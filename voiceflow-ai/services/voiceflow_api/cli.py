@@ -1,6 +1,7 @@
 """Administration from the command line: voiceflow-admin --help"""
 
 import argparse
+import secrets
 import sys
 from pathlib import Path
 
@@ -8,12 +9,12 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import select
 
-from . import cleanup, payments, plans
+from . import cleanup, payments, plans, security
 from .config import get_settings
 from .db import make_engine, make_sessions
 from .deps import audit
 from .errors import ApiError
-from .models import User
+from .models import User, utcnow
 
 
 def alembic_config(url: str) -> Config:
@@ -34,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     sp = sub.add_parser("set-plan", help="change an account's plan, for example after an invoice was paid")
     sp.add_argument("email")
     sp.add_argument("plan", choices=list(plans.PLANS))
+    rp = sub.add_parser("reset-password", help="give someone who forgot their password a new one, and sign out their devices")
+    rp.add_argument("email")
     a = p.parse_args(argv)
     url = get_settings().database_url
     if a.cmd == "migrate":
@@ -53,6 +56,14 @@ def main(argv: list[str] | None = None) -> int:
                 if user is None:
                     print(f"There is no account for {a.email}.", file=sys.stderr)
                     return 1
+                if a.cmd == "reset-password":
+                    password = secrets.token_urlsafe(12)
+                    user.password_hash, user.updated_at = security.hash_password(password), utcnow()
+                    security.end_all_sessions(db, user.id)
+                    audit(db, user.id, "password_changed", "by the administrator")
+                    db.commit()
+                    print(f"New password for {user.email}: {password}\nAsk them to change it on the Account page.")
+                    return 0
                 payments.set_plan(db, user, a.plan, provider="manual")
                 audit(db, user.id, "plan_changed", a.plan)
                 db.commit()

@@ -12,7 +12,7 @@ services/voiceflow_api  FastAPI: auth, history, documents, sync, usage, plans
 services/voiceflow_ai   Transformation engine (Python)
 services/voiceflow_stt  Transcription providers (Python)
 packages/shared         Mode definitions, prompts and test vectors used by Rust and Python
-packages/ui             Design tokens and fonts used by both front ends
+packages/ui             The design: tokens, fonts, landscape, controls, used by both front ends
 database/local          SQLite schema, embedded in the desktop binary
 database/cloud          Alembic migrations for PostgreSQL and SQLite
 ```
@@ -35,6 +35,10 @@ shortcut ─► stop ─► trim silence (VAD) ─► reject if no speech
 ```
 
 The Rust `SessionMachine` owns the state. Both windows render the state they are sent and hold none of their own, so they cannot disagree.
+
+## Threads and the shortcut
+
+The operating system delivers key presses on a thread that the main thread sometimes waits for, for example when Escape is registered. So a key press only puts the action in a queue, and a separate thread carries it out. Commands that open or close a microphone do not run on the main thread either. The end-to-end test in `tests/desktop/e2e.mjs` found the freeze that happens otherwise.
 
 ## Inserting text safely
 
@@ -60,7 +64,26 @@ Errors are typed. Only timeouts, network failures, HTTP 429 and 5xx are retried.
 
 ## Meaning preservation
 
-Prompts forbid invention, but a prompt is not a guarantee. After each transformation a deterministic check compares numbers, dates and names in the output with the source and shows anything the speaker did not say. It warns; it does not rewrite.
+Prompts forbid invention, but a prompt is not a guarantee. After each transformation, checks that involve no AI compare the result with what was said:
+
+| Check | Modes | What happens |
+| --- | --- | --- |
+| Numbers, dates and names that were not said | All. In translations, only numbers | They are listed for the user |
+| A noticeable part is missing | Clean up, Long-form draft | The user is told to compare |
+| The text is not the speaker's own words, for example an answer to them | Clean up | The AI's text is not used. Simple rules tidy the transcript |
+| Steps to reproduce that nobody described | Jira ticket | The section says `[Not provided]` |
+
+A result with a warning is never inserted automatically. It waits in the widget.
+
+## The interface
+
+The voice is a landscape. The sun is the microphone: gold at rest, red while recording. The hills are the last seconds of the real microphone level, drawn on one canvas (`packages/ui/src/Scene.tsx`). At rest they move slowly, and they stop when the window loses focus or the system asks for less motion. The dark theme is the same place at night. The widget shows a small piece of it.
+
+## The cloud and the dashboard
+
+The API serves the dashboard itself, so both have one address and the session cookie is never sent across sites. Access tokens last 15 minutes and stay in memory. The refresh token changes with every use, and using an old one again ends the session.
+
+Sync keeps the latest change of each row, by time. Deletions travel as marks and are purged later. Recordings are never stored on the server.
 
 ## Data and privacy
 

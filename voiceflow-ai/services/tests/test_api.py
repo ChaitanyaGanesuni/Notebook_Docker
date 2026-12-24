@@ -533,6 +533,16 @@ def test_admin_command(monkeypatch, config, asha, capsys):
     assert [e["action"] for e in asha.get("/account/activity").json()] == ["plan_changed", "account_created"]
 
 
+def test_admin_can_help_with_a_forgotten_password(monkeypatch, config, client, asha, capsys):
+    monkeypatch.setattr(cli, "get_settings", lambda: config)
+    assert cli.main(["reset-password", "asha@example.com"]) == 0
+    new = capsys.readouterr().out.splitlines()[0].rsplit(" ", 1)[1]
+    login = lambda password: client.post("/api/v1/auth/login", json={"email": "asha@example.com", "password": password})  # noqa: E731
+    assert login(PASSWORD).status_code == 401 and login(new).status_code == 200
+    # Other devices are signed out, because the old password may be known to someone else.
+    assert client.post("/api/v1/auth/refresh", json={"refresh_token": asha.tokens["refresh_token"]}).status_code == 401
+
+
 def test_models_and_migrations_agree(database):
     from alembic import command as alembic
 

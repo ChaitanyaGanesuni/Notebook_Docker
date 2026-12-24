@@ -89,6 +89,7 @@ cargo test                                    # audio, transcription, text engin
 cd services && uv run pytest                  # server; VOICEFLOW_TEST_DATABASE_URL runs it on PostgreSQL
 pnpm --filter @voiceflow/web build && pnpm --filter @voiceflow/web e2e   # dashboard in a browser
 scripts/virtual-desktop.sh node tests/desktop/e2e.mjs                    # the real app, see the file for its needs
+scripts/test-sync.sh                          # two desktop databases and the real server
 ```
 
 ## How it is built

@@ -67,7 +67,7 @@ function describe({ action, detail }: Activity): string {
     case "sign_in_failed":
       return `Wrong password${at}`;
     case "password_changed":
-      return "Password changed";
+      return detail ? `Password changed ${detail}` : "Password changed";
     case "account_delete_refused":
       return "Account deletion refused: wrong password";
     case "plan_changed":

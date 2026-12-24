@@ -72,6 +72,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: voiceflow-ai }
       - run: pnpm install --frozen-lockfile
+      - run: cargo test --workspace --no-run
       - run: cargo test --workspace
       # Types into the real Notepad and reads the text back.
       - run: cargo test -p vf-platform --test desktop -- --ignored --test-threads=1
