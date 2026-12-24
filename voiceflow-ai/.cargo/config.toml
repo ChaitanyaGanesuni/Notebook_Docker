@@ -7,6 +7,9 @@ GGML_AVX2 = "ON"
 GGML_FMA = "ON"
 GGML_F16C = "ON"
 
-# On Windows, the cmake crate leaves out the optimisation flags of a release build, which made recognition
-# about 15 times slower. Microsoft's compiler reads this variable. Other compilers ignore it.
-_CL_ = "/O2 /DNDEBUG"
+# On Windows, the cmake crate drops the optimisation flags of a release build, which made recognition about 15 times
+# slower. whisper-rs-sys passes these on to CMake on every system, so they have to suit every compiler:
+# - GCC and Clang use the last level, -O3. Microsoft's compiler uses -O2 and ignores -O3 with a warning.
+# - -MD selects the C library on Windows. Elsewhere it only writes a list of the included files.
+CMAKE_C_FLAGS_RELEASE = "-O2 -O3 -DNDEBUG -MD"
+CMAKE_CXX_FLAGS_RELEASE = "-O2 -O3 -DNDEBUG -MD"

@@ -12,7 +12,8 @@ $voice.SetOutputToWaveFile("$dir\speech.wav")
 $voice.Speak("Please send the quarterly report to the whole team before Friday morning.")
 $voice.Dispose()
 
-$out = (cargo run -q --release -p vf-core --example dictate -- --model $model --file "$dir\speech.wav" --mode clean) -join "`n"
+# With the same settings as the app itself, so that this is the engine in the installer and not a second copy.
+$out = (cargo run -q --release -p voiceflow-desktop --features tauri/custom-protocol --example dictate -- --model $model --file "$dir\speech.wav" --mode clean) -join "`n"
 if ($LASTEXITCODE) { throw "Transcription failed." }
 Write-Host $out
 foreach ($word in "quarterly report", "team", "Friday") {

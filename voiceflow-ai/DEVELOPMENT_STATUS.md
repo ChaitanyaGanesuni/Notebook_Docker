@@ -24,7 +24,7 @@ Version 0.1.0. This page says what was checked, how, and what was not. “Checke
 | Real AI rewriting | Checked with Qwen 2.5 3B through the OpenAI-compatible client | Scenarios A to G below |
 | Data stays on the computer | Checked | History is there after a restart |
 | Global shortcut | Checked | Pressed in another app, on Linux and Windows CI |
-| Widget | Checked | It does not take the focus |
+| Widget | Checked | It does not take the focus, stays where it is dragged, and is there again after a restart |
 | Text goes into another app | Checked with Mousepad on Linux and Notepad on Windows CI | The text is copied back out and compared |
 | Errors are handled | Checked | See the list of tests |
 | Windows installer | WINDOWS_INSTALLER | Installed, started and removed on Windows CI |
@@ -34,7 +34,7 @@ Version 0.1.0. This page says what was checked, how, and what was not. “Checke
 These need a person, an account or a machine that was not available. Please try them before you rely on them.
 
 - **A Windows 11 desktop with a real microphone.** CI runs Windows Server without a microphone.
-- **Insertion into Chrome, Edge, Outlook, VS Code, Slack and WhatsApp Desktop.** All of them accept the paste that Notepad accepts, but each should be tried once. If one of them refuses it, choose *Type it out* in Settings.
+- **Insertion into Chrome, Edge, Outlook, VS Code, Slack and WhatsApp Desktop.** They get the same paste as Notepad, and are expected to accept it, but nobody has tried. If one of them refuses it, choose *Type it out* in Settings.
 - **OpenAI and Groq themselves.** Their addresses were not reachable from the build machine and no key was available. The client is tested against a server that behaves like them, including their errors.
 - **macOS.** The code is separated for it, but there is no macOS build and no text insertion for it.
 - **The Docker image itself.** There was no Docker to build it with. Every step in the file was run by hand in an empty folder, and the server started in production mode with PostgreSQL 16.
@@ -52,13 +52,13 @@ These need a person, an account or a machine that was not available. Please try 
 
 | Tests | Count | Where they ran |
 | --- | --- | --- |
-| Rust: audio, transcription, text engine, dictionary, database, export, sync client, insertion rules | 85 | Linux, Windows CI |
+| Rust: audio, transcription, text engine, dictionary, database, export, sync client, insertion rules, widget placement | 89 | Linux, Windows CI |
 | Insertion into a real editor | 4 | Linux, Windows CI |
 | Two computers syncing through the real server | 1 | Linux |
 | Interface | 29 | Linux, CI |
 | Server | 109 | SQLite and PostgreSQL 16 |
 | Dashboard in a browser, with the real server | 11 | Linux, CI |
-| The real desktop app, from the first start to a restart | 15 checks | Linux |
+| The real desktop app, from the first start to a restart | 20 checks | Linux |
 | The installed Windows app | 7 checks | Windows CI |
 
 The tests cover: a missing or refused microphone, starting, pausing, stopping and cancelling, empty, long and noisy recordings, failures of the speech and AI services, lost connections, timeouts, wrong keys, a shortcut that another app uses, a locked clipboard, a target window that was closed, exports, and one user not seeing another's data.

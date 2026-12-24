@@ -70,7 +70,8 @@ jobs:
         with: { node-version: 22, cache: pnpm, cache-dependency-path: voiceflow-ai/pnpm-lock.yaml }
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-        with: { workspaces: voiceflow-ai }
+        # Cargo does not notice when the compiler settings in this file change.
+        with: { workspaces: voiceflow-ai, key: "${{ hashFiles('voiceflow-ai/.cargo/config.toml') }}" }
       - run: pnpm install --frozen-lockfile
       - run: cargo test --workspace --no-run
       - run: cargo test --workspace
