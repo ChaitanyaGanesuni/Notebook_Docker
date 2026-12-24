@@ -18,11 +18,11 @@ export function WhoProcesses({ providers }: { providers?: ProviderSettingsDto })
   const p = (providers ?? own)?.available;
   const device = Platform.OS === 'web' ? 'your browser' : 'your phone';
   const rows: { icon: IconName; title: string; detail: string }[] = [
-    { icon: 'mic', title: 'Your recording, to write down your words', detail: p ? where(p.stt, `No service set up on the server. ${Platform.OS === 'web' ? 'Your browser' : 'Your phone'} writes down your words.`) : 'Checking…' },
-    { icon: 'message-circle', title: 'Your words, for replies and feedback', detail: p ? where(p.llm, 'No AI model is set up, so nothing is sent.') : 'Checking…' },
-    { icon: 'volume-2', title: "The partner's voice", detail: p ? (voice !== 'device' && p.tts.length ? where(p.tts, '') : `Spoken by ${device}. Only the partner's words are used.`) : 'Checking…' },
-    { icon: 'type', title: 'Live captions', detail: captions ? `Made by the speech service of ${device}, which may send sound to its maker, such as Google or Apple. You can turn this off.` : 'Off.' },
+    { icon: 'microphone', title: 'Your recording, to write down your words', detail: p ? where(p.stt, `No service set up on the server. ${Platform.OS === 'web' ? 'Your browser' : 'Your phone'} writes down your words.`) : 'Checking…' },
+    { icon: 'chat-circle-dots', title: 'Your words, for replies and feedback', detail: p ? where(p.llm, 'No AI model is set up, so nothing is sent.') : 'Checking…' },
+    { icon: 'speaker-high', title: "The partner's voice", detail: p ? (voice !== 'device' && p.tts.length ? where(p.tts, '') : `Spoken by ${device}. Only the partner's words are used.`) : 'Checking…' },
+    { icon: 'closed-captioning', title: 'Live captions', detail: captions ? `Made by the speech service of ${device}, which may send sound to its maker, such as Google or Apple. You can turn this off.` : 'Off.' },
   ];
-  if (p?.pronunciation.length) rows.push({ icon: 'activity', title: 'Pronunciation scores', detail: where(p.pronunciation, '') });
+  if (p?.pronunciation.length) rows.push({ icon: 'waveform', title: 'Pronunciation scores', detail: where(p.pronunciation, '') });
   return <List>{rows.map((r, i) => <Row key={r.title} {...r} last={i === rows.length - 1} />)}</List>;
 }

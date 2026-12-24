@@ -1,5 +1,6 @@
 jest.mock('react-native-reanimated', () => require('./fakes/reanimated'));
-jest.mock('@expo/vector-icons/Feather', () => ({ __esModule: true, default: () => null }));
+jest.mock('expo-gl', () => ({ GLView: () => null }));
+jest.mock('expo-haptics', () => ({ impactAsync: async () => undefined, notificationAsync: async () => undefined, ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
 jest.mock('expo/fetch', () => ({ fetch: (url: string, init: never) => require('./fakes/server').server.fetch(url, init) }));
 jest.mock('expo-audio', () => require('./fakes/device').expoAudio);
 jest.mock('expo-speech', () => require('./fakes/device').expoSpeech);

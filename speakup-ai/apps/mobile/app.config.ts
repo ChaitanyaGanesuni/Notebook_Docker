@@ -15,17 +15,17 @@ const config: ExpoConfig = {
     package: 'com.speakupai.app',
     versionCode: 1,
     allowBackup: false,
-    adaptiveIcon: { foregroundImage: './assets/images/android-icon-foreground.png', monochromeImage: './assets/images/android-icon-monochrome.png', backgroundColor: '#FF7A52' },
+    adaptiveIcon: { foregroundImage: './assets/images/android-icon-foreground.png', monochromeImage: './assets/images/android-icon-monochrome.png', backgroundColor: '#0B3542' },
     permissions: ['android.permission.RECORD_AUDIO'],
     // The Expo template adds these. Nothing here draws over other apps or reads shared files.
     blockedPermissions: ['android.permission.SYSTEM_ALERT_WINDOW', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE'],
   },
   ios: { bundleIdentifier: 'com.speakupai.app', supportsTablet: true, infoPlist: { ITSAppUsesNonExemptEncryption: false } },
-  web: { bundler: 'metro', output: 'single', favicon: './assets/images/favicon.png', name: 'SpeakUp AI', themeColor: '#F4F6F8' },
+  web: { bundler: 'metro', output: 'single', favicon: './assets/images/favicon.png', name: 'SpeakUp AI', themeColor: '#EEF5F4' },
   plugins: [
     // One bundle: a screen must open without a connection too.
     ['expo-router', { asyncRoutes: false }],
-    ['expo-splash-screen', { image: './assets/images/splash-icon.png', imageWidth: 120, backgroundColor: '#F4F6F8', dark: { image: './assets/images/splash-icon.png', backgroundColor: '#0C151C' } }],
+    ['expo-splash-screen', { image: './assets/images/splash-icon.png', imageWidth: 120, backgroundColor: '#EEF5F4', dark: { image: './assets/images/splash-icon.png', backgroundColor: '#05161E' } }],
     ['expo-audio', { microphonePermission: MIC, recordAudioAndroid: true, enableBackgroundPlayback: false }],
     ['expo-speech-recognition', { microphonePermission: MIC, speechRecognitionPermission: CAPTIONS }],
     'expo-sqlite',

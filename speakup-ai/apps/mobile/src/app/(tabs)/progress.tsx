@@ -1,4 +1,4 @@
-import { COMFORTABLE_WPM } from '@speakup/shared';
+import { COMFORTABLE_WPM, type DashboardDto } from '@speakup/shared';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -7,7 +7,7 @@ import { SessionList } from '@/features/SessionList';
 import { useDashboard } from '@/lib/queries';
 import { Card, Choices, Failed, Loading, Meter, Notice, Screen, Section, T } from '@/ui';
 
-const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
 export default function Progress() {
@@ -21,14 +21,14 @@ export default function Progress() {
       {q.isPending ? <Loading /> : !d ? <Failed error={q.error} retry={() => void q.refetch()} /> : (
         <>
           {d.improvement ? (
-            <Card>
-              <T v="heading">Since you began</T>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20 }}>
+            <Card style={{ gap: 18, padding: 22 }}>
+              <T v="title">{headline(d.improvement)}</T>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
                 {d.improvement.fluency !== null ? <Stat value={signed(d.improvement.fluency)} label="fluency points" /> : null}
                 {d.improvement.responseMs !== null ? <Stat value={`${d.improvement.responseMs <= 0 ? '−' : '+'}${secs(Math.abs(d.improvement.responseMs))}`} label={d.improvement.responseMs <= 0 ? 'quicker to start' : 'slower to start'} /> : null}
                 {d.improvement.wordsPerMinute !== null ? <Stat value={signed(d.improvement.wordsPerMinute)} label="words per minute" /> : null}
               </View>
-              <T v="small" tone="inkFaint">{d.improvement.basis}</T>
+              <T v="small" tone="inkFaint">{d.improvement.basis.replace(/ (?=\S+$)/, '\u00a0')}</T>
             </Card>
           ) : <Notice>After a few more sessions you will see here how you have changed since you began.</Notice>}
 
@@ -68,4 +68,11 @@ export default function Progress() {
     </Screen>
   );
 }
-const Stat = ({ value, label }: { value: string; label: string }) => <View style={{ minWidth: 118, flexGrow: 1, flexBasis: '28%' }}><T v="number">{value}</T><T v="small" tone="inkSoft">{label}</T></View>;
+/** The one change worth reading first, in words. */
+function headline(i: NonNullable<DashboardDto['improvement']>): string {
+  if (i.responseMs !== null && i.responseMs <= -200) return `You start answering ${secs(-i.responseMs)} sooner than when you began.`;
+  if (i.fluency !== null && i.fluency >= 3) return `Your fluency is ${i.fluency} points higher than when you began.`;
+  if (i.fluency !== null && i.fluency <= -3) return 'Lately your speech has been less smooth than at the start. Shorter answers can help.';
+  return 'You are holding steady since you began.';
+}
+const Stat = ({ value, label }: { value: string; label: string }) => <View style={{ minWidth: 84, flexGrow: 1, flexBasis: '27%' }}><T v="number">{value}</T><T v="small" tone="inkSoft">{label}</T></View>;

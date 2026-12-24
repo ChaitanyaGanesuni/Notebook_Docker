@@ -73,6 +73,8 @@ export interface SpeechMetricsResult {
   sentenceCount: number;
   completedSentenceRatio: number | null;
   averageSentenceLength: number;
+  /** Loudness over the recording, 0..100, relative to its loudest moments. Missing without a recording. */
+  voiceprint?: number[];
   /** Moving-average type/token ratio, 0..1. Null when there is too little speech for it to mean anything. */
   vocabularyDiversity: number | null;
 }

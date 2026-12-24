@@ -59,7 +59,7 @@ const artifacts = path.join(root, 'e2e/artifacts');
 
 const flags = ['--autoplay-policy=no-user-gesture-required'];
 const browser = await chromium.launch({ args: [...flags, '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-audio-capture=${micFile}`] });
-const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: shots ? 2 : 1, colorScheme: 'light', acceptDownloads: true };
+const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: shots ? 2 : 1, colorScheme: 'light', acceptDownloads: true, ...(process.env.E2E_MOTION ? {} : { reducedMotion: 'reduce' }) };
 const context = await browser.newContext(phone);
 const page = await context.newPage();
 const problems: string[] = [];
@@ -76,6 +76,8 @@ const button = (name: string | RegExp, p: Any = page) => p.getByRole('button', {
 /** The button moves with the voice, so do not wait for it to hold still. */
 const tapOrb = () => page.getByTestId('orb').click({ force: true });
 const go = async (to: string, p: Any = page) => p.goto(url + to);
+/** Feedback is split into three parts. */
+const part = (name: string) => page.getByRole('radio', { name }).click();
 const assert = (ok: unknown, message: string) => {
   if (!ok) throw new Error(message);
 };
@@ -102,11 +104,15 @@ async function test(name: string, run: () => Promise<void>) {
 
 await test('Onboarding explains processing and asks before anything is recorded', async () => {
   await go('/');
+  await page.getByTestId('begin').waitFor();
+  await shot('00-opening');
+  await page.getByTestId('begin').click();
   await page.getByTestId('agree').waitFor();
   await see('What happens to your voice');
   await shot('01-consent');
   assert((await h.db.userProfile.findFirstOrThrow()).consentAt === null, 'consent was recorded before anyone agreed');
   await go('/talk?mode=CONVERSATION&subject=food');
+  await page.getByTestId('begin').click();
   await page.getByTestId('agree').waitFor();
   assert((await h.db.speakingSession.count()) === 0, 'a session began without consent');
   await page.getByLabel('What should your partner call you?').fill('Asha');
@@ -138,11 +144,13 @@ await test('A spoken conversation, from the first line to feedback', async () =>
   await page.waitForURL(/\/session\//, { timeout: 60_000 });
   firstSession = page.url().split('/').pop()!;
   await see(EVALUATION.summary);
-  await see('Where you hesitated');
-  await see(/You stopped for/);
   if (!process.env.E2E_WAV) await see('yesterday I went to the office');
   assert(!(await page.getByText('Invented by the model.').count()), 'a correction of something never said was shown');
   await shot('05-feedback');
+  await part('Your speech');
+  await see('Where you hesitated');
+  await see(/You stopped for/);
+  await shot('05-speech');
 });
 
 await test('Hesitation is part of the feedback, and typed answers work too', async () => {
@@ -323,6 +331,7 @@ await test('Recordings are kept only when asked, can be played, and can be delet
   await page.waitForTimeout(SPEAK_MS);
   await tapOrb();
   await page.waitForURL(/\/session\//, { timeout: 60_000 });
+  await part('Your speech');
   await button('Transcript').click();
   await button('Play my recording').click();
   await button('Stop').waitFor();
@@ -345,11 +354,12 @@ await test('History can be exported, transcripts deleted, and everything erased'
   await see(/Transcripts of \d+ sessions deleted/);
   assert(!(await h.db.conversationMessage.count({ where: { text: { not: '' } } })), 'some words are still stored');
   await go(`/session/${firstSession}`);
-  await see('Scores');
+  await part('Scores');
+  await see('Grammar');
   await go('/privacy');
   await button(/^Delete everything/).click();
   await page.getByRole('button', { name: 'Delete everything', exact: true }).last().click();
-  await page.getByTestId('agree').waitFor();
+  await page.getByTestId('begin').waitFor();
   assert(!(await h.db.speakingSession.count()), 'sessions survived the deletion');
 });
 
@@ -357,8 +367,11 @@ if (shots) {
   await test('Wide screen', async () => {
     const wide = await (await browser.newContext({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 2 })).newPage();
     await go('/', wide);
-    await wide.getByTestId('agree').or(wide.getByTestId('start-speaking')).first().waitFor();
-    if (await wide.getByTestId('agree').count()) await wide.getByTestId('agree').click();
+    await wide.getByTestId('begin').or(wide.getByTestId('start-speaking')).first().waitFor();
+    if (await wide.getByTestId('begin').count()) {
+      await wide.getByTestId('begin').click();
+      await wide.getByTestId('agree').click();
+    }
     await wide.getByTestId('start-speaking').waitFor();
     await shot('16-wide', wide);
   });

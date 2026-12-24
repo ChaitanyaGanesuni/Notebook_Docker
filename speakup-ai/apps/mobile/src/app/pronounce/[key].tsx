@@ -9,9 +9,11 @@ import { deviceSettings } from '@/lib/settings';
 import type { AudioClip } from '@/lib/localStore.types';
 import { discardClip } from '@/lib/upload';
 import { Button, Card, Icon, IconButton, Loading, Notice, Screen, T, type IconName } from '@/ui';
-import { Orb } from '@/ui/Orb';
+import { Rise } from '@/ui/motion';
 import { PitchLine } from '@/ui/PitchLine';
-import { useColors } from '@/ui/theme';
+import { Sky } from '@/sky/Sky';
+import { Sun } from '@/ui/Sun';
+import { OnSky, radius, ROOM, useColors } from '@/ui/theme';
 import { hush, say } from '@/voice/speaker';
 import { MicError, useMicrophone } from '@/voice/useMicrophone';
 
@@ -59,6 +61,8 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
   const [clip, setClip] = useState<AudioClip | null>(null);
   const [busy, setBusy] = useState(false);
   const [comparing, setComparing] = useState(false);
+  const [tall, setTall] = useState(0);
+  const [sunAt, setSunAt] = useState(200);
   const [error, setError] = useState<{ text: string; blocked?: boolean } | null>(null);
   const stop = useRef<() => void>(() => undefined);
   const held = useRef<AudioClip | null>(null);
@@ -113,13 +117,15 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
 
   return (
     <>
-      <Card style={{ alignItems: 'center', gap: 14, paddingVertical: 26 }}>
+      <OnSky>
+      <View onLayout={(e) => setTall(e.nativeEvent.layout.height)} style={{ alignItems: 'center', gap: 16, paddingTop: 34, paddingBottom: 24, paddingHorizontal: 20, borderRadius: 32, overflow: 'hidden', backgroundColor: ROOM.bg }}>
+        <Sky light={0.08} voice={recording ? 'me' : busy ? 'waiting' : 'none'} horizon={sunAt + 48} sunSize={52} style={{ minHeight: tall }} />
         <Target item={item} />
         {item.ipa ? <T tone="inkSoft">{item.ipa}</T> : null}
         {item.tip ? <T v="small" tone="inkSoft" style={{ textAlign: 'center' }}>{item.tip}</T> : null}
         {item.intonation ? (
           <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <Icon name={item.intonation === 'RISING' ? 'arrow-up-right' : 'arrow-down-right'} tone="warm" />
+            <Icon name={item.intonation === 'RISING' ? 'arrow-up-right' : 'arrow-down-right'} size={22} tone="warm" />
             <T v="small" style={{ flexShrink: 1 }}>{item.intonation === 'RISING' ? 'Let your voice climb at the end. Follow this arrow: the computer voice does not always do it.' : 'Let your voice fall at the end.'}</T>
           </View>
         ) : null}
@@ -127,18 +133,19 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
           <SayButton text={plain} label="Listen" />
           <SayButton text={plain} slow label="Slowly" icon="clock" />
         </View>
-        <Orb testID="orb" size={92} level={mic.level} mode={recording ? 'listening' : busy || mic.state !== 'idle' ? 'busy' : 'idle'} label={recording ? 'Finish' : 'Say it'} onPress={recording ? () => stop.current() : () => void record()} disabled={busy} />
-        <T testID="status" v="label" tone="inkSoft" accessibilityLiveRegion="polite" style={{ marginTop: -14 }}>{recording ? 'Say it now' : busy ? 'Checking' : result || clip ? 'Say it again' : 'Tap and say it'}</T>
+        <View onLayout={(e) => setSunAt(e.nativeEvent.layout.y)} style={{ paddingTop: 6 }}><Sun testID="orb" size={96} level={mic.level} mode={recording ? 'listening' : busy || mic.state !== 'idle' ? 'busy' : 'idle'} label={recording ? 'Finish' : 'Say it'} onPress={recording ? () => stop.current() : () => void record()} disabled={busy} /></View>
+        <T testID="status" v="strong" accessibilityLiveRegion="polite">{recording ? 'Say it now' : busy ? 'Checking' : result || clip ? 'Say it again' : 'Tap and say it'}</T>
         {clip && !busy && !recording ? (
           <View style={{ flexDirection: 'row', gap: 10, alignSelf: 'stretch' }}>
             <Button kind="secondary" icon="play" label="Play mine" onPress={() => void playSound(clip.uri)} style={{ flex: 1 }} />
             <Button kind="secondary" icon="repeat" label="Compare" onPress={() => void compare()} busy={comparing} style={{ flex: 1 }} />
           </View>
         ) : null}
-      </Card>
+      </View>
+      </OnSky>
       {error ? <Notice kind="bad" action={error.blocked && Platform.OS !== 'web' ? { label: 'Open settings', onPress: () => void Linking.openSettings() } : undefined}>{error.text}</Notice> : null}
       {busy && !error ? <Loading label="Checking" /> : null}
-      {result ? <Result r={result} /> : null}
+      {result ? <Rise key={result.id}><Result r={result} /></Rise> : null}
     </>
   );
 }
@@ -147,15 +154,15 @@ function Practice({ item, setKey, day }: { item: Item; setKey?: string; day?: nu
 function Target({ item }: { item: Item }) {
   const parts = item.text.split('*');
   return (
-    <T v="title" accessibilityLabel={plainSentence(item.text)} style={{ textAlign: 'center' }}>
-      {parts.map((p, i) => (i % 2 ? <T key={i} v="title" style={{ textDecorationLine: 'underline' }}>{p}</T> : <T key={i} v="title" tone={parts.length > 1 ? 'inkSoft' : 'ink'}>{p}</T>))}
+    <T v="hero" accessibilityLabel={plainSentence(item.text)} style={{ textAlign: 'center' }}>
+      {parts.map((p, i) => (i % 2 ? <T key={i} v="hero" style={{ textDecorationLine: 'underline', textDecorationColor: '#FFB04E' }}>{p}</T> : <T key={i} v="hero" tone={parts.length > 1 ? 'inkSoft' : 'ink'}>{p}</T>))}
     </T>
   );
 }
 
 const VERDICT: Record<AssessedWord['verdict'], { icon: IconName; tone: 'good' | 'warn' | 'bad' | 'inkSoft'; text: string }> = {
   CLEAR: { icon: 'check', tone: 'good', text: 'clear' },
-  DIFFERENT: { icon: 'refresh-cw', tone: 'warn', text: 'heard differently' },
+  DIFFERENT: { icon: 'arrows-clockwise', tone: 'warn', text: 'heard differently' },
   MISSING: { icon: 'minus', tone: 'bad', text: 'not heard' },
   EXTRA: { icon: 'plus', tone: 'inkSoft', text: 'extra' },
 };
@@ -171,7 +178,7 @@ function Result({ r }: { r: PronunciationDto }) {
         {r.words.map((w, i) => {
           const v = VERDICT[w.verdict];
           return (
-            <View key={i} accessible accessibilityLabel={`${w.word}: ${v.text}${w.heardAs ? `, heard as ${w.heardAs}` : ''}`} style={{ borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8, backgroundColor: v.tone === 'inkSoft' ? c.sunken : c[`${v.tone}Soft`], gap: 2 }}>
+            <View key={i} accessible accessibilityLabel={`${w.word}: ${v.text}${w.heardAs ? `, heard as ${w.heardAs}` : ''}`} style={{ borderRadius: radius.m, paddingHorizontal: 14, paddingVertical: 10, backgroundColor: v.tone === 'inkSoft' ? c.sunken : c[`${v.tone}Soft`], gap: 2 }}>
               <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}><Icon name={v.icon} size={14} tone={v.tone} /><T v="strong">{w.word}</T>{w.accuracy !== undefined ? <T v="label" tone="inkSoft">{Math.round(w.accuracy)}</T> : null}</View>
               {w.heardAs ? <T v="small" tone="inkSoft">heard “{w.heardAs}”</T> : null}
               {w.phonemes?.length ? <T v="small" tone="inkSoft">{w.phonemes.map((p) => `${p.symbol} ${Math.round(p.accuracy)}`).join('  ')}</T> : null}

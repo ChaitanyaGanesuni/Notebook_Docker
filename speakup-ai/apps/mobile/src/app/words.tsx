@@ -5,6 +5,7 @@ import { SayButton } from '@/features/AudioButton';
 import { api, messageOf } from '@/lib/api';
 import { useRefreshAll, useVocabulary } from '@/lib/queries';
 import { Button, Card, Choices, Failed, Field, IconButton, Loading, Notice, Screen, T } from '@/ui';
+import { Banner } from '@/ui/Banner';
 
 const STATUS = [{ value: 'NEW', label: 'New' }, { value: 'LEARNING', label: 'Learning' }, { value: 'KNOWN', label: 'Known' }] as const;
 
@@ -32,7 +33,7 @@ export default function Words() {
     }
   };
   return (
-    <Screen back title="Your words" subtitle="Collected from your feedback. Your partner tries to bring them into conversations." right={<IconButton icon={adding ? 'x' : 'plus'} label={adding ? 'Cancel' : 'Add a word'} onPress={() => setAdding(!adding)} />}>
+    <Screen hero={<Banner back motif="words" title="Your words" subtitle="Collected from your feedback. Your partner tries to bring them into conversations." right={<IconButton filled icon={adding ? 'x' : 'plus'} label={adding ? 'Cancel' : 'Add a word'} onPress={() => setAdding(!adding)} />} />}>
       {error ? <Notice kind="bad">{error}</Notice> : null}
       {adding ? (
         <Card>
@@ -58,7 +59,7 @@ function Word({ w, act }: { w: VocabularyDto; act: (job: () => Promise<unknown>)
           <T v="label" tone="inkFaint">{w.timesUsed ? `You have used it ${w.timesUsed} ${w.timesUsed === 1 ? 'time' : 'times'} while speaking` : 'Not used yet while speaking'}</T>
         </View>
         <SayButton text={w.example ? `${w.term}. ${w.example}` : w.term} />
-        <IconButton icon="trash-2" size={18} tone="inkSoft" label={`Remove ${w.term}`} onPress={() => void act(() => api.json('DELETE', `/vocabulary/${w.id}`))} />
+        <IconButton icon="trash" size={19} tone="inkSoft" label={`Remove ${w.term}`} onPress={() => void act(() => api.json('DELETE', `/vocabulary/${w.id}`))} />
       </View>
       <Choices label={`Status of ${w.term}`} options={STATUS} value={w.status} onChange={(status) => void act(() => api.json('PATCH', `/vocabulary/${w.id}`, { status }))} />
     </Card>

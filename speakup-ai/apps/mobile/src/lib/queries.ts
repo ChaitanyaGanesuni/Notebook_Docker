@@ -8,7 +8,7 @@ export const useOnline = () => useSyncExternalStore(api.subscribe, api.isReachab
 
 export const useDashboard = (days: 7 | 15 | 30 = 7) => useQuery({ queryKey: ['dashboard', days], queryFn: () => cached(`dashboard:${days}`, () => api.get<DashboardDto>(`/dashboard?days=${days}`)) });
 export const usePlan = () => useQuery({ queryKey: ['plan'], queryFn: () => cached('plan', () => api.get<PlanDto>('/plan')) });
-export const useLesson = (day: number | 'today') => useQuery({ queryKey: ['lesson', day], queryFn: () => cached(`lesson:${day}`, () => api.get<LessonDto>(day === 'today' ? '/plan/today' : `/plan/days/${day}`)) });
+export const useLesson = (day: number | 'today' | null) => useQuery({ enabled: day !== null, queryKey: ['lesson', day], queryFn: () => cached(`lesson:${day}`, () => api.get<LessonDto>(day === 'today' ? '/plan/today' : `/plan/days/${day}`)) });
 export const useProviders = () => useQuery({ queryKey: ['providers'], queryFn: () => cached('providers', () => api.get<ProviderSettingsDto>('/providers')), staleTime: 60_000 });
 export const useVocabulary = () => useQuery({ queryKey: ['vocabulary'], queryFn: () => cached('vocabulary', () => api.get<VocabularyDto[]>('/vocabulary')) });
 export const usePronunciationFocus = () => useQuery({ queryKey: ['focus'], queryFn: () => cached('focus', () => api.get<{ words: string[]; assessor: string | null }>('/pronunciation/focus')) });

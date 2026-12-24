@@ -78,7 +78,7 @@ function Test({ p }: { p: ProviderDto }) {
   };
   return (
     <View style={{ gap: 8, paddingLeft: 36, paddingBottom: 8 }}>
-      <Button kind="secondary" label="Test it now" busy={state.busy} onPress={() => void run()} style={{ alignSelf: 'flex-start', minHeight: 44 }} />
+      <Button kind="secondary" label="Test it now" busy={state.busy} small onPress={() => void run()} style={{ alignSelf: 'flex-start' }} />
       {state.result ? <Notice kind={state.result.ok ? 'good' : 'bad'}>{state.result.ok ? `Answered in ${(state.result.ms / 1000).toFixed(1)} s: “${state.result.message}”` : state.result.message}</Notice> : null}
     </View>
   );

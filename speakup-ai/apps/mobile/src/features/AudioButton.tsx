@@ -46,11 +46,11 @@ export function RecordingButton({ messageId }: { messageId: string }) {
     }
     if (live.current) setState('idle');
   };
-  return <IconButton icon={state === 'playing' ? 'square' : 'play'} size={18} filled label={state === 'playing' ? 'Stop' : 'Play my recording'} onPress={() => void toggle()} />;
+  return <IconButton icon={state === 'playing' ? 'stop' : 'play'} size={18} filled label={state === 'playing' ? 'Stop' : 'Play my recording'} onPress={() => void toggle()} />;
 }
 
 /** Reads a phrase aloud with the partner's voice. */
-export function SayButton({ text, slow, label, icon = 'volume-2' }: { text: string; slow?: boolean; label?: string; icon?: IconName }) {
+export function SayButton({ text, slow, label, icon = 'speaker-high' }: { text: string; slow?: boolean; label?: string; icon?: IconName }) {
   const [busy, setBusy] = useState(false);
   const ask = useAsk();
   const live = useRef(true);

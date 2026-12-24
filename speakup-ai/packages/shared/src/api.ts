@@ -79,6 +79,8 @@ export interface SessionDto {
   speakingMs: number;
   wordCount: number;
   overall: number | null;
+  /** The shape of the learner's voice over the session, 0..100. Empty when nothing was recorded. */
+  voiceprint: number[];
 }
 
 export interface SessionDetailDto extends SessionDto {

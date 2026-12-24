@@ -3,7 +3,7 @@ import {
   type CreateSessionBody, type FinishDto, type SessionFeedback, type SpeechMetricsResult, type StreamEvent, type TimedWord,
 } from '@speakup/shared';
 import { decodeAudio, SAMPLE_RATE, type DecodedAudio } from '../audio/decode';
-import { detectSpeech, voicedMs } from '../audio/vad';
+import { detectSpeech, voicedMs, voiceprint } from '../audio/vad';
 import type { Learner } from '../auth/tokens';
 import { evaluateSession, writeInterviewReport, type EvaluationInput } from '../coaching/evaluate';
 import { dialogueSystem, openingInstruction } from '../coaching/prompts';
@@ -132,7 +132,7 @@ export class SessionService {
     const [context, pref] = await Promise.all([learnerContext(db, user), preferenceFor(db, user.id, 'LLM')]);
     const system = dialogueSystem(session.mode, session.subjectKey, { ...context, difficulty: session.difficulty });
     // The instruction stays first on every turn, which keeps the prefix stable for provider caching.
-    const messages: ChatMessage[] = [{ role: 'user', content: openingInstruction(session.mode) }, ...history.map((m): ChatMessage => ({ role: m.role === 'USER' ? 'user' : 'assistant', content: m.text }))];
+    const messages: ChatMessage[] = [{ role: 'user', content: openingInstruction(session.mode, session.prompt) }, ...history.map((m): ChatMessage => ({ role: m.role === 'USER' ? 'user' : 'assistant', content: m.text }))];
 
     for (const { provider, model } of preferred(providers.llm, pref)) {
       let text = '';
@@ -175,7 +175,8 @@ export class SessionService {
       });
     }
     const heard = decoded ? await this.transcribe(user, decoded, input.clientTranscript) : { text: (input.text ?? input.clientTranscript)!.trim(), words: [] as TimedWord[], confidence: null, source: input.text ? 'typed' : 'device' };
-    const metrics = computeSpeechMetrics({ text: heard.text, words: heard.words, segments: decoded && detectSpeech(decoded.samples), durationMs: decoded?.durationMs, promptToRecordingMs: decoded ? input.gapMs : undefined });
+    const segments = decoded && detectSpeech(decoded.samples);
+    const metrics = computeSpeechMetrics({ text: heard.text, words: heard.words, segments, voiceprint: decoded && voiceprint(decoded.samples, segments!), durationMs: decoded?.durationMs, promptToRecordingMs: decoded ? input.gapMs : undefined });
 
     const keep = input.audio && user.profile.storeAudio ? await store.save(user.id, input.audio.data, input.audio.mime) : null;
     const last = await db.conversationMessage.aggregate({ where: { sessionId: session.id }, _max: { seq: true } });

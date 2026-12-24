@@ -22,6 +22,7 @@ describe('Before the first recording', () => {
   it('says where voice and words go, and records consent only when they agree', async () => {
     server.on('GET', '/me', { json: { ...ME, profile: { ...ME.profile, displayName: 'there', consentAt: null } } });
     await show(<Start />);
+    await press('Begin');
     await screen.findByText('Whisper on this server. It does not leave your server.');
     await screen.findByText('Sent to Groq.');
     expect(server.calls('PATCH', /me/).some((c) => c.json?.consent)).toBe(false);

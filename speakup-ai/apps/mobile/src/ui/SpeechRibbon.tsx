@@ -2,36 +2,29 @@ import { LONG_PAUSE_MS, type SpeechMetricsResult } from '@speakup/shared';
 import { View } from 'react-native';
 import { T } from './index';
 import { useColors } from './theme';
+import { Voiceprint } from './Voiceprint';
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 
-/** One answer drawn to scale: solid where there was voice, open where there was not. Long pauses carry their length. */
-export function SpeechRibbon({ metrics: m }: { metrics: SpeechMetricsResult }) {
+/** One answer from its first to its last word: the shape of the voice, with the length of every long silence written into it. */
+export function SpeechRibbon({ metrics: m, animate }: { metrics: SpeechMetricsResult; animate?: boolean }) {
   const c = useColors();
   if (m.timingSource === 'NONE' || m.speakingMs < 1000) return null;
-  const pieces: { voice: boolean; ms: number; long?: boolean }[] = [];
-  let at = m.voiceStartMs;
-  for (const p of m.pauses) {
-    pieces.push({ voice: true, ms: Math.max(1, p.startMs - at) }, { voice: false, ms: p.durationMs, long: p.isLong });
-    at = p.startMs + p.durationMs;
-  }
-  pieces.push({ voice: true, ms: Math.max(1, m.voiceStartMs + m.speakingMs - at) });
   const long = m.pauses.filter((p) => p.isLong);
   const summary = long.length ? `${long.length} ${long.length === 1 ? 'pause' : 'pauses'} over ${seconds(LONG_PAUSE_MS)}. The longest was ${seconds(m.longestPauseMs)}.` : 'No long pauses.';
-
+  // Sessions from before voiceprints were stored are drawn from their pauses alone, at one height.
+  const shape = m.voiceprint?.length ? m.voiceprint : Array.from({ length: 120 }, (_, i) => {
+    const at = m.voiceStartMs + ((i + 0.5) / 120) * m.speakingMs;
+    return m.pauses.some((p) => at >= p.startMs && at < p.startMs + p.durationMs) ? 0 : 45;
+  });
   return (
-    <View accessible accessibilityLabel={`You spoke for ${seconds(m.speakingMs)}. ${summary}`} style={{ gap: 4 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', height: 22, gap: 2 }}>
-        {pieces.map((p, i) =>
-          p.voice ? (
-            <View key={i} style={{ flex: p.ms, minWidth: 3, height: 12, borderRadius: 4, backgroundColor: c.series }} />
-          ) : (
-            <View key={i} style={{ flex: p.ms, minWidth: p.long ? 34 : 3, height: 22, alignItems: 'center', justifyContent: 'center' }}>
-              {p.long ? <T v="label" tone="warm" numberOfLines={1} style={{ fontSize: 12, lineHeight: 16 }}>{seconds(p.ms)}</T> : null}
-            </View>
-          ),
-        )}
-      </View>
+    <View accessible accessibilityLabel={`You spoke for ${seconds(m.speakingMs)}. ${summary}`}>
+      <Voiceprint values={shape} height={56} animate={animate} />
+      {long.map((p) => (
+        <View key={p.startMs} style={{ position: 'absolute', top: 0, bottom: 0, left: `${((p.startMs - m.voiceStartMs) / m.speakingMs) * 100}%`, width: `${(p.durationMs / m.speakingMs) * 100}%`, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ backgroundColor: c.surface, paddingHorizontal: 5, borderRadius: 8 }}><T v="label" tone="warm" numberOfLines={1} style={{ fontSize: 12.5, lineHeight: 17 }}>{seconds(p.durationMs)}</T></View>
+        </View>
+      ))}
     </View>
   );
 }

@@ -7,3 +7,5 @@ export * from './curriculum';
 export * from './pronunciation';
 export * from './adaptive';
 export * from './api';
+export * from './diff';
+export * from './voiceprint';

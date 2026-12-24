@@ -1,20 +1,39 @@
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { messageOf } from '@/lib/api';
 import { normalizeServerUrl } from '@/lib/serverUrl';
 import { useSession } from '@/lib/session';
-import { Button, Card, Choices, Field, Notice, Screen, T } from '@/ui';
+import { Sky } from '@/sky/Sky';
+import { Button, Choices, Field, Notice, Screen, T } from '@/ui';
+import { Rise } from '@/ui/motion';
+import { useStatusBar } from '@/ui/statusBar';
+import { CONTENT_WIDTH, OnSky } from '@/ui/theme';
 
 export default function Welcome() {
   const { state } = useSession();
   return (
-    <Screen>
-      <View style={{ gap: 12, paddingTop: 40 }}>
-        <T v="hero">Stop translating.{'\n'}Start thinking.</T>
-        <T tone="inkSoft">SpeakUp is a place to practise spoken English every day, aloud, with someone who answers.</T>
-      </View>
+    <Screen hero={<Dawn />}>
       {state.phase === 'signIn' ? <SignInForm /> : <ConnectForm problem={state.phase === 'connect' ? state.problem : undefined} />}
     </Screen>
+  );
+}
+
+function Dawn() {
+  const insets = useSafeAreaInsets();
+  const { height: window } = useWindowDimensions();
+  useStatusBar('dark');
+  const height = Math.max(380, window * 0.52) + insets.top;
+  return (
+    <OnSky>
+      <View style={{ height, overflow: 'hidden' }}>
+        <Sky light={0.12} horizon={height - 120} sunSize={78} />
+        <View style={{ alignSelf: 'center', width: '100%', maxWidth: CONTENT_WIDTH + 40, paddingHorizontal: 24, paddingTop: insets.top + 44, gap: 14 }}>
+          <Rise><T v="display" style={{ fontSize: 52, lineHeight: 56 }}>SpeakUp</T></Rise>
+          <Rise index={3}><T tone="inkSoft" style={{ fontSize: 17.5, lineHeight: 26, maxWidth: 420 }}>Your English speaking coach. It lives on your own server.</T></Rise>
+        </View>
+      </View>
+    </OnSky>
   );
 }
 
@@ -37,13 +56,13 @@ function ConnectForm({ problem }: { problem?: string }) {
     setBusy(false);
   };
   return (
-    <Card>
-      <T v="heading">Connect to your server</T>
+    <View style={{ gap: 16 }}>
+      <T v="title">Connect to your server</T>
       <T v="small" tone="inkSoft">SpeakUp keeps your sessions and AI keys on a server you run. Start it, then enter its address. On a phone, use your computer’s address on the same Wi-Fi.</T>
       <Field label="Server address" value={address} onChangeText={setAddress} placeholder="192.168.1.20:4000" autoCapitalize="none" autoCorrect={false} keyboardType="url" returnKeyType="go" onSubmitEditing={() => void go()} />
       {error ? <Notice kind="bad">{error}</Notice> : null}
       <Button label="Connect" onPress={() => void go()} busy={busy} />
-    </Card>
+    </View>
   );
 }
 
@@ -67,10 +86,10 @@ function SignInForm() {
     }
   };
   return (
-    <Card>
+    <View style={{ gap: 16 }}>
       {personal ? (
         <>
-          <T v="heading">Enter your access code</T>
+          <T v="title">Enter your access code</T>
           <T v="small" tone="inkSoft">It is the PERSONAL_ACCESS_CODE in your server’s settings file.</T>
           <Field label="Access code" value={form.accessCode} onChangeText={set('accessCode')} secureTextEntry autoCapitalize="none" onSubmitEditing={() => void go()} />
         </>
@@ -85,6 +104,6 @@ function SignInForm() {
       {error ? <Notice kind="bad">{error}</Notice> : null}
       <Button label={!personal && mode === 'register' ? 'Create account' : 'Sign in'} onPress={() => void go()} busy={busy} />
       <Button kind="quiet" label="Use a different server" onPress={changeServer} />
-    </Card>
+    </View>
   );
 }

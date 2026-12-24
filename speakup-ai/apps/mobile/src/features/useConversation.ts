@@ -13,6 +13,8 @@ import { finishSession, type FinishStage } from './finish';
 export interface ConversationParams {
   mode: SessionMode;
   subjectKey: string;
+  /** The question they picked, for the partner to open with. */
+  prompt?: string;
   lessonDay?: number;
   activity?: ActivityKind;
 }
@@ -30,6 +32,13 @@ interface State {
   notice: string | null;
   stage: FinishStage | null;
   silent: boolean;
+  /** How far the partner's voice has come in the current line, in words. Null when all of it was heard. */
+  voiced: Voiced | null;
+}
+export interface Voiced {
+  before: number;
+  words: string[];
+  ms: number;
 }
 type Action =
   | { type: 'phase'; phase: Phase }
@@ -39,21 +48,27 @@ type Action =
   | { type: 'failed'; message: string; retry: Retry | null; micBlocked?: boolean }
   | { type: 'notice'; text: string | null }
   | { type: 'stage'; stage: FinishStage }
-  | { type: 'silent' };
+  | { type: 'silent' }
+  | { type: 'voice'; sentence: string; ms: number }
+  | { type: 'voiceOver' };
 
-const START: State = { phase: 'opening', messages: [], draft: '', error: null, notice: null, stage: null, silent: false };
+const START: State = { phase: 'opening', messages: [], draft: '', error: null, notice: null, stage: null, silent: false, voiced: null };
+const wordsOf = (t: string) => t.split(/\s+/).filter(Boolean);
+const NOT_YET: Voiced = { before: 0, words: [], ms: 0 };
 const add = (list: MessageDto[], m: MessageDto) => (list.some((x) => x.id === m.id) ? list : [...list, m]);
 
 export function conversationReducer(s: State, a: Action): State {
   switch (a.type) {
-    case 'phase': return { ...s, phase: a.phase, error: null, ...(a.phase === 'listening' || a.phase === 'sending' ? { notice: null } : {}) };
+    case 'phase': return { ...s, phase: a.phase, error: null, ...(a.phase === 'listening' || a.phase === 'ready' || a.phase === 'paused' ? { voiced: null } : {}), ...(a.phase === 'listening' || a.phase === 'sending' ? { notice: null } : {}) };
     case 'heard': return { ...s, messages: add(s.messages, a.message), phase: 'thinking', draft: '' };
-    case 'delta': return { ...s, draft: s.draft + a.text };
+    case 'delta': return { ...s, draft: s.draft + a.text, voiced: s.draft ? s.voiced : NOT_YET };
+    case 'voice': return { ...s, voiced: { before: s.voiced ? s.voiced.before + s.voiced.words.length : 0, words: wordsOf(a.sentence), ms: a.ms } };
+    case 'voiceOver': return { ...s, voiced: null };
     case 'replied': return { ...s, messages: add(s.messages, a.message), draft: '' };
-    case 'failed': return { ...s, phase: a.retry ? 'failed' : 'ready', draft: '', error: { message: a.message, retry: a.retry, micBlocked: a.micBlocked } };
+    case 'failed': return { ...s, voiced: null, phase: a.retry ? 'failed' : 'ready', draft: '', error: { message: a.message, retry: a.retry, micBlocked: a.micBlocked } };
     case 'notice': return { ...s, notice: a.text };
     case 'stage': return { ...s, stage: a.stage };
-    case 'silent': return { ...s, silent: true };
+    case 'silent': return { ...s, silent: true, voiced: null };
   }
 }
 
@@ -114,7 +129,7 @@ export function useConversation(params: ConversationParams, onFinished: (r: Fini
   const follow = useCallback(
     async (events: AsyncGenerator<StreamEvent>, retry: Retry) => {
       const sentences = createSentenceBuffer();
-      const speaker = createUtterance({ onStart: () => phase.current === 'thinking' || phase.current === 'opening' ? go('speaking') : undefined });
+      const speaker = createUtterance({ onStart: () => phase.current === 'thinking' || phase.current === 'opening' ? go('speaking') : undefined, onSentence: (sentence, ms) => dispatch({ type: 'voice', sentence, ms }) });
       voice.current = speaker;
       let replied = false;
       try {
@@ -145,6 +160,7 @@ export function useConversation(params: ConversationParams, onFinished: (r: Fini
       const { endedAt, audible } = await speaker.finish();
       if (voice.current !== speaker) return;
       voice.current = null;
+      dispatch({ type: 'voiceOver' });
       partnerEndedAt.current = audible ? endedAt : null;
       if (!audible) dispatch({ type: 'silent' });
       if (phase.current !== 'speaking' && phase.current !== 'thinking' && phase.current !== 'opening') return;
@@ -160,17 +176,17 @@ export function useConversation(params: ConversationParams, onFinished: (r: Fini
     await follow(api.stream(`/sessions/${session.current!.id}/reply`, {}, abort.current.signal), 'reply');
   }, [follow, go, state.messages.length]);
 
-  const { mode, subjectKey, lessonDay, activity } = params;
+  const { mode, subjectKey, prompt, lessonDay, activity } = params;
   const open = useCallback(async () => {
     go('opening');
     try {
-      session.current = await api.json<SessionDto>('POST', '/sessions', { mode, subjectKey, lessonDay, activity, clientId: clientId.current });
+      session.current = await api.json<SessionDto>('POST', '/sessions', { mode, subjectKey, prompt, lessonDay, activity, clientId: clientId.current });
     } catch (err) {
       return fail(err, 'open');
     }
     if (abort.current.signal.aborted) return;
     await follow(api.stream(`/sessions/${session.current.id}/reply`, {}, abort.current.signal), 'reply');
-  }, [activity, fail, follow, go, lessonDay, mode, subjectKey]);
+  }, [activity, fail, follow, go, lessonDay, mode, prompt, subjectKey]);
 
   const send = useCallback(async () => {
     const turn = pending.current!;

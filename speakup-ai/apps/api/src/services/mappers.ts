@@ -36,6 +36,7 @@ export const toSession = (s: SessionRow): SessionDto => ({
   speakingMs: s.speakingMs,
   wordCount: s.wordCount,
   overall: s.evaluation?.overall ?? null,
+  voiceprint: (s.evaluation?.feedback as unknown as SessionFeedback | undefined)?.metrics.voiceprint ?? [],
 });
 
 export const toSessionDetail = (s: SessionDetailRow): SessionDetailDto => ({

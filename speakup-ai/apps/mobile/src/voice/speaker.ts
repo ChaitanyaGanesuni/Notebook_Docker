@@ -49,9 +49,13 @@ function speakOnDevice(text: string, rate: number, onStart: () => void): Playing
   };
 }
 
+/** A device voice does not say how long it will take. About 14 characters a second is close enough to follow along. */
+const estimateMs = (text: string, rate: number) => (text.length * 70) / rate;
+
 /** Speaks sentences one after another. The next clip is fetched while the current one plays. */
-export function createUtterance(o: { onStart?: () => void; slow?: boolean } = {}): Utterance {
+export function createUtterance(o: { onStart?: () => void; /** Each sentence as it becomes audible, with how long it will take. */ onSentence?: (text: string, ms: number) => void; slow?: boolean } = {}): Utterance {
   const { voiceRate } = deviceSettings();
+  const rate = o.slow ? 0.7 : voiceRate;
   const abort = new AbortController();
   const fromServer = usesServerVoice();
   const queue: { text: string; clip?: Promise<{ uri: string; release: () => void } | null> }[] = [];
@@ -61,8 +65,9 @@ export function createUtterance(o: { onStart?: () => void; slow?: boolean } = {}
   let audible = false;
   let started = false;
   let wake: () => void = () => undefined;
-  const begin = () => {
+  const begin = (text: string, rate: number, ms: number | null) => {
     audible = true;
+    o.onSentence?.(text, ms ?? estimateMs(text, rate));
     if (started) return;
     started = true;
     o.onStart?.();
@@ -94,12 +99,12 @@ export function createUtterance(o: { onStart?: () => void; slow?: boolean } = {}
         return;
       }
       if (clip) {
-        playing = play({ uri: clip.uri }, begin);
+        playing = play({ uri: clip.uri }, (ms) => begin(next.text, 1, ms));
         const heard = await playing.done;
         clip.release();
         if (heard || cancelled) continue;
       }
-      playing = speakOnDevice(next.text, o.slow ? 0.7 : voiceRate, begin);
+      playing = speakOnDevice(next.text, rate, () => begin(next.text, rate, null));
       await playing.done;
     }
   })().catch(() => undefined);

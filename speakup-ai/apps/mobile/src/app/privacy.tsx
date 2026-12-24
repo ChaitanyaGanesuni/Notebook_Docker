@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Switch } from 'react-native';
 import { WhoProcesses } from '@/features/processing';
 import { api, messageOf } from '@/lib/api';
 import { useRefreshAll } from '@/lib/queries';
 import { saveFile } from '@/lib/saveFile';
 import { useMe, useSession } from '@/lib/session';
-import { Card, Choices, List, Notice, Row, Screen, Section, T, useAsk } from '@/ui';
+import { Card, Choices, List, Notice, Row, Screen, Section, T, Toggle, useAsk } from '@/ui';
 
 const RETENTION = [{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }] as const;
 
@@ -51,20 +50,20 @@ export default function Privacy() {
         <T v="small" tone="inkFaint">Third-party services have their own rules for what they keep. Your keys for them stay on the server and never reach this app.</T>
       </Section>
       <Section title="Recordings">
-        <List><Row title="Keep my recordings" detail={p.storeAudio ? 'Stored on your server so you can listen again' : 'Off: each recording is deleted as soon as it is processed'} right={<Switch accessibilityLabel="Keep my recordings" value={p.storeAudio} onValueChange={(v) => void keepAudio(v)} />} last /></List>
+        <List><Row title="Keep my recordings" detail={p.storeAudio ? 'Stored on your server so you can listen again' : 'Off: each recording is deleted as soon as it is processed'} right={<Toggle label="Keep my recordings" value={p.storeAudio} onChange={(v) => void keepAudio(v)} />} last /></List>
         {p.storeAudio ? <Card><T v="label" tone="inkSoft">Delete each one after</T><Choices label="Delete recordings after" options={RETENTION} value={p.audioRetentionDays as 7 | 30 | 90} onChange={(audioRetentionDays) => void attempt(async () => updateProfile({ audioRetentionDays }))} /></Card> : null}
       </Section>
       <Section title="Take your history with you">
         <List>
-          <Row icon="download" title="Export everything" detail="JSON: sessions, transcripts, scores, words, plan" onPress={() => void download('json')} chevron={false} />
-          <Row icon="grid" title="Export sessions as a table" detail="CSV: opens in Excel or Google Sheets" onPress={() => void download('csv')} chevron={false} last />
+          <Row icon="export" title="Export everything" detail="JSON: sessions, transcripts, scores, words, plan" onPress={() => void download('json')} chevron={false} />
+          <Row icon="table" title="Export sessions as a table" detail="CSV: opens in Excel or Google Sheets" onPress={() => void download('csv')} chevron={false} last />
         </List>
       </Section>
       <Section title="Delete">
         <List>
-          <Row icon="mic-off" title="Delete all recordings" chevron={false} onPress={() => void confirmed('Delete all recordings?', 'Transcripts and scores stay.', 'Delete recordings', wipeAudio)} />
-          <Row icon="file-minus" title="Delete all transcripts" detail="Scores and numbers stay" chevron={false} onPress={() => void confirmed('Delete all transcripts?', 'Everything you said is removed, with its quotes in the feedback, your pronunciation attempts and any unfinished conversation. Scores and numbers stay.', 'Delete transcripts', wipeTranscripts)} />
-          <Row icon="trash-2" title={isPersonal ? 'Delete everything' : 'Delete my account'} titleTone="bad" detail="Profile, plan, sessions, recordings and words" chevron={false} last onPress={() => void confirmed('Delete everything?', 'Your profile, plan, sessions, recordings and words are removed from the server for good. Export first if you want a copy.', 'Delete everything', () => attempt(deleteAccount))} />
+          <Row icon="microphone-slash" title="Delete all recordings" chevron={false} onPress={() => void confirmed('Delete all recordings?', 'Transcripts and scores stay.', 'Delete recordings', wipeAudio)} />
+          <Row icon="file-x" title="Delete all transcripts" detail="Scores and numbers stay" chevron={false} onPress={() => void confirmed('Delete all transcripts?', 'Everything you said is removed, with its quotes in the feedback, your pronunciation attempts and any unfinished conversation. Scores and numbers stay.', 'Delete transcripts', wipeTranscripts)} />
+          <Row icon="trash" title={isPersonal ? 'Delete everything' : 'Delete my account'} titleTone="bad" detail="Profile, plan, sessions, recordings and words" chevron={false} last onPress={() => void confirmed('Delete everything?', 'Your profile, plan, sessions, recordings and words are removed from the server for good. Export first if you want a copy.', 'Delete everything', () => attempt(deleteAccount))} />
         </List>
       </Section>
     </Screen>

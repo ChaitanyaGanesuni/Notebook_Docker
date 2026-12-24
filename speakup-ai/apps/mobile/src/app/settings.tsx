@@ -1,13 +1,13 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Switch } from 'react-native';
-import { LEVELS } from '../start';
+import { Platform } from 'react-native';
+import { LEVELS } from './start';
 import { SayButton } from '@/features/AudioButton';
 import { messageOf } from '@/lib/api';
 import { useProviders } from '@/lib/queries';
 import { useMe, useSession } from '@/lib/session';
 import { updateSettings, useSettings } from '@/lib/settings';
-import { Button, Card, Choices, Field, List, Notice, Row, Screen, Section, T, useAsk } from '@/ui';
+import { Button, Card, Choices, Field, List, Notice, Row, Screen, Section, T, Toggle, useAsk } from '@/ui';
 
 const listOf = (s: string) => s.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 20);
 
@@ -29,7 +29,7 @@ export default function Settings() {
   };
 
   return (
-    <Screen title="Settings">
+    <Screen back title="Settings">
       {error ? <Notice kind="bad">{error}</Notice> : null}
       <Section title="Practice">
         <Card>
@@ -38,15 +38,15 @@ export default function Settings() {
           <T v="label" tone="inkSoft">Daily goal</T>
           <Choices label="Daily goal" options={[{ value: 20, label: '20 min' }, { value: 25, label: '25 min' }, { value: 30, label: '30 min' }]} value={p.dailyMinutes} onChange={(dailyMinutes) => void save({ dailyMinutes })} />
         </Card>
-        <List><Row title="Adjust the level for me" detail="Moves up or down after three sessions that agree" right={<Switch accessibilityLabel="Adjust the level for me" value={p.autoDifficulty} onValueChange={(autoDifficulty) => void save({ autoDifficulty })} />} last /></List>
+        <List><Row title="Adjust the level for me" detail="Moves up or down after three sessions that agree" right={<Toggle label="Adjust the level for me" value={p.autoDifficulty} onChange={(autoDifficulty) => void save({ autoDifficulty })} />} last /></List>
       </Section>
 
       <AboutYou save={save} />
 
       <Section title="Microphone">
         <List>
-          <Row title="Listen automatically" detail="The microphone opens when your partner stops speaking" right={<Switch accessibilityLabel="Listen automatically" value={s.autoListen} onValueChange={(autoListen) => updateSettings({ autoListen })} />} />
-          <Row title="Live captions" detail={Platform.OS === 'web' ? 'Uses your browser’s speech service, which may send sound to its maker' : 'Uses your phone’s speech service, which may send sound to its maker'} right={<Switch accessibilityLabel="Live captions" value={s.captions} onValueChange={(captions) => updateSettings({ captions })} />} last />
+          <Row title="Listen automatically" detail="The microphone opens when your partner stops speaking" right={<Toggle label="Listen automatically" value={s.autoListen} onChange={(autoListen) => updateSettings({ autoListen })} />} />
+          <Row title="Live captions" detail={Platform.OS === 'web' ? 'Uses your browser’s speech service, which may send sound to its maker' : 'Uses your phone’s speech service, which may send sound to its maker'} right={<Toggle label="Live captions" value={s.captions} onChange={(captions) => updateSettings({ captions })} />} last />
         </List>
         <Card>
           <T v="label" tone="inkSoft">Send my answer</T>
@@ -72,8 +72,8 @@ export default function Settings() {
       <Section title="More">
         <List>
           <Row icon="cpu" title="AI providers" detail="Which services listen, think and speak" onPress={() => router.push('/providers')} />
-          <Row icon="shield" title="Privacy and your data" detail="What is kept, export, delete" onPress={() => router.push('/privacy')} />
-          <Row icon="log-out" title="Sign out" detail={`Server: ${serverUrl.replace(/^https?:\/\//, '')}`} onPress={() => void leave()} chevron={false} last />
+          <Row icon="shield-check" title="Privacy and your data" detail="What is kept, export, delete" onPress={() => router.push('/privacy')} />
+          <Row icon="sign-out" title="Sign out" detail={`Server: ${serverUrl.replace(/^https?:\/\//, '')}`} onPress={() => void leave()} chevron={false} last />
         </List>
       </Section>
     </Screen>

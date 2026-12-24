@@ -1,11 +1,13 @@
 import type { DayPointDto } from '@speakup/shared';
 import { useState } from 'react';
 import { Pressable, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import { Card, T } from '@/ui';
+import { useReveal } from '@/ui/motion';
 import { useColors } from '@/ui/theme';
 
-const HEIGHT = 150;
+const HEIGHT = 168;
 const PAD = { top: 10, bottom: 22, left: 34, right: 10 };
 
 export const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
@@ -16,7 +18,7 @@ export function niceMax(max: number): number {
   return [1, 2, 2.5, 5, 10].map((m) => m * unit).find((v) => v >= max)!;
 }
 
-/** Consecutive days with data share a line; a missed day breaks it, because nothing is known about that day. */
+/** Consecutive days with data share a solid line. Across a missed day only faint dashes run, because nothing is known about that day. */
 export function lineSegments(points: ({ x: number; y: number } | null)[]): { x: number; y: number }[][] {
   const out: { x: number; y: number }[][] = [];
   let run: { x: number; y: number }[] = [];
@@ -29,6 +31,10 @@ export function lineSegments(points: ({ x: number; y: number } | null)[]): { x: 
   }
   return out;
 }
+
+type Point = { x: number; y: number };
+/** The spaces between runs, from the last known point to the next one. */
+export const gapsBetween = (runs: Point[][]): [Point, Point][] => runs.slice(1).map((r, i) => [runs[i]!.at(-1)!, r[0]!]);
 
 export interface TrendProps {
   title: string;
@@ -66,6 +72,9 @@ export function Trend({ title, series, value, format, tick = format, kind = 'lin
     const at = e.nativeEvent.locationX - PAD.left;
     setPicked(Math.max(0, Math.min(series.length - 1, kind === 'bar' ? Math.floor(at / step) : Math.round(at / step))));
   };
+  // The data comes in from the left once; the axis stands still.
+  const reveal = useReveal(1300, 250);
+  const curtain = useAnimatedStyle(() => ({ width: PAD.left + (width - PAD.left) * reveal.get() }), [width]);
   const ticks = [0, top / 2, top];
   const every = Math.ceil(series.length / (width > 480 ? 7 : 4));
   const bar = Math.min(24, Math.max(3, step - 4));
@@ -74,12 +83,12 @@ export function Trend({ title, series, value, format, tick = format, kind = 'lin
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <T v="strong">{title}</T>
+          <T v="heading">{title}</T>
           {note ? <T v="small" tone="inkFaint">{note}</T> : null}
         </View>
         {shown !== null ? (
           <View style={{ alignItems: 'flex-end' }} accessibilityLiveRegion="polite">
-            <T v="heading">{shownValue === null ? 'No practice' : format(shownValue)}</T>
+            <T v="title">{shownValue === null ? 'No practice' : format(shownValue)}</T>
             <T v="label" tone="inkFaint">{shortDate(series[shown]!.date)}</T>
           </View>
         ) : null}
@@ -97,6 +106,9 @@ export function Trend({ title, series, value, format, tick = format, kind = 'lin
                 {ticks.map((t) => <Line key={t} x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} stroke={c.grid} strokeWidth={1} />)}
                 {goal ? <Line x1={PAD.left} x2={width - PAD.right} y1={y(goal.value)} y2={y(goal.value)} stroke={c.inkFaint} strokeWidth={1.5} strokeDasharray="4 4" /> : null}
                 {shown !== null && picked !== null ? <Line x1={x(shown)} x2={x(shown)} y1={PAD.top} y2={PAD.top + plotH} stroke={c.inkFaint} strokeWidth={1} /> : null}
+              </Svg>
+              <Animated.View style={[{ position: 'absolute', top: 0, left: 0, height: HEIGHT, overflow: 'hidden' }, curtain]}><Svg width={width} height={HEIGHT}>
+                {kind === 'line' ? gapsBetween(lineSegments(values.map((v, i) => (v === null ? null : { x: x(i), y: y(v) })))).map(([p, q]) => <Line key={p.x} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={c.series} strokeWidth={1.5} strokeDasharray="2 6" strokeLinecap="round" opacity={0.55} />) : null}
                 {kind === 'bar'
                   ? values.map((v, i) => {
                       if (!v) return null;
@@ -108,7 +120,7 @@ export function Trend({ title, series, value, format, tick = format, kind = 'lin
                     })
                   : lineSegments(values.map((v, i) => (v === null ? null : { x: x(i), y: y(v) }))).map((run) => <Path key={run[0]!.x} d={`M${run.map((p) => `${p.x} ${p.y}`).join(' L')}`} stroke={c.series} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
                 {kind === 'line' ? values.map((v, i) => (v === null || (series.length > 15 && i !== shown) ? null : <Circle key={i} cx={x(i)} cy={y(v)} r={i === shown ? 5 : 4} fill={c.series} stroke={c.surface} strokeWidth={2} />)) : null}
-              </Svg>
+              </Svg></Animated.View>
               {ticks.map((t) => <T key={t} v="label" tone="inkFaint" style={{ position: 'absolute', left: 0, width: PAD.left - 6, textAlign: 'right', top: y(t) - 8, fontSize: 11, lineHeight: 16 }}>{tick(t)}</T>)}
               {series.map((d, i) => ((series.length - 1 - i) % every === 0 ? <T key={d.date} v="label" tone="inkFaint" numberOfLines={1} style={{ position: 'absolute', top: HEIGHT - 17, left: Math.min(width - 48, Math.max(PAD.left - 12, x(i) - 24)), width: 48, textAlign: 'center', fontSize: 11, lineHeight: 16 }}>{shortDate(d.date)}</T> : null))}
             </View>

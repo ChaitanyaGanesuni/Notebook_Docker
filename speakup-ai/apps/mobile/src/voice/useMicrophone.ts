@@ -5,6 +5,7 @@ import { useSharedValue, withTiming } from 'react-native-reanimated';
 import type { AudioClip } from '@/lib/localStore.types';
 import { canCaption, captionPermission, startRecognizer } from './recognizer';
 import type { Recognizer } from './recognizer.types';
+import { voiceLevel } from './level';
 import { createVoiceGate, loudness, type GateReading } from './voiceGate';
 
 export type MicState = 'idle' | 'starting' | 'recording' | 'paused' | 'stopping';
@@ -65,13 +66,15 @@ export function useMicrophone(onReading?: (r: GateReading, elapsedMs: number) =>
   const stopPolling = useCallback(() => {
     if (poll.current) clearInterval(poll.current);
     poll.current = null;
+    voiceLevel.now = 0;
     level.set(withTiming(0, { duration: 200 }));
   }, [level]);
 
   const listen = useCallback(
     (db: number, gate: ReturnType<typeof createVoiceGate>) => {
       const now = Date.now();
-      level.set(withTiming(loudness(db), { duration: POLL_MS }));
+      voiceLevel.now = loudness(db);
+      level.set(withTiming(voiceLevel.now, { duration: POLL_MS }));
       reading.current?.(gate(db, now), now - startedAt.current);
     },
     [level],

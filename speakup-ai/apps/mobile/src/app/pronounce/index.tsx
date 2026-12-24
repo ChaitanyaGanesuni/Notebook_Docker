@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { usePronunciationFocus } from '@/lib/queries';
 import { Button, Card, Field, List, Notice, Row, Screen, Section, T } from '@/ui';
+import { Banner } from '@/ui/Banner';
 
 const GROUPS = [{ title: 'Sounds', kinds: ['SOUND'] }, { title: 'Words', kinds: ['WORDS'] }, { title: 'Stress and melody', kinds: ['STRESS', 'INTONATION'] }] as const;
 
@@ -13,10 +14,10 @@ export default function Pronounce() {
   const [text, setText] = useState('');
   const practise = (t: string) => router.push(`/pronounce/custom?text=${encodeURIComponent(t.trim())}`);
   return (
-    <Screen back title="Pronunciation" subtitle="Listen, say it, then compare the two.">
+    <Screen hero={<Banner back motif="pronunciation" title="Pronunciation" subtitle="Listen, say it, then compare the two." />}>
       {focus?.words.length ? (
         <Section title="Words you missed lately">
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{focus.words.map((w) => <Button key={w} kind="secondary" label={w} onPress={() => practise(w)} style={{ minHeight: 46, paddingVertical: 8 }} />)}</View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{focus.words.map((w) => <Button key={w} kind="secondary" label={w} small onPress={() => practise(w)} />)}</View>
         </Section>
       ) : null}
       {GROUPS.map((g) => {

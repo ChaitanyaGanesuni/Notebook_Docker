@@ -1,4 +1,5 @@
 import type { CountedTerm, Pause, SpeechMetricsResult, SpeechSegment, TimedWord, TimingSource } from './types';
+import { joinVoiceprints } from './voiceprint';
 
 /** Gaps shorter than this are normal phrasing, not hesitation. */
 export const PAUSE_MS = 500;
@@ -156,6 +157,8 @@ export interface MetricsInput {
   words?: TimedWord[];
   /** Voice activity from the audio signal. Preferred over word timestamps, which speech-to-text tends to stretch across pauses. */
   segments?: SpeechSegment[];
+  /** Loudness over the recording, 0..100. */
+  voiceprint?: number[];
   /** Full length of the recording. */
   durationMs?: number;
   /** Time between the end of the prompt and the start of the recording. */
@@ -227,6 +230,7 @@ export function computeSpeechMetrics(input: MetricsInput): SpeechMetricsResult {
   const sentences = splitSentences(text);
 
   return {
+    ...(input.voiceprint?.length ? { voiceprint: input.voiceprint } : {}),
     timingSource,
     wordCount,
     durationMs: round(input.durationMs ?? last?.endMs ?? 0),
@@ -281,7 +285,10 @@ export function aggregateMetrics(turns: SpeechMetricsResult[], fullText: string)
   const mid = Math.floor(responses.length / 2);
   const median = responses.length === 0 ? null : responses.length % 2 ? responses[mid]! : (responses[mid - 1]! + responses[mid]!) / 2;
 
+  const voiceprint = joinVoiceprints(turns);
+
   return {
+    ...(voiceprint.length ? { voiceprint } : {}),
     timingSource: timed.some((t) => t.timingSource === 'AUDIO') ? 'AUDIO' : timed.length ? 'TRANSCRIPT' : 'NONE',
     wordCount,
     durationMs: turns.reduce((s, t) => s + t.durationMs, 0),

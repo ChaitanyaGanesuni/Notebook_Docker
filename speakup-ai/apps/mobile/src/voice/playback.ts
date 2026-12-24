@@ -6,8 +6,8 @@ export interface Playing {
   stop(): void;
 }
 
-/** Plays one sound. Always settles, even when the device never reports that it finished. */
-export function play(source: AudioSource, onStart?: () => void): Playing {
+/** Plays one sound. Always settles, even when the device never reports that it finished. The length is unknown on some devices. */
+export function play(source: AudioSource, onStart?: (lengthMs: number | null) => void): Playing {
   const player = createAudioPlayer(source, { updateInterval: 100 });
   let settle: (heard: boolean) => void = () => undefined;
   let over = false;
@@ -28,7 +28,7 @@ export function play(source: AudioSource, onStart?: () => void): Playing {
     if ((s as { error?: string }).error) return settle(false);
     if (s.playing && !started) {
       started = true;
-      onStart?.();
+      onStart?.(s.duration > 0 ? (s.duration - s.currentTime) * 1000 : null);
     }
     if (started && s.duration > 0 && !over) {
       clearTimeout(watchdog);

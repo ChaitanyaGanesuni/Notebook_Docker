@@ -6,19 +6,21 @@ export interface Topic {
   blurb: string;
   /** Given to the AI partner as direction, not as a script. */
   angle: string;
+  /** Offered on the home screen. The partner opens with the chosen one and takes it from there. */
+  questions: readonly string[];
 }
 
 export const TOPICS: readonly Topic[] = [
-  { key: 'daily-life', title: 'Daily life', blurb: 'Your day, habits and small moments', angle: 'their day today, routines, small annoyances and small pleasures' },
-  { key: 'friends', title: 'Friends and relationships', blurb: 'People who matter to you', angle: 'friends, family, how they met people, what makes a good friend' },
-  { key: 'travel', title: 'Travel', blurb: 'Places you have been or dream about', angle: 'a trip they remember, travel mishaps, where they would go next and why' },
-  { key: 'food', title: 'Food', blurb: 'Cooking, restaurants, childhood dishes', angle: 'favourite dishes, how something is cooked, a memorable meal' },
-  { key: 'technology', title: 'Technology', blurb: 'Tools, trends and what they change', angle: 'tools they use, AI at work, technology they like or distrust' },
-  { key: 'current-affairs', title: 'Current affairs', blurb: 'What people around you are discussing', angle: 'an issue people around them are talking about; ask them to explain it, never claim to know recent news yourself' },
-  { key: 'workplace', title: 'Workplace situations', blurb: 'Colleagues, feedback, busy weeks', angle: 'their team, a tricky colleague situation, giving and receiving feedback' },
-  { key: 'experiences', title: 'Personal experiences', blurb: 'Stories only you can tell', angle: 'a challenge they overcame, a proud moment, a mistake they learned from' },
-  { key: 'opinions', title: 'Opinions and debates', blurb: 'Take a side and defend it', angle: 'a debatable question such as remote work or social media; politely take the other side so they must defend their view' },
-  { key: 'professional', title: 'Professional discussions', blurb: 'Career, projects and decisions', angle: 'career decisions, projects, how they make technical trade-offs, where their field is heading' },
+  { key: 'daily-life', title: 'Daily life', blurb: 'Your day, habits and small moments', angle: 'their day today, routines, small annoyances and small pleasures', questions: ['What was the best small moment of your day?', 'What did you do before work this morning?', 'Which habit would you like to stop?'] },
+  { key: 'friends', title: 'Friends and relationships', blurb: 'People who matter to you', angle: 'friends, family, how they met people, what makes a good friend', questions: ['Who made you laugh most recently?', 'How did you meet your oldest friend?', 'What makes someone a good friend?'] },
+  { key: 'travel', title: 'Travel', blurb: 'Places you have been or dream about', angle: 'a trip they remember, travel mishaps, where they would go next and why', questions: ['Which trip would you happily repeat?', 'What went wrong the last time you travelled?', 'Where would you go tomorrow if you could?'] },
+  { key: 'food', title: 'Food', blurb: 'Cooking, restaurants, childhood dishes', angle: 'favourite dishes, how something is cooked, a memorable meal', questions: ['What’s the best thing you ate this week?', 'Which dish reminds you of childhood?', 'What can you cook without a recipe?'] },
+  { key: 'technology', title: 'Technology', blurb: 'Tools, trends and what they change', angle: 'tools they use, AI at work, technology they like or distrust', questions: ['Which tool could you not work without?', 'What technology do you not trust?', 'How has AI changed your working day?'] },
+  { key: 'current-affairs', title: 'Current affairs', blurb: 'What people around you are discussing', angle: 'an issue people around them are talking about; ask them to explain it, never claim to know recent news yourself', questions: ['What is everyone around you talking about?', 'What would you change about your city?', 'Which problem needs more attention?'] },
+  { key: 'workplace', title: 'Workplace situations', blurb: 'Colleagues, feedback, busy weeks', angle: 'their team, a tricky colleague situation, giving and receiving feedback', questions: ['What made this week busy?', 'How do you give someone difficult feedback?', 'What does a good team do differently?'] },
+  { key: 'experiences', title: 'Personal experiences', blurb: 'Stories only you can tell', angle: 'a challenge they overcame, a proud moment, a mistake they learned from', questions: ['When were you last proud of yourself?', 'Which mistake taught you the most?', 'What was harder than you expected?'] },
+  { key: 'opinions', title: 'Opinions and debates', blurb: 'Take a side and defend it', angle: 'a debatable question such as remote work or social media; politely take the other side so they must defend their view', questions: ['Is working from home really better?', 'Should children have phones?', 'Is it better to be early or perfect?'] },
+  { key: 'professional', title: 'Professional discussions', blurb: 'Career, projects and decisions', angle: 'career decisions, projects, how they make technical trade-offs, where their field is heading', questions: ['Which decision changed your career?', 'What are you building at the moment?', 'Where will your job be in five years?'] },
 ];
 
 export interface Scenario {

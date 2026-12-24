@@ -51,9 +51,10 @@ export function dialogueSystem(mode: SessionMode, key: string, learner: LearnerC
   return `${role(mode, key)}\n\nAbout the person you are speaking with:\n${about.join('\n')}\n\nLanguage level: ${LEVEL[learner.difficulty]}\n\n${SPOKEN_RULES}`;
 }
 
-export function openingInstruction(mode: SessionMode): string {
+export function openingInstruction(mode: SessionMode, question?: string | null): string {
   if (mode === 'INTERVIEW') return '(The candidate has just joined. Greet them in one short sentence, say who you are, and ask your first question.)';
   if (mode === 'WORKPLACE') return '(The conversation starts now. Open it the way your character would, and ask your first question.)';
+  if (question) return `(The conversation starts now. Greet them by name in a few words, then ask the question they picked: "${question}")`;
   return '(The conversation starts now. Greet them by name in a few words and ask one easy, specific question. Avoid "How are you?" and "Tell me about yourself".)';
 }
 
