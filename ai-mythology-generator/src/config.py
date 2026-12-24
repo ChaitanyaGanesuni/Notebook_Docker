@@ -85,6 +85,7 @@ class SubtitleSettings(_Section):
     margin_side: int
     max_chars_per_line: int
     max_lines: int
+    outline: float = 6
     moving_font_size: int
     moving_margin_bottom: int
     moving_words: int = Field(ge=1, le=8)

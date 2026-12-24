@@ -20,16 +20,32 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
    splashes. End: he kneels bent forward in the rain."
 3. **Use up to five shots per 15-second clip**, with one camera movement or none.
 4. **Repeat the same words for the same things** in every clip: hair, clothes, forehead marks, number of guards.
-5. **Ask for no speech, no music and no lettering.** The app adds those, and it ignores the sound of the clips.
+5. **Ask for no music and no lettering, and for no speech if a narrator tells the story.** The app adds those, and it ignores the sound of the
+   clips. If the characters speak themselves, see below.
 6. Look at every second of a clip before you use it. Hands, second heads and changing clothes are the usual mistakes.
+
+### Films in which only the characters speak
+
+`config/films/upamanyu.yaml` ("माँ, ये दूध नहीं है", 44 seconds, three Canva clips) has no narrator. What made it work:
+
+- **One small object carries the story**, here a clay bowl. Six very short lines, a new shot every two to three seconds, many close-ups of
+  hands, feet, tears and a flame, and one loving gesture at the end.
+- **Ask Canva for speech on camera** and write each line into its shot, at most three words per second. The lips then fit the voice. Cut the line
+  out of the clip and use it as the `recording`; place it with `at` where it was in the clip, and leave the shot at normal speed:
+  `ffmpeg -ss 5.25 -t 2.6 -i part1.mp4 -vn -ac 1 voice/b1.wav`
+- **Name the drawing style in the character sheet and in every shot**: "nose a sharp wedge of three flat facets, straight cut jaw, every facet one
+  flat colour, no gradients, no outlines". If only the character sheet says so, the clips come out softly shaded.
+- **`look` makes the rest flat.** `flat_close` for faces, `flat_wide` for small figures. It also makes orange and blue glow. It runs on your
+  computer and takes a few minutes for a whole film; finished shots are kept for the next time.
+- **`captions: {style: plain, size: 112}`** shows each line quietly in white instead of word by word in yellow.
 
 **What it costs.** The app itself costs nothing. Canva and Kling have their own limits and prices: Canva stops for a while when your AI
 allowance is used up, and Kling charges credits for every clip, also for a bad one. So test an idea with one clip before you make the rest.
 
 ## The film file
 
-A film file says what is seen and heard, and when. `config/films/nandanar.yaml` (moving) and
-`config/films/kailash.yaml` (heroic) are complete examples.
+A film file says what is seen and heard, and when. `config/films/nandanar.yaml` (moving),
+`config/films/kailash.yaml` (heroic) and `config/films/upamanyu.yaml` (quiet, without a narrator) are complete examples.
 
 ```yaml
 shots:
@@ -43,6 +59,8 @@ music:
 ```
 
 - `start` and `end` are seconds inside the clip. `seconds` is the time on screen; leave it out for normal speed.
+- `look` and `camera` change the picture of a shot. `camera: [[0, 0.1, 0, 0.8]]` shows the part that begins 10% from the left and is 80% wide,
+  for example to hide a mistake at the edge. With several entries (seconds, left, top, width) the view glides from one to the next.
 - `at` counts from the beginning of the shot. If you make a shot longer, everything after it moves along.
 - `voice` is `narrator` or a character from `config/characters.json`. [Acted voices](studio_voices.md) must be installed, unless the line
   names a `recording`.

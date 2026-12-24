@@ -11,7 +11,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Self
+from typing import Literal, Self
 
 import numpy as np
 import yaml
@@ -24,6 +24,7 @@ from src.character_engine import CharacterEngine
 from src.config import Settings
 from src.errors import InputError
 from src.ffmpeg_utils import filter_path, probe, read_audio, run_ffmpeg, write_wav
+from src.flat_look import restyle_clip
 from src.models import CharacterProfile, Cut, JobConfig, Language, NarrationSegment, Timeline, TimelineEntry
 from src.music_engine import SCORE, VOICE_TONE, MusicEngine, db
 from src.speech_timing import tighten_pauses, trim_silence, word_times
@@ -47,6 +48,8 @@ class FilmShot(_Part):
     seconds: float | None = Field(None, gt=0)  # time on screen; None: normal speed
     fade_in: float = 0  # from black
     fade_out: float = 0  # to black
+    look: Literal["flat_close", "flat_wide"] | None = None  # turns soft shading into flat planes of colour
+    camera: list[tuple[float, float, float, float]] = Field(default_factory=list)  # (seconds of the shot's footage, left, top, width): shows a part
 
     @property
     def footage(self) -> float:
@@ -58,6 +61,10 @@ class FilmShot(_Part):
             raise ValueError(f"Shot '{self.name}' ends before it starts.")
         if not SLOWEST <= self.footage / (self.seconds or self.footage) <= FASTEST:
             raise ValueError(f"Shot '{self.name}' would play at {self.footage / self.seconds:.2f}x speed. Keep it between {SLOWEST} and {FASTEST}.")
+        if any(min(left, top) < 0 or width < 0.3 or max(left, top) + width > 1.0001 for _, left, top, width in self.camera):
+            raise ValueError(f"The camera of shot '{self.name}' leaves the picture. Left, top and width are shares of the picture; the width is at least 0.3.")
+        if any(a[0] >= b[0] for a, b in zip(self.camera, self.camera[1:], strict=False)):
+            raise ValueError(f"The camera times of shot '{self.name}' must go up.")
         return self
 
 
@@ -101,7 +108,8 @@ class FilmMusic(_Placed):
 
 
 class FilmCaptions(_Part):
-    size: int = Field(132, ge=60, le=200)
+    style: Literal["moving", "plain"] = "moving"  # plain: small white lines, as in a film with dialogue
+    size: int = Field(132, ge=40, le=200)
     words: int = Field(5, ge=1, le=8)  # at most this many at once
 
 
@@ -257,20 +265,25 @@ class FilmCutter:
         if target.exists():
             return target
         fit = [f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={width}:{height}"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        start, end, restyled = shot.start, shot.end, target.with_suffix(".look.mp4")
+        if shot.look or shot.camera:
+            restyle_clip(clip, start, end, restyled, shot.look, shot.camera)
+            clip, start, end = restyled, 0.0, shot.footage
         smooth = [f"minterpolate=fps={self.fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none"]
         larger = (probe(clip).height or height) < height
-        steps = [f"trim={shot.start:.4f}:{shot.end:.4f}", f"setpts=(PTS-STARTPTS)*{frames / self.fps / shot.footage:.6f}",
+        steps = [f"trim={start:.4f}:{end:.4f}", f"setpts=(PTS-STARTPTS)*{frames / self.fps / shot.footage:.6f}",
                  *([*smooth, *fit, "unsharp=5:5:0.45:5:5:0"] if larger else [*fit, *smooth]),  # calculate in the smaller size: much faster
                  "tpad=stop_mode=clone:stop_duration=2", f"trim=end_frame={frames}", f"setpts=N/{self.fps}/TB"]  # exact times: a shot must not gain a frame
         if shot.fade_in:
             steps.append(f"fade=t=in:d={shot.fade_in}")
         if shot.fade_out:
             steps.append(f"fade=t=out:st={max(0.0, frames / self.fps - shot.fade_out):.3f}:d={shot.fade_out}")
-        target.parent.mkdir(parents=True, exist_ok=True)
         unfinished = target.with_suffix(".part.mp4")
         run_ffmpeg(["-i", clip, "-an", "-filter_threads", "1", "-vf", ",".join([*steps, "format=yuv420p"]),
                     "-r", str(self.fps), "-frames:v", str(frames), "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-threads", "1", unfinished])
         unfinished.replace(target)
+        restyled.unlink(missing_ok=True)
         return target
 
     # --- sound ----------------------------------------------------------------------------------------
@@ -400,13 +413,16 @@ class FilmCutter:
 
     def _subtitles(self, film: Film) -> SubtitleEngine:
         style = self.settings.subtitles.model_copy(update={"moving_font_size": film.captions.size, "moving_words": film.captions.words})
+        if film.captions.style == "plain":
+            style = style.model_copy(update={"font_size": film.captions.size, "outline": 3.5})
         return SubtitleEngine(self.settings.model_copy(update={"subtitles": style}), self.store)
 
     @staticmethod
     def _captions(subtitles: SubtitleEngine, film: Film, timeline: Timeline, ass: Path, srt: Path) -> None:
         config = JobConfig(topic=film.title, language=film.language, show_title=False, show_cta=False)
-        srt.write_text(subtitles.srt(subtitles.cues(timeline)), encoding="utf-8")
-        ass.write_text(subtitles.ass([], timeline, film, config, subtitles.moving_cues(timeline)), encoding="utf-8")
+        cues, plain = subtitles.cues(timeline), film.captions.style == "plain"
+        srt.write_text(subtitles.srt(cues), encoding="utf-8")
+        ass.write_text(subtitles.ass(cues if plain else [], timeline, film, config, [] if plain else subtitles.moving_cues(timeline)), encoding="utf-8")
 
     def _record(self, film: Film, folder: Path, timeline: Timeline, loudness: float, warnings: list[str]) -> dict:
         music = []

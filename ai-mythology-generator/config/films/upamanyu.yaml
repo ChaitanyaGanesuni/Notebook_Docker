@@ -1,0 +1,45 @@
+# "माँ, ये दूध नहीं है": a quiet film in which only the characters speak. The clips are three 15-second Canva clips made with speech, so that the
+# lips move; the recordings are cut out of them (see docs/own_clips.md). Without the recordings the acted voices speak the lines.
+title: "माँ, ये दूध नहीं है"
+language: hi
+source_type: traditional_retelling
+source_note: >-
+  Based on the story of the child devotee Upamanyu (Mahabharata, Anushasana Parva, and Shiva Purana): his poor mother gives him flour mixed with
+  water instead of milk, he prays to Shiva, and Shiva grants him an ocean of milk. The shawl laid around the linga and the bowl brought home were
+  added for this film.
+captions: {style: plain, size: 112}
+shots:
+  - {name: stir,    clip: part1.mp4, start: 0,     end: 2.35,  seconds: 2.2, look: flat_close}
+  - {name: give,    clip: part1.mp4, start: 2.46,  end: 4.7,   seconds: 1.9, look: flat_wide, camera: [[0, 0.125, 0.1, 0.875]]}  # hides a modern lantern
+  - {name: taste,   clip: part1.mp4, start: 4.8,   end: 8.15,  look: flat_close}
+  - {name: answer,  clip: part1.mp4, start: 8.25,  end: 12.15, look: flat_close}
+  - {name: leave,   clip: part1.mp4, start: 12.25, end: 15.0,  seconds: 2.3, look: flat_wide}
+  - {name: feet,    clip: part2.mp4, start: 0,     end: 2.0,   seconds: 1.7, look: flat_wide}
+  - {name: arrive,  clip: part2.mp4, start: 2.08,  end: 4.54,  seconds: 2.2, look: flat_wide}
+  - {name: prayer,  clip: part2.mp4, start: 4.9,   end: 8.38,  look: flat_close}
+  - {name: lamp,    clip: part2.mp4, start: 8.46,  end: 10.0,  seconds: 1.7, look: flat_wide}
+  - {name: shawl,   clip: part2.mp4, start: 10.08, end: 12.04, seconds: 2.1, look: flat_wide}
+  - {name: hug,     clip: part2.mp4, start: 12.12, end: 15.04, look: flat_close}
+  - {name: bowl,    clip: part3.mp4, start: 0,     end: 2.38,  seconds: 2.6, look: flat_wide}
+  - {name: wrap,    clip: part3.mp4, start: 2.46,  end: 4.96,  seconds: 2.9, look: flat_wide, camera: [[0.74, 0.06, 0, 0.72], [1.49, 0, 0, 1]]}  # pulls back once Shiva's hand hides the buttons
+  - {name: shiva,   clip: part3.mp4, start: 5.04,  end: 8.71,  look: flat_close}
+  - {name: embrace, clip: part3.mp4, start: 8.79,  end: 11.0,  seconds: 2.6, look: flat_wide}
+  - {name: home,    clip: part3.mp4, start: 11.08, end: 13.17, look: flat_close}
+  - {name: mother,  clip: part3.mp4, start: 13.25, end: 15.04, seconds: 2.8, fade_out: 0.5, look: flat_wide}
+lines:  # the voices belong to the clips, so that they fit the lips
+  - {shot: taste,  at: 0.48,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "माँ... ये दूध नहीं है।", recording: voice/b1.wav}
+  - {shot: answer, at: 0.565, voice: upamanyu_mother, longest_pause: 3, db: 2.5, text: "असली दूध... सिर्फ़ महादेव देते हैं, बेटा।", recording: voice/m1.wav}
+  - {shot: prayer, at: 0.32, voice: upamanyu, longest_pause: 3, db: 2.5, text: "महादेव... बस एक कटोरी दूध।", recording: voice/b2.wav}
+  - {shot: hug,    at: 0.73, voice: upamanyu, longest_pause: 3, db: 2.5, text: "मेरी माँ के लिए।", recording: voice/b3.wav}
+  - {shot: shiva,  at: 0.46, voice: shiva, longest_pause: 3, db: 2.5, text: "जिसका कोई नहीं... उसका मैं हूँ।", recording: voice/s1.wav}
+  - {shot: home,   at: 0.0,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "माँ... असली दूध!", recording: voice/b4.wav}
+sounds:
+  - {sound: wind, shot: leave, at: 0.6, db: 0, seconds: 18.5, loop: true, levels: [[leave, 0.6, -45], [feet, 0, -24], [arrive, 0, -21], [prayer, 0, -27], [lamp, 0.3, -17], [shawl, 0, -20], [hug, 0.5, -26], [hug, 2.4, -22], [bowl, 0.5, -30], [wrap, 1.0, -50]]}
+  - {sound: flame_out, shot: lamp, at: 0.95, db: -12}
+  - {sound: bowl, shot: bowl, at: 0.25, db: -15}
+  - {sound: chimes, shot: bowl, at: 0.5, db: -21}
+  - {sound: temple_bells, shot: embrace, at: 0.1, db: -23}
+  - {sound: birds, shot: home, at: -0.2, db: -24, seconds: 5.0}
+music:
+  - {file: lullaby.ogg, shot: stir, seconds: 22.2, db: -4, fade_in: 0.05, fade_out: 1.2}  # ends when the lamp goes out: then only the wind is left
+  - {file: grace.ogg, shot: bowl, at: 0.3, start: 7.83, seconds: 16.4, db: 0.5, fade_in: 0.4, fade_out: 1.2}  # swells with the embrace

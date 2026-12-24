@@ -212,7 +212,7 @@ Language: {story.language}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narration,{s.font_name},{s.font_size},&H00FFFFFF,&H00FFFFFF,&H00141018,&H96000000,-1,0,0,0,100,100,0,0,1,6,3,2,{s.margin_side},{s.margin_side},{s.margin_bottom},1
+Style: Narration,{s.font_name},{s.font_size},&H00FFFFFF,&H00FFFFFF,&H00141018,&H96000000,-1,0,0,0,100,100,0,0,1,{s.outline:g},{s.outline / 2:g},2,{s.margin_side},{s.margin_side},{s.margin_bottom},1
 Style: Moving,{s.font_name},{s.moving_font_size},&H00FFFFFF,&H00FFFFFF,&H00100C10,&H90000000,-1,0,0,0,100,100,0,0,1,7,4,2,{s.margin_side},{s.margin_side},{s.moving_margin_bottom},1
 Style: Title,{s.font_name},{title_size},&H0078D2FF,&H0078D2FF,&H00141430,&H96000000,-1,0,0,0,100,100,0,0,1,7,4,8,{s.margin_side},{s.margin_side},250,1
 Style: Cta,{s.font_name},{cta_size},&H0078D2FF,&H0078D2FF,&H00141430,&H96000000,-1,0,0,0,100,100,0,0,1,6,3,8,{s.margin_side},{s.margin_side},270,1

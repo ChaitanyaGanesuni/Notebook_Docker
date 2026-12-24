@@ -9,7 +9,8 @@ import yaml
 from src.config import PROJECT_ROOT
 from src.errors import InputError, MissingVoiceModelError
 from src.ffmpeg_utils import decode_errors, probe, read_audio, run_ffmpeg, write_wav
-from src.film_cutter import Film, load_film
+from src.film_cutter import Film, FilmShot, load_film
+from src.flat_look import flatten, view
 from src.main import main
 
 RATE = 48000
@@ -65,6 +66,9 @@ def test_shots_are_counted_in_whole_frames(app):
     ({"shots": [{"name": "one", "clip": "a.mp4", "start": 2, "end": 1}, {"name": "two", "clip": "a.mp4", "end": 1}]}, "ends before it starts"),
     ({"sounds": [{"sound": "rain", "shot": "one", "loop": True}]}, "needs `seconds`"),
     ({"shotz": []}, "shotz"),
+    ({"shots": [{"name": "one", "clip": "a.mp4", "end": 1, "camera": [[0, 0.5, 0, 0.6]]}, {"name": "two", "clip": "a.mp4", "end": 1}]}, "leaves the picture"),
+    ({"shots": [{"name": "one", "clip": "a.mp4", "end": 1, "camera": [[1, 0, 0, 1], [1, 0, 0, 1]]}, {"name": "two", "clip": "a.mp4", "end": 1}]}, "must go up"),
+    ({"shots": [{"name": "one", "clip": "a.mp4", "end": 1, "look": "oil"}, {"name": "two", "clip": "a.mp4", "end": 1}]}, "flat_close"),
 ])
 def test_mistakes_in_a_film_file_are_explained(tmp_path, change, message):
     path = tmp_path / "film.yaml"
@@ -89,6 +93,18 @@ def test_missing_clips_and_clips_that_are_too_short_are_reported(app, clips):
         app.cutter.check_clips(Film.model_validate(small_film(shots=[{"name": "one", "clip": "a.mp4", "end": 4}, {"name": "two", "clip": "a.mp4", "end": 1}])), clips)
     with pytest.raises(InputError, match="missing"):
         app.cutter._file(clips, "../outside.mp4")
+
+
+def test_plain_captions_are_small_white_lines_without_a_lit_word(app, clips, tmp_path):
+    texts = {}
+    for style in ("moving", "plain"):
+        film = Film.model_validate(small_film(captions={"style": style, "size": 70 if style == "plain" else 132}))
+        timeline = app.cutter.timeline(film, app.cutter.speak(film, clips, lambda share: None))
+        app.cutter._captions(app.cutter._subtitles(film), film, timeline, tmp_path / "c.ass", tmp_path / "c.srt")
+        texts[style] = (tmp_path / "c.ass").read_text(encoding="utf-8")
+    colour = app.settings.subtitles.moving_colour
+    assert "Narration,Mukta,70," in texts["plain"] and colour not in texts["plain"] and "Dialogue: 0" in texts["plain"]
+    assert colour in texts["moving"] and ",Narration,,0" not in texts["moving"]
 
 
 def test_a_line_without_recording_or_voice_model_is_never_silent(app, clips):
@@ -123,6 +139,34 @@ def test_a_shot_has_exactly_the_wanted_frames(app, clips, footage, frames):
     assert (probe(large).width, probe(large).height) == (270, 480)
     before = large.stat().st_mtime_ns
     assert app.cutter.picture(shot, frames, clips, (270, 480)).stat().st_mtime_ns == before, "a finished shot is drawn only once"
+
+
+def test_the_flat_look_removes_soft_shading_and_keeps_edges():
+    ramp = np.linspace(60, 120, 200) + np.random.default_rng(1).normal(0, 6, (120, 200))  # soft shading with grain ...
+    ramp[:, 100:] += 90  # ... and one hard edge
+    picture = np.repeat(np.clip(ramp, 0, 255).astype(np.uint8)[..., None], 3, axis=2)
+    flat = flatten(picture, 5)[20:-20, :, 0].astype(float)
+    grain = np.abs(np.diff(flat[:, 10:90], axis=1)).mean() / np.abs(np.diff(ramp[20:-20, 10:90], axis=1)).mean()
+    assert grain < 0.2
+    assert (flat[:, 104:108].mean() - flat[:, 92:96].mean()) > 80
+
+
+def test_the_camera_shows_a_part_and_glides_to_the_whole_picture():
+    picture = np.zeros((100, 60, 3), np.uint8)
+    picture[:50, :30] = 200  # the upper left quarter
+    camera = [(0.5, 0.0, 0.0, 0.5), (1.5, 0.0, 0.0, 1.0)]
+    seen = [view(picture, camera, t)[..., 0].mean() / 200 for t in (0, 0.5, 1.0, 1.5, 9)]
+    assert seen == pytest.approx([1, 1, 1 / 0.75 ** 2 / 4, 0.25, 0.25], abs=0.03)
+
+
+@pytest.mark.render
+@pytest.mark.parametrize("change", [{"look": "flat_close"}, {"camera": [(0, 0.2, 0.1, 0.6)]}, {"look": "flat_wide", "camera": [(0, 0, 0, 0.7), (0.5, 0, 0, 1)]}])
+def test_look_and_camera_keep_the_length_of_the_shot(app, clips, change):
+    shot = Film.model_validate(small_film()).shots[0]
+    plain, styled = (app.cutter.picture(s, 38, clips, (270, 480)) for s in (shot, FilmShot.model_validate({**shot.model_dump(), **change})))
+    assert (probe(styled).frames, probe(styled).duration) == (38, probe(plain).duration)
+    assert styled.read_bytes() != plain.read_bytes()
+    assert not list(styled.parent.glob("*.look.mp4")), "the unfinished clip is removed"
 
 
 @pytest.mark.render
