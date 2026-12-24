@@ -17,7 +17,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, Some(vec!["--hidden"])))
         .setup(|app| {
-            let dir = match std::env::var_os("VOICEFLOW_DATA_DIR") {
+            let dir = match std::env::var_os("VOICEFLOW_DATA_DIR").filter(|d| !d.is_empty()) {
                 Some(d) => d.into(),
                 None => app.path().app_local_data_dir()?,
             };

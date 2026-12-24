@@ -16,4 +16,5 @@ ggml-*.bin
 *.tsbuildinfo
 playwright-report/
 test-results/
+logs/
 apps/desktop/src-tauri/gen/schemas/
