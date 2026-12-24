@@ -583,3 +583,8 @@ pub fn tint_frame(app: AppHandle, dark: bool) {
 pub fn resize_widget(app: AppHandle, width: f64, height: f64) {
     shell::resize_widget(&app, width.clamp(120.0, 520.0), height.clamp(40.0, 420.0))
 }
+
+#[tauri::command]
+pub fn drag_widget(app: AppHandle) {
+    shell::drag_widget(&app)
+}

@@ -35,6 +35,8 @@ pub struct Guard {
 pub struct Mode {
     pub id: String,
     pub label: String,
+    /// Completes "Speak, and get ...".
+    pub phrase: String,
     pub group: String,
     pub description: String,
     pub needs_ai: bool,
@@ -345,6 +347,19 @@ mod tests {
 
     fn req(mode: &str, text: &str) -> TransformRequest {
         TransformRequest { mode: mode.into(), text: text.into(), ..Default::default() }
+    }
+
+    #[test]
+    fn the_interface_receives_everything_in_the_catalog() {
+        let file: serde_json::Value = serde_json::from_str(CATALOG_JSON).unwrap();
+        let sent = serde_json::to_value(catalog()).unwrap();
+        for list in ["modes", "tones", "lengths", "languages", "builtin_templates"] {
+            for (a, b) in file[list].as_array().unwrap().iter().zip(sent[list].as_array().unwrap()) {
+                for (key, value) in a.as_object().unwrap() {
+                    assert_eq!(&b[key], value, "{list}.{key}");
+                }
+            }
+        }
     }
 
     #[test]

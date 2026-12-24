@@ -86,12 +86,12 @@
       "instruction": "Extract the tasks the speaker said need doing as a Markdown checklist. Each line is '- [ ] ' followed by one task. Start every task with a verb, never with a day or 'I need to'. If the speaker gave a day, time or person for a task, put it only at the end, in parentheses, in the speaker's words. A day stated once for several tasks applies to all of them. For example, 'on Sunday I have to paint the fence and wash the car' becomes '- [ ] Paint the fence (Sunday)' and '- [ ] Wash the car (Sunday)'. Do not add tasks, priorities or dates the speaker did not state."
     },
     {
-      "id": "meeting_notes", "label": "Meeting notes", "phrase": "meeting notes", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
+      "id": "meeting_notes", "label": "Meeting notes", "phrase": "meeting notes", "group": "Structured", "needs_ai": true, "format": "markdown",
       "description": "Summary, decisions, action items and open questions.",
       "instruction": "Write meeting notes in Markdown with exactly these sections in this order: '## Summary', '## Participants', '## Decisions', '## Action items', '## Open questions'. Under Participants list only people who are named as taking part. Under Action items use '- [ ] task (Owner: name; Due: date)', and write 'Owner: [Not provided]' or 'Due: [Not provided]' when it was not explicitly said. A suggestion is not a decision. If a section has nothing, write only '[Not provided]' under its heading."
     },
     {
-      "id": "jira_ticket", "label": "Jira ticket", "phrase": "a Jira ticket", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
+      "id": "jira_ticket", "label": "Jira ticket", "phrase": "a Jira ticket", "group": "Structured", "needs_ai": true, "format": "markdown",
       "guard": {
         "section": "Steps to reproduce",
         "cues": ["step", "steps", "reproduce", "reproduced", "repro", "first", "then", "click", "clicked", "tap", "press", "open", "opened", "go to", "went to", "enter", "entered", "select", "log in", "logged in", "submit", "submitted", "try to", "tried to", "when i", "when you", "if i", "if you"]
@@ -100,7 +100,7 @@
       "instruction": "Write an issue-tracker ticket in Markdown with exactly these sections in this order: '## Title', '## Description', '## Expected behaviour', '## Actual behaviour', '## Steps to reproduce', '## Suggested severity', '## Acceptance criteria'. Write 'Steps to reproduce' only from steps the speaker explicitly described; otherwise write only '[Not provided]' there. Expected behaviour may state the direct opposite of the reported fault. Suggested severity is one of Critical, High, Medium or Low, then ' - ' and the spoken fact it is based on, with no other reasoning. Acceptance criteria must be testable statements that follow directly from the reported problem, as a '- ' list."
     },
     {
-      "id": "technical_docs", "label": "Technical documentation", "phrase": "technical docs", "group": "Structured", "needs_ai": true, "format": "markdown", "fills_missing": true,
+      "id": "technical_docs", "label": "Technical documentation", "phrase": "technical docs", "group": "Structured", "needs_ai": true, "format": "markdown",
       "description": "Requirements, API, data model, errors and test cases.",
       "instruction": "Write developer documentation in Markdown with exactly these sections in this order: '## Overview', '## Functional requirements', '## Technical requirements', '## API details', '## Data model', '## Error scenarios', '## Test cases'. Fill each section only from what the speaker said. When the speaker gave nothing for a section, write only '[Not provided]' under its heading. Test cases must check behaviour the speaker described. Do not invent endpoints, field names, status codes or limits."
     },

@@ -1,7 +1,7 @@
 import { IconButton, InkText, Scene, applyTheme, cx } from "@voiceflow/ui";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Copy, CornerDownLeft, GripVertical, Maximize2, Mic, Pause, Play, RotateCcw, Square, TriangleAlert, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { api, levels, toError, type Session } from "./api";
 import { canUseDevice } from "./components/ErrorNotice";
@@ -24,17 +24,18 @@ export function Widget() {
   useEffect(() => applyTheme(theme), [theme]);
 
   // One shape that changes from state to state. The content says how large it should be.
-  const [content, setContent] = useState<HTMLDivElement | null>(null);
-  // The old content leaves after the new one arrives, so its removal must not clear the new one.
-  const measure = useCallback((e: HTMLDivElement | null) => void (e && setContent(e)), []);
+  const [key, body] = view(session, plainShortcut(boot?.settings.shortcut ?? ""));
+  // The old content leaves after the new one arrives, and it may come back before it has left. So each is found by its key.
+  const contents = useRef(new Map<string, HTMLDivElement>());
   const [size, setSize] = useState({ w: 0, h: 0 });
   const shown = useRef({ w: 0, h: 0 });
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const content = contents.current.get(key);
     if (!content) return;
-    const o = new ResizeObserver(() => setSize({ w: Math.ceil(content.offsetWidth), h: Math.ceil(content.offsetHeight) }));
+    const o = new ResizeObserver(() => content.offsetWidth && setSize({ w: Math.ceil(content.offsetWidth), h: Math.ceil(content.offsetHeight) }));
     o.observe(content);
     return () => o.disconnect();
-  }, [content]);
+  }, [key]);
   useEffect(() => {
     if (!size.w) return;
     const resize = (w: number, h: number) => run(() => api.resizeWidget(w + EDGE * 2, h + EDGE * 2));
@@ -45,7 +46,6 @@ export function Widget() {
     return () => clearTimeout(t);
   }, [size]);
 
-  const [key, body] = view(session, plainShortcut(boot?.settings.shortcut ?? ""));
   return (
     <MotionConfig reducedMotion="user" transition={MORPH}>
       <div className="flex h-full items-end justify-center select-none" style={{ padding: EDGE }}>
@@ -55,7 +55,7 @@ export function Widget() {
           className={cx("relative shrink-0 overflow-hidden rounded-[1.7rem] bg-raised shadow-[0_6px_14px_-4px_rgb(0_0_0/0.32),0_0_0_1px_var(--rule)]")}
         >
           <AnimatePresence initial={false}>
-            <motion.div key={key} ref={measure} className="absolute bottom-0 left-1/2 w-max" initial={{ opacity: 0, x: "-50%", y: 10, scale: 0.96 }} animate={{ opacity: 1, x: "-50%", y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.12 } }}>
+            <motion.div key={key} ref={(e) => void (e ? contents.current.set(key, e) : contents.current.delete(key))} className="absolute bottom-0 left-1/2 w-max" initial={{ opacity: 0, x: "-50%", y: 10, scale: 0.96 }} animate={{ opacity: 1, x: "-50%", y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.12 } }}>
               {body}
             </motion.div>
           </AnimatePresence>
@@ -66,7 +66,7 @@ export function Widget() {
 }
 
 const Grip = ({ className }: { className?: string }) => (
-  <span data-tauri-drag-region title="Drag to move" className={cx("grid h-9 w-5 shrink-0 cursor-grab place-items-center text-control", className)}>
+  <span onMouseDown={(e) => e.button === 0 && run(api.dragWidget)} title="Drag to move" className={cx("grid h-9 w-5 shrink-0 cursor-grab place-items-center text-control", className)}>
     <GripVertical size={14} className="pointer-events-none" />
   </span>
 );

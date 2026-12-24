@@ -27,6 +27,7 @@ pub struct AppState {
     /// The last recording, kept in memory only so that Retry works.
     pub last_clip: Mutex<Option<Arc<AudioClip>>>,
     pub target: Mutex<Option<WindowRef>>,
+    pub widget: Mutex<crate::shell::WidgetPlace>,
     pub inserter: Option<SystemInserter>,
     /// The registered dictation shortcut, or why it could not be registered.
     pub shortcut: Mutex<Option<tauri_plugin_global_shortcut::Shortcut>>,
@@ -52,6 +53,7 @@ impl AppState {
             take: Default::default(),
             last_clip: Default::default(),
             target: Default::default(),
+            widget: Default::default(),
             inserter: vf_platform::system(),
             shortcut: Default::default(),
             shortcut_error: Default::default(),

@@ -18,6 +18,9 @@ public static class Win {
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+  [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
+  [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Rect r);
+  public static Rect Place(IntPtr h) { Rect r; GetWindowRect(h, out r); return r; }
   [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
   public static string Title(IntPtr h) { var s = new StringBuilder(256); GetWindowText(h, s, 256); return s.ToString(); }
   public static IntPtr Find(uint pid, string title) {
@@ -86,15 +89,27 @@ $app = Start-Process $exe.FullName -PassThru
 $main = Until "the app starts again" 40 { $h = [Win]::Find($app.Id, "VoiceFlow AI"); if ($h -ne 0 -and [Win]::IsWindowVisible($h)) { $h } }
 Start-Sleep 4
 Shot "2-ready"
-$widget = Until "the widget is ready and hidden" 10 { $h = [Win]::Find($app.Id, "VoiceFlow AI widget"); if ($h -ne 0 -and -not [Win]::IsWindowVisible($h)) { $h } }
+$widget = Until "the widget is there" 10 { $h = [Win]::Find($app.Id, "VoiceFlow AI widget"); if ($h -ne 0 -and [Win]::IsWindowVisible($h)) { $h } }
+$rest = [Win]::Place($widget)
+$free = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+$off = ($rest.Left + $rest.Right) / 2 - ($free.Left + $free.Right) / 2
+Write-Host "      at $($rest.Left),$($rest.Top) to $($rest.Right),$($rest.Bottom), free area $free"
+if ([math]::Abs($off) -gt 2 -or $rest.Bottom -gt $free.Bottom) { throw "The widget is not at the bottom centre." }
+Write-Host "  ok  it rests at the bottom centre, above the taskbar"
+$m = [Win]::Place($main)
+if ($m.Bottom -gt $free.Bottom + 10 -or $m.Right -gt $free.Right + 10) { throw "The main window does not fit on the screen: $($m.Right) x $($m.Bottom)" }
+Write-Host "  ok  the main window fits on the screen"
 
 $pad = Start-Process notepad -PassThru
 Until "Notepad is in front" 20 { [Win]::Title([Win]::GetForegroundWindow()) -match "Notepad" } | Out-Null
 $front = [Win]::GetForegroundWindow()
 [Win]::Press(0x11, 0x10, 0x20) # Ctrl+Shift+Space
-Until "the shortcut works over Notepad and brings up the widget" 10 { [Win]::IsWindowVisible($widget) } | Out-Null
+Until "the shortcut works over Notepad and the widget answers" 10 { $p = [Win]::Place($widget); ($p.Right - $p.Left) -ne ($rest.Right - $rest.Left) } | Out-Null
 Start-Sleep 2
 Shot "3-shortcut"
+$p = [Win]::Place($widget)
+if ($p.Bottom -ne $rest.Bottom -or [math]::Abs(($p.Left + $p.Right) - ($rest.Left + $rest.Right)) -gt 3) { throw "The widget moved: $($p.Left),$($p.Top) to $($p.Right),$($p.Bottom)" }
+Write-Host "  ok  the widget stays centred while it grows"
 if ([Win]::GetForegroundWindow() -ne $front) { throw "The widget took the focus away from Notepad." }
 Write-Host "  ok  Notepad keeps the focus"
 if ($app.HasExited) { throw "The app stopped." }

@@ -23,11 +23,12 @@ pub fn run() {
             };
             shell::start_logging(app, &dir);
             app.manage(AppState::open(dir)?);
+            shell::fit_main_window(app.handle());
             shell::build_tray(app.handle())?;
             let state = app.state::<AppState>();
             state.purge_expired();
             shell::register_shortcut(app.handle(), &state.db.settings()?.shortcut);
-            shell::place_widget(app.handle());
+            shell::restore_widget(app.handle());
             shell::refresh_widget(app.handle());
             if std::env::args().any(|a| a == "--hidden") {
                 if let Some(w) = app.get_webview_window("main") {
@@ -44,7 +45,7 @@ pub fn run() {
                 api.prevent_close();
                 let _ = window.hide();
             }
-            ("widget", WindowEvent::Moved(p)) => shell::remember_widget_position(window.app_handle(), *p),
+            ("widget", WindowEvent::Moved(p)) => shell::widget_moved(window.app_handle(), *p),
             _ => {}
         })
         .invoke_handler(tauri::generate_handler![
@@ -95,6 +96,7 @@ pub fn run() {
             commands::erase_everything,
             commands::show_main,
             commands::resize_widget,
+            commands::drag_widget,
             commands::tint_frame,
         ])
         .build(tauri::generate_context!())

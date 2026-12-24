@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicI64, Ordering};
 use std::time::Duration;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
-use tauri::{App, AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition};
+use tauri::{App, AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize};
 use std::sync::mpsc::{channel, Sender};
 use std::sync::OnceLock;
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Shortcut, ShortcutState};
@@ -132,33 +132,129 @@ pub fn grab_escape(app: &AppHandle, on: bool) {
     });
 }
 
-/// Restores the widget's position, or puts it at the bottom centre of the main screen.
-pub fn place_widget(app: &AppHandle) {
-    let Some(w) = app.get_webview_window("widget") else { return };
-    let saved = app.state::<AppState>().db.settings().ok().and_then(|s| s.widget_position);
-    let monitors = w.available_monitors().unwrap_or_default();
-    let visible = |(x, y): (i32, i32)| {
-        monitors.iter().any(|m| {
-            let (p, s) = (m.position(), m.size());
-            x >= p.x && y >= p.y && x + 40 < p.x + s.width as i32 && y + 20 < p.y + s.height as i32
-        })
-    };
-    if let Some(p) = saved.filter(|p| visible(*p)) {
-        let _ = w.set_position(PhysicalPosition::new(p.0, p.1));
+/// Makes the main window fit on small screens, such as a 1080p laptop at 150% scaling, without lying under the taskbar.
+pub fn fit_main_window(app: &AppHandle) {
+    let Some(w) = app.get_webview_window("main") else { return };
+    let (Ok(Some(monitor)), Ok(inner), Ok(outer)) = (w.current_monitor(), w.inner_size(), w.outer_size()) else { return };
+    let area = monitor.work_area();
+    let frame = (outer.width.saturating_sub(inner.width), outer.height.saturating_sub(inner.height));
+    let size = (inner.width.min(area.size.width.saturating_sub(frame.0)), inner.height.min(area.size.height.saturating_sub(frame.1)));
+    if size == (inner.width, inner.height) {
         return;
     }
-    if let (Ok(Some(m)), Ok(size)) = (w.primary_monitor(), w.outer_size()) {
-        let margin = (72.0 * m.scale_factor()) as i32;
-        let x = m.position().x + (m.size().width as i32 - size.width as i32) / 2;
-        let y = m.position().y + m.size().height as i32 - size.height as i32 - margin;
-        let _ = w.set_position(PhysicalPosition::new(x, y));
+    let smallest = LogicalSize::new(860.0, 600.0).to_physical::<u32>(monitor.scale_factor());
+    let _ = w.set_min_size(Some(PhysicalSize::new(smallest.width.min(size.0), smallest.height.min(size.1))));
+    let _ = w.set_size(PhysicalSize::new(size.0, size.1));
+    let gap = |room: u32, used: u32| (room.saturating_sub(used) / 2) as i32;
+    let x = area.position.x + gap(area.size.width, size.0 + frame.0);
+    let y = area.position.y + gap(area.size.height, size.1 + frame.1);
+    let _ = w.set_position(PhysicalPosition::new(x, y));
+}
+
+/// Where the widget stands. The app decides this itself, because a position read back from the system can be out of date.
+#[derive(Debug, Default)]
+pub struct WidgetPlace {
+    /// The bottom centre of the widget in pixels, where the user left it. `None` means the usual place.
+    anchor: Option<(i32, i32)>,
+    size: (f64, f64),
+    dragging: bool,
+}
+
+/// Puts the widget where the user left it last time, or at the bottom centre of the main screen.
+pub fn restore_widget(app: &AppHandle) {
+    let state = app.state::<AppState>();
+    let saved = state.db.settings().ok().and_then(|s| s.widget_position);
+    lock(&state.widget).anchor = saved;
+    resize_widget(app, 236.0, 60.0);
+}
+
+/// Changes the widget's size and keeps its bottom centre still.
+pub fn resize_widget(app: &AppHandle, width: f64, height: f64) {
+    {
+        let state = app.state::<AppState>();
+        let mut place = lock(&state.widget);
+        if place.size == (width, height) {
+            return;
+        }
+        place.size = (width, height);
+        place.dragging = false;
     }
+    place_widget(app);
+}
+
+fn place_widget(app: &AppHandle) {
+    let Some(w) = app.get_webview_window("widget") else { return };
+    let (anchor, (width, height)) = {
+        let state = app.state::<AppState>();
+        let place = lock(&state.widget);
+        (place.anchor, place.size)
+    };
+    let monitors = w.available_monitors().unwrap_or_default();
+    let of = |m: &tauri::Monitor| Area { x: m.position().x, y: m.position().y, width: m.size().width as i32, height: m.size().height as i32 };
+    let found = anchor.and_then(|a| monitors.iter().find(|m| of(m).contains(a)).map(|m| (of(m), m.scale_factor(), a)));
+    let (screen, scale, anchor) = match found {
+        Some(f) => f,
+        None => {
+            let Some(m) = w.primary_monitor().ok().flatten().or_else(|| monitors.first().cloned()) else { return };
+            let free = m.work_area();
+            let above = (24.0 * m.scale_factor()) as i32;
+            (of(&m), m.scale_factor(), (free.position.x + free.size.width as i32 / 2, free.position.y + free.size.height as i32 - above))
+        }
+    };
+    let size = ((width * scale) as i32, (height * scale) as i32);
+    let (x, y) = screen.place(anchor, size);
+    // In this order, because moving to a screen with another scale changes the size on Windows.
+    let _ = w.set_position(PhysicalPosition::new(x, y));
+    let size = PhysicalSize::new(size.0 as u32, size.1 as u32);
+    // GTK takes the size of a window that cannot be resized from its content, so limits fix the size instead.
+    #[cfg(target_os = "linux")]
+    let _ = (w.set_resizable(true), w.set_min_size(Some(size)), w.set_max_size(Some(size)));
+    let _ = w.set_size(size);
+}
+
+#[derive(Debug, Clone, Copy)]
+struct Area {
+    x: i32,
+    y: i32,
+    width: i32,
+    height: i32,
+}
+
+impl Area {
+    fn contains(&self, (x, y): (i32, i32)) -> bool {
+        // The bottom edge counts: a widget at the very bottom has its anchor there.
+        x >= self.x && x < self.x + self.width && y > self.y && y <= self.y + self.height
+    }
+
+    /// The top left corner of something this large that stands on `anchor` and stays inside the area.
+    fn place(&self, anchor: (i32, i32), (w, h): (i32, i32)) -> (i32, i32) {
+        let x = (anchor.0 - w / 2).min(self.x + self.width - w).max(self.x);
+        let y = (anchor.1 - h).min(self.y + self.height - h).max(self.y);
+        (x, y)
+    }
+}
+
+/// Lets the user move the widget with the mouse.
+pub fn drag_widget(app: &AppHandle) {
+    let Some(w) = app.get_webview_window("widget") else { return };
+    lock(&app.state::<AppState>().widget).dragging = true;
+    let _ = w.start_dragging();
 }
 
 static MOVE_STAMP: AtomicI64 = AtomicI64::new(0);
 
-/// Saves the position once dragging has stopped, not on every pixel.
-pub fn remember_widget_position(app: &AppHandle, p: PhysicalPosition<i32>) {
+/// Remembers where the user drags the widget. It is saved once the dragging has stopped, not on every pixel.
+pub fn widget_moved(app: &AppHandle, p: PhysicalPosition<i32>) {
+    let Some(size) = app.get_webview_window("widget").and_then(|w| w.outer_size().ok()) else { return };
+    let anchor = (p.x + size.width as i32 / 2, p.y + size.height as i32);
+    {
+        let state = app.state::<AppState>();
+        let mut place = lock(&state.widget);
+        if !place.dragging {
+            return;
+        }
+        place.anchor = Some(anchor);
+    }
     let stamp = MOVE_STAMP.fetch_add(1, Ordering::Relaxed) + 1;
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
@@ -168,24 +264,10 @@ pub fn remember_widget_position(app: &AppHandle, p: PhysicalPosition<i32>) {
             return;
         }
         if let Ok(mut s) = state.db.settings() {
-            if s.widget_position != Some((p.x, p.y)) {
-                s.widget_position = Some((p.x, p.y));
-                let _ = state.db.save_settings(&s);
-            }
+            s.widget_position = Some(anchor);
+            let _ = state.db.save_settings(&s);
         }
     });
-}
-
-/// Keeps the widget's bottom centre still while it grows and shrinks.
-pub fn resize_widget(app: &AppHandle, width: f64, height: f64) {
-    let Some(w) = app.get_webview_window("widget") else { return };
-    let (Ok(pos), Ok(old), Ok(scale)) = (w.outer_position(), w.outer_size(), w.scale_factor()) else { return };
-    let (nw, nh) = ((width * scale) as i32, (height * scale) as i32);
-    if (nw, nh) == (old.width as i32, old.height as i32) {
-        return;
-    }
-    let _ = w.set_size(LogicalSize::new(width, height));
-    let _ = w.set_position(PhysicalPosition::new(pos.x + (old.width as i32 - nw) / 2, pos.y + old.height as i32 - nh));
 }
 
 /// Gives the main window's title bar the colour of the page below it.
@@ -217,6 +299,18 @@ pub fn refresh_widget(app: &AppHandle) {
             let _ = if show { w.show() } else { w.hide() };
             if show {
                 let _ = w.set_always_on_top(true);
+                place_widget(app);
+                // On Linux, a window that has just appeared forgets where it was and how large it was.
+                #[cfg(target_os = "linux")]
+                {
+                    let app = app.clone();
+                    tauri::async_runtime::spawn(async move {
+                        for wait in [60, 200] {
+                            tokio::time::sleep(Duration::from_millis(wait)).await;
+                            place_widget(&app);
+                        }
+                    });
+                }
             }
         }
     }
@@ -266,4 +360,30 @@ pub fn start_housekeeping(app: &AppHandle) {
             }
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Area;
+
+    const SCREEN: Area = Area { x: 1920, y: 0, width: 1440, height: 900 };
+
+    #[test]
+    fn the_widget_keeps_its_bottom_centre() {
+        assert_eq!(SCREEN.place((2640, 876), (236, 60)), (2522, 816));
+        assert_eq!(SCREEN.place((2640, 876), (400, 220)), (2440, 656));
+    }
+
+    #[test]
+    fn a_widget_at_the_edge_grows_into_the_screen() {
+        assert_eq!(SCREEN.place((1930, 40), (400, 220)), (1920, 0));
+        assert_eq!(SCREEN.place((3355, 900), (400, 220)), (2960, 680));
+    }
+
+    #[test]
+    fn a_place_on_a_screen_that_is_gone_is_not_used() {
+        assert!(SCREEN.contains((2640, 900)));
+        assert!(!SCREEN.contains((900, 500)));
+        assert!(!SCREEN.contains((2640, 1000)));
+    }
 }

@@ -102,6 +102,7 @@ pub struct Settings {
     pub sync_cursor: Option<String>,
     /// Keeps the widget on screen between dictations.
     pub widget_at_rest: bool,
+    /// The bottom centre of the widget in pixels, once the user has moved it.
     pub widget_position: Option<(i32, i32)>,
 }
 

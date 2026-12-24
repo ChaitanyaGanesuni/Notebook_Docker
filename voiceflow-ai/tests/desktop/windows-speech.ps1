@@ -19,3 +19,6 @@ foreach ($word in "quarterly report", "team", "Friday") {
   if ($out -notmatch $word) { throw "'$word' is missing." }
 }
 Write-Host "  ok  speech is transcribed on Windows"
+$ms = [int][regex]::Match($out, "audio, (\d+) ms").Groups[1].Value
+if ($ms -gt 15000) { throw "It took $ms ms. whisper.cpp was probably compiled without optimisation." }
+Write-Host "  ok  it took $ms ms"

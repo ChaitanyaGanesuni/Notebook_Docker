@@ -6,3 +6,7 @@ GGML_AVX = "ON"
 GGML_AVX2 = "ON"
 GGML_FMA = "ON"
 GGML_F16C = "ON"
+
+# On Windows, the cmake crate leaves out the optimisation flags of a release build, which made recognition
+# about 15 times slower. Microsoft's compiler reads this variable. Other compilers ignore it.
+_CL_ = "/O2 /DNDEBUG"

@@ -71,7 +71,7 @@ The tests cover: a missing or refused microphone, starting, pausing, stopping an
 | B. Jira ticket | All sections. Steps to reproduce say `[Not provided]` when nobody gave them |
 | C. Meeting notes | Summary, participants, decision, task with owner and date, open question |
 | D. Hinglish and Hindi to English | Meaning kept, except for “कल” as described above |
-| E. Developer documentation | All sections. The names in the model's example request were flagged as not said |
+| E. Developer documentation | All sections. The model invented an example request, and the names in it were flagged as not said |
 | F. Task list | Three tasks, with “tomorrow” and the 5 pm deadline on the right ones |
 | G. Long draft | Heading and text. The model dropped a sentence, and the app says that a part may be missing |
 

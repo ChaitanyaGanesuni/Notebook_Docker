@@ -39,6 +39,13 @@ async function until(what, f, ms = 15_000) {
     await sleep(120);
   }
 }
+/** Where the widget is on the screen. The search fails when any window closes while it runs. */
+const widget = async () => {
+  const id = await until("the widget", () => { try { return x("search", "--onlyvisible", "--name", "VoiceFlow AI widget").split("\n").at(-1); } catch { return null; } });
+  const g = Object.fromEntries(x("getwindowgeometry", "--shell", id).split("\n").map((l) => l.split("=")));
+  return { x: +g.X, y: +g.Y, w: +g.WIDTH, h: +g.HEIGHT };
+};
+const [SCREEN_W, SCREEN_H] = x("getdisplaygeometry").split(" ").map(Number);
 let checks = 0;
 const began = Date.now();
 function check(what, ok, detail = "") {
@@ -159,7 +166,10 @@ try {
   if (VF_LLM) check("cleaning up adds nothing", first.outcome.mode === "clean" && !first.outcome.transform_error && !/subject:|your name/i.test(first.outcome.text), JSON.stringify(first.outcome));
   shot("3-try-it");
   await click("Start using VoiceFlow");
-  await see("get");
+  await see("clean text");
+  await sleep(1500);
+  const rest = await widget();
+  check("the widget rests at the bottom centre", Math.abs(rest.x + rest.w / 2 - SCREEN_W / 2) <= 1 && rest.y + rest.h <= SCREEN_H && rest.h < 100 && rest.w < 300, JSON.stringify(rest));
 
   const settings = (change) => js((c) => window.__TAURI_INTERNALS__.invoke("bootstrap").then((b) => window.__TAURI_INTERNALS__.invoke("save_settings", { settings: { ...b.settings, ...c } })), change);
   await settings({ mode: "raw" }); // A small model on this computer is slow, and one answer from it is enough.
@@ -177,10 +187,9 @@ try {
   setClipboard("the user's own clipboard");
 
   // The widget's Insert button, pressed with the real mouse.
-  // The search fails when any window closes while it runs.
-  const w = await until("the widget", () => { try { return x("search", "--onlyvisible", "--name", "VoiceFlow AI widget").split("\n").at(-1); } catch { return null; } });
-  const g = Object.fromEntries(x("getwindowgeometry", "--shell", w).split("\n").map((l) => l.split("=")));
-  x("mousemove", String(+g.X + 66), String(+g.Y + +g.HEIGHT - 44));
+  const g = await widget();
+  check("the widget grows upwards and stays centred", Math.abs(g.x + g.w / 2 - (rest.x + rest.w / 2)) <= 1 && g.y + g.h === rest.y + rest.h && g.h > rest.h, JSON.stringify([rest, g]));
+  x("mousemove", String(g.x + 66), String(g.y + g.h - 44));
   await sleep(200);
   shot("7-widget-insert");
   x("click", "1");
@@ -236,6 +245,20 @@ try {
   key("Escape");
   await sleep(300);
   await js(() => window.__TAURI_INTERNALS__.invoke("session_cancel"));
+  await sleep(1500);
+  const back = await widget();
+  check("the widget is back where it was", JSON.stringify(back) === JSON.stringify(rest), JSON.stringify([rest, back]));
+  x("mousemove", String(back.x + back.w - 30), String(back.y + back.h - 40));
+  x("mousedown", "1");
+  await sleep(300);
+  for (let i = 0; i < 10; i++) {
+    x("mousemove_relative", "--", "-30", "-25");
+    await sleep(30);
+  }
+  x("mouseup", "1");
+  await sleep(1000);
+  const moved = await widget();
+  check("the widget can be dragged", moved.x === rest.x - 300 && moved.y === rest.y - 250, JSON.stringify([rest, moved]));
 
   console.log("After a restart");
   await quit();
@@ -244,6 +267,8 @@ try {
   await click("History");
   await until("the history", () => js((ws) => ws.every((w) => document.body.innerText.toLowerCase().includes(w)), WORDS.map((w) => w.toLowerCase())));
   check("history is still there", true);
+  const again = await widget();
+  check("the widget is where it was dragged to", JSON.stringify(again) === JSON.stringify(moved), JSON.stringify([moved, again]));
   await sleep(1500);
   shot("10-history");
   console.log(`\n${checks} checks passed.`);

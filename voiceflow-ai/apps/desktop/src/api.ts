@@ -297,6 +297,7 @@ export const api = {
 
   showMain: () => invoke<void>("show_main"),
   tintFrame: (dark: boolean) => invoke<void>("tint_frame", { dark }),
+  dragWidget: () => invoke<void>("drag_widget"),
   resizeWidget: (width: number, height: number) => invoke<void>("resize_widget", { width, height }),
 };
 

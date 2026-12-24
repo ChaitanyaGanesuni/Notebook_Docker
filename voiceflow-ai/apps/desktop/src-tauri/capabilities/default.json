@@ -5,7 +5,6 @@
   "windows": ["main", "widget"],
   "permissions": [
     "core:event:default",
-    "core:window:allow-start-dragging",
     "dialog:allow-open",
     "dialog:allow-save"
   ]
