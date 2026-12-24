@@ -24,11 +24,22 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
    clips. If the characters speak themselves, see below.
 6. Look at every second of a clip before you use it. Hands, second heads and changing clothes are the usual mistakes.
 
+### Keeping people until the last frame
+
+- **Open on a face that has just been hurt, and let it speak at once.** The first line of `upamanyu.yaml` is over after two seconds: "माँ... ये दूध
+  नहीं है।" Whatever explains it (the flour in the water) comes after it, not before. Cut pauses out of the first line with two shots, the second
+  one closer (`camera`).
+- **Always leave one question open.** Is it milk? Will he get any? The lamp goes out, was it all for nothing? When the main wish is fulfilled,
+  ask a new, last question ("तू... अकेला आया?") and answer it with a picture in the final seconds.
+- **Show the clue early.** He walks away with one trail of footprints; in the end there are two.
+- **Take the music away before the most important moments** (the lamp, the last question) and let it return with the answer.
+- **End on the strongest picture**, without a slow fade and without a greeting.
+
 ### Films in which only the characters speak
 
-`config/films/upamanyu.yaml` ("माँ, ये दूध नहीं है", 44 seconds, three Canva clips) has no narrator. What made it work:
+`config/films/upamanyu.yaml` ("माँ, ये दूध नहीं है", 48 seconds, four Canva clips) has no narrator. What made it work:
 
-- **One small object carries the story**, here a clay bowl. Six very short lines, a new shot every two to three seconds, many close-ups of
+- **One small object carries the story**, here a clay bowl. Eight very short lines, a new shot every two to three seconds, many close-ups of
   hands, feet, tears and a flame, and one loving gesture at the end.
 - **Ask Canva for speech on camera** and write each line into its shot, at most three words per second. The lips then fit the voice. Cut the line
   out of the clip and use it as the `recording`; place it with `at` where it was in the clip, and leave the shot at normal speed:
