@@ -2,7 +2,7 @@
 
 Last updated: 24 December 2026
 
-All five milestones are built. The web app and the server work end to end with real speech. The Android app compiles its JavaScript and generates its native project, but **it has not yet run on a phone**.
+All five milestones are built. The web app and the server work end to end with real speech. The Android app builds into an installable APK, but **it has not yet run on a phone**.
 
 ## What was tested, and how
 
@@ -16,7 +16,7 @@ All five milestones are built. The web app and the server work end to end with r
 | Design | Looked at in light and dark on a 390-point phone and on a wide screen. Home, conversation, solo, practice, lesson and feedback also on a 320-point phone. The sky ran at about 60 frames a second in a browser without a graphics chip; not measured on a phone |
 | `npm run setup` | In a fresh copy, with and without a running PostgreSQL |
 | Docker | Image built, started with Compose, recording transcribed and analysed, voice produced. The `apt-get` step was replaced in the test because Debian's servers were blocked there |
-| Android project | `expo prebuild` succeeds. Permissions checked: internet, microphone, audio settings, vibration |
+| Android app | A release APK was built with Gradle (64 MB, 64-bit phones and emulators, test signature). Checked in the file: signature, permissions, the current screens, and that it holds no API keys. It asks for the microphone; the other permissions (internet, network state, audio settings, vibration, screen on, secure storage) need no question. It was not started, because this machine cannot run an emulator |
 
 ## Written but not verified
 
@@ -60,5 +60,5 @@ Settings, AI providers, Test it now checks any AI key in a few seconds.
 ## Next
 
 1. Add a Groq key and hold a real conversation.
-2. Build the Android app and try it on a phone.
+2. Install the Android app on a phone and try recording, live captions, voice and offline use.
 3. Use it for a week, then adjust the score curves in `packages/shared/src/scoring.ts` if they feel too strict or too kind.
