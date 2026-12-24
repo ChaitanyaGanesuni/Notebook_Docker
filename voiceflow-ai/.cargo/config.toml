@@ -1,0 +1,19 @@
+# Cross-compiling the Windows build from Linux (see docs/DEPLOYMENT.md).
+# Native Windows builds use the MSVC toolchain and ignore this section.
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc-posix"
+rustflags = ["-C", "link-arg=-Wl,-Bstatic", "-C", "link-arg=-static-libgcc"]
+
+[env]
+CC_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-gcc-posix"
+CXX_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-g++-posix"
+AR_x86_64_pc_windows_gnu = "x86_64-w64-mingw32-ar"
+BINDGEN_EXTRA_CLANG_ARGS_x86_64_pc_windows_gnu = "--target=x86_64-w64-mingw32 -I/usr/x86_64-w64-mingw32/include"
+
+# whisper.cpp otherwise tunes itself to the build machine and crashes on older processors.
+# AVX2 is present on every processor that Windows 11 supports.
+GGML_NATIVE = "OFF"
+GGML_AVX = "ON"
+GGML_AVX2 = "ON"
+GGML_FMA = "ON"
+GGML_F16C = "ON"

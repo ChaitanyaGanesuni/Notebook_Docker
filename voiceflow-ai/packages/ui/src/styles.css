@@ -1,0 +1,133 @@
+@import "@fontsource-variable/literata/wght.css";
+@import "@fontsource-variable/literata/wght-italic.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+
+/* Design tokens. Every colour in both apps comes from here. */
+:root {
+  --desk: #e9e1cc;
+  --sheet: #fbf7ec;
+  --raised: #fffdf6;
+  --ink: #1b382d;
+  --ink-soft: #52665b;
+  --rule: #d9cfb6;
+  --control: #8d957f;
+  --accent: #1f5a43;
+  --accent-ink: #fbf7ec;
+  --accent-wash: #dfe8d6;
+  --voice: #b8482a;
+  --voice-ink: #fffaf3;
+  --voice-wash: #f6dfd2;
+  --marker: #f3df97;
+  --bar: #1f8a5f;
+  --shadow: 0 1px 1px rgb(60 48 20 / 0.06), 0 8px 24px -10px rgb(60 48 20 / 0.22);
+  --grain: 0.5;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --desk: #0d1412;
+  --sheet: #16201c;
+  --raised: #1e2a25;
+  --ink: #e9ecdf;
+  --ink-soft: #a0b0a5;
+  --rule: #2f3e37;
+  --control: #6c7f74;
+  --accent: #86caa6;
+  --accent-ink: #0d1412;
+  --accent-wash: #24392f;
+  --voice: #f08a66;
+  --voice-ink: #1c0e08;
+  --voice-wash: #41271d;
+  --marker: #5e5120;
+  --bar: #3fae7c;
+  --shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 10px 28px -10px rgb(0 0 0 / 0.6);
+  --grain: 0.18;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-voice: var(--voice);
+  --color-voice-ink: var(--voice-ink);
+  --color-voice-wash: var(--voice-wash);
+  --color-marker: var(--marker);
+  --color-bar: var(--bar);
+  --shadow-sheet: var(--shadow);
+  /* Nirmala UI is the Windows font for Devanagari and Telugu. */
+  --font-serif: "Literata Variable", "Nirmala UI", "Noto Serif Devanagari", "Noto Serif Telugu", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", "Nirmala UI", "Segoe UI", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--desk);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--marker);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Paper grain. Drawn over the sheet's colour and under its content. */
+  .paper {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--sheet);
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: var(--grain);
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}

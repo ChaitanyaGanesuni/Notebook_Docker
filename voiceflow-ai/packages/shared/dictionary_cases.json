@@ -1,0 +1,30 @@
+{
+  "terms": [
+    { "term": "Salesforce", "aliases": ["sales force dot com"] },
+    { "term": "Apex", "aliases": [] },
+    { "term": "LWC", "aliases": [] },
+    { "term": "Kafka", "aliases": [] },
+    { "term": "Spring Boot", "aliases": [] },
+    { "term": "Kubernetes", "aliases": ["cooper netties"] },
+    { "term": "CIBIL", "aliases": ["civil score"] },
+    { "term": "NBFC", "aliases": [] },
+    { "term": "loan origination", "aliases": [] },
+    { "term": "PostgreSQL", "aliases": ["postgres"] }
+  ],
+  "cases": [
+    { "name": "case is fixed", "in": "the kafka topic is full", "out": "the Kafka topic is full" },
+    { "name": "phrase is fixed", "in": "a spring boot service", "out": "a Spring Boot service" },
+    { "name": "spelled-out acronym", "in": "build it in L W C today", "out": "build it in LWC today" },
+    { "name": "dotted acronym", "in": "the N.B.F.C. rules", "out": "the NBFC rules" },
+    { "name": "misheard spelling", "in": "deploy to kubernetis now", "out": "deploy to Kubernetes now" },
+    { "name": "split name", "in": "open kuber netes", "out": "open Kubernetes" },
+    { "name": "alias", "in": "run it on cooper netties, please", "out": "run it on Kubernetes, please" },
+    { "name": "possessive is kept", "in": "kafka's offset", "out": "Kafka's offset" },
+    { "name": "punctuation is kept", "in": "(kafka), then salesforce.", "out": "(Kafka), then Salesforce." },
+    { "name": "ordinary words are left alone", "in": "our sales force grew in spring", "out": "our sales force grew in spring" },
+    { "name": "similar real word is left alone", "in": "he wore a boot in the spring", "out": "he wore a boot in the spring" },
+    { "name": "alias must match whole words", "in": "the postgresql and postgres databases", "out": "the PostgreSQL and PostgreSQL databases" },
+    { "name": "other scripts are untouched", "in": "मुझे kafka चाहिए", "out": "मुझे Kafka चाहिए" },
+    { "name": "line breaks are kept", "in": "kafka\n\nspring boot", "out": "Kafka\n\nSpring Boot" }
+  ]
+}

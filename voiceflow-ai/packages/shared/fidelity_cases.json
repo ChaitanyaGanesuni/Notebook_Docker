@@ -1,0 +1,16 @@
+[
+  {"name": "invented date", "source": "the deployment is delayed", "output": "The deployment is delayed until 14 March.", "expect": ["14", "March"]},
+  {"name": "invented name", "source": "ask the team to investigate the api failure", "output": "Please ask Rahul to investigate the API failure.", "expect": ["Rahul"]},
+  {"name": "number word to digits is fine", "source": "we have five open bugs", "output": "We have 5 open bugs.", "expect": []},
+  {"name": "tens word to digits is fine", "source": "about twenty five customers are affected", "output": "About 25 customers are affected.", "expect": []},
+  {"name": "case change is fine", "source": "the kafka consumer is lagging", "output": "The Kafka consumer is lagging.", "expect": []},
+  {"name": "headings are ignored", "source": "the login page crashes", "output": "## Expected Behaviour\nThe login page loads.\n## Steps To Reproduce\n[Not provided]", "expect": []},
+  {"name": "greeting and sign-off are fine", "source": "tell the deployment team it is delayed", "output": "Subject: Deployment Delayed\n\nHi Deployment Team,\n\nThe deployment is delayed.\n\nRegards,", "expect": []},
+  {"name": "invented weekday", "source": "i will finish the testing", "output": "I will finish the testing by Friday.", "expect": ["Friday"]},
+  {"name": "devanagari digits match", "source": "मुझे ५ रिपोर्ट चाहिए", "output": "I need 5 reports.", "expect": []},
+  {"name": "changed amount", "source": "the loan amount is 50000 rupees", "output": "The loan amount is 5,00,000 rupees.", "expect": ["5,00,000"]},
+  {"name": "reformatted amount is fine", "source": "the loan amount is 500000 rupees", "output": "The loan amount is 5,00,000 rupees.", "expect": []},
+  {"name": "different word form in a title", "source": "the api is returning 500 for some customers", "output": "## Title\nAPI Returns 500 for Some Customers", "expect": []},
+  {"name": "title case words are not names", "source": "the deployment got delayed", "output": "## Title\nProduction Deployment Delay", "expect": []},
+  {"name": "a name in a title is still caught", "source": "the deployment got delayed", "output": "## Title\nDeployment Delay Reported By Priyanka", "expect": ["Priyanka"]}
+]

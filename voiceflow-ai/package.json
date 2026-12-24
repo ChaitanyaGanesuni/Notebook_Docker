@@ -1,0 +1,14 @@
+{
+  "name": "voiceflow-ai",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @voiceflow/desktop tauri dev",
+    "build": "pnpm --filter @voiceflow/desktop tauri build",
+    "dev:web": "pnpm --filter @voiceflow/web dev",
+    "build:web": "pnpm --filter @voiceflow/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}

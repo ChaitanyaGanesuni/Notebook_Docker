@@ -1,0 +1,42 @@
+[package]
+name = "vf-core"
+description = "VoiceFlow AI domain core: audio, transcription, transformation, dictionary, storage, export."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["local-whisper"]
+# On-device transcription through whisper.cpp. Needs CMake and a C++ toolchain.
+local-whisper = ["dep:whisper-rs"]
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+async-trait = "0.1"
+cpal = "0.18"
+hound = "3.5"
+symphonia = { version = "0.6", default-features = false, features = ["wav", "pcm", "mp3", "aac", "isomp4", "flac", "ogg", "vorbis", "mkv"] }
+# Voice notes and browser recordings are Opus, which symphonia does not decode itself.
+symphonia-adapter-libopus = "0.3"
+rusqlite = { version = "0.44", features = ["bundled"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "multipart", "stream", "query"] }
+futures-util = "0.3"
+sha2 = "0.10"
+docx-rs = "0.4"
+keyring = "4"
+strsim = "0.11"
+whisper-rs = { version = "0.16", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+wiremock = "0.6"
+tokio = { version = "1", features = ["full", "test-util"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }

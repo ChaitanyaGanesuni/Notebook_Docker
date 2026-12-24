@@ -1,0 +1,30 @@
+[
+  {
+    "name": "invented steps are removed",
+    "mode": "jira_ticket",
+    "source": "the loan api is returning 500 after document verification",
+    "output": "## Title\nA\n\n## Steps to reproduce\n1. Verify a document.\n2. See the error.\n\n## Suggested severity\nHigh",
+    "expect": "## Title\nA\n\n## Steps to reproduce\n[Not provided]\n\n## Suggested severity\nHigh"
+  },
+  {
+    "name": "spoken steps are kept",
+    "mode": "jira_ticket",
+    "source": "to reproduce open the loan page and click submit",
+    "output": "## Steps to reproduce\n1. Open the loan page.\n2. Click submit.\n\n## Suggested severity\nHigh",
+    "expect": "## Steps to reproduce\n1. Open the loan page.\n2. Click submit.\n\n## Suggested severity\nHigh"
+  },
+  {
+    "name": "a cue inside another word does not count",
+    "mode": "jira_ticket",
+    "source": "the stepper widget reopened itself",
+    "output": "## Steps to reproduce\n- Reopen it.",
+    "expect": "## Steps to reproduce\n[Not provided]"
+  },
+  {
+    "name": "other modes are untouched",
+    "mode": "meeting_notes",
+    "source": "x",
+    "output": "## Steps to reproduce\nfoo",
+    "expect": "## Steps to reproduce\nfoo"
+  }
+]

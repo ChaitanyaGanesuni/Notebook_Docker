@@ -1,0 +1,38 @@
+[package]
+name = "voiceflow-desktop"
+description = "VoiceFlow AI desktop application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "voiceflow_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "voiceflow-ai"
+path = "src/main.rs"
+
+[features]
+default = ["local-whisper"]
+local-whisper = ["vf-core/local-whisper"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+vf-core = { path = "../../../crates/vf-core", default-features = false }
+vf-platform = { path = "../../../crates/vf-platform" }
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-dialog = "2.9"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-autostart = "2.6"
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
