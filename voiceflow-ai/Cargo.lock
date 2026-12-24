@@ -5591,6 +5591,7 @@ dependencies = [
  "tracing-subscriber",
  "vf-core",
  "vf-platform",
+ "windows",
 ]
 
 [[package]]

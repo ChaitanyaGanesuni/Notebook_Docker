@@ -53,7 +53,11 @@ class OpenAiChat:
         self._client = client or httpx.Client(timeout=httpx.Timeout(120, connect=10))
 
     def complete(self, system: str, user: str) -> str:
-        body = {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], "temperature": 0.2}
+        body = {
+            "model": self.model,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "temperature": 0.2,
+        }
         try:
             r = self._client.post(self._url, json=body, headers=self._headers)
             if r.status_code == 400 and "temperature" in r.text:

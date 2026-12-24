@@ -8,7 +8,20 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, BigInteger, Boolean, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, String, Text, Uuid, text
+from sqlalchemy import (
+    JSON,
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    String,
+    Text,
+    Uuid,
+    text,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
 
@@ -92,7 +105,7 @@ class ProviderSettings(Owned, Base):
 
 
 class Recording(Owned, Base):
-    """Facts about audio that was processed. The audio itself is never written to disk or stored."""
+    """Facts about audio that was processed. The audio itself is deleted as soon as it was transcribed."""
 
     __tablename__ = "recordings"
     __table_args__ = (Index("recordings_user", "user_id", "created_at"),)

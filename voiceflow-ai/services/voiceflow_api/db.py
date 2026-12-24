@@ -33,3 +33,9 @@ def make_sessions(engine: Engine) -> sessionmaker[Session]:
 def get_db(request: Request) -> Iterator[Session]:
     with request.app.state.sessions() as s:
         yield s
+
+
+def like(query: str) -> str:
+    """Escapes LIKE wildcards, so that a search for "100%" finds exactly that."""
+    q = query.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{q}%"

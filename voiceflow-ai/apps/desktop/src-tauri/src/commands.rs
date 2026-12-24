@@ -87,6 +87,10 @@ pub fn save_settings(app: AppHandle, state: S, mut settings: Settings) -> Result
     // These two belong to the shell and would be stale in the UI's copy.
     settings.widget_position = old.widget_position;
     settings.sync_cursor = old.sync_cursor.clone();
+    if settings.sync_transcripts && !old.sync_transcripts {
+        // Transcripts from before this moment were passed over, so the next sync reads from the beginning.
+        settings.sync_cursor = None;
+    }
     settings.validate()?;
     if settings.shortcut != old.shortcut && !shell::register_shortcut(&app, &settings.shortcut) {
         let message = lock(&state.shortcut_error).clone().unwrap_or_default();
@@ -502,8 +506,9 @@ pub async fn cloud_sign_in(app: AppHandle, state: S<'_>, url: String, email: Str
     let mut s = state.db.settings()?;
     s.cloud_url = http::validate_base_url(&url)?;
     providers::cloud(&state, &s)?.sign_in(email.trim(), &password, register).await?;
-    // A different account or server starts from the beginning.
+    // A different account or server starts from the beginning, in both directions.
     s.sync_cursor = None;
+    state.db.resend_all()?;
     state.db.save_settings(&s)?;
     let _ = app.emit("settings-changed", ());
     Ok(())

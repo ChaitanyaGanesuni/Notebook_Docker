@@ -102,7 +102,7 @@ const handlers: Record<string, (a: any) => unknown> = {
   session_resume: () => ((clock = performance.now() - session.elapsed_ms), speak(true), set({ phase: "recording" })),
   session_cancel: () => (speak(false), set({ ...idle, take: session.take })),
   session_retry: finish,
-  session_insert: () => set({ outcome: { ...outcome, delivered: true, delivery: "Inserted into Outlook" } }),
+  session_insert: () => (document.querySelector("#mail p")?.append(EMAIL), set({ outcome: { ...outcome, delivered: true, delivery: "Inserted into Outlook" } })),
   list_transcriptions: (a) => history.filter((t) => t.final_text.toLowerCase().includes(a.query.toLowerCase())),
   get_transcription: () => history[0],
   update_transcription: () => history[0],

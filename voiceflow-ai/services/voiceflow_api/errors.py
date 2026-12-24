@@ -23,7 +23,7 @@ def not_found(what: str = "That item") -> ApiError:
     return ApiError(404, "not_found", f"{what} does not exist.")
 
 
-def _body(status: int, code: str, message: str, headers=None) -> JSONResponse:
+def body(status: int, code: str, message: str, headers=None) -> JSONResponse:
     return JSONResponse({"error": {"code": code, "message": message}}, status, headers)
 
 
@@ -34,33 +34,33 @@ def _ai_status(e: AiError) -> int:
 def install(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def api_error(_: Request, e: ApiError):
-        return _body(e.status, e.code, e.message, e.headers)
+        return body(e.status, e.code, e.message, e.headers)
 
     @app.exception_handler(AiError)
     async def ai_error(_: Request, e: AiError):
-        return _body(_ai_status(e), e.code, e.message)
+        return body(_ai_status(e), e.code, e.message)
 
     @app.exception_handler(BadAudio)
     async def bad_audio(_: Request, e: BadAudio):
-        return _body(422, "invalid_audio", str(e))
+        return body(422, "invalid_audio", str(e))
 
     @app.exception_handler(UnknownChoice)
     async def unknown_choice(_: Request, e: UnknownChoice):
-        return _body(422, "invalid_input", str(e))
+        return body(422, "invalid_input", str(e))
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, e: RequestValidationError):
         # The input is left out: it may be a password or private text.
         first = e.errors()[0]
         where = ".".join(str(p) for p in first["loc"] if p not in ("body", "query", "path"))
-        return _body(422, "invalid_input", f"{where}: {first['msg']}" if where else first["msg"])
+        return body(422, "invalid_input", f"{where}: {first['msg']}" if where else first["msg"])
 
     @app.exception_handler(HTTPException)
     async def http(_: Request, e: HTTPException):
         code = {404: "not_found", 405: "method_not_allowed"}.get(e.status_code, "http_error")
-        return _body(e.status_code, code, str(e.detail), e.headers)
+        return body(e.status_code, code, str(e.detail), e.headers)
 
     @app.exception_handler(Exception)
     async def crash(request: Request, e: Exception):
         log.error("unhandled error in %s %s", request.method, request.url.path, exc_info=e)
-        return _body(500, "internal_error", "Something went wrong on the server. Try again.")
+        return body(500, "internal_error", "Something went wrong on the server. Try again.")

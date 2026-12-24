@@ -21,7 +21,7 @@ def decode(data: bytes, max_seconds: int) -> np.ndarray:
     pieces: list[np.ndarray] = []
     total = 0
     try:
-        with av.open(io.BytesIO(data), metadata_errors="ignore") as f:
+        with av.open(io.BytesIO(data)) as f:
             if not f.streams.audio:
                 raise BadAudio("This file has no audio in it.")
             resampler = av.AudioResampler(format="s16", layout="mono", rate=SAMPLE_RATE)

@@ -2,7 +2,7 @@
 
 import uuid
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -46,6 +46,11 @@ def plan_of(db: Session, user_id: uuid.UUID) -> Plan:
     return PLANS.get(s.plan, PLANS["free"])
 
 
+def history_cutoff(plan: Plan) -> datetime | None:
+    """Transcripts older than this are not kept on the server. The user's computer keeps its own copies."""
+    return utcnow() - timedelta(days=plan.history_days) if plan.history_days else None
+
+
 def period(now: datetime | None = None) -> tuple[datetime, datetime]:
     """Usage is counted by calendar month, in UTC."""
     now = now or utcnow()
@@ -55,7 +60,9 @@ def period(now: datetime | None = None) -> tuple[datetime, datetime]:
 
 def used(db: Session, user_id: uuid.UUID) -> dict[str, float]:
     start, _ = period()
-    base = select(func.coalesce(func.sum(UsageEvent.audio_ms), 0), func.count()).where(UsageEvent.user_id == user_id, UsageEvent.created_at >= start)
+    base = select(func.coalesce(func.sum(UsageEvent.audio_ms), 0), func.count()).where(
+        UsageEvent.user_id == user_id, UsageEvent.created_at >= start
+    )
     audio_ms, _ = db.execute(base.where(UsageEvent.kind == "dictation")).one()
     _, count = db.execute(base.where(UsageEvent.kind == "transformation")).one()
     return {"transcription_minutes": round(int(audio_ms) / 60_000, 2), "transformations": count}
@@ -64,14 +71,22 @@ def used(db: Session, user_id: uuid.UUID) -> dict[str, float]:
 def require_minutes(db: Session, user_id: uuid.UUID, minutes: float) -> None:
     plan = plan_of(db, user_id)
     if used(db, user_id)["transcription_minutes"] + minutes > plan.transcription_minutes:
-        raise ApiError(402, "quota_exceeded", f"This would go over the {plan.transcription_minutes} minutes of transcription in your {plan.name} plan this month.")
+        raise ApiError(
+            402,
+            "quota_exceeded",
+            f"This would go over the {plan.transcription_minutes} minutes of transcription in your {plan.name} plan this month.",
+        )
 
 
 def require_transformation(db: Session, user_id: uuid.UUID, mode: str, instructions: bool) -> None:
     plan = plan_of(db, user_id)
     if not plan.all_modes and mode not in BASIC_MODES:
-        raise ApiError(402, "plan_required", f"The {plan.name} plan covers clean up, summaries and bullet points. This form needs the Pro plan.")
+        raise ApiError(
+            402, "plan_required", f"The {plan.name} plan covers clean up, summaries and bullet points. This form needs the Pro plan."
+        )
     if instructions and not plan.custom_instructions:
-        raise ApiError(402, "plan_required", f"Templates and custom instructions are not part of the {plan.name} plan. They need the Pro plan.")
+        raise ApiError(
+            402, "plan_required", f"Templates and custom instructions are not part of the {plan.name} plan. They need the Pro plan."
+        )
     if used(db, user_id)["transformations"] >= plan.transformations:
         raise ApiError(402, "quota_exceeded", f"You have used the {plan.transformations} AI rewrites in your {plan.name} plan this month.")

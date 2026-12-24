@@ -85,7 +85,8 @@ export function Scene({
         ctx.clearRect(0, 0, width, height);
         field.draw(ctx, width, height, i ? NEAR : FAR, style, view);
       });
-      if (!(quiet && now.calm)) next();
+      // Nobody watches a landscape at rest behind another window, so it stops there and saves the battery.
+      if (!(quiet && (now.calm || !document.hasFocus()))) next();
     };
     const next = () => {
       if (!frame && !document.hidden && width) frame = requestAnimationFrame(draw);
@@ -104,6 +105,7 @@ export function Scene({
     theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
     const seen = () => ((last = 0), wake.current());
     document.addEventListener("visibilitychange", seen);
+    window.addEventListener("focus", seen);
     const off = source?.subscribe((l) => {
       field.hear(l);
       next();
@@ -113,6 +115,7 @@ export function Scene({
       resize.disconnect();
       theme.disconnect();
       document.removeEventListener("visibilitychange", seen);
+      window.removeEventListener("focus", seen);
       cancelAnimationFrame(frame);
       wake.current = () => {};
     };

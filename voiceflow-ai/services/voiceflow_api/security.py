@@ -89,6 +89,13 @@ def end_all_sessions(db: Session, user_id: uuid.UUID) -> None:
     db.execute(delete(RefreshToken).where(RefreshToken.user_id == user_id))
 
 
-def next_rev(db: Session, user_id: uuid.UUID) -> int:
-    """Also locks the account's row, so changes from two devices get their numbers in the order they commit."""
-    return db.scalar(update(User).where(User.id == user_id).values(sync_rev=User.sync_rev + 1).returning(User.sync_rev))
+def lock_account(db: Session, user_id: uuid.UUID) -> None:
+    """Makes requests of one account that count or number something wait for each other."""
+    db.execute(select(User.id).where(User.id == user_id).with_for_update())
+
+
+def next_rev(db: Session, user_id: uuid.UUID, count: int = 1) -> int:
+    """Reserves `count` numbers and returns the first. Locks the account's row, so changes from two
+    devices get their numbers in the order they commit."""
+    last = db.scalar(update(User).where(User.id == user_id).values(sync_rev=User.sync_rev + count).returning(User.sync_rev))
+    return last - count + 1

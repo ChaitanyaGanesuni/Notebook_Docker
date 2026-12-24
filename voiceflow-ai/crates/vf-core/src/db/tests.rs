@@ -173,3 +173,19 @@ fn erasing_and_expiring_also_delete_synced_copies() {
     assert_eq!(deleted("transcriptions"), [synced.id]);
     assert_eq!(deleted("documents"), [doc.id]);
 }
+
+#[test]
+fn a_new_account_receives_everything_but_old_deletions() {
+    let db = Db::in_memory().unwrap();
+    let kept = db.save_document(None, "Plan", "v1", "document").unwrap();
+    let gone = db.save_document(None, "Old", "v1", "document").unwrap();
+    db.mark_synced(&db.changes(true).unwrap()).unwrap();
+    db.delete_document(&gone.id).unwrap();
+    db.mark_synced(&db.changes(true).unwrap()).unwrap();
+    assert!(db.changes(true).unwrap()["documents"].as_array().unwrap().is_empty());
+
+    db.resend_all().unwrap();
+    let sent = db.changes(true).unwrap();
+    let ids: Vec<_> = sent["documents"].as_array().unwrap().iter().map(|d| d["id"].as_str().unwrap().to_string()).collect();
+    assert_eq!(ids, [kept.id]);
+}

@@ -1,6 +1,7 @@
 """Settings from environment variables. Every one is listed in .env.example."""
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import SecretStr, model_validator
@@ -22,6 +23,10 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     # Set this only when a reverse proxy you control adds X-Forwarded-For.
     trust_proxy: bool = False
+
+    # Folders that are found by themselves when the service runs from the repository.
+    web_dir: Path | None = None
+    migrations_dir: Path | None = None
 
     max_upload_mb: int = 100
     max_audio_minutes: int = 180

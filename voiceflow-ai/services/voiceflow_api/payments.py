@@ -36,7 +36,9 @@ def get_payments() -> PaymentProvider | None:
 
 
 def not_configured() -> ApiError:
-    return ApiError(503, "payment_provider_not_configured", "This server does not take payments. Ask its administrator to change your plan.")
+    return ApiError(
+        503, "payment_provider_not_configured", "This server does not take payments. Ask its administrator to change your plan."
+    )
 
 
 def set_plan(db: Session, user: User, plan: str, status: str = "active", provider: str | None = None, ref: str | None = None) -> None:

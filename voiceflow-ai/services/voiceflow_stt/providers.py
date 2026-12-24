@@ -12,7 +12,16 @@ from voiceflow_ai.providers import AiError, error_for, with_retry
 
 from .audio import BadAudio, has_speech, split, to_wav
 
-LANGUAGE_NAMES = {"english": "en", "hindi": "hi", "telugu": "te", "urdu": "ur", "tamil": "ta", "kannada": "kn", "marathi": "mr", "bengali": "bn"}
+LANGUAGE_NAMES = {
+    "english": "en",
+    "hindi": "hi",
+    "telugu": "te",
+    "urdu": "ur",
+    "tamil": "ta",
+    "kannada": "kn",
+    "marathi": "mr",
+    "bengali": "bn",
+}
 
 
 @dataclass(frozen=True)
@@ -120,7 +129,11 @@ class FasterWhisper:
     def transcribe(self, samples: np.ndarray, language: str | None, vocabulary: str | None) -> Transcript:
         with self._lock:
             found, info = self._get().transcribe(
-                samples.astype(np.float32) / 32768, language=language, initial_prompt=vocabulary, vad_filter=True, condition_on_previous_text=False
+                samples.astype(np.float32) / 32768,
+                language=language,
+                initial_prompt=vocabulary,
+                vad_filter=True,
+                condition_on_previous_text=False,
             )
             segments = [Segment(int(s.start * 1000), int(s.end * 1000), s.text) for s in found]
         return Transcript(" ".join(s.text.strip() for s in segments), info.language, segments, self.model)

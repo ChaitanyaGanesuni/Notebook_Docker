@@ -625,6 +625,16 @@ impl Db {
         Ok(tx.commit()?)
     }
 
+    /// Forgets what a server already has, so that a new account receives everything. Deleted rows stay behind:
+    /// the new account never had them.
+    pub fn resend_all(&self) -> Result<()> {
+        let c = self.conn();
+        for (table, _) in SYNCED {
+            c.execute(&format!("UPDATE {table} SET synced_at = NULL WHERE user_id = ?1 AND deleted_at IS NULL"), [&self.user])?;
+        }
+        Ok(())
+    }
+
     /// Applies rows from the server. The newer edit wins. Returns how many rows changed.
     pub fn apply_remote(&self, incoming: &Value) -> Result<u32> {
         let mut c = self.conn();
