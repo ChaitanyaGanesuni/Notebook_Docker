@@ -44,7 +44,9 @@ pub fn run() {
             ("main", WindowEvent::CloseRequested { api, .. }) => {
                 api.prevent_close();
                 let _ = window.hide();
+                shell::main_focus_changed(window.app_handle());
             }
+            ("main", WindowEvent::Focused(_)) => shell::main_focus_changed(window.app_handle()),
             ("widget", WindowEvent::Moved(p)) => shell::widget_moved(window.app_handle(), *p),
             _ => {}
         })

@@ -52,13 +52,13 @@ These need a person, an account or a machine that was not available. Please try 
 
 | Tests | Count | Where they ran |
 | --- | --- | --- |
-| Rust: audio, transcription, text engine, dictionary, database, export, sync client, insertion rules, widget placement | 89 | Linux, Windows CI |
+| Rust: audio, transcription, text engine, dictionary, database, export, sync client, insertion rules, widget placement | 90 | Linux, Windows CI |
 | Insertion into a real editor | 4 | Linux, Windows CI |
 | Two computers syncing through the real server | 1 | Linux |
 | Interface | 29 | Linux, CI |
 | Server | 109 | SQLite and PostgreSQL 16 |
 | Dashboard in a browser, with the real server | 11 | Linux, CI |
-| The real desktop app, from the first start to a restart | 20 checks | Linux |
+| The real desktop app, from the first start to a restart | 23 checks | Linux |
 | The installed Windows app | 7 checks | Windows CI |
 
 The tests cover: a missing or refused microphone, starting, pausing, stopping and cancelling, empty, long and noisy recordings, failures of the speech and AI services, lost connections, timeouts, wrong keys, a shortcut that another app uses, a locked clipboard, a target window that was closed, exports, and one user not seeing another's data.

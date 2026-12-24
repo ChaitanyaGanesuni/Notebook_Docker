@@ -287,13 +287,41 @@ pub fn tint_frame(app: &AppHandle, dark: bool) {
     }
 }
 
+/// Whether the user is looking at VoiceFlow itself. The widget never has the focus, so this is the main window or one of its dialogs.
+pub fn app_in_front(app: &AppHandle) -> bool {
+    match &app.state::<AppState>().inserter {
+        Some(i) => vf_platform::Windows::foreground(&i.windows).is_some_and(|w| w.pid == std::process::id()),
+        None => app.get_webview_window("main").is_some_and(|w| w.is_focused().unwrap_or(false)),
+    }
+}
+
+/// The main window shows everything the widget shows, so the widget steps aside while it is in front.
+/// Anywhere else a running recording is always visible.
+fn widget_shown(phase: Phase, in_front: bool, in_app: bool, onboarded: bool, at_rest: bool) -> bool {
+    !in_front
+        && match phase {
+            Phase::Idle => onboarded && at_rest,
+            Phase::Recording | Phase::Paused | Phase::Processing => true,
+            Phase::Completed | Phase::Error => onboarded && !in_app,
+        }
+}
+
+/// The user went to VoiceFlow or left it. The system needs a moment to say which window is in front now.
+pub fn main_focus_changed(app: &AppHandle) {
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(Duration::from_millis(120)).await;
+        refresh_widget(&app);
+    });
+}
+
 /// The widget shows during dictation into other apps, and at rest if the user keeps it on screen.
 pub fn refresh_widget(app: &AppHandle) {
     let state = app.state::<AppState>();
     let Ok(s) = state.db.settings() else { return };
     let phase = lock(&state.session).phase();
     let in_app = lock(&state.take).in_app;
-    let show = s.onboarded && if phase == Phase::Idle { s.widget_at_rest } else { !in_app };
+    let show = widget_shown(phase, app_in_front(app), in_app, s.onboarded, s.widget_at_rest);
     if let Some(w) = app.get_webview_window("widget") {
         if show != w.is_visible().unwrap_or(false) {
             let _ = if show { w.show() } else { w.hide() };
@@ -364,9 +392,31 @@ pub fn start_housekeeping(app: &AppHandle) {
 
 #[cfg(test)]
 mod tests {
-    use super::Area;
+    use super::{widget_shown, Area};
+    use vf_core::session::Phase;
 
     const SCREEN: Area = Area { x: 1920, y: 0, width: 1440, height: 900 };
+
+    #[test]
+    fn the_widget_is_there_when_it_is_needed() {
+        // In another app: a recording always, the resting widget if the user wants it.
+        for in_app in [false, true] {
+            for onboarded in [false, true] {
+                assert!(widget_shown(Phase::Recording, false, in_app, onboarded, false));
+                assert!(widget_shown(Phase::Paused, false, in_app, onboarded, false));
+            }
+        }
+        assert!(widget_shown(Phase::Idle, false, false, true, true));
+        assert!(!widget_shown(Phase::Idle, false, false, true, false));
+        assert!(!widget_shown(Phase::Idle, false, false, false, true));
+        assert!(widget_shown(Phase::Completed, false, false, true, false));
+        // The result of a dictation inside VoiceFlow waits there.
+        assert!(!widget_shown(Phase::Completed, false, true, true, true));
+        // VoiceFlow itself shows it all.
+        for phase in [Phase::Idle, Phase::Recording, Phase::Processing, Phase::Completed, Phase::Error] {
+            assert!(!widget_shown(phase, true, false, true, true));
+        }
+    }
 
     #[test]
     fn the_widget_keeps_its_bottom_centre() {

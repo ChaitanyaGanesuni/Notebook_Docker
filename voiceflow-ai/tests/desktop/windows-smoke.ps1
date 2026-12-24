@@ -88,20 +88,26 @@ if ($LASTEXITCODE) { throw "The settings could not be changed." }
 $app = Start-Process $exe.FullName -PassThru
 $main = Until "the app starts again" 40 { $h = [Win]::Find($app.Id, "VoiceFlow AI"); if ($h -ne 0 -and [Win]::IsWindowVisible($h)) { $h } }
 Start-Sleep 4
+[Win]::Press(0x87) # Windows lets only the program with the last key press choose the front window. F24 does nothing.
+[Win]::SetForegroundWindow($main) | Out-Null
+Until "VoiceFlow is in front" 10 { [Win]::GetForegroundWindow() -eq $main } | Out-Null
+Start-Sleep 1
 Shot "2-ready"
-$widget = Until "the widget is there" 10 { $h = [Win]::Find($app.Id, "VoiceFlow AI widget"); if ($h -ne 0 -and [Win]::IsWindowVisible($h)) { $h } }
-$rest = [Win]::Place($widget)
+$widget = Until "the widget stays away while VoiceFlow is in front" 10 { $h = [Win]::Find($app.Id, "VoiceFlow AI widget"); if ($h -ne 0 -and -not [Win]::IsWindowVisible($h)) { $h } }
 $free = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
-$off = ($rest.Left + $rest.Right) / 2 - ($free.Left + $free.Right) / 2
-Write-Host "      at $($rest.Left),$($rest.Top) to $($rest.Right),$($rest.Bottom), free area $free"
-if ([math]::Abs($off) -gt 2 -or $rest.Bottom -gt $free.Bottom) { throw "The widget is not at the bottom centre." }
-Write-Host "  ok  it rests at the bottom centre, above the taskbar"
 $m = [Win]::Place($main)
 if ($m.Bottom -gt $free.Bottom + 10 -or $m.Right -gt $free.Right + 10) { throw "The main window does not fit on the screen: $($m.Right) x $($m.Bottom)" }
 Write-Host "  ok  the main window fits on the screen"
 
 $pad = Start-Process notepad -PassThru
 Until "Notepad is in front" 20 { [Win]::Title([Win]::GetForegroundWindow()) -match "Notepad" } | Out-Null
+Until "the widget appears in another app" 10 { [Win]::IsWindowVisible($widget) } | Out-Null
+Start-Sleep 2
+$rest = [Win]::Place($widget)
+$off = ($rest.Left + $rest.Right) / 2 - ($free.Left + $free.Right) / 2
+Write-Host "      at $($rest.Left),$($rest.Top) to $($rest.Right),$($rest.Bottom), free area $free"
+if ([math]::Abs($off) -gt 2 -or $rest.Bottom -gt $free.Bottom) { throw "The widget is not at the bottom centre." }
+Write-Host "  ok  it rests at the bottom centre, above the taskbar"
 $front = [Win]::GetForegroundWindow()
 [Win]::Press(0x11, 0x10, 0x20) # Ctrl+Shift+Space
 Until "the shortcut works over Notepad and the widget answers" 10 { $p = [Win]::Place($widget); ($p.Right - $p.Left) -ne ($rest.Right - $rest.Left) } | Out-Null
@@ -116,6 +122,7 @@ if ($app.HasExited) { throw "The app stopped." }
 [Win]::Press(0x1B)
 Start-Sleep 1
 [Win]::SetForegroundWindow($main) | Out-Null
+Until "the widget steps aside again" 10 { -not [Win]::IsWindowVisible($widget) } | Out-Null
 Start-Sleep 1
 Shot "4-after"
 

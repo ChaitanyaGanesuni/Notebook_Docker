@@ -75,6 +75,8 @@ Prompts forbid invention, but a prompt is not a guarantee. After each transforma
 
 A result with a warning is never inserted automatically. It waits in the widget.
 
+The main window shows everything the widget shows, so the widget steps aside while VoiceFlow itself is in front. Anywhere else, a running recording is always visible.
+
 ## The interface
 
 The voice is a landscape. The sun is the microphone: gold at rest, red while recording. The hills are the last seconds of the real microphone level, drawn on one canvas (`packages/ui/src/Scene.tsx`). At rest they move slowly, and they stop when the window loses focus or the system asks for less motion. The dark theme is the same place at night. The widget shows a small piece of it.

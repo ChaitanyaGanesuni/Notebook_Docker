@@ -45,6 +45,7 @@ const widget = async () => {
   const g = Object.fromEntries(x("getwindowgeometry", "--shell", id).split("\n").map((l) => l.split("=")));
   return { x: +g.X, y: +g.Y, w: +g.WIDTH, h: +g.HEIGHT };
 };
+const widgetIsShown = () => { try { return x("search", "--onlyvisible", "--name", "VoiceFlow AI widget") !== ""; } catch { return false; } };
 const [SCREEN_W, SCREEN_H] = x("getdisplaygeometry").split(" ").map(Number);
 let checks = 0;
 const began = Date.now();
@@ -167,15 +168,17 @@ try {
   shot("3-try-it");
   await click("Start using VoiceFlow");
   await see("clean text");
-  await sleep(1500);
-  const rest = await widget();
-  check("the widget rests at the bottom centre", Math.abs(rest.x + rest.w / 2 - SCREEN_W / 2) <= 1 && rest.y + rest.h <= SCREEN_H && rest.h < 100 && rest.w < 300, JSON.stringify(rest));
+  await sleep(700);
+  check("the widget stays away while VoiceFlow is in front", !widgetIsShown());
 
   const settings = (change) => js((c) => window.__TAURI_INTERNALS__.invoke("bootstrap").then((b) => window.__TAURI_INTERNALS__.invoke("save_settings", { settings: { ...b.settings, ...c } })), change);
   await settings({ mode: "raw" }); // A small model on this computer is slow, and one answer from it is enough.
 
   console.log("Dictating into Mousepad");
   const id = await openPad();
+  await sleep(1200);
+  const rest = await widget();
+  check("the widget rests at the bottom centre", Math.abs(rest.x + rest.w / 2 - SCREEN_W / 2) <= 1 && rest.y + rest.h <= SCREEN_H && rest.h < 100 && rest.w < 300, JSON.stringify(rest));
   setClipboard("the user's own clipboard");
   await dictate({ during: () => shot("4-widget-recording") });
   await sleep(600);
@@ -234,13 +237,22 @@ try {
   key("Escape");
   await phase("idle", 3000);
   check("Escape discards the recording", true);
+  // Started in VoiceFlow, and then the user goes back to Mousepad.
+  const main = x("search", "--onlyvisible", "--name", "^VoiceFlow AI$").split("\n").at(-1);
+  x("windowactivate", "--sync", main);
+  await sleep(500);
   key("ctrl+shift+space");
   await phase("recording", 4000);
-  await sleep(1500);
+  await sleep(500);
+  const alone = !widgetIsShown();
+  x("windowactivate", "--sync", id);
+  await sleep(1000);
+  check("leaving VoiceFlow keeps the recording visible", alone && widgetIsShown());
   key("ctrl+shift+space");
   const silent = await phase("error", 20_000);
   check("silence is reported, not invented", silent.error.code === "no_speech", JSON.stringify(silent.error));
   await sleep(900);
+  check("the message follows the user", widgetIsShown());
   shot("9-silence");
   key("Escape");
   await sleep(300);
@@ -267,6 +279,8 @@ try {
   await click("History");
   await until("the history", () => js((ws) => ws.every((w) => document.body.innerText.toLowerCase().includes(w)), WORDS.map((w) => w.toLowerCase())));
   check("history is still there", true);
+  x("windowactivate", "--sync", id);
+  await sleep(1200);
   const again = await widget();
   check("the widget is where it was dragged to", JSON.stringify(again) === JSON.stringify(moved), JSON.stringify([moved, again]));
   await sleep(1500);

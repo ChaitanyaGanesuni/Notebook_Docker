@@ -112,6 +112,10 @@ pub fn stop(app: &AppHandle) -> Result<()> {
     let state = app.state::<AppState>();
     let elapsed = lock(&state.session).snapshot().elapsed_ms;
     let take = lock(&state.session).stop()?;
+    // Whoever has left VoiceFlow in the meantime gets the result where they are now.
+    if !shell::app_in_front(app) {
+        lock(&state.take).in_app = false;
+    }
     shell::grab_escape(app, false);
     publish(app);
     let recorder = lock(&state.recorder).take();
