@@ -131,5 +131,6 @@ To move from SQLite: **Settings, Privacy and data, Download a backup**, start wi
 | A saved key stopped working after a move | The key was encrypted with another `APP_SECRET`. Enter it again |
 | The meeting reached its limit | Raise it under **Settings, Limits**, then **Resume with my current settings** |
 | "Rate limit" again and again | Lower `LLM_MAX_CONCURRENT` and `LLM_MAX_PER_MINUTE` |
+| "Could not reach" a provider, on an office or school network | Set `HTTPS_PROXY` to that network's proxy and restart. The app picks it up |
 | Port 3000 is taken | `PORT=3001 npm start` |
 | The phone still shows an old version | Close the app fully and open it again |

@@ -171,4 +171,16 @@ describe("what is sent", () => {
     const { models } = await new OpenAiCompatibleProvider("openrouter", { baseURL: `${server.url}/priced`, apiKey: KEY }).listModels();
     expect(models[0]).toMatchObject({ id: "test/model", inputPerMillion: 1, outputPerMillion: 2, structuredOutput: true });
   });
+
+  test("a model that only makes music is not offered, and a fee per request is not called free", async () => {
+    const zero = { prompt: "0", completion: "0" };
+    server.models = [
+      { id: "maker/music", pricing: { ...zero, request: "0.08" }, architecture: { output_modalities: ["text", "audio"] } },
+      { id: "maker/fee", pricing: { ...zero, request: "0.04" }, architecture: { output_modalities: ["text"] } },
+      { id: "maker/talk:free", pricing: zero, architecture: { output_modalities: ["text"] } },
+      { id: "openrouter/auto", pricing: { prompt: "-1", completion: "-1" }, architecture: { output_modalities: ["text", "image"] } },
+    ];
+    const { models } = await new OpenAiCompatibleProvider("openrouter", { baseURL: `${server.url}/mixed`, apiKey: KEY }).listModels();
+    expect(models.map((m) => [m.id, m.inputPerMillion])).toEqual([["maker/fee", null], ["maker/talk:free", 0], ["openrouter/auto", null]]);
+  });
 });

@@ -37,9 +37,14 @@ console.log("");
 
 // Containers hold only the traced build, which brings its own small server.
 const args = existsSync("server.js") ? ["server.js"] : ["node_modules/next/dist/bin/next", mode, "--hostname", host, "--port", port];
+// Node reaches the internet directly unless told to use the network's proxy. Local services never go through it.
+const proxied = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"].some((name) => process.env[name]);
+const noProxy = [process.env.NO_PROXY ?? process.env.no_proxy, "localhost", "127.0.0.1", "::1"].filter(Boolean).join(",");
+const proxy = proxied ? { NODE_USE_ENV_PROXY: "1", NO_PROXY: noProxy, no_proxy: noProxy } : {};
+
 const next = spawn(process.execPath, args, {
   stdio: "inherit",
-  env: { ...process.env, HOSTNAME: host, PORT: port, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --disable-warning=ExperimentalWarning`.trim() },
+  env: { ...process.env, ...proxy, HOSTNAME: host, PORT: port, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ""} --disable-warning=ExperimentalWarning`.trim() },
 });
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => next.kill(signal));
 next.on("exit", (code) => process.exit(code ?? 0));

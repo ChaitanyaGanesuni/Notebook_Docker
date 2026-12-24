@@ -173,21 +173,26 @@ ${JSON.stringify(request.schema.json)}`;
         id: string;
         name?: string;
         context_length?: number;
-        pricing?: { prompt?: string; completion?: string };
+        pricing?: { prompt?: string; completion?: string; request?: string };
         supported_parameters?: string[];
+        architecture?: { output_modalities?: string[] };
       }[];
     };
     const price = (value?: string) => {
       const n = value === undefined ? NaN : Number(value);
       return Number.isFinite(n) && n >= 0 ? n * 1_000_000 : null;
     };
+    // Music, picture and video models can also return some text, but they cannot hold a debate. OpenRouter's own routers can.
+    const writes = (m: { id: string; architecture?: { output_modalities?: string[] } }) =>
+      m.id.startsWith("openrouter/") || (m.architecture?.output_modalities ?? ["text"]).every((kind) => kind === "text");
     const catalog: ModelCatalog = {
-      models: (payload.data ?? []).map((m) => ({
+      models: (payload.data ?? []).filter(writes).map((m) => ({
         id: m.id,
         label: m.name ?? m.id,
         contextWindow: m.context_length ?? null,
-        inputPerMillion: price(m.pricing?.prompt),
-        outputPerMillion: price(m.pricing?.completion),
+        // A fee for each request cannot be shown per token, and must not look like a free model.
+        inputPerMillion: Number(m.pricing?.request) > 0 ? null : price(m.pricing?.prompt),
+        outputPerMillion: Number(m.pricing?.request) > 0 ? null : price(m.pricing?.completion),
         structuredOutput: m.supported_parameters
           ? m.supported_parameters.includes("structured_outputs") || m.supported_parameters.includes("response_format")
           : null,
