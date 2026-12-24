@@ -37,7 +37,7 @@ These need a person, an account or a machine that was not available. Please try 
 - **Insertion into Chrome, Edge, Outlook, VS Code, Slack and WhatsApp Desktop.** All of them accept the paste that Notepad accepts, but each should be tried once. If one of them refuses it, choose *Type it out* in Settings.
 - **OpenAI and Groq themselves.** Their addresses were not reachable from the build machine and no key was available. The client is tested against a server that behaves like them, including their errors.
 - **macOS.** The code is separated for it, but there is no macOS build and no text insertion for it.
-- **The Docker setup.** The files are written, but there was no Docker to build them with. The same server was run directly, on SQLite and on PostgreSQL 16.
+- **The Docker image itself.** There was no Docker to build it with. Every step in the file was run by hand in an empty folder, and the server started in production mode with PostgreSQL 16.
 - **A signed installer.** Windows warns about unsigned ones.
 
 ## How good the results are

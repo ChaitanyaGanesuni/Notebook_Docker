@@ -58,10 +58,34 @@ $home_ = "$env:LOCALAPPDATA\VoiceFlow AI"
 $exe = Until "the installer puts the app in place" 30 { Get-ChildItem $home_ -Filter *.exe -ErrorAction SilentlyContinue | Where-Object Name -ne "uninstall.exe" | Select-Object -First 1 }
 Write-Host "      $($exe.FullName), $([math]::Round($exe.Length / 1MB)) MB"
 
+# With a speech model in place, the shortcut goes on to the microphone.
+$model = "$env:TEMP\voiceflow-speech\ggml-base.bin"
+if (Test-Path $model) {
+  New-Item -ItemType Directory -Force "$env:VOICEFLOW_DATA_DIR\models" | Out-Null
+  Copy-Item $model "$env:VOICEFLOW_DATA_DIR\models\"
+}
+
 $app = Start-Process $exe.FullName -PassThru
 $main = Until "the main window opens" 40 { $h = [Win]::Find($app.Id, "VoiceFlow AI"); if ($h -ne 0 -and [Win]::IsWindowVisible($h)) { $h } }
 Start-Sleep 5
 Shot "1-start"
+
+# The widget stays away until the first steps in the app are done, so they are marked as done here.
+Stop-Process -Id $app.Id
+$app.WaitForExit()
+@'
+import sqlite3, sys, uuid
+db = sqlite3.connect(sys.argv[1])
+user = db.execute("SELECT id FROM users").fetchone()[0]
+done = '{"onboarded": true}'
+db.execute("INSERT OR REPLACE INTO user_settings VALUES (?, ?, ?, '2026-01-01', '2026-01-01')", (str(uuid.uuid4()), user, done))
+db.commit()
+'@ | python - "$env:VOICEFLOW_DATA_DIR\voiceflow.db"
+if ($LASTEXITCODE) { throw "The settings could not be changed." }
+$app = Start-Process $exe.FullName -PassThru
+$main = Until "the app starts again" 40 { $h = [Win]::Find($app.Id, "VoiceFlow AI"); if ($h -ne 0 -and [Win]::IsWindowVisible($h)) { $h } }
+Start-Sleep 4
+Shot "2-ready"
 $widget = Until "the widget is ready and hidden" 10 { $h = [Win]::Find($app.Id, "VoiceFlow AI widget"); if ($h -ne 0 -and -not [Win]::IsWindowVisible($h)) { $h } }
 
 $pad = Start-Process notepad -PassThru
@@ -70,7 +94,7 @@ $front = [Win]::GetForegroundWindow()
 [Win]::Press(0x11, 0x10, 0x20) # Ctrl+Shift+Space
 Until "the shortcut works over Notepad and brings up the widget" 10 { [Win]::IsWindowVisible($widget) } | Out-Null
 Start-Sleep 2
-Shot "2-shortcut"
+Shot "3-shortcut"
 if ([Win]::GetForegroundWindow() -ne $front) { throw "The widget took the focus away from Notepad." }
 Write-Host "  ok  Notepad keeps the focus"
 if ($app.HasExited) { throw "The app stopped." }
@@ -78,7 +102,7 @@ if ($app.HasExited) { throw "The app stopped." }
 Start-Sleep 1
 [Win]::SetForegroundWindow($main) | Out-Null
 Start-Sleep 1
-Shot "3-after"
+Shot "4-after"
 
 Stop-Process -Id $app.Id
 Stop-Process -Name notepad -Force -ErrorAction SilentlyContinue
