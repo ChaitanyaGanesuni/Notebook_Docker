@@ -1,0 +1,114 @@
+# A 59-second short cut from three 15-second clips: the mountain, the toe, the rise. See docs/own_clips.md.
+# Clips: part1.mp4 to part3.mp4. The music, the crowd and Ravana's laugh come with the app.
+title: "रावण ने कैलाश उठा लिया"
+language: hi
+source_type: traditional_retelling
+source_note: >-
+  Based on the Uttara Kanda of the Ramayana and the Shaiva tradition of Ravananugraha: Ravana tries to lift Mount Kailash, Shiva presses it down
+  with his toe, and Ravana praises him. Shiva rising with the trident and the figure in the sky were added for this film.
+captions: {size: 132, words: 4}
+shots:
+  - {name: lift,    clip: part1.mp4, start: 0,     end: 2.87,  seconds: 3.1}
+  - {name: calm,    clip: part2.mp4, start: 3.1,   end: 4.5,   seconds: 2.6}
+  - {name: march,   clip: part1.mp4, start: 2.96,  end: 6.66,  seconds: 5.5}
+  - {name: nandi,   clip: part1.mp4, start: 6.75,  end: 9.5,   seconds: 4.0}
+  - {name: laugh,   clip: part1.mp4, start: 9.58,  end: 12.2,  seconds: 3.7}
+  - {name: grab,    clip: part1.mp4, start: 12.6,  end: 15.04, seconds: 2.2}
+  - {name: quake,   clip: part2.mp4, start: 0,     end: 3.0,   seconds: 3.1}
+  - {name: smile,   clip: part2.mp4, start: 3.08,  end: 6.04,  seconds: 3.6}
+  - {name: toe,     clip: part2.mp4, start: 6.12,  end: 9.2,   seconds: 4.0}
+  - {name: crash,   clip: part2.mp4, start: 10.1,  end: 12.33, seconds: 3.0}
+  - {name: trapped, clip: part2.mp4, start: 12.42, end: 15.04, seconds: 4.0}
+  - {name: eyes,    clip: part3.mp4, start: 0,     end: 2.71,  seconds: 3.2}
+  - {name: rise,    clip: part3.mp4, start: 2.79,  end: 6.87,  seconds: 5.2}
+  - {name: strike,  clip: part3.mp4, start: 6.96,  end: 9.75,  seconds: 3.1}
+  - {name: bow,     clip: part3.mp4, start: 9.83,  end: 12.08, seconds: 3.7}
+  - {name: sky,     clip: part3.mp4, start: 12.17, end: 15.04, seconds: 4.9}
+lines:
+  - {shot: lift, at: 0.12, speed: 1.12, db: 1.5, text: "रावण ने कैलाश उठा लिया... और शिव ने, आँख तक नहीं खोली।",
+     tone: "epic, intense, awestruck, powerful, slow", recording: voice/n1.wav}
+  - {shot: march, at: 0.1, speed: 1.14, longest_pause: 0.25, db: 1.5, text: "दस सिर... और पर्वत जैसा घमंड। जिसके नाम से, देवता भी काँपते थे।",
+     tone: "dark, threatening, intense, slow", recording: voice/n2b.wav}
+  - {shot: nandi, at: 0.35, speed: 1.14, db: 1.5, text: "नंदी ने रास्ता रोका... यहाँ महादेव, ध्यान में हैं।",
+     tone: "tense, serious, dramatic", recording: voice/n3.wav}
+  - {shot: laugh, at: 1.5, voice: ravana, db: 0.5, speed: 1.06, text: "तो मैं... ये पर्वत ही उखाड़ दूँगा!",
+     tone: "furious, mocking, shouting", recording: voice/r1.wav}
+  - {shot: quake, at: 0.1, speed: 1.1, db: 1.5, text: "धरती काँपी... आकाश काँपा...",
+     tone: "urgent, dramatic, rising tension", recording: voice/n4.wav}
+  - {shot: smile, at: 0.35, longest_pause: 0.6, db: 1.5, text: "पर महादेव... बस मुस्कुराए।",
+     tone: "whispering, calm, mysterious, slow", recording: voice/n5.wav}
+  - {shot: toe, at: 0.1, longest_pause: 0.7, db: 1.5, text: "और रख दिया... एक अंगूठा।",
+     tone: "whispering, very slow, suspenseful", recording: voice/n6.wav}
+  - {shot: crash, at: 2.0, speed: 1.2, longest_pause: 0.3, db: 1.5, text: "जिसे तीनों लोक, नहीं रोक पाए... उसे, एक अंगूठे ने रोक दिया।",
+     tone: "epic, powerful, triumphant, proud, slow", recording: voice/n7.wav}
+  - {shot: rise, at: 0.45, db: -60, text: "हर हर महादेव!"}  # only the caption, the crowd is in the music
+  - {shot: rise, at: 2.2, db: -60, text: "हर हर महादेव!"}  # only the caption, the crowd is in the music
+  - {shot: rise, at: 3.95, db: -60, text: "हर हर महादेव!"}  # only the caption, the crowd is in the music
+  - {shot: bow, at: 0.15, speed: 1.06, db: 1.5, text: "उसी दिन रावण... शिव का भक्त बन गया।",
+     tone: "warm, deeply moved, slow", recording: voice/n8.wav}
+  - {shot: sky, at: 0.25, speed: 1.04, db: 1.5, text: "ताक़त से पर्वत हिलता है... महादेव नहीं।",
+     tone: "epic, powerful, deep, slow, final", recording: voice/n9.wav}
+
+sounds:
+  # the mountain rises
+  - {sound: boom, shot: lift, db: -4}
+  - {sound: rumble, shot: lift, db: -6, seconds: 3.2}
+  - {sound: stone_grind, shot: lift, at: 0.1, db: -9, seconds: 2.9}
+  - {sound: stone_break, shot: lift, at: 0.9, db: -15, seconds: 2.0}
+  - {sound: wind, shot: lift, db: 0, seconds: 54, loop: true, levels: [[lift, 0, -20], [calm, 0, -17], [march, 0, -21], [nandi, 0, -16], [laugh, 0, -20],
+     [quake, 0, -19], [smile, 0, -15], [toe, 3.4, -13], [crash, 1.5, -20], [trapped, 0, -20], [eyes, 0, -14], [rise, 0, -21], [bow, 0, -26], [sky, 0, -34]]}
+  - {sound: bowl, shot: calm, at: 0.05, db: -12, seconds: 2.8}
+  # Ravana comes
+  - {sound: boom, shot: march, at: 0.5, db: -12}
+  - {sound: step, shot: march, at: 0.5, db: -6}
+  - {sound: boom, shot: march, at: 1.78, db: -11}
+  - {sound: step, shot: march, at: 1.78, db: -6}
+  - {sound: boom, shot: march, at: 2.9, db: -10}
+  - {sound: step, shot: march, at: 2.9, db: -5}
+  - {sound: boom, shot: march, at: 4.25, db: -8}
+  - {sound: step, shot: march, at: 4.25, db: -4}
+  - {sound: fire, shot: march, db: -23, seconds: 5.4}
+  - {sound: step, shot: nandi, at: 0.36, db: -9}
+  - {sound: step, shot: nandi, at: 1.45, db: -5}
+  - {sound: temple_bells, shot: nandi, at: 0.4, db: -25, seconds: 3}
+  - {sound: whoosh, shot: nandi, at: 2.0, db: -17}
+  - {sound: thunder, shot: laugh, at: 0.0, db: -14}
+  # he tears it out of the ground
+  - {sound: stone_break, shot: grab, at: 0.45, db: -7, seconds: 2.0}
+  - {sound: explosion, shot: grab, at: 0.9, db: -10, seconds: 3.2}
+  - {sound: stone_grind, shot: grab, at: 0.5, db: -7, seconds: 2.4}
+  - {sound: rumble, shot: quake, db: -6, seconds: 3.1}
+  - {sound: thunder, shot: quake, at: 1.1, db: -9, seconds: 3}
+  - {sound: stone_break, shot: quake, at: 0.2, db: -16}
+  - {sound: chimes, shot: smile, at: 1.9, db: -20}
+  - {sound: bowl, shot: smile, at: 0.1, db: -17, seconds: 3.6}
+  # one toe
+  - {sound: heartbeat, shot: toe, at: 0.0, db: -11, seconds: 3.9}
+  - {sound: gong, shot: toe, at: 2.4, db: -13}
+  - {sound: choir, shot: toe, at: 2.4, db: -23, seconds: 3}
+  - {sound: riser, shot: crash, at: -1.05, db: -9}
+  - {sound: boom, shot: crash, at: 1.6, db: -1}
+  - {sound: explosion, shot: crash, at: 1.58, db: -5, seconds: 5}
+  - {sound: stone_break, shot: crash, at: 1.62, db: -8, seconds: 3}
+  - {sound: rumble, shot: trapped, db: -14, seconds: 4}
+  # he opens his eyes
+  - {sound: heartbeat, shot: eyes, at: 0.0, db: -12, seconds: 1.5}
+  - {sound: gong, shot: eyes, at: 1.45, db: -9}
+  - {sound: riser, shot: eyes, at: 0.65, db: -11}
+  - {sound: boom, shot: rise, db: -3}
+  - {sound: thunder, shot: rise, at: 3.1, db: -8}
+  - {sound: whoosh, shot: strike, at: 0.35, db: -13}
+  - {sound: boom, shot: strike, at: 0.85, db: -3}
+  - {sound: gong, shot: strike, at: 0.87, db: -11}
+  - {sound: choir, shot: strike, at: 0.8, db: -14}
+  - {sound: temple_bells, shot: bow, at: 0.1, db: -17}
+  - {sound: choir, shot: sky, at: 0.0, db: -18}
+  - {sound: temple_bells, shot: sky, at: 0.6, db: -17, seconds: 4.3}
+
+music:
+  - {file: menace.ogg, shot: lift, seconds: 27.75, db: -4, fade_in: 0.02, fade_out: 0.5}
+  - {file: triumph.ogg, shot: crash, at: 1.6, start: 12.3, seconds: 26.5, db: 1.5, fade_in: 0.03, fade_out: 1.2}  # drops as Shiva rises
+  - {file: mahadev_chant.ogg, shot: rise, at: 0.45, seconds: 7.5, db: 2, fade_out: 1.5}
+  - {file: demon_laugh.ogg, shot: laugh, at: -0.05, seconds: 2.5, db: -3}
+  - {file: mahadev_call.ogg, shot: eyes, at: 0.05, seconds: 3.0, db: -5.5, fade_out: 1.0}
+  - {file: demon_roar.ogg, shot: grab, at: 0.62, seconds: 2.4, db: -3, fade_out: 0.8}

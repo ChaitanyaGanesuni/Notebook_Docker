@@ -320,9 +320,23 @@ class MusicEngine:
         return bus
 
     def _master(self, source: Path, target: Path, seconds: float) -> float:
-        """Two-pass loudness normalisation to the streaming target. Returns the measured result."""
+        """Bring the sound to the streaming loudness. Returns the measured result.
+
+        AAC adds peaks of its own to hard hits, so the encoded sound is measured too and gets more room if it would distort.
+        """
+        ceiling = wanted = self.settings.audio.true_peak_db
+        for _ in range(3):
+            loudness = self._normalise(source, target, seconds, ceiling)
+            too_high = self._encoded_peak(target) - (wanted + 0.5)
+            if too_high <= 0:
+                break
+            ceiling = max(-9.0, ceiling - too_high - 0.2)
+        return loudness
+
+    def _normalise(self, source: Path, target: Path, seconds: float, ceiling: float) -> float:
+        """Two-pass loudness normalisation with no peak above the ceiling."""
         audio = self.settings.audio
-        goal = f"loudnorm=I={audio.loudness_lufs}:TP={audio.true_peak_db}:LRA=11"
+        goal = f"loudnorm=I={audio.loudness_lufs}:TP={ceiling:.2f}:LRA=11"
         first = self._loudnorm_stats(run_ffmpeg(["-i", source, "-af", f"{goal}:print_format=json", "-f", "null", "-"]))
         measured = ":".join(f"measured_{name}={first[key]}" for name, key in
                             (("I", "input_i"), ("TP", "input_tp"), ("LRA", "input_lra"), ("thresh", "input_thresh")))
@@ -331,6 +345,16 @@ class MusicEngine:
                              f"aresample={audio.sample_rate},apad,atrim=0:{seconds:.6f}",
                              "-ar", audio.sample_rate, "-c:a", "pcm_s16le", target])
         return float(self._loudnorm_stats(second)["output_i"])
+
+    def _encoded_peak(self, sound: Path) -> float:
+        """The highest true peak (dB) once the sound is AAC, as it is in the video."""
+        encoded = sound.with_suffix(".check.m4a")
+        try:
+            run_ffmpeg(["-i", sound, "-c:a", "aac", "-b:a", self.settings.video.audio_bitrate, encoded])
+            report = run_ffmpeg(["-i", encoded, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-"])
+        finally:
+            encoded.unlink(missing_ok=True)
+        return float(re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", report)[-1])
 
     @staticmethod
     def _loudnorm_stats(stderr: str) -> dict:

@@ -28,7 +28,8 @@ allowance is used up, and Kling charges credits for every clip, also for a bad o
 
 ## The film file
 
-A film file says what is seen and heard, and when. `config/films/nandanar.yaml` is a complete example.
+A film file says what is seen and heard, and when. `config/films/nandanar.yaml` (moving) and
+`config/films/kailash.yaml` (heroic) are complete examples.
 
 ```yaml
 shots:
@@ -47,6 +48,7 @@ music:
   names a `recording`.
 - `sound` is a name from `assets/sound_library` or your own file in `assets/sound_effects`. `levels` changes the volume over time.
 - `file` is a piece in your clips folder or one that comes with the app in `assets/score`. Only use music you have the rights to.
+  Besides music it holds a crowd shouting "Har Har Mahadev!" (`mahadev_chant.ogg`), a far call and a demon's laugh and roar.
 
 The app warns you when two lines overlap or the last one is cut off.
 

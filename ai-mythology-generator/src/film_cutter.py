@@ -393,7 +393,7 @@ class FilmCutter:
             style = f"ass={filter_path(work / 'captions.ass')}:fontsdir={filter_path(self.settings.font_path.parent)}"
             run_ffmpeg(["-f", "concat", "-safe", "0", "-i", work / "list.txt", "-i", work / "sound.wav", "-map", "0:v", "-map", "1:a",
                         "-vf", f"{style},format=yuv420p", "-r", str(self.fps), "-frames:v", str(timeline.total_frames), "-c:v", "libx264",
-                        "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", target])
+                        "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", self.settings.video.audio_bitrate, "-movflags", "+faststart", target])
         on_progress(1.0, "Finished")
         target.with_suffix(".json").write_text(json.dumps(self._record(film, folder, timeline, loudness, warnings), ensure_ascii=False, indent=2), encoding="utf-8")
         return CutReport(target, timeline.duration, loudness, warnings)

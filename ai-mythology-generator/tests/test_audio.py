@@ -281,6 +281,22 @@ def test_finished_soundtrack(finished):
 
 
 @pytest.mark.render
+def test_hard_hits_do_not_distort_once_the_sound_is_encoded(app, tmp_path):
+    """AAC adds peaks of its own: a soundtrack that is fine as WAV can still crackle in the finished video."""
+    rate, rng = 48000, np.random.default_rng(1)
+    time = np.arange(rate) / rate
+    hit = np.clip(np.sin(2 * np.pi * 55 * time) * 2 + rng.normal(0, 0.9, rate), -1, 1) * np.exp(-time * 4)
+    track = np.repeat(np.tile(hit, 8)[:, None] * 0.8, 2, axis=1).astype(np.float32)
+    write_wav(tmp_path / "hits.wav", track, rate)
+    wanted = app.settings.audio.true_peak_db
+    app.music._normalise(tmp_path / "hits.wav", tmp_path / "plain.wav", 8.0, wanted)
+    assert app.music._encoded_peak(tmp_path / "plain.wav") > wanted + 0.5, "this sound is too easy for the test"
+    loudness = app.music._master(tmp_path / "hits.wav", tmp_path / "out.wav", 8.0)
+    assert app.music._encoded_peak(tmp_path / "out.wav") <= wanted + 0.5
+    assert loudness == pytest.approx(-14, abs=2.5) and not list(tmp_path.glob("*.m4a"))
+
+
+@pytest.mark.render
 def test_silence_is_not_accepted_as_a_soundtrack(app, tmp_path):
     write_wav(tmp_path / "silent.wav", np.zeros((48000, 2), np.float32), 48000)
     with pytest.raises(MediaError, match="silent"):
