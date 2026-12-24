@@ -18,7 +18,7 @@ Open the link it prints on your phone and install the APK.
 
 ## On your own computer
 
-Install [Android Studio](https://developer.android.com/studio) (it brings the Android SDK) and JDK 17 or 21, and set `ANDROID_HOME`.
+Install [Android Studio](https://developer.android.com/studio) (it brings the Android SDK) and JDK 17, and set `ANDROID_HOME`. With only a newer JDK, Gradle downloads 17 by itself, if your network allows it.
 
 ```bash
 cd apps/mobile
