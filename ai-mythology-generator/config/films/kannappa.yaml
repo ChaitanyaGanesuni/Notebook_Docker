@@ -1,0 +1,111 @@
+# "मुझे दिखेगा नहीं": the story of Kannappa, without a narrator. The film opens on its own climax (a foot on the Shivling) and answers 23 seconds later
+# why it is there. Five 15-second Canva clips made with speech; the recordings are cut out of them (see docs/own_clips.md). Without the recordings
+# the acted voices speak the lines.
+title: "मुझे दिखेगा नहीं"
+language: hi
+source_type: traditional_retelling
+source_note: >-
+  Based on the story of the hunter Kannappa in the Periya Puranam: he guards the Shivling in the forest, gives one eye, marks the place of the second
+  with his foot, and Shiva stops and heals him. His talk about being alone, the priest seeing the foot and bowing to it, and the last picture were
+  added for this film.
+captions: {style: plain, size: 126, bottom: 640}
+shots:
+  - {name: foot,     clip: part3.mp4, start: 10.65, end: 11.7, look: flat_wide}  # the shock; the answer comes after 23 seconds
+  - {name: priest,   clip: part1.mp4, start: 2.97,  end: 3.72, look: flat_close}
+  - {name: cry,      clip: part1.mp4, start: 4.18,  end: 4.88, camera: [[0, 0.07, 0.14, 0.86]], look: flat_close}
+  - {name: sorry,    clip: part1.mp4, start: 5.45,  end: 6.72, camera: [[0, 0.05, 0.1, 0.9]], look: flat_close}
+  - {name: blindly,  clip: part1.mp4, start: 7.75,  end: 9.03, camera: [[0, 0.09, 0.18, 0.82]], look: flat_close}
+  - {name: forest,   clip: part2.mp4, start: 0.35,  end: 2.62, seconds: 1.8, look: flat_wide}
+  - {name: alone,    clip: part1.mp4, start: 13.55, end: 14.9, look: flat_close}
+  - {name: shelter,  clip: part2.mp4, start: 3.1,   end: 4.75, look: flat_wide}
+  - {name: guard,    clip: part2.mp4, start: 6.35,  end: 8.4,  seconds: 1.75, look: flat_wide}
+  - {name: drop,     clip: part2.mp4, start: 8.6,   end: 10.3, seconds: 1.4, look: flat_close}
+  - {name: hurt,     clip: part2.mp4, start: 10.6,  end: 11.95, camera: [[0, 0.05, 0.14, 0.86]], look: flat_close}
+  - {name: give,     clip: part2.mp4, start: 13.35, end: 14.85, look: flat_close}
+  - {name: offer,    clip: part3.mp4, start: 0.25,  end: 2.5,  seconds: 1.75, look: flat_wide}
+  - {name: joy,      clip: part3.mp4, start: 2.75,  end: 3.5, look: flat_close}
+  - {name: healed,   clip: part3.mp4, start: 3.88,  end: 5.45, camera: [[0, 0.02, 0.04, 0.88]], look: flat_close}
+  - {name: second,   clip: part3.mp4, start: 5.6,   end: 7.3,  seconds: 1.4, look: flat_close}
+  - {name: grope,    clip: part3.mp4, start: 7.7,   end: 9.95, seconds: 1.75, look: flat_wide}
+  - {name: mark,     clip: part3.mp4, start: 11.05, end: 12.3, seconds: 1.15, camera: [[0, 0.12, 0, 0.78]], look: flat_wide}
+  - {name: this,     clip: part3.mp4, start: 12.65, end: 13.42, camera: [[0, 0.12, 0, 0.76]], look: flat_wide}
+  - {name: yours,    clip: part3.mp4, start: 14.05, end: 15.0, camera: [[0, 0.27, 0.06, 0.5]], look: flat_wide}
+  - {name: hand,     clip: part4.mp4, start: 0.2,   end: 2.3,  seconds: 1.8, look: flat_wide}
+  - {name: rise,     clip: part4.mp4, start: 2.95,  end: 6.95, seconds: 3.1, look: flat_wide}
+  - {name: stop,     clip: part4.mp4, start: 7.4,   end: 8.3, look: flat_close}
+  - {name: kannappa, clip: part4.mp4, start: 8.95,  end: 9.95, camera: [[0, 0.07, 0.1, 0.86]], look: flat_close}
+  - {name: eyes,     clip: part4.mp4, start: 10.8,  end: 12.3, camera: [[0, 0.12, 0.24, 0.76]], look: flat_close}
+  - {name: love,     clip: part4.mp4, start: 13.2,  end: 15.04, look: flat_close}
+  - {name: heal,     clip: part5.mp4, start: 0.5,   end: 3.06, camera: [[0, 0.14, 0.24, 0.76]], look: flat_close}
+  - {name: bow,      clip: part5.mp4, start: 3.12,  end: 3.98, seconds: 1.5, look: flat_wide}
+  - {name: ask,      clip: part5.mp4, start: 5.65,  end: 7.3, camera: [[0, 0.08, 0.14, 0.86]], look: flat_close}
+  - {name: never,    clip: part5.mp4, start: 8.8,   end: 9.98, camera: [[0, 0.04, 0.08, 0.92]], look: flat_close}
+  - {name: last,     clip: part5.mp4, start: 10.35, end: 14.9, seconds: 3.6, camera: [[0, 0, 0, 1], [1.2, 0, 0, 1], [4.2, 0.05, 0.13, 0.86]], look: flat_wide}
+lines:
+  - {shot: priest,   at: -0.35, voice: temple_priest, longest_pause: 3, db: 3, text: "शिवलिंग पर...", recording: voice/p1.wav}
+  - {shot: cry,      at: 0.04, voice: temple_priest, longest_pause: 3, db: 4, text: "पैर?!", recording: voice/p2.wav}
+  - {shot: sorry,    at: 0.07, voice: kannappa, longest_pause: 3, db: 2.5, text: "माफ़ करना, महादेव...", recording: voice/k1a.wav}
+  - {shot: blindly,  at: 0.07, voice: kannappa, longest_pause: 3, db: 2.5, text: "मुझे दिखेगा नहीं।", recording: voice/k1b.wav}
+  - {shot: alone,    at: 0.17, voice: kannappa, longest_pause: 3, db: 2.5, text: "अकेले हो, महादेव?", recording: voice/k2.wav}
+  - {shot: shelter,  at: 0.14, voice: kannappa, longest_pause: 3, db: 2.5, text: "अब मैं हूँ ना।", recording: voice/k3.wav}
+  - {shot: hurt,     at: 0.12, voice: kannappa, longest_pause: 3, db: 2.5, text: "दर्द हो रहा है?", recording: voice/k4.wav}
+  - {shot: give,     at: 0.2, voice: kannappa, longest_pause: 3, db: 2.5, text: "मेरी आँख ले लो।", recording: voice/k5.wav}
+  - {shot: healed,   at: 0.056, voice: kannappa, longest_pause: 3, db: 2.5, text: "ठीक हो गए, महादेव!", recording: voice/k6.wav}
+  - {shot: this,     at: 0.07, voice: kannappa, longest_pause: 3, db: 2.5, text: "ये भी...", recording: voice/k7a.wav}
+  - {shot: yours,    at: 0.08, voice: kannappa, longest_pause: 3, db: 2.5, text: "आपकी।", recording: voice/k7b.wav}
+  - {shot: stop,     at: 0.12, voice: shiva, longest_pause: 3, db: 4, hall: [3.2, -7], text: "रुक जा...", recording: voice/s1a.wav}
+  - {shot: kannappa, at: 0.07, voice: shiva, longest_pause: 3, db: 4, hall: [3.2, -7], text: "कण्णप्पा!", recording: voice/s1b.wav}
+  - {shot: eyes,     at: 0.12, voice: shiva, longest_pause: 3, db: 3.5, hall: [2.8, -9], text: "तेरी आँखें नहीं...", recording: voice/s2a.wav}
+  - {shot: love,     at: 0.22, voice: shiva, longest_pause: 3, db: 3.5, hall: [2.8, -9], text: "तेरा प्रेम चाहिए था।", recording: voice/s2b.wav}
+  - {shot: heal,     at: 0.18, voice: kannappa, longest_pause: 3, db: 2.5, text: "महादेव...", recording: voice/k8a.wav}
+  - {shot: heal,     at: 1.68, voice: kannappa, longest_pause: 3, db: 2.5, text: "आप दिख रहे हो!", recording: voice/k8b.wav}
+  - {shot: ask,      at: 0.125, voice: kannappa, longest_pause: 3, db: 2.5, text: "अब अकेले नहीं हो ना?", recording: voice/k9.wav}
+  - {shot: never,    at: 0.12, voice: shiva, longest_pause: 3, db: 3.5, hall: [2.8, -9], text: "अब कभी नहीं।", recording: voice/s3.wav}
+sounds:
+  # the shock
+  - {sound: thunder, shot: foot, at: -0.02, start: 0.0, db: -6, seconds: 3.0}
+  - {sound: gong, shot: foot, at: 0.0, db: -14}
+  - {sound: wind, shot: foot, at: 0.0, db: 0, seconds: 5.2, loop: true, levels: [[foot, 0, -20], [sorry, 0, -30]]}
+  - {sound: boom, shot: foot, at: 0.27, db: -5}
+  - {sound: stone_grind, shot: foot, at: 0.27, db: -20, seconds: 0.6}
+  - {sound: thunder, shot: foot, at: 0.55, db: -11, seconds: 4.0}
+  - {sound: heartbeat, shot: sorry, at: 0.0, db: -15, seconds: 2.4}
+  # the friend
+  - {sound: whoosh, shot: forest, at: -0.05, db: -12}
+  - {sound: rain, shot: forest, at: 0.0, db: 0, seconds: 7.2, loop: true, levels: [[forest, 0, -30], [forest, 0.4, -15], [alone, 0, -24], [shelter, 0, -22], [guard, 0, -16], [guard, 1.5, -20], [drop, 0.2, -50]]}
+  - {sound: thunder, shot: guard, at: 0.66, db: -4, seconds: 4.0}
+  - {sound: boom, shot: guard, at: 0.69, db: -7}
+  # the pain
+  - {sound: bowl, shot: drop, at: 0.05, db: -11}
+  - {sound: heartbeat, shot: drop, at: 0.1, db: -13, seconds: 2.6}
+  # the first eye: silence and wings
+  - {sound: wings, shot: offer, at: 0.12, db: -5}
+  - {sound: gong, shot: offer, at: 0.1, db: -17}
+  - {sound: wind, shot: offer, at: 0.2, db: -19, seconds: 1.7, loop: true}
+  # the second eye
+  - {sound: boom, shot: second, at: 0.05, db: -10}
+  - {sound: heartbeat, shot: second, at: 0.2, db: -11, seconds: 5.6}
+  - {sound: wind, shot: grope, at: 0.0, db: 0, seconds: 5.0, loop: true, levels: [[grope, 0, -26], [mark, 0, -18], [yours, 0.6, -14]]}
+  - {sound: step, shot: mark, at: 0.05, db: -12}
+  - {sound: thunder, shot: mark, at: 0.15, db: -11, seconds: 3.0}
+  - {sound: riser, shot: hand, at: -2.3, db: -9}
+  # God holds him back
+  - {sound: boom, shot: hand, at: 0.14, db: -1}
+  - {sound: rumble, shot: hand, at: 1.5, db: -9, seconds: 3.6}
+  - {sound: choir, shot: rise, at: 0.0, db: -11}
+  - {sound: boom, shot: rise, at: 0.0, db: -4}
+  - {sound: thunder, shot: rise, at: 1.2, db: -11, seconds: 4.0}
+  - {sound: chimes, shot: heal, at: 0.35, db: -17}
+  - {sound: temple_bells, shot: bow, at: 0.35, db: -21, seconds: 3.0}
+  - {sound: birds, shot: ask, at: 0.0, db: 0, seconds: 7.5, levels: [[ask, 0, -34], [never, 0, -27], [last, 0, -20]]}
+  - {sound: temple_bells, shot: last, at: 1.35, db: -12}
+music:
+  - {file: vow.ogg, shot: foot, at: 0.0, start: 8.4, seconds: 5.2, db: -2.4, fade_in: 0.02, fade_out: 0.5}
+  - {file: friendship.ogg, shot: forest, at: 0.0, start: 0.0, seconds: 10.9, db: -1.5, fade_in: 0.1, fade_out: 0.6}  # stops when he lifts the arrow
+  - {file: vow.ogg, shot: second, at: 0.0, start: 9.75, seconds: 6.0, db: -1.4, fade_in: 0.6, fade_out: 0.05}  # grows until God stops him
+  - {file: god_hand.ogg, shot: hand, at: 0.1, seconds: 3.9, db: 4, fade_in: 0.01, fade_out: 0.6}
+  - {file: awe.ogg, shot: hand, at: 0.1, start: 7.45, seconds: 6.6, db: 1.9, fade_in: 0.02, fade_out: 2.0}
+  - {file: embrace.ogg, shot: love, at: 0.1, start: 0.0, seconds: 8.9, db: 0.4, fade_in: 0.3, fade_out: 0.8}
+  - {file: awe.ogg, shot: last, at: -0.35, start: 22.2, seconds: 3.95, db: 2.9, fade_in: 0.4, fade_out: 0.6}
+cards:
+  - {file: har_har_mahadev.png, shot: last, at: 1.4, seconds: 2.2, fade: 0.5}
