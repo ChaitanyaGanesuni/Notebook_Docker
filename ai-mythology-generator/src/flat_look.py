@@ -3,12 +3,11 @@
 Clip makers tend to shade cartoons softly, like toys. This filter (after Kuwahara) gives every pixel the average of the calmest wedge around
 it: soft shading becomes flat planes, while edges stay sharp. Every picture is treated alone, and mixing in the original keeps it from flickering.
 
-"painted" goes further: no gloss, few tones, brush marks. Together with held drawings (12 a second, still where nothing acts) a clip looks as if it
-had been painted and animated by hand.
+"clear" keeps every detail: only calm places become a little flatter, and lines are drawn crisp in the size of the finished video. Small faces keep
+their eyes. Together with held drawings (12 a second, still where nothing acts) a clip looks as if it had been animated by hand.
 """
 
 import subprocess
-from functools import lru_cache
 from pathlib import Path
 
 import cv2
@@ -20,7 +19,6 @@ from src.ffmpeg_utils import probe, require_tool
 LOOKS = {"flat_close": (6, 0.65), "flat_wide": (3, 0.4)}  # radius at a width of 768, share of the filtered picture; wide: small faces keep their eyes
 WEDGES = 8
 SUM = np.ones((1, 3), np.float32)
-TONES = 9  # steps from black to white in the painted look
 STILL, MOVING = 5.0, 12.0  # difference from the last drawing (0-255) up to which a place keeps its old paint, and from which it is drawn anew
 
 
@@ -65,44 +63,23 @@ def glow(picture: np.ndarray) -> np.ndarray:
     return (np.clip(x, 0, 1) * 255).astype(np.uint8)
 
 
-def _matte(picture: np.ndarray) -> np.ndarray:
-    """Takes away small shining spots: glints in the eyes, wet lines, gloss on skin."""
-    lab = cv2.cvtColor(picture, cv2.COLOR_BGR2LAB)
-    size = 2 * round(3 * picture.shape[1] / 768) + 1
-    light = lab[..., 0]
-    spots = cv2.subtract(light, cv2.morphologyEx(light, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size)))).astype(np.float32)
-    lab[..., 0] = np.clip(light - spots * np.clip((spots - 12) / 25, 0, 1) * 0.75, 0, 255).astype(np.uint8)
-    return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+def clean(picture: np.ndarray) -> np.ndarray:
+    """Removes the faint squares that compression leaves in dark places, before more light would make them visible. Lines stay as they are."""
+    for _ in range(2):
+        picture = cv2.bilateralFilter(picture, 7, 7, 3)
+    return picture
 
 
-def _few_tones(picture: np.ndarray, share: float = 0.45) -> np.ndarray:
-    """Steps instead of gradients, but not in soft backgrounds, where the steps would show as rings."""
-    lab = cv2.cvtColor(picture, cv2.COLOR_BGR2LAB).astype(np.float32)
-    light = lab[..., 0]
-    shape = cv2.GaussianBlur(np.abs(light - cv2.GaussianBlur(light, (0, 0), 14)), (0, 0), 18)
-    share = share * np.clip((shape - 1.5) / 5, 0, 1)
-    tone = cv2.GaussianBlur(light, (0, 0), 1.2) / 255 * TONES
-    whole = np.floor(tone)
-    lab[..., 0] = light * (1 - share) + (whole + np.clip((tone - whole - 0.5) * 6 + 0.5, 0, 1)) / TONES * 255 * share
-    return cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
-
-
-@lru_cache(maxsize=2)
-def _brush_marks(high: int, wide: int) -> np.ndarray:
-    noise = np.random.default_rng(3).standard_normal((high, wide)).astype(np.float32)
-    marks = sum(m / m.std() for m in (cv2.GaussianBlur(noise, (0, 0), sigmaX=7, sigmaY=0.8), cv2.GaussianBlur(noise[::-1], (0, 0), sigmaX=1.2, sigmaY=5)))
-    return marks / marks.std()
-
-
-def paint(picture: np.ndarray) -> np.ndarray:
-    high, wide = picture.shape[:2]
-    bright = glow(_matte(picture))
-    areas = cv2.pyrMeanShiftFiltering(cv2.resize(bright, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA), 9, 16, maxLevel=1)
-    areas = cv2.resize(areas, (wide, high), interpolation=cv2.INTER_CUBIC)
-    flat = _few_tones(flatten(cv2.addWeighted(areas, 0.6, bright, 0.4, 0), max(2, round(4 * wide / 768))))
-    edges = np.clip(np.abs(cv2.Laplacian(cv2.GaussianBlur(cv2.cvtColor(flat, cv2.COLOR_BGR2GRAY), (0, 0), 3), cv2.CV_32F)) * 1.5, 0, 1)
-    marks = _brush_marks(high, wide) * (0.009 + 0.03 * edges)  # the brush shows where two colours meet
-    return np.clip(flat * (1 + marks[..., None]), 0, 255).astype(np.uint8)
+def clear(picture: np.ndarray) -> np.ndarray:
+    """Clean areas and crisp lines. Nothing gets darker or brighter than its neighbours, so the lines have no rims, and grain is not sharpened."""
+    bright = glow(picture)
+    calm = cv2.addWeighted(flatten(bright, round(3 * picture.shape[1] / 1080)), 0.35, bright, 0.65, 0)
+    near = np.ones((3, 3), np.uint8)
+    dark, light = cv2.erode(calm, near), cv2.dilate(calm, near)
+    crisp = np.clip(cv2.addWeighted(calm, 2.8, cv2.GaussianBlur(calm, (0, 0), 1.6), -1.8, 0), dark, light)
+    line = cv2.GaussianBlur((light - dark).max(axis=2), (0, 0), 1.2).astype(np.float32)
+    share = np.clip((line - 3) / 9, 0, 0.9)[..., None]
+    return (crisp * share + calm * (1 - share) + 0.5).astype(np.uint8)
 
 
 def lighten(picture: np.ndarray, light: float) -> np.ndarray:
@@ -141,15 +118,16 @@ class HeldDrawings:
 
 
 def restyle(picture: np.ndarray, look: str) -> np.ndarray:
-    if look == "painted":
-        return paint(picture)
+    if look == "clear":
+        return clear(picture)
     radius, share = LOOKS[look]
     bright = glow(picture)
     return cv2.addWeighted(flatten(bright, round(radius * picture.shape[1] / 768)), share, bright, 1 - share, 0)
 
 
-def view(picture: np.ndarray, camera: list[tuple[float, float, float, float]], seconds: float) -> np.ndarray:
-    """Shows a part of the picture: (seconds, left, top, width), the last three as shares of the picture. Glides from one entry to the next."""
+def view(picture: np.ndarray, camera: list[tuple[float, float, float, float]], seconds: float, size: tuple[int, int] | None = None) -> np.ndarray:
+    """Shows a part of the picture: (seconds, left, top, width), the last three as shares of the picture. Glides from one entry to the next.
+    With `size` (width, height) the part is enlarged to it in the same step and fills it; what sticks out is cut off evenly."""
     times, places = [c[0] for c in camera], [c[1:] for c in camera]
     after = next((i for i, t in enumerate(times) if t > seconds), len(times))
     if after in (0, len(times)):
@@ -159,29 +137,36 @@ def view(picture: np.ndarray, camera: list[tuple[float, float, float, float]], s
         share *= share * (3 - 2 * share)
         left, top, width = ((1 - share) * a + share * b for a, b in zip(places[after - 1], places[after], strict=True))
     high, wide = picture.shape[:2]
-    move = np.array([[1 / width, 0, -left * wide / width], [0, 1 / width, -top * high / width]], np.float32)
-    return cv2.warpAffine(picture, move, (wide, high), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    to_wide, to_high = size or (wide, high)
+    larger = max(to_wide / wide, to_high / high) / width
+    move = np.array([[larger, 0, (to_wide - width * wide * larger) / 2 - left * wide * larger],
+                     [0, larger, (to_high - width * high * larger) / 2 - top * high * larger]], np.float32)
+    return cv2.warpAffine(picture, move, (to_wide, to_high), flags=cv2.INTER_LANCZOS4 if size else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
 def restyle_clip(clip: Path, start: float, end: float, target: Path, look: str | None, camera: list[tuple[float, float, float, float]],
-                 drawings: float | None = None, light: float = 1.0) -> None:
-    """Writes the part of the clip from `start` to `end` with the look, the camera, the light and, if wished, only so many new drawings a second."""
+                 drawings: float | None = None, light: float = 1.0, size: tuple[int, int] | None = None) -> None:
+    """Writes the part of the clip from `start` to `end` with the look, the camera, the light and, if wished, only so many new drawings a second.
+    The look "clear" draws in the `size` (width, height) of the video if that is larger than the clip."""
     info = probe(clip)
-    fps, size = info.fps, info.width * info.height * 3
+    size = size if size and look == "clear" and size[1] > info.height else None
+    wide, high = size or (info.width, info.height)
+    fps, length = info.fps, info.width * info.height * 3
     read = subprocess.Popen([require_tool("ffmpeg"), "-v", "error", "-i", str(clip), "-an", "-vf", f"trim={start:.4f}:{end:.4f},setpts=PTS-STARTPTS",
                              "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    write = subprocess.Popen([require_tool("ffmpeg"), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{info.width}x{info.height}", "-r", f"{fps:.6f}",
+    write = subprocess.Popen([require_tool("ffmpeg"), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{wide}x{high}", "-r", f"{fps:.6f}",
                               "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-threads", "1", "-pix_fmt", "yuv420p", str(target)],
                              stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     number, ready = 0, b""
     hold = HeldDrawings(drawings, fps) if drawings else None
     try:
-        while len(data := read.stdout.read(size)) == size:
+        while len(data := read.stdout.read(length)) == length:
             picture = np.frombuffer(data, np.uint8).reshape(info.height, info.width, 3)
             picture, new = hold(picture, number) if hold else (picture, True)
             if new:  # a camera move also waits for the next drawing
-                picture = view(picture, camera, number / fps) if camera else picture
+                picture = clean(picture) if look == "clear" else picture
                 picture = lighten(picture, light) if light != 1 else picture
+                picture = view(picture, camera or [(0, 0, 0, 1)], number / fps, size) if camera or size else picture
                 ready = (restyle(picture, look) if look else picture).tobytes()
             write.stdin.write(ready)
             number += 1

@@ -11,7 +11,7 @@ from src.config import PROJECT_ROOT
 from src.errors import InputError, MissingVoiceModelError
 from src.ffmpeg_utils import decode_errors, probe, read_audio, run_ffmpeg, write_wav
 from src.film_cutter import CARDS, PLAIN_BOTTOM, Film, FilmShot, load_film
-from src.flat_look import HeldDrawings, flatten, lighten, paint, view
+from src.flat_look import HeldDrawings, clean, clear, flatten, glow, lighten, view
 from src.main import main
 
 RATE = 48000
@@ -189,16 +189,34 @@ def test_the_flat_look_removes_soft_shading_and_keeps_edges():
     assert (flat[:, 104:108].mean() - flat[:, 92:96].mean()) > 80
 
 
-def test_the_painted_look_takes_away_gloss_but_keeps_eyes_and_edges():
-    picture = np.full((900, 768, 3), (60, 90, 150), np.uint8)
-    picture[:, 500:] = (120, 60, 30)  # an edge between skin and night
-    cv2.ellipse(picture, (250, 400), (90, 45), 0, 0, 360, (205, 215, 220), -1)  # the white of an eye ...
-    cv2.circle(picture, (250, 400), 32, (20, 25, 40), -1)
-    cv2.circle(picture, (250, 392), 2, (255, 255, 255), -1)  # ... and a glint in it
-    done = paint(picture).astype(float)
-    assert done[388:397, 246:255].max() < 140, "the glint is gone"
-    assert done[395:405, 172:184].mean() > 180, "the eye stays white"
-    assert abs(done[700, 470] - done[700, 530]).max() > 60
+def test_the_clear_look_keeps_small_faces_and_draws_crisp_lines_without_rims():
+    small = np.full((192, 108, 3), (90, 120, 180), np.uint8)  # skin
+    small[:, 60:] = (120, 60, 30)  # night
+    small[90:92, 20:30] = small[90:92, 36:46] = (20, 25, 40)  # the closed eyes of a small face: two thin lines
+    large = view(small, [(0, 0, 0, 1)], 0, (270, 480))
+    done = clear(large).astype(float).mean(axis=2)
+    assert done[227, 62] < 0.5 * done[200, 62], "the eyes are still there"
+    edge = done[60, 130:172]
+    assert np.abs(np.diff(edge)).max() > 1.3 * np.abs(np.diff(large[60, 130:172].astype(float).mean(axis=1))).max(), "crisper than only enlarged"
+    enlarged = glow(large)[60, 130:172].astype(float).mean(axis=1)
+    assert edge.max() < enlarged.max() + 4 and edge.min() > enlarged.min() - 4, "no new bright or dark rims"
+
+
+def test_compression_squares_disappear_and_lines_stay():
+    dark = np.kron(np.random.default_rng(4).integers(27, 33, (20, 20)), np.ones((8, 8))).astype(np.uint8)[..., None].repeat(3, 2)
+    dark[:, 79:81] = 90
+    done = clean(dark).astype(int)
+    borders = [np.abs(np.diff(p[:, :70, 0].astype(int), axis=1))[:, 7::8].mean() for p in (done, dark)]
+    assert borders[0] < 0.5 * borders[1], "the steps between the squares become soft slopes"
+    assert done[:, 79:81].min() > 80
+
+
+def test_a_part_is_enlarged_to_the_size_of_the_video_and_fills_it():
+    picture = np.zeros((1344, 768, 3), np.uint8)
+    picture[:, 384:] = 200
+    seen = view(picture, [(0, 0, 0, 1)], 0, (1080, 1920))[..., 0]
+    assert seen.shape == (1920, 1080) and seen[:, 545:].min() > 190 and seen[:, :535].max() < 10, "the middle stays in the middle"
+    assert view(picture, [(0, 0.5, 0.2, 0.5)], 0, (1080, 1920)).min() > 190
 
 
 def test_more_light_lifts_the_middle_and_keeps_black_and_white():
@@ -234,7 +252,7 @@ def test_the_camera_shows_a_part_and_glides_to_the_whole_picture():
 
 @pytest.mark.render
 @pytest.mark.parametrize("change", [{"look": "flat_close"}, {"camera": [(0, 0.2, 0.1, 0.6)]}, {"look": "flat_wide", "camera": [(0, 0, 0, 0.7), (0.5, 0, 0, 1)]},
-                                    {"look": "painted", "drawings": 12}, {"light": 1.4}])
+                                    {"look": "clear", "drawings": 12}, {"light": 1.4}])
 def test_look_and_camera_keep_the_length_of_the_shot(app, clips, change):
     shot = Film.model_validate(small_film()).shots[0]
     plain, styled = (app.cutter.picture(s, 38, clips, (270, 480)) for s in (shot, FilmShot.model_validate({**shot.model_dump(), **change})))

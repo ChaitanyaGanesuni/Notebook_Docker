@@ -11,35 +11,35 @@ source_note: >-
   last pictures were added for this film.
 captions: {style: plain, size: 126, bottom: 640}
 shots:
-  # name, part of the clip, time on screen; painted look, 12 drawings a second, light so that every scene can be seen on a phone
-  - {name: foot, clip: part1.mp4, start: 0.3, end: 1.55, look: painted, drawings: 12, light: 1.75}
-  - {name: cry, clip: three.mp4, start: 1.2, end: 3.0, seconds: 1.55, camera: [[0, 0.04, 0.13, 0.87]], look: painted, drawings: 12, light: 1.60}
-  - {name: sorry, clip: sorry.mp4, start: 0.28, end: 1.66, look: painted, drawings: 12, light: 1.35}
-  - {name: blind, clip: sorry.mp4, start: 2.42, end: 3.66, camera: [[0, 0.06, 0.08, 0.88]], fade_out: 0.22, look: painted, drawings: 12, light: 1.15}
-  - {name: before, clip: before.mp4, start: 0, end: 1.4, seconds: 1.75, fade_in: 0.35, look: painted, drawings: 12, light: 1.75}
-  - {name: alone, clip: night.mp4, start: 0.8, end: 2.65, look: painted, drawings: 12, light: 1.40}
-  - {name: lamp, clip: part2.mp4, start: 0.08, end: 1.58, look: painted, drawings: 12, light: 1.75}
-  - {name: friend, clip: part2.mp4, start: 4.2, end: 5.8, look: painted, drawings: 12, light: 1.65}
-  - {name: red, clip: part2.mp4, start: 5.92, end: 7.5, seconds: 1.3, look: painted, drawings: 12, light: 1.75}
-  - {name: hurts, clip: part2.mp4, start: 9.42, end: 10.98, look: painted, drawings: 12, light: 1.50}
-  - {name: give, clip: part2.mp4, start: 13.3, end: 15.0, look: painted, drawings: 12, light: 1.25}
-  - {name: arrow, clip: part3.mp4, start: 7.1, end: 8.86, seconds: 1.65, look: painted, drawings: 12, light: 1.70}
-  - {name: healed, clip: part3.mp4, start: 9.8, end: 11.6, camera: [[0, 0.1, 0, 0.87]], look: painted, drawings: 12, light: 1.50}
-  - {name: second, clip: red2.mp4, start: 0.3, end: 1.7, seconds: 1.1, look: painted, drawings: 12, light: 1.75}
-  - {name: yours, clip: part3.mp4, start: 13.4, end: 14.95, look: painted, drawings: 12, light: 1.20}
-  - {name: search, clip: findit.mp4, start: 1.3, end: 2.82, look: painted, drawings: 12, light: 1.55}
-  - {name: mark, clip: part1.mp4, start: 1.0, end: 1.95, seconds: 0.9, camera: [[0, 0.1, 0.16, 0.8]], look: painted, drawings: 12, light: 1.75}
-  - {name: wrist, clip: part4.mp4, start: 6.9, end: 9.3, seconds: 1.85, look: painted, drawings: 12, light: 1.00}
-  - {name: stop, clip: part6.mp4, start: 1.65, end: 3.65, camera: [[0, 0.02, 0, 0.96], [2.0, 0.09, 0, 0.82]], look: painted, drawings: 12, light: 1.55}
-  - {name: here, clip: here.mp4, start: 0.15, end: 3.3, seconds: 2.1, look: painted, drawings: 12, light: 1.10}
-  - {name: knees, clip: priest.mp4, start: 0.15, end: 1.9, seconds: 1.35, look: painted, drawings: 12, light: 1.10}
-  - {name: eyes, clip: cheek.mp4, start: 0.5, end: 1.95, look: painted, drawings: 12, light: 1.45}
-  - {name: love, clip: cheek.mp4, start: 2.9, end: 4.55, camera: [[0, 0.1, 0.03, 0.85]], look: painted, drawings: 12, light: 1.40}
-  - {name: cloth, clip: part5.mp4, start: 10.5, end: 12.55, look: painted, drawings: 12, light: 1.35}
-  - {name: sees, clip: part5.mp4, start: 13.55, end: 15.0, camera: [[0, 0.07, 0.08, 0.87]], look: painted, drawings: 12, light: 1.10}
-  - {name: ask, clip: part6.mp4, start: 5.75, end: 7.55, look: painted, drawings: 12, light: 1.25}
-  - {name: never, clip: part6.mp4, start: 9.3, end: 10.84, look: painted, drawings: 12, light: 1.00}
-  - {name: dawn, clip: part6.mp4, start: 11.6, end: 15.0, seconds: 4.4, look: painted, drawings: 12, light: 1.20}
+  # name, part of the clip, time on screen; clear look, 12 drawings a second, light so that every scene can be seen on a phone
+  - {name: foot, clip: part1.mp4, start: 0.3, end: 1.55, look: clear, drawings: 12, light: 1.95}
+  - {name: cry, clip: three.mp4, start: 1.2, end: 3.0, seconds: 1.55, camera: [[0, 0.04, 0.13, 0.87]], look: clear, drawings: 12, light: 1.75}
+  - {name: sorry, clip: sorry.mp4, start: 0.28, end: 1.66, look: clear, drawings: 12, light: 1.40}
+  - {name: blind, clip: sorry.mp4, start: 2.42, end: 3.66, camera: [[0, 0.06, 0.08, 0.88]], fade_out: 0.22, look: clear, drawings: 12, light: 1.25}
+  - {name: before, clip: before.mp4, start: 0, end: 1.4, seconds: 1.75, fade_in: 0.35, look: clear, drawings: 12, light: 1.95}
+  - {name: alone, clip: night.mp4, start: 0.8, end: 2.65, look: clear, drawings: 12, light: 1.55}
+  - {name: lamp, clip: part2.mp4, start: 0.08, end: 1.58, look: clear, drawings: 12, light: 1.95}
+  - {name: friend, clip: part2.mp4, start: 4.2, end: 5.8, look: clear, drawings: 12, light: 1.80}
+  - {name: red, clip: part2.mp4, start: 5.92, end: 7.5, seconds: 1.3, look: clear, drawings: 12, light: 1.95}
+  - {name: hurts, clip: part2.mp4, start: 9.42, end: 10.98, look: clear, drawings: 12, light: 1.65}
+  - {name: give, clip: part2.mp4, start: 13.3, end: 15.0, look: clear, drawings: 12, light: 1.40}
+  - {name: arrow, clip: part3.mp4, start: 7.1, end: 8.86, seconds: 1.65, look: clear, drawings: 12, light: 1.95}
+  - {name: healed, clip: part3.mp4, start: 9.8, end: 11.6, camera: [[0, 0.1, 0, 0.87]], look: clear, drawings: 12, light: 1.65}
+  - {name: second, clip: red2.mp4, start: 0.3, end: 1.7, seconds: 1.1, look: clear, drawings: 12, light: 1.95}
+  - {name: yours, clip: part3.mp4, start: 13.4, end: 14.95, look: clear, drawings: 12, light: 1.25}
+  - {name: search, clip: findit.mp4, start: 1.3, end: 2.82, look: clear, drawings: 12, light: 1.75}
+  - {name: mark, clip: part1.mp4, start: 1.0, end: 1.95, seconds: 0.9, camera: [[0, 0.05, 0.08, 0.9]], look: clear, drawings: 12, light: 1.95}
+  - {name: wrist, clip: part4.mp4, start: 6.9, end: 9.3, seconds: 1.85, look: clear, drawings: 12, light: 1.00}
+  - {name: stop, clip: part6.mp4, start: 1.65, end: 3.65, camera: [[0, 0.02, 0, 0.96], [2.0, 0.06, 0, 0.88]], look: clear, drawings: 12, light: 1.65}
+  - {name: here, clip: here.mp4, start: 0.15, end: 3.3, seconds: 2.1, look: clear, drawings: 12, light: 1.10}
+  - {name: knees, clip: priest.mp4, start: 0.15, end: 1.9, seconds: 1.35, look: clear, drawings: 12, light: 1.15}
+  - {name: eyes, clip: cheek.mp4, start: 0.5, end: 1.95, look: clear, drawings: 12, light: 1.55}
+  - {name: love, clip: cheek.mp4, start: 2.9, end: 4.55, camera: [[0, 0.06, 0.02, 0.92]], look: clear, drawings: 12, light: 1.55}
+  - {name: cloth, clip: part5.mp4, start: 10.5, end: 12.55, look: clear, drawings: 12, light: 1.45}
+  - {name: sees, clip: part5.mp4, start: 13.55, end: 15.0, camera: [[0, 0.07, 0.08, 0.87]], look: clear, drawings: 12, light: 1.15}
+  - {name: ask, clip: part6.mp4, start: 5.75, end: 7.55, look: clear, drawings: 12, light: 1.30}
+  - {name: never, clip: part6.mp4, start: 9.3, end: 10.84, look: clear, drawings: 12, light: 1.00}
+  - {name: dawn, clip: part6.mp4, start: 11.6, end: 15.0, seconds: 4.4, look: clear, drawings: 12, light: 1.25}
 lines:
   - {shot: foot,   at: 0.3,  voice: temple_priest, longest_pause: 3, db: 3, text: "शिवलिंग पर...", recording: voice/p1.wav}
   - {shot: cry,    at: 1.0, voice: temple_priest, longest_pause: 3, db: 4, text: "पैर?!", recording: voice/p2.wav}

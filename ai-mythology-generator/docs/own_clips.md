@@ -64,8 +64,9 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
   the empty seat beside the stone that is taken in the end.
 - **Ask for side views, small calm eyes and a still camera** ("locked-off", one person moves, clear held poses). Faces that stare into the camera, wide
   eyes, gloss and movement everywhere are what makes a cartoon look computer-made.
-- **`look: painted` with `drawings: 12` looks most like animation by hand.** The look takes away gloss and glints and leaves brush marks. Twelve new
-  drawings a second replace smooth motion, and whatever does not really move keeps its old paint. Use both for all shots of a film.
+- **`look: clear` with `drawings: 12` is the first choice.** It enlarges the clip in one step to the size of the video and draws the lines crisp, so
+  eyes and mouths stay clear even in small figures. Twelve new drawings a second replace smooth motion, and whatever does not really move stays
+  still. Do not use strong paint filters: they look like art in a preview and like blur on a phone. Compare at full size, not in a small overview.
 - **`look` makes the rest flat.** `flat_close` for faces, `flat_wide` for small figures. It also makes orange and blue glow. It runs on your
   computer and takes a few minutes for a whole film; finished shots are kept for the next time.
 - **`captions: {style: plain, size: 126}`** shows each line quietly in white instead of word by word in yellow. Plain captions stand above the
