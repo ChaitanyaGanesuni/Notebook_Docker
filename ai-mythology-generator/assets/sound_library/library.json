@@ -201,5 +201,26 @@
     "licence": "CC0 1.0 (public domain)",
     "title": "Conch blown once, swelling",
     "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "drop": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "One drop of water with a long echo",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "waterfall": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Gigantic waterfall",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "stream": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Small stream made of many tiny drops",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
   }
 }
