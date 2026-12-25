@@ -2,6 +2,7 @@
 
 import json
 
+import cv2
 import numpy as np
 import pytest
 import yaml
@@ -9,7 +10,7 @@ import yaml
 from src.config import PROJECT_ROOT
 from src.errors import InputError, MissingVoiceModelError
 from src.ffmpeg_utils import decode_errors, probe, read_audio, run_ffmpeg, write_wav
-from src.film_cutter import Film, FilmShot, load_film
+from src.film_cutter import CARDS, PLAIN_BOTTOM, Film, FilmShot, load_film
 from src.flat_look import flatten, view
 from src.main import main
 
@@ -47,6 +48,7 @@ def test_every_film_file_is_valid_and_its_sounds_and_music_exist(app, tmp_path):
         app.cutter._subtitles(film).check_text("".join(line.text for line in film.lines))
         assert {line.voice for line in film.lines} <= {"narrator", *app.characters.all()}
         assert all(app.music._recording(sound.sound)[0] for sound in film.sounds)
+        assert all(app.cutter._card(card.file, tmp_path).is_file() for card in film.cards)
         length = app.cutter.cuts(film)[-1]
         for piece in film.music:
             assert len(app.cutter._music(piece, tmp_path)) == round(piece.seconds * RATE)
@@ -105,6 +107,42 @@ def test_plain_captions_are_small_white_lines_without_a_lit_word(app, clips, tmp
     colour = app.settings.subtitles.moving_colour
     assert "Narration,Mukta,70," in texts["plain"] and colour not in texts["plain"] and "Dialogue: 0" in texts["plain"]
     assert colour in texts["moving"] and ",Narration,,0" not in texts["moving"]
+
+
+@pytest.mark.parametrize(("captions", "margin"), [({"style": "plain"}, PLAIN_BOTTOM), ({"style": "plain", "bottom": 500}, 500), ({"bottom": 700}, 700)])
+def test_captions_stay_above_the_part_that_shorts_and_reels_cover(app, captions, margin):
+    style = app.cutter._subtitles(Film.model_validate(small_film(captions=captions))).settings.subtitles
+    assert (style.margin_bottom if captions.get("style") == "plain" else style.moving_margin_bottom) == margin
+    assert PLAIN_BOTTOM >= 670
+
+
+@pytest.mark.parametrize(("pitch", "speed"), [(-2, 1.0), (3, 1.0), (-2, 1.25)])
+def test_pitch_changes_the_voice_but_not_when_it_speaks(app, clips, pitch, speed):
+    def spoken(**changes):
+        line = {**small_film()["lines"][0], "longest_pause": 3, **changes}
+        return app.cutter.speak(Film.model_validate(small_film(lines=[line])), clips, lambda share: None)[0]
+
+    def tone(samples):
+        word = samples[round(0.03 * RATE):round(0.13 * RATE)]
+        return np.argmax(np.abs(np.fft.rfft(word * np.hanning(len(word)), 1 << 19))) * RATE / (1 << 19)
+
+    plain, changed = spoken(), spoken(pitch=pitch, speed=speed)
+    assert tone(plain.samples) == pytest.approx(180, abs=3)
+    assert tone(changed.samples) == pytest.approx(180 * 2 ** (pitch / 12), abs=4)
+    assert changed.duration == pytest.approx(plain.duration / speed, abs=0.01), "the lips must still fit"
+    second_word = [np.flatnonzero(np.abs(x.samples[round(0.3 * RATE):]) > 0.1)[0] / RATE + 0.3 for x in (plain,)] + [
+        np.flatnonzero(np.abs(changed.samples[round(0.3 * RATE / speed):]) > 0.1)[0] / RATE + 0.3 / speed]
+    assert second_word[1] == pytest.approx(second_word[0] / speed, abs=0.03)
+
+
+def test_the_hall_of_a_line_can_be_chosen(app, clips):
+    def halls(**changes):
+        film = Film.model_validate(small_film(lines=[{**small_film()["lines"][0], **changes}]))
+        dry, echo = app.cutter._voice_bus(film, {"one": 0.0, "two": 1.25}, app.cutter.speak(film, clips, lambda share: None), 4 * RATE)
+        return dry, float(np.sqrt(np.mean(echo**2)))
+
+    (plain, room), (same, temple) = halls(), halls(hall=(2.8, -6))
+    assert np.array_equal(plain, same) and temple > 1.5 * room
 
 
 def test_a_line_without_recording_or_voice_model_is_never_silent(app, clips):
@@ -167,6 +205,25 @@ def test_look_and_camera_keep_the_length_of_the_shot(app, clips, change):
     assert (probe(styled).frames, probe(styled).duration) == (38, probe(plain).duration)
     assert styled.read_bytes() != plain.read_bytes()
     assert not list(styled.parent.glob("*.look.mp4")), "the unfinished clip is removed"
+
+
+@pytest.mark.render
+def test_a_card_appears_softly_over_the_end(app, clips, tmp_path):
+    card = np.zeros((480, 270, 4), np.uint8)
+    card[200:280, 60:210] = (0, 0, 255, 255)  # a red field on a transparent background
+    cv2.imwrite(str(clips / "card.png"), card)
+    film = Film.model_validate(small_film(cards=[{"file": "card.png", "shot": "two", "at": 0.3, "seconds": 0.64, "fade": 0.3}]))
+    target = tmp_path / "card.mp4"
+    app.cutter.cut(film, clips, target, "draft")
+    assert probe(target).frames == round(2.25 * 30), "a card must not make the film longer"
+    video, reds = cv2.VideoCapture(str(target)), []
+    while (frame := video.read())[0]:
+        reds.append(bool(np.all(np.abs(frame[1][230:250, 100:170].astype(int) - (0, 0, 255)).mean((0, 1)) < 25)))
+    begin = round((1.25 + 0.3 + 0.3) * 30)
+    assert not any(reds[:begin - 6]) and all(reds[begin + 2:])
+    assert (CARDS / "har_har_mahadev.png").is_file()
+    with pytest.raises(InputError, match="missing"):
+        app.cutter.cut(film.model_copy(update={"cards": [film.cards[0].model_copy(update={"file": "none.png"})]}), clips, target, "draft")
 
 
 @pytest.mark.render

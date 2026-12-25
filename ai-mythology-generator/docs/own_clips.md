@@ -26,20 +26,22 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 
 ### Keeping people until the last frame
 
-- **Open on a face that has just been hurt, and let it speak at once.** The first line of `upamanyu.yaml` is over after two seconds: "माँ... ये दूध
-  नहीं है।" Whatever explains it (the flour in the water) comes after it, not before. Cut pauses out of the first line with two shots, the second
-  one closer (`camera`).
+- **Open on a face that has just been hurt, and let it speak at once.** The first line of `upamanyu.yaml` is a question that nobody can
+  scroll past, and it is over after two seconds: "माँ... झूठ क्यों बोला?" Whatever explains it (the flour in the water) comes after it, not before.
+  Cut pauses out of a line with two shots, the second one closer (`camera`).
 - **Always leave one question open.** Is it milk? Will he get any? The lamp goes out, was it all for nothing? When the main wish is fulfilled,
   ask a new, last question ("तू... अकेला आया?") and answer it with a picture in the final seconds.
 - **Show the clue early.** He walks away with one trail of footprints; in the end there are two.
 - **Take the music away before the most important moments** (the lamp, the last question) and let it return with the answer.
-- **End on the strongest picture**, without a slow fade and without a greeting.
+- **Make the middle short.** Journeys, objects and hands need one to one and a half seconds each. About 40 seconds in all is enough.
+- **End on the strongest picture** and stay there for almost two seconds, with a bell and one last swell of the music. A closing line such as
+  "हर हर महादेव 🙏" appears only then, below the figure, silently.
 
 ### Films in which only the characters speak
 
-`config/films/upamanyu.yaml` ("माँ, ये दूध नहीं है", 48 seconds, four Canva clips) has no narrator. What made it work:
+`config/films/upamanyu.yaml` ("माँ... झूठ क्यों बोला?", 40 seconds, five Canva clips) has no narrator. What made it work:
 
-- **One small object carries the story**, here a clay bowl. Eight very short lines, a new shot every two to three seconds, many close-ups of
+- **One small object carries the story**, here a clay bowl. Eight very short lines, a new shot every one to three seconds, many close-ups of
   hands, feet, tears and a flame, and one loving gesture at the end.
 - **Ask Canva for speech on camera** and write each line into its shot, at most three words per second. The lips then fit the voice. Cut the line
   out of the clip and use it as the `recording`; place it with `at` where it was in the clip, and leave the shot at normal speed:
@@ -48,7 +50,8 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
   flat colour, no gradients, no outlines". If only the character sheet says so, the clips come out softly shaded.
 - **`look` makes the rest flat.** `flat_close` for faces, `flat_wide` for small figures. It also makes orange and blue glow. It runs on your
   computer and takes a few minutes for a whole film; finished shots are kept for the next time.
-- **`captions: {style: plain, size: 112}`** shows each line quietly in white instead of word by word in yellow.
+- **`captions: {style: plain, size: 126}`** shows each line quietly in white instead of word by word in yellow. Plain captions stand above the
+  lowest 670 of 1920 pixels, which Shorts and Reels cover with names and buttons. Use `camera` to move a face up if they would hide the mouth.
 
 **What it costs.** The app itself costs nothing. Canva and Kling have their own limits and prices: Canva stops for a while when your AI
 allowance is used up, and Kling charges credits for every clip, also for a bad one. So test an idea with one clip before you make the rest.
@@ -72,6 +75,9 @@ music:
 - `start` and `end` are seconds inside the clip. `seconds` is the time on screen; leave it out for normal speed.
 - `look` and `camera` change the picture of a shot. `camera: [[0, 0.1, 0, 0.8]]` shows the part that begins 10% from the left and is 80% wide,
   for example to hide a mistake at the edge. With several entries (seconds, left, top, width) the view glides from one to the next.
+- `pitch: -2` makes a voice two semitones deeper without changing its length; `hall: [2.8, -9]` gives it an echo of 2.8 seconds at -9 dB.
+- `cards` shows a picture with a transparent background, such as the bundled `har_har_mahadev.png`:
+  `{file: har_har_mahadev.png, shot: hold, at: 0.1, seconds: 1.7}`. Your own cards go into the clips folder (1080x1920 PNG).
 - `at` counts from the beginning of the shot. If you make a shot longer, everything after it moves along.
 - `voice` is `narrator` or a character from `config/characters.json`. [Acted voices](studio_voices.md) must be installed, unless the line
   names a `recording`.

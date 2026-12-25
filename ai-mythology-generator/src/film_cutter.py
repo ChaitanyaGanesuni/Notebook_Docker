@@ -33,6 +33,8 @@ from src.subtitle_engine import SubtitleEngine
 VOICE_LEVEL, BED_LEVEL = -18, -20  # dB, before the final loudness is set
 PICTURE_VERSION = 1  # raise it when `picture` draws differently
 QUOTE = "'\\''"  # an apostrophe in a file name, as FFmpeg's list format wants it
+CARDS = Path(__file__).resolve().parent.parent / "assets" / "cards"
+PLAIN_BOTTOM = 680  # Shorts and Reels cover about the lowest 670 of 1920 with the name, the title and buttons
 SLOWEST, FASTEST = 0.5, 2.0  # beyond this, slow motion smears and fast motion looks like a mistake
 
 
@@ -81,6 +83,8 @@ class FilmLine(_Placed):
     longest_pause: float = Field(0.3, ge=0.1)
     db: float = 0
     recording: str | None = None  # a finished recording; without the file, the line is acted
+    pitch: float = Field(0, ge=-6, le=6)  # semitones; -2 makes a voice larger and older
+    hall: tuple[float, float] | None = None  # (seconds, dB) of the echo; None: a large hall for gods, a small room for everybody else
 
 
 class FilmSound(_Placed):
@@ -111,6 +115,13 @@ class FilmCaptions(_Part):
     style: Literal["moving", "plain"] = "moving"  # plain: small white lines, as in a film with dialogue
     size: int = Field(132, ge=40, le=200)
     words: int = Field(5, ge=1, le=8)  # at most this many at once
+    bottom: int | None = Field(None, ge=0, le=1500)  # distance from the lower edge at a height of 1920; None: PLAIN_BOTTOM for plain captions
+
+
+class FilmCard(_Placed):
+    file: str  # a picture with a transparent background, 9:16; from your folder or from assets/cards
+    seconds: float = Field(gt=0)
+    fade: float = Field(0.4, gt=0)  # appears softly and then stays until `seconds` are over
 
 
 class Film(_Part):
@@ -123,6 +134,7 @@ class Film(_Part):
     sounds: list[FilmSound] = Field(default_factory=list)
     music: list[FilmMusic] = Field(default_factory=list)
     captions: FilmCaptions = Field(default_factory=FilmCaptions)
+    cards: list[FilmCard] = Field(default_factory=list)
     youtube: str = ""
 
     @model_validator(mode="after")
@@ -130,7 +142,7 @@ class Film(_Part):
         names = [s.name for s in self.shots]
         if len(set(names)) != len(names):
             raise ValueError("Two shots have the same name.")
-        used = {p.shot for p in [*self.lines, *self.sounds, *self.music]} | {shot for s in self.sounds for shot, _, _ in s.levels}
+        used = {p.shot for p in [*self.lines, *self.sounds, *self.music, *self.cards]} | {shot for s in self.sounds for shot, _, _ in s.levels}
         if unknown := used - set(names):
             raise ValueError(f"There is no shot called {', '.join(sorted(unknown))}.")
         return self
@@ -230,11 +242,12 @@ class FilmCutter:
             tight = tighten_pauses(trim_silence(read_audio(path, self.rate)[:, 0], self.rate), self.rate, line.longest_pause)
             if not len(tight):
                 raise InputError(f"The recording {path.name} is silent.")
-            if line.speed != 1:
+            if line.speed != 1 or line.pitch:
+                length = round(len(tight) / line.speed)
                 write_wav(copy, tight, self.rate)
-                faster = Path(temporary) / "faster.wav"
-                run_ffmpeg(["-i", copy, "-af", f"atempo={line.speed:.5f}", faster])
-                tight = read_audio(faster, self.rate)[:, 0]
+                changed, ratio = Path(temporary) / "changed.wav", 2 ** (line.pitch / 12)  # played slower and then sped up again: the chest grows with it; atempo swallows the end, hence the padding
+                run_ffmpeg(["-i", copy, "-af", f"apad=pad_dur=0.3,asetrate={round(self.rate * ratio)},aresample={self.rate},atempo={line.speed / ratio:.5f}", changed])
+                tight = read_audio(changed, self.rate)[:length, 0]
         words = word_times(tight, self.rate, line.text)
         return SpeechResult(tight, self.rate, [NarrationSegment(text=line.text, start=words[0][0], end=words[-1][1], words=words)])
 
@@ -311,7 +324,7 @@ class FilmCutter:
             level = np.sqrt(np.mean(samples[active] ** 2)) if active.any() else 1.0
             samples = compress(shape_tone(samples * (db(VOICE_LEVEL) / level), self.rate, VOICE_TONE), self.rate) * db(line.db)
             speaker = self._speaker(line.voice)
-            seconds, amount = (3.2, -7) if speaker and speaker.voice_echo else (1.0, -15)  # gods speak in a large hall
+            seconds, amount = line.hall or ((3.2, -7) if speaker and speaker.voice_echo else (1.0, -15))  # gods speak in a large hall
             begin = begins[line.shot] + line.at
             self._add(dry, samples, begin)
             self._add(halls, echo(np.pad(samples, (0, round(seconds * self.rate))), self.rate, seconds) * db(amount), begin)
@@ -359,6 +372,10 @@ class FilmCutter:
         bundled = SCORE.parent / Path(name).name
         return bundled if bundled.is_file() and not (folder / name).is_file() else self._file(folder, name)
 
+    def _card(self, name: str, folder: Path) -> Path:
+        bundled = CARDS / Path(name).name
+        return bundled if bundled.is_file() and not (folder / name).is_file() else self._file(folder, name)
+
     def _music(self, piece: FilmMusic, folder: Path) -> np.ndarray:
         samples = read_audio(self._music_file(piece.file, folder), self.rate, 2)
         samples = samples * (db(BED_LEVEL) / max(1e-6, float(np.sqrt(np.mean(samples**2)))))
@@ -382,6 +399,8 @@ class FilmCutter:
         size, subtitles = self.settings.video.profiles[profile], self._subtitles(film)
         subtitles.check_text("".join(line.text for line in film.lines))
         self.check_clips(film, folder)
+        for card in film.cards:
+            self._card(card.file, folder)
         on_progress(0.0, "Voices")
         speech = self.speak(film, folder, lambda share: on_progress(share * 0.4, "Voices"))
         timeline = self.timeline(film, speech)
@@ -404,8 +423,16 @@ class FilmCutter:
             self._captions(subtitles, film, timeline, work / "captions.ass", target.with_suffix(".srt"))
             (work / "list.txt").write_text("".join(f"file 'file:{str(p.resolve()).replace(chr(39), QUOTE)}'\n" for p in pictures), encoding="utf-8")
             style = f"ass={filter_path(work / 'captions.ass')}:fontsdir={filter_path(self.settings.font_path.parent)}"
-            run_ffmpeg(["-f", "concat", "-safe", "0", "-i", work / "list.txt", "-i", work / "sound.wav", "-map", "0:v", "-map", "1:a",
-                        "-vf", f"{style},format=yuv420p", "-r", str(self.fps), "-frames:v", str(timeline.total_frames), "-c:v", "libx264",
+            begins, cards, steps, picture = {c.shot_id: c.start_frame / self.fps for c in timeline.cuts}, [], [], "[0:v]"
+            for number, card in enumerate(film.cards):
+                begin = begins[card.shot] + card.at
+                shown = card.seconds + (1 if begin + card.seconds > timeline.duration - 0.2 else 0)  # at the end it must not vanish one picture too early
+                cards += ["-loop", "1", "-framerate", str(self.fps), "-t", f"{shown:.3f}", "-i", self._card(card.file, folder)]
+                steps += [f"[{number + 2}:v]scale={size.width}:{size.height}:flags=lanczos,format=rgba,fade=t=in:d={card.fade}:alpha=1,"
+                          f"setpts=PTS+{begin:.4f}/TB[card{number}]", f"{picture}[card{number}]overlay=eof_action=pass[with{number}]"]
+                picture = f"[with{number}]"
+            run_ffmpeg(["-f", "concat", "-safe", "0", "-i", work / "list.txt", "-i", work / "sound.wav", *cards,
+                        "-filter_complex", ";".join([*steps, f"{picture}{style},format=yuv420p[out]"]), "-map", "[out]", "-map", "1:a", "-r", str(self.fps), "-frames:v", str(timeline.total_frames), "-c:v", "libx264",
                         "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", self.settings.video.audio_bitrate, "-movflags", "+faststart", target])
         on_progress(1.0, "Finished")
         target.with_suffix(".json").write_text(json.dumps(self._record(film, folder, timeline, loudness, warnings), ensure_ascii=False, indent=2), encoding="utf-8")
@@ -414,7 +441,9 @@ class FilmCutter:
     def _subtitles(self, film: Film) -> SubtitleEngine:
         style = self.settings.subtitles.model_copy(update={"moving_font_size": film.captions.size, "moving_words": film.captions.words})
         if film.captions.style == "plain":
-            style = style.model_copy(update={"font_size": film.captions.size, "outline": 3.5})
+            style = style.model_copy(update={"font_size": film.captions.size, "outline": 3.5, "margin_bottom": PLAIN_BOTTOM})
+        if film.captions.bottom is not None:
+            style = style.model_copy(update={"margin_bottom": film.captions.bottom, "moving_margin_bottom": film.captions.bottom})
         return SubtitleEngine(self.settings.model_copy(update={"subtitles": style}), self.store)
 
     @staticmethod

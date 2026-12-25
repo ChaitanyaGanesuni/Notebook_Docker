@@ -1,54 +1,63 @@
-# "माँ, ये दूध नहीं है": a quiet film in which only the characters speak. The clips are four 15-second Canva clips made with speech, so that the
+# "माँ... झूठ क्यों बोला?": a quiet film in which only the characters speak. The clips are five 15-second Canva clips made with speech, so that the
 # lips move; the recordings are cut out of them (see docs/own_clips.md). Without the recordings the acted voices speak the lines.
-title: "माँ, ये दूध नहीं है"
+title: "माँ... झूठ क्यों बोला?"
 language: hi
 source_type: traditional_retelling
 source_note: >-
   Based on the story of the child devotee Upamanyu (Mahabharata, Anushasana Parva, and Shiva Purana): his poor mother gives him flour mixed with
   water instead of milk, he prays to Shiva, and Shiva grants him an ocean of milk. The shawl laid around the linga, the bowl brought home and the
   footprints were added for this film.
-captions: {style: plain, size: 112}
+captions: {style: plain, size: 126, bottom: 640}
 shots:
-  - {name: first,   clip: part1.mp4, start: 5.16,  end: 5.86, look: flat_close}  # opens on his face; the pause of the clip is cut out, a thread of milk was painted out
-  - {name: taste,   clip: part1.mp4, start: 6.42,  end: 8.1, camera: [[0, 0.14, 0.05, 0.74]], look: flat_close}
-  - {name: stir,    clip: part1.mp4, start: 0,     end: 1.6,   seconds: 1.5, look: flat_close}
-  - {name: answer,  clip: part1.mp4, start: 8.25,  end: 12.15, look: flat_close}
-  - {name: leave,   clip: part1.mp4, start: 12.25, end: 14.3,  seconds: 1.7, look: flat_wide}
-  - {name: feet,    clip: part2.mp4, start: 0,     end: 2.0,   seconds: 1.6, look: flat_wide}
-  - {name: arrive,  clip: part2.mp4, start: 2.08,  end: 4.54,  seconds: 1.9, look: flat_wide}
-  - {name: prayer,  clip: part2.mp4, start: 4.9,   end: 8.38, look: flat_close}
-  - {name: lamp,    clip: part2.mp4, start: 8.46,  end: 10.0,  seconds: 1.6, look: flat_wide}
-  - {name: shawl,   clip: part2.mp4, start: 10.08, end: 12.04, seconds: 2.0, look: flat_wide}
-  - {name: hug,     clip: part2.mp4, start: 12.12, end: 14.85, look: flat_close}
-  - {name: bowl,    clip: part3.mp4, start: 0,     end: 2.38,  seconds: 2.4, look: flat_wide}
-  - {name: wrap,    clip: part3.mp4, start: 2.46, end: 4.96,  seconds: 2.6, look: flat_wide, camera: [[0.74, 0.06, 0, 0.72], [1.49, 0, 0, 1]]}  # pulls back once Shiva's hand hides the buttons
-  - {name: shiva,   clip: part3.mp4, start: 5.04,  end: 8.71, look: flat_close}
-  - {name: embrace, clip: part3.mp4, start: 8.79,  end: 11.0,  seconds: 2.2, look: flat_wide}
-  - {name: home,    clip: part3.mp4, start: 11.08, end: 13.17, look: flat_close}
-  - {name: sip,     clip: part4.mp4, start: 0.2,   end: 1.45, look: flat_close}
-  - {name: ask,     clip: part4.mp4, start: 3.3,   end: 6.15, look: flat_close}
-  - {name: "no",    clip: part4.mp4, start: 6.35,  end: 8.82, look: flat_close}
-  - {name: prints,  clip: part4.mp4, start: 8.95,  end: 11.95, seconds: 2.7, look: flat_wide}  # retouched: one trail small, one large
-  - {name: ridge,   clip: part4.mp4, start: 12.12, end: 14.95, seconds: 2.8, look: flat_wide}
+  - {name: call,  clip: part5.mp4, start: 0.38,  end: 0.98, camera: [[0, 0.05, 0.08, 0.9]], look: flat_close}  # the film opens on his question; the pauses of the clip are cut out
+  - {name: lie,      clip: part5.mp4, start: 1.86,  end: 3.16, camera: [[0, 0.1, 0.11, 0.8]], look: flat_close}
+  - {name: stir,     clip: part1.mp4,  start: 0,     end: 1.75, seconds: 1.6, look: flat_close}  # the lie itself, while he says what it is not
+  - {name: shame,    clip: part5.mp4, start: 13.3,   end: 14.4,  seconds: 1.0, look: flat_close}
+  - {name: real,     clip: part1.mp4,  start: 8.72,  end: 9.8,  camera: [[0, 0.06, 0.12, 0.88]], look: flat_close}
+  - {name: answer,   clip: part1.mp4,  start: 10.42, end: 12.15, camera: [[0, 0.1, 0.14, 0.8]], look: flat_close}
+  - {name: leave,    clip: part1.mp4,  start: 12.6,  end: 14.2, seconds: 1.1, look: flat_wide}
+  - {name: feet,     clip: part2.mp4,  start: 0.2,   end: 1.7,  seconds: 1.1, look: flat_wide}
+  - {name: arrive,   clip: part2.mp4,  start: 2.2,   end: 4.2,  seconds: 1.4, look: flat_wide}
+  - {name: prayer,   clip: part2.mp4,  start: 5.1,   end: 8.38, look: flat_close}
+  - {name: lamp,     clip: part2.mp4,  start: 8.5,   end: 10.0, seconds: 1.4, look: flat_wide}
+  - {name: shawl,    clip: part2.mp4,  start: 10.08, end: 12.04, seconds: 1.5, look: flat_wide}
+  - {name: hug,      clip: part2.mp4,  start: 12.75, end: 14.75, look: flat_close}
+  - {name: bowl,     clip: part3.mp4,  start: 0,     end: 2.3,  seconds: 1.9, look: flat_wide}
+  - {name: wrap,     clip: part3.mp4, start: 2.7,   end: 4.8,  seconds: 1.8, look: flat_wide, camera: [[0.5, 0.06, 0, 0.72], [1.25, 0, 0, 1]]}  # pulls back once Shiva's hand hides the buttons
+  - {name: promise,  clip: part5.mp4, start: 4.55,  end: 6,  camera: [[0, 0.05, 0.1, 0.9]], look: flat_close}
+  - {name: shiva,    clip: part5.mp4, start: 7.3,   end: 9,  camera: [[0, 0.1, 0.2, 0.8]], look: flat_close}
+  - {name: embrace,  clip: part3.mp4,  start: 8.79,  end: 11.0, seconds: 1.9, look: flat_wide}
+  - {name: home,     clip: part3.mp4,  start: 11.08, end: 13.17, look: flat_close}
+  - {name: ask,      clip: part4.mp4,  start: 3.5,   end: 5.85, look: flat_close}
+  - {name: "no",     clip: part4.mp4,  start: 6.6,   end: 8.75, look: flat_close}
+  - {name: prints,   clip: part4.mp4,  start: 9.0,   end: 11.6, seconds: 2.2, look: flat_wide}  # retouched: one trail small, one large
+  - {name: ridge,    clip: part4.mp4,  start: 12.12, end: 14.12, look: flat_wide}
+  - {name: hold,     clip: part4.mp4,  start: 14.12, end: 15.04, seconds: 1.82, camera: [[0, 0, 0, 1], [0.92, 0.02, 0.01, 0.96]], look: flat_wide}  # he has turned round: now stay with him
 lines:
-  - {shot: first,  at: 0.124,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "माँ...", recording: voice/b1a.wav}
-  - {shot: taste,  at: 0.1,   voice: upamanyu, longest_pause: 3, db: 2.5, text: "ये दूध नहीं है।", recording: voice/b1b.wav}
-  - {shot: answer, at: 0.562, voice: upamanyu_mother, longest_pause: 3, db: 2.5, text: "असली दूध... सिर्फ़ महादेव देते हैं, बेटा।", recording: voice/m1.wav}
-  - {shot: prayer, at: 0.333,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "महादेव... बस एक कटोरी दूध।", recording: voice/b2.wav}
-  - {shot: hug,    at: 0.731,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "मेरी माँ के लिए।", recording: voice/b3.wav}
-  - {shot: shiva,  at: 0.46,  voice: shiva, longest_pause: 3, db: 2.5, text: "जिसका कोई नहीं... उसका मैं हूँ।", recording: voice/s1.wav}
-  - {shot: home,   at: 0.007,   voice: upamanyu, longest_pause: 3, db: 2.5, text: "माँ... असली दूध!", recording: voice/b4.wav}
-  - {shot: ask,    at: 0.335,  voice: upamanyu_mother, longest_pause: 3, db: 2.5, text: "तू... अकेला आया?", recording: voice/m2.wav}
-  - {shot: "no",   at: 0.35,   voice: upamanyu, longest_pause: 3, db: 2.5, text: "नहीं।", recording: voice/b5.wav}
+  - {shot: call, at: 0.08,   voice: upamanyu, longest_pause: 3, db: 2.5, text: "माँ...", recording: voice/b6a.wav}
+  - {shot: lie,     at: 0.01,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "झूठ क्यों बोला?", recording: voice/b6b.wav}
+  - {shot: stir,    at: 0.15,  voice: upamanyu, longest_pause: 3, db: 2.5, text: "ये दूध नहीं है।", recording: voice/b1b.wav}
+  - {shot: real,    at: 0.092,   voice: upamanyu_mother, longest_pause: 3, db: 2.5, text: "असली दूध...", recording: voice/m1a.wav}
+  - {shot: answer,  at: 0.019,   voice: upamanyu_mother, longest_pause: 3, db: 2.5, text: "सिर्फ़ महादेव देते हैं, बेटा।", recording: voice/m1b.wav}
+  - {shot: prayer,  at: 0.133, voice: upamanyu, longest_pause: 3, db: 2.5, text: "महादेव... बस एक कटोरी दूध।", recording: voice/b2.wav}
+  - {shot: hug,     at: 0.101, voice: upamanyu, longest_pause: 3, db: 2.5, text: "मेरी माँ के लिए।", recording: voice/b3.wav}
+  - {shot: promise, at: 0.076,   voice: shiva, longest_pause: 3, db: 3.5, hall: [2.8, -9], text: "जिसका कोई नहीं...", recording: voice/s2a.wav}
+  - {shot: shiva,   at: 0.079,   voice: shiva, longest_pause: 3, db: 3.5, hall: [2.8, -9], text: "उसका मैं हूँ।", recording: voice/s2b.wav}
+  - {shot: home,    at: 0.007, voice: upamanyu, longest_pause: 3, db: 2.5, text: "माँ... असली दूध!", recording: voice/b4.wav}
+  - {shot: ask,     at: 0.135, voice: upamanyu_mother, longest_pause: 3, db: 2.5, text: "तू... अकेला आया?", recording: voice/m2.wav}
+  - {shot: "no",    at: 0.1,   voice: upamanyu, longest_pause: 3, db: 2.5, text: "नहीं।", recording: voice/b5.wav}
 sounds:
-  - {sound: wind, shot: leave, at: 0.4, db: 0, seconds: 18.5, loop: true, levels: [[leave, 0.4, -45], [feet, 0, -24], [arrive, 0, -21], [prayer, 0, -27], [lamp, 0.3, -17], [shawl, 0, -20], [hug, 0.5, -26], [hug, 2.4, -22], [bowl, 0.5, -30], [wrap, 1.0, -50]]}
-  - {sound: flame_out, shot: lamp, at: 0.9, db: -12}
+  - {sound: wind, shot: leave, at: 0.2, db: 0, seconds: 14, loop: true, levels: [[leave, 0.2, -45], [feet, 0, -24], [arrive, 0, -21], [prayer, 0, -27], [lamp, 0.3, -17], [shawl, 0, -20], [hug, 0.3, -26], [hug, 1.7, -22], [bowl, 0.5, -30], [wrap, 1.0, -50]]}
+  - {sound: flame_out, shot: lamp, at: 0.75, db: -12}
   - {sound: bowl, shot: bowl, at: 0.25, db: -15}
   - {sound: chimes, shot: bowl, at: 0.5, db: -21}
   - {sound: temple_bells, shot: embrace, at: 0.1, db: -23}
-  - {sound: birds, shot: home, at: -0.2, db: -24, seconds: 9.0}
-  - {sound: temple_bells, shot: ridge, at: 0.1, db: -20}
+  - {sound: birds, shot: home, at: -0.2, db: -24, seconds: 7.0}
+  - {sound: temple_bells, shot: hold, at: 0.0, db: -13}
 music:
-  - {file: lullaby.ogg, shot: first, seconds: 17.4, db: -4, fade_in: 0.05, fade_out: 1.1}  # ends when the lamp goes out: then only the wind is left
-  - {file: grace.ogg, shot: bowl, at: 0.3, start: 8.33, seconds: 14.2, db: 0.5, fade_in: 0.4, fade_out: 2.0}  # swells with the embrace, silent for the question
-  - {file: grace.ogg, shot: prints, at: -0.3, start: 16.2, seconds: 5.8, db: 1, fade_in: 0.1, fade_out: 0.5}  # the answer
+  - {file: lullaby.ogg, shot: call, seconds: 15.1, db: -4, fade_in: 0.05, fade_out: 0.9}  # ends when the lamp goes out: then only the wind is left
+  - {file: grace.ogg, shot: bowl, at: 0.3, start: 10.15, seconds: 10.9, db: 0.5, fade_in: 0.4, fade_out: 1.6}  # swells with the embrace, silent for the question
+  - {file: grace.ogg, shot: prints, at: -0.3, start: 15.6, seconds: 4.5, db: 1, fade_in: 0.1, fade_out: 0.01}  # the answer
+  - {file: grace.ogg, shot: hold, start: 20.1, seconds: 1.82, db: 3, fade_in: 0.01, fade_out: 0.45}  # one last swell for the closing line
+cards:
+  - {file: har_har_mahadev.png, shot: hold, at: 0.1, seconds: 1.72, fade: 0.45}
