@@ -187,5 +187,19 @@
     "licence": "CC0 1.0 (public domain)",
     "title": "Falling brass plate",
     "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "damru": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Damru, the small two-headed drum, getting faster",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "shankh": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Conch blown once, swelling",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
   }
 }
