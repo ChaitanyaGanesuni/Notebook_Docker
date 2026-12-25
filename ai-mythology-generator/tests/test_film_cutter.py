@@ -11,7 +11,7 @@ from src.config import PROJECT_ROOT
 from src.errors import InputError, MissingVoiceModelError
 from src.ffmpeg_utils import decode_errors, probe, read_audio, run_ffmpeg, write_wav
 from src.film_cutter import CARDS, PLAIN_BOTTOM, Film, FilmShot, load_film
-from src.flat_look import flatten, view
+from src.flat_look import HeldDrawings, flatten, lighten, paint, view
 from src.main import main
 
 RATE = 48000
@@ -189,6 +189,41 @@ def test_the_flat_look_removes_soft_shading_and_keeps_edges():
     assert (flat[:, 104:108].mean() - flat[:, 92:96].mean()) > 80
 
 
+def test_the_painted_look_takes_away_gloss_but_keeps_eyes_and_edges():
+    picture = np.full((900, 768, 3), (60, 90, 150), np.uint8)
+    picture[:, 500:] = (120, 60, 30)  # an edge between skin and night
+    cv2.ellipse(picture, (250, 400), (90, 45), 0, 0, 360, (205, 215, 220), -1)  # the white of an eye ...
+    cv2.circle(picture, (250, 400), 32, (20, 25, 40), -1)
+    cv2.circle(picture, (250, 392), 2, (255, 255, 255), -1)  # ... and a glint in it
+    done = paint(picture).astype(float)
+    assert done[388:397, 246:255].max() < 140, "the glint is gone"
+    assert done[395:405, 172:184].mean() > 180, "the eye stays white"
+    assert abs(done[700, 470] - done[700, 530]).max() > 60
+
+
+def test_more_light_lifts_the_middle_and_keeps_black_and_white():
+    row = np.uint8([[[0, 0, 0], [16, 16, 16], [30, 90, 180], [255, 255, 255]]])
+    black, dark, middle, white = lighten(row, 1.4)[0].astype(float)
+    assert black.max() == 0 and white.min() >= 254 and abs(dark - 16).max() <= 1
+    assert middle.mean() > 110 and middle.argmax() == 2  # brighter, still the same colour
+    assert np.ptp(middle) / middle.max() < 150 / 180  # but calmer
+
+
+def test_held_drawings_change_twelve_times_a_second_and_the_background_stays_still():
+    rng, hold = np.random.default_rng(2), HeldDrawings(12, 24)
+    shown, news = [], 0
+    for frame in range(24):
+        picture = np.clip(np.full((90, 120, 3), 110.0) + rng.normal(0, 3, (90, 120, 3)), 0, 255).astype(np.uint8)  # shimmer everywhere ...
+        cv2.circle(picture, (20 + 3 * frame, 45), 10, (230, 230, 230), -1)  # ... and one thing that moves
+        still, new = hold(picture, frame)
+        shown.append(still.astype(int))
+        news += new
+    assert news == 12
+    assert np.array_equal(shown[4], shown[5]) and not np.array_equal(shown[5], shown[6])
+    assert np.array_equal(shown[0][:20], shown[-1][:20]), "where nothing moves, the first drawing stays"
+    assert shown[-1][45, 20 + 3 * 22].mean() > 200, "what moves is drawn anew"
+
+
 def test_the_camera_shows_a_part_and_glides_to_the_whole_picture():
     picture = np.zeros((100, 60, 3), np.uint8)
     picture[:50, :30] = 200  # the upper left quarter
@@ -198,7 +233,8 @@ def test_the_camera_shows_a_part_and_glides_to_the_whole_picture():
 
 
 @pytest.mark.render
-@pytest.mark.parametrize("change", [{"look": "flat_close"}, {"camera": [(0, 0.2, 0.1, 0.6)]}, {"look": "flat_wide", "camera": [(0, 0, 0, 0.7), (0.5, 0, 0, 1)]}])
+@pytest.mark.parametrize("change", [{"look": "flat_close"}, {"camera": [(0, 0.2, 0.1, 0.6)]}, {"look": "flat_wide", "camera": [(0, 0, 0, 0.7), (0.5, 0, 0, 1)]},
+                                    {"look": "painted", "drawings": 12}, {"light": 1.4}])
 def test_look_and_camera_keep_the_length_of_the_shot(app, clips, change):
     shot = Film.model_validate(small_film()).shots[0]
     plain, styled = (app.cutter.picture(s, 38, clips, (270, 480)) for s in (shot, FilmShot.model_validate({**shot.model_dump(), **change})))
@@ -208,17 +244,18 @@ def test_look_and_camera_keep_the_length_of_the_shot(app, clips, change):
 
 
 @pytest.mark.render
-def test_a_card_appears_softly_over_the_end(app, clips, tmp_path):
+@pytest.mark.parametrize(("up", "row"), [(0, 230), (0.25, 110)])
+def test_a_card_appears_softly_over_the_end(app, clips, tmp_path, up, row):
     card = np.zeros((480, 270, 4), np.uint8)
     card[200:280, 60:210] = (0, 0, 255, 255)  # a red field on a transparent background
     cv2.imwrite(str(clips / "card.png"), card)
-    film = Film.model_validate(small_film(cards=[{"file": "card.png", "shot": "two", "at": 0.3, "seconds": 0.64, "fade": 0.3}]))
+    film = Film.model_validate(small_film(cards=[{"file": "card.png", "shot": "two", "at": 0.3, "seconds": 0.64, "fade": 0.3, "up": up}]))
     target = tmp_path / "card.mp4"
     app.cutter.cut(film, clips, target, "draft")
     assert probe(target).frames == round(2.25 * 30), "a card must not make the film longer"
     video, reds = cv2.VideoCapture(str(target)), []
     while (frame := video.read())[0]:
-        reds.append(bool(np.all(np.abs(frame[1][230:250, 100:170].astype(int) - (0, 0, 255)).mean((0, 1)) < 25)))
+        reds.append(bool(np.all(np.abs(frame[1][row:row + 20, 100:170].astype(int) - (0, 0, 255)).mean((0, 1)) < 25)))
     begin = round((1.25 + 0.3 + 0.3) * 30)
     assert not any(reds[:begin - 6]) and all(reds[begin + 2:])
     assert (CARDS / "har_har_mahadev.png").is_file()

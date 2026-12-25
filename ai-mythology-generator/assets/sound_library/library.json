@@ -173,5 +173,19 @@
     "licence": "CC0 1.0 (public domain)",
     "title": "Birds taking off",
     "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/414671 (short pigeon wing flap by zouzmusic)"
+  },
+  "night_crickets": {
+    "kind": "ambience",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Night with crickets",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "plate": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Falling brass plate",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
   }
 }

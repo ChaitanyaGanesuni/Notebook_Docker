@@ -255,7 +255,8 @@ def test_recorded_sounds_are_free_to_use_and_complete():
     assert {"boom", "heartbeat", "riser", "explosion"} <= set(library)
     for name, info in library.items():
         assert (SOUND_LIBRARY / f"{name}.ogg").stat().st_size < 300_000
-        assert info["licence"].startswith("CC0") and "freesound.org/s/" in info["source"] and info["kind"] in ("accent", "ambience", "riser")
+        assert info["licence"].startswith("CC0") and info["kind"] in ("accent", "ambience", "riser")
+        assert "freesound.org/s/" in info["source"] or info["source"].startswith("Calculated for this project"), f"where does {name} come from?"
     assert {p.stem for p in SOUND_LIBRARY.glob("*.ogg")} == set(library)
 
 

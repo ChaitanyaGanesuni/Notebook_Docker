@@ -55,6 +55,17 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
   `ffmpeg -ss 5.25 -t 2.6 -i part1.mp4 -vn -ac 1 voice/b1.wav`
 - **Name the drawing style in the character sheet and in every shot**: "nose a sharp wedge of three flat facets, straight cut jaw, every facet one
   flat colour, no gradients, no outlines". If only the character sheet says so, the clips come out softly shaded.
+- **Give every clip the same two pictures: one of the place and one of the person.** Draw the empty place first, then a sheet that shows a single
+  character. If two people share a sheet, their clothes, skin and marks get mixed up. Without a picture of the place, every clip invents a new one, and
+  the film looks like unrelated scenes.
+- **Return to a few camera positions.** One wide view shows who stands where; come back to it whenever something changes. Keep directions fixed: in
+  `kannappa.yaml` the stone is always on the left and the door on the right, so the hunter always looks left.
+- **Let one object lead through the film**, such as the arrow or the lamp, and repeat a picture when its meaning has changed: the foot on the stone,
+  the empty seat beside the stone that is taken in the end.
+- **Ask for side views, small calm eyes and a still camera** ("locked-off", one person moves, clear held poses). Faces that stare into the camera, wide
+  eyes, gloss and movement everywhere are what makes a cartoon look computer-made.
+- **`look: painted` with `drawings: 12` looks most like animation by hand.** The look takes away gloss and glints and leaves brush marks. Twelve new
+  drawings a second replace smooth motion, and whatever does not really move keeps its old paint. Use both for all shots of a film.
 - **`look` makes the rest flat.** `flat_close` for faces, `flat_wide` for small figures. It also makes orange and blue glow. It runs on your
   computer and takes a few minutes for a whole film; finished shots are kept for the next time.
 - **`captions: {style: plain, size: 126}`** shows each line quietly in white instead of word by word in yellow. Plain captions stand above the
@@ -83,9 +94,12 @@ music:
 - `start` and `end` are seconds inside the clip. `seconds` is the time on screen; leave it out for normal speed.
 - `look` and `camera` change the picture of a shot. `camera: [[0, 0.1, 0, 0.8]]` shows the part that begins 10% from the left and is 80% wide,
   for example to hide a mistake at the edge. With several entries (seconds, left, top, width) the view glides from one to the next.
+- `drawings: 12` shows twelve new drawings a second and keeps the rest of the picture still, as in cartoons drawn by hand.
+- `light: 1.4` lifts the middle tones of a night scene, so that it can be seen on a phone. Black stays black, and the colours get calmer.
 - `pitch: -2` makes a voice two semitones deeper without changing its length; `hall: [2.8, -9]` gives it an echo of 2.8 seconds at -9 dB.
 - `cards` shows a picture with a transparent background, such as the bundled `har_har_mahadev.png`:
   `{file: har_har_mahadev.png, shot: hold, at: 0.1, seconds: 1.7}`. Your own cards go into the clips folder (1080x1920 PNG).
+  `up: 0.4` moves a card up by 40% of the height, so that it does not cover a face.
 - `at` counts from the beginning of the shot. If you make a shot longer, everything after it moves along.
 - `voice` is `narrator` or a character from `config/characters.json`. [Acted voices](studio_voices.md) must be installed, unless the line
   names a `recording`.

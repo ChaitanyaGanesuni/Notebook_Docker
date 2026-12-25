@@ -50,7 +50,9 @@ class FilmShot(_Part):
     seconds: float | None = Field(None, gt=0)  # time on screen; None: normal speed
     fade_in: float = 0  # from black
     fade_out: float = 0  # to black
-    look: Literal["flat_close", "flat_wide"] | None = None  # turns soft shading into flat planes of colour
+    look: Literal["flat_close", "flat_wide", "painted"] | None = None  # turns soft shading into flat planes of colour
+    light: float = Field(1.0, ge=0.5, le=2)  # above 1 lifts the middle tones of dark scenes
+    drawings: int | None = Field(None, ge=4, le=24)  # new drawings a second (12: like animation by hand); None: as smooth as possible
     camera: list[tuple[float, float, float, float]] = Field(default_factory=list)  # (seconds of the shot's footage, left, top, width): shows a part
 
     @property
@@ -122,6 +124,7 @@ class FilmCard(_Placed):
     file: str  # a picture with a transparent background, 9:16; from your folder or from assets/cards
     seconds: float = Field(gt=0)
     fade: float = Field(0.4, gt=0)  # appears softly and then stays until `seconds` are over
+    up: float = Field(0, ge=-0.8, le=0.8)  # moves it up by this part of the height, for example away from a face
 
 
 class Film(_Part):
@@ -280,10 +283,11 @@ class FilmCutter:
         fit = [f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={width}:{height}"]
         target.parent.mkdir(parents=True, exist_ok=True)
         start, end, restyled = shot.start, shot.end, target.with_suffix(".look.mp4")
-        if shot.look or shot.camera:
-            restyle_clip(clip, start, end, restyled, shot.look, shot.camera)
+        if shot.look or shot.camera or shot.drawings or shot.light != 1:
+            slowed = (shot.seconds or shot.footage) / shot.footage
+            restyle_clip(clip, start, end, restyled, shot.look, shot.camera, shot.drawings * slowed if shot.drawings else None, shot.light)
             clip, start, end = restyled, 0.0, shot.footage
-        smooth = [f"minterpolate=fps={self.fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none"]
+        smooth = [f"fps={self.fps}" if shot.drawings else f"minterpolate=fps={self.fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none"]
         larger = (probe(clip).height or height) < height
         steps = [f"trim={start:.4f}:{end:.4f}", f"setpts=(PTS-STARTPTS)*{frames / self.fps / shot.footage:.6f}",
                  *([*smooth, *fit, "unsharp=5:5:0.45:5:5:0"] if larger else [*fit, *smooth]),  # calculate in the smaller size: much faster
@@ -429,7 +433,7 @@ class FilmCutter:
                 shown = card.seconds + (1 if begin + card.seconds > timeline.duration - 0.2 else 0)  # at the end it must not vanish one picture too early
                 cards += ["-loop", "1", "-framerate", str(self.fps), "-t", f"{shown:.3f}", "-i", self._card(card.file, folder)]
                 steps += [f"[{number + 2}:v]scale={size.width}:{size.height}:flags=lanczos,format=rgba,fade=t=in:d={card.fade}:alpha=1,"
-                          f"setpts=PTS+{begin:.4f}/TB[card{number}]", f"{picture}[card{number}]overlay=eof_action=pass[with{number}]"]
+                          f"setpts=PTS+{begin:.4f}/TB[card{number}]", f"{picture}[card{number}]overlay=y={-round(card.up * size.height)}:eof_action=pass[with{number}]"]
                 picture = f"[with{number}]"
             run_ffmpeg(["-f", "concat", "-safe", "0", "-i", work / "list.txt", "-i", work / "sound.wav", *cards,
                         "-filter_complex", ";".join([*steps, f"{picture}{style},format=yuv420p[out]"]), "-map", "[out]", "-map", "1:a", "-r", str(self.fps), "-frames:v", str(timeline.total_frames), "-c:v", "libx264",
