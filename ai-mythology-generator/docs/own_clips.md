@@ -22,7 +22,9 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 4. **Repeat the same words for the same things** in every clip: hair, clothes, forehead marks, number of guards.
 5. **Ask for no music and no lettering, and for no speech if a narrator tells the story.** The app adds those, and it ignores the sound of the
    clips. If the characters speak themselves, see below.
-6. Look at every second of a clip before you use it. Hands, second heads and changing clothes are the usual mistakes.
+6. Look at every second of a clip before you use it. Hands, second heads and changing clothes are the usual mistakes. Look also for a second moon, skin that
+   changes its colour, tears that look like glass, and things that are already there before they happen (a river on the ground before it falls).
+   Often a shorter part of the clip avoids the mistake.
 
 ### Keeping people until the last frame
 
@@ -39,6 +41,11 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **Let the hero arrive before he is seen.** In `neelkanth.yaml` Shiva comes in at second 21, and for seven seconds before that there are only signs: a
   small drum far away, an ear that turns, a foot under which flowers open, a trident that cracks the rock, and a frightened voice that whispers his name.
   Then half a second of near silence, and light, drums and conch break in at the same moment. The silence makes the entrance loud, not the volume.
+- **One small wish at the start, the same wish at the end.** `ek_boond.yaml` begins with a dying father who asks for "एक बूँद... पानी..." and gets a tear.
+  Forty seconds later, after a river has fallen from the sky, his son asks Shiva for exactly the same: "बस... एक बूँद..." The largest moment of the story
+  is not the river but the drop in his hand, and the sound goes almost silent just before it falls.
+- **Hide the giant in plain sight.** In the same film the young man kneels on a rock and says one word. The camera goes back for seven seconds without a
+  cut until the rock turns out to be the palm of Shiva. Nothing else happens in this shot; the music grows with the camera and peaks on the face.
 - **Always leave one question open.** Is it milk? Will he get any? The lamp goes out, was it all for nothing? When the main wish is fulfilled,
   ask a new, last question ("तू... अकेला आया?") and answer it with a picture in the final seconds.
 - **Show the clue early.** He walks away with one trail of footprints; in the end there are two.
@@ -86,8 +93,9 @@ allowance is used up, and Kling charges credits for every clip, also for a bad o
 
 A film file says what is seen and heard, and when. `config/films/nandanar.yaml` (moving),
 `config/films/kailash.yaml` (heroic), `config/films/upamanyu.yaml` (quiet, without a narrator),
-`config/films/kannappa.yaml` (starts with its climax, without a narrator) and `config/films/neelkanth.yaml` (built around one
-entrance, without a narrator) are complete examples.
+`config/films/kannappa.yaml` (starts with its climax, without a narrator), `config/films/neelkanth.yaml` (built around one
+entrance, without a narrator) and `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator)
+are complete examples.
 
 ```yaml
 shots:
