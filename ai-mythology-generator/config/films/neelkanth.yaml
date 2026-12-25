@@ -1,7 +1,8 @@
-# "विष मेरा": Shiva drinks the poison of the ocean (Neelkanth), without a narrator. The film is built around one entrance: for seven seconds he is only heard
-# and guessed (a small drum, an ear that turns, a foot under which flowers open, the blow of the trident, his name), and then the light tears the smoke open.
-# Four 15-second Canva clips made with speech; the recordings are cut out of them (see docs/own_clips.md). The other clips are parts of these, corrected
-# by hand: stands (part 3), neel (part 4: only the throat is blue), smile and last (part 4: the calf without horns; last runs to and fro).
+# "विष मेरा": Shiva drinks the poison of the ocean (Neelkanth), without a narrator. The film opens on a crying eye in which the wave is reflected, and a
+# flower that shows what the poison does. It is built around one entrance: for seven seconds he is only heard and guessed (a small drum, an ear that turns,
+# a foot under which flowers open, the blow of the trident, his name), and then the light tears the smoke open.
+# Five 15-second Canva clips made with speech; the recordings are cut out of them (see docs/own_clips.md). The other clips are parts of these, corrected
+# by hand: stands (part 3), neel (part 4: only the throat is blue), smile, last (part 4) and getup (part 5): the calf without horns; last runs to and fro.
 # Without the recordings the acted voices speak the lines.
 title: "विष मेरा"
 language: hi
@@ -13,11 +14,15 @@ source_note: >-
 captions: {style: plain, size: 126, bottom: 640}
 shots:
   # name, part of the clip, time on screen; clear look, 12 drawings a second, light so that every scene can be seen on a phone
-  - {name: flee, clip: part1.mp4, start: 0.3, end: 2.45, look: clear, drawings: 12, light: 1.50}
+  - {name: tear, clip: part5.mp4, start: 10.35, end: 11.45, seconds: 1.05, look: clear, drawings: 12, light: 1.30}
+  - {name: ash, clip: part5.mp4, start: 0.62, end: 2.3, seconds: 1.25, look: clear, drawings: 12, light: 1.80}
+  - {name: king, clip: part5.mp4, start: 4.62, end: 5.72, look: clear, drawings: 12, light: 1.15}
+  - {name: up, clip: getup.mp4, start: 0.12, end: 1.02, look: clear, drawings: 12, light: 1.20}
+  - {name: up2, clip: getup.mp4, start: 1.58, end: 2.24, seconds: 0.75, camera: [[0, 0.06, 0.12, 0.82]], look: clear, drawings: 12, light: 1.00}
   - {name: sash, clip: part1.mp4, start: 4.15, end: 6.98, look: clear, drawings: 12, light: 1.25}
-  - {name: let_go, clip: part1.mp4, start: 8.3, end: 9.88, seconds: 1.4, look: clear, drawings: 12, light: 1.65}
+  - {name: let_go, clip: part1.mp4, start: 8.3, end: 9.88, seconds: 1.25, look: clear, drawings: 12, light: 1.65}
   - {name: i_stay, clip: part1.mp4, start: 11.05, end: 12.72, look: clear, drawings: 12, light: 1.00}
-  - {name: ring, clip: part1.mp4, start: 13.3, end: 14.9, seconds: 1.15, look: clear, drawings: 12, light: 1.75}
+  - {name: ring, clip: part1.mp4, start: 13.3, end: 14.9, seconds: 1.0, look: clear, drawings: 12, light: 1.75}
   - {name: anyone, clip: part2.mp4, start: 0.72, end: 2.3, camera: [[0, 0, 0.03, 0.655]], look: clear, drawings: 12, light: 1.00}
   - {name: ear, clip: part2.mp4, start: 4.5, end: 5.9, seconds: 1.25, camera: [[0, 0.19, 0.355, 0.645]], look: clear, drawings: 12, light: 1.00}
   - {name: feet, clip: part2.mp4, start: 6.6, end: 9.6, seconds: 2.7, look: clear, drawings: 12, light: 1.00}
@@ -33,7 +38,10 @@ shots:
   - {name: smile, clip: smile.mp4, start: 0.05, end: 1.49, look: clear, drawings: 12, light: 1.10}
   - {name: last, clip: last.mp4, start: 0, end: 3.33, seconds: 4.9, look: clear, drawings: 12, light: 1.15}
 lines:
-  - {shot: flee,   at: 0.0,  voice: king, longest_pause: 3, db: 3, text: "भागो!", recording: voice/r1.wav}
+  - {shot: tear,   at: 0.05, voice: king, longest_pause: 3, db: 10, text: "ज़हर है!", recording: voice/r3.wav}
+  - {shot: king,   at: 0.04, voice: king, longest_pause: 3, db: 7, text: "भागो!", recording: voice/r4.wav}
+  - {shot: up,     at: 0.06, voice: child, longest_pause: 3, db: 6, text: "उठ ना...", recording: voice/g6.wav}
+  - {shot: up2,    at: 0.11, voice: child, longest_pause: 3, db: 6, text: "उठ!", recording: voice/g7.wav}
   - {shot: sash,   at: 0.09, voice: child, longest_pause: 3, db: 3, text: "रुकिए!", recording: voice/g1.wav}
   - {shot: sash,   at: 1.07, voice: child, longest_pause: 3, db: 3, text: "ये चल नहीं सकता!", recording: voice/g2.wav}
   - {shot: i_stay, at: 0.23, voice: child, longest_pause: 3, db: 3, text: "मैं नहीं जाऊँगी।", recording: voice/g3.wav}
@@ -45,10 +53,21 @@ lines:
   - {shot: smile,  at: 0.46, voice: shiva, longest_pause: 3, db: 6, pitch: -1.5, hall: [2.6, -11], text: "तू ठीक है ना?", recording: voice/s3.wav}
 sounds:
   # the poison: it roars until the girl shuts her eyes, comes back behind Shiva and is gone after he has drunk it
-  - {sound: rumble, shot: flee, at: 0.0, db: 0, seconds: 11.0, loop: true, levels: [[flee, 0, -13], [sash, 0, -21], [let_go, 0, -18], [i_stay, 0, -25], [ring, 0, -14], [ring, 1.0, -11], [anyone, 0, -27], [ear, 0, -34], [ear, 1.2, -50]]}
-  - {sound: wind, shot: flee, at: 0.0, db: 0, seconds: 18.0, loop: true, levels: [[flee, 0, -20], [sash, 0, -27], [i_stay, 0, -30], [ring, 0, -20], [anyone, 0, -30], [ear, 0, -33], [feet, 0, -31], [strike, 0, -28], [name, 0, -26]]}
-  - {sound: boom, shot: flee, at: 0.0, db: -6}
-  - {sound: running, shot: flee, at: 0.0, db: -9, seconds: 2.15}
+  - {sound: rumble, shot: tear, at: 0.0, db: 0, seconds: 13.8, loop: true, levels: [[tear, 0, -19], [ash, 0, -17], [king, 0, -12], [king, 1.0, -14], [up, 0.1, -25], [sash, 0, -21], [let_go, 0, -18], [i_stay, 0, -25], [ring, 0, -14], [ring, 0.9, -11], [anyone, 0, -27], [ear, 0, -34], [ear, 0.4, -50]]}
+  - {sound: wind, shot: tear, at: 0.0, db: 0, seconds: 20.7, loop: true, levels: [[tear, 0, -26], [ash, 0, -24], [king, 0, -19], [up, 0.1, -29], [sash, 0, -27], [i_stay, 0, -30], [ring, 0, -20], [anyone, 0, -30], [ear, 0, -33], [feet, 0, -31], [strike, 0, -28], [name, 0, -26]]}
+  # the first second: one blow, a shout and her heart; then the flower shows without a word what poison means
+  - {sound: boom, shot: tear, at: 0.0, db: -5}
+  - {sound: explosion, shot: ash, at: 0.0, db: -10, seconds: 1.6}
+  - {sound: thunder, shot: ash, at: 0.0, db: 0, seconds: 1.6, levels: [[ash, 0, -9], [ash, 0.6, -13], [ash, 1.2, -30]]}
+  - {sound: gong, shot: ash, at: 0.0, db: -14, seconds: 1.8}
+  - {sound: heartbeat, shot: tear, at: 0.1, db: -10, seconds: 1.0}
+  - {sound: riser, shot: king, at: -1.2, db: -9}
+  - {sound: whoosh, shot: ash, at: -0.25, db: -12}
+  - {sound: flame_out, shot: ash, at: 0.05, db: 12}
+  - {sound: whip, shot: ash, at: 0.12, db: -10}
+  - {sound: boom, shot: king, at: 0.0, db: -3}
+  - {sound: thunder, shot: king, at: 0.0, db: -13, seconds: 1.6}
+  - {sound: running, shot: king, at: 0.0, db: -8, seconds: 1.1}
   - {sound: whoosh, shot: let_go, at: 0.15, db: -15}
   - {sound: riser, shot: ring, at: -1.1, db: -10}
   - {sound: heartbeat, shot: anyone, at: 0.0, db: -15, seconds: 2.8}
@@ -86,7 +105,7 @@ sounds:
   - {sound: birds, shot: smile, at: 0.8, db: 0, seconds: 5.5, levels: [[smile, 0.8, -40], [last, 0.5, -24]]}
   - {sound: temple_bells, shot: last, at: 1.2, db: -11}
 music:
-  - {file: dread.ogg, shot: flee, at: 0.0, start: 9.0, seconds: 9.4, db: 0, fade_in: 0.01, fade_out: 0.3}  # breaks off when nobody is left
+  - {file: dread.ogg, shot: tear, at: 0.0, start: 6.5, seconds: 11.8, db: 2, fade_in: 0.01, fade_out: 0.3}  # its big blow falls on the king; breaks off when nobody is left
   - {file: war_drums.ogg, shot: strike, at: 0.33, start: 12.4, seconds: 2.2, db: -3, fade_in: 0.01, fade_out: 0.4}  # the blow, then almost silence
   - {file: light_breaks.ogg, shot: entrance, at: 0.55, start: 0.0, seconds: 4.9, db: 2, fade_in: 0.01, fade_out: 0.4}  # the light tears the smoke open
   - {file: awe_drums.ogg, shot: eyes, at: 0.0, start: 17.92, seconds: 6.6, db: 4.5, fade_in: 0.03, fade_out: 0.8}  # its last beat falls on the cut to his face

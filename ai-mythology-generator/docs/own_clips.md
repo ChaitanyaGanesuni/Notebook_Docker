@@ -32,7 +32,11 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **Or open on the strangest picture of the story, without its reason.** `kannappa.yaml` starts with a foot on the Shivling, a priest who cries out,
   and a hunter who whispers "माफ़ करना, महादेव... मुझे दिखेगा नहीं।" All that takes five seconds. The film then goes back to the beginning, and the same
   foot returns when it can be understood: he marks the place of the second eye, because he will be blind.
-- **Let the hero arrive before he is seen.** In `neelkanth.yaml` Shiva comes in at second 18, and for seven seconds before that there are only signs: a
+- **Four pictures in the first five seconds, each with one thing in it, all close.** The first version of `neelkanth.yaml` opened wide: people ran, and nobody
+  could tell why. Now an eye fills the screen with the wave in it while a voice shouts "ज़हर है!", a white flower turns to ash, a king runs, and a child
+  begs her calf to get up. A voice belongs on the very first picture, almost alone: on a phone it is louder than any drum, because small speakers
+  do not play deep tones.
+- **Let the hero arrive before he is seen.** In `neelkanth.yaml` Shiva comes in at second 21, and for seven seconds before that there are only signs: a
   small drum far away, an ear that turns, a foot under which flowers open, a trident that cracks the rock, and a frightened voice that whispers his name.
   Then half a second of near silence, and light, drums and conch break in at the same moment. The silence makes the entrance loud, not the volume.
 - **Always leave one question open.** Is it milk? Will he get any? The lamp goes out, was it all for nothing? When the main wish is fulfilled,
