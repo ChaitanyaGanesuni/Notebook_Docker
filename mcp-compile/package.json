@@ -1,0 +1,35 @@
+{
+  "name": "mcp-compile",
+  "version": "0.1.0",
+  "description": "Compile any API's docs into a tested MCP server, with tool descriptions written by Claude Code",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mcp-compile": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"fs.cpSync('src/inspector/index.html','dist/inspector/index.html')\"",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "dev": "node src/cli.ts"
+  },
+  "engines": {
+    "node": ">=20.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "cross-spawn": "^8.0.0",
+    "node-html-parser": "^9.0.23",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}
