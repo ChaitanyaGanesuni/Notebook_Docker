@@ -1,0 +1,8 @@
+node_modules/
+dist/
+agent-chaos-report/
+.env
+.env.*
+!.env.example
+*.tgz
+*.log

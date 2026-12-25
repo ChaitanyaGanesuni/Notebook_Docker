@@ -1,0 +1,50 @@
+{
+  "name": "agent-chaos-cli",
+  "version": "0.1.0",
+  "description": "Chaos Monkey for AI agents. Stress-test an agent with difficult users and broken tools, score its reliability, and get a system prompt patch.",
+  "type": "module",
+  "bin": {
+    "agent-chaos": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "agent-chaos.config.example.json"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "demo": "tsx src/cli.ts run --demo",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "ai-agents",
+    "llm",
+    "chaos-engineering",
+    "reliability",
+    "evaluation",
+    "testing",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "diff": "^10.0.1",
+    "ora": "^9.4.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
+  }
+}
