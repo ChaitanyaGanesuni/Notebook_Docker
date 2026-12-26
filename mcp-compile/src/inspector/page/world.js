@@ -159,7 +159,8 @@ export function createWorld() {
       spot.set(x, y, z).project(camera);
       const [w, tall] = [node.offsetWidth, node.offsetHeight];
       const left = Math.min(width - w - 12, Math.max(12, ((spot.x + 1) / 2) * width - ax * w));
-      const top = Math.min(height - tall - 12, Math.max(8, ((1 - spot.y) / 2) * height - ay * tall));
+      // The scene reaches up behind the top bar; labels stay below it.
+      const top = Math.min(height - tall - 12, Math.max(8 - Math.min(0, host.offsetTop), ((1 - spot.y) / 2) * height - ay * tall));
       node.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px) scale(${shown.toFixed(3)})`;
     },
     /** Which copy in an instanced mesh is under the pointer? */
