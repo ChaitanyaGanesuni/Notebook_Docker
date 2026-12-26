@@ -1,0 +1,28 @@
+{
+  "info": { "name": "Acme Shop API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "LEAKED-bearer-1234" }] },
+  "variable": [{ "key": "baseUrl", "value": "https://api.acme.test/v1" }],
+  "item": [
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get order",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/orders/:order_id?expand=items", "query": [{ "key": "expand", "value": "items", "description": "Related data to include" }], "variable": [{ "key": "order_id", "value": "ord_1", "description": "Order id" }] } },
+          "response": [{ "name": "ok", "code": 200, "body": "{\"id\":\"ord_1\",\"total\":12.5}" }]
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-Api-Key", "value": "LEAKED-header-5678" }, { "key": "X-Version", "value": "2024-01" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"sku\": \"mug\", \"quantity\": {{qty}}, \"password\": \"LEAKED-body-9999\"}" },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        { "name": "Get order", "request": { "method": "GET", "url": "{{baseUrl}}/orders/{{order_id}}" } }
+      ]
+    },
+    { "name": "Search", "request": { "method": "GET", "url": "https://api.acme.test/v1/search?q=mug&api_key=LEAKED-query-0000" } }
+  ]
+}
