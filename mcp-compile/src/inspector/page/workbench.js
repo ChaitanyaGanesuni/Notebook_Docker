@@ -1,5 +1,7 @@
-import { api, breakable, busy, calm, coded, COPY, copy, count, counter, EASE, flood, h, icon, method, shortName } from "./dom.js";
+import { api, arrive, breakable, busy, calm, coded, COPY, copy, count, crate, EASE, h, icon, shortName } from "./dom.js";
 import { parseResult, resultView } from "./json.js";
+import { createLane } from "./lane.js";
+import { colour } from "./parts.js";
 
 const typeOf = (schema) => (schema.enum ? "choice" : schema.anyOf ? schema.anyOf.map(typeOf).join(" or ") : [schema.type ?? "any"].flat().join(" or "));
 const effect = ({ annotations = {} }) => (annotations.readOnlyHint ? "Read-only" : annotations.destructiveHint ? "Changes or deletes data" : "Adds data");
@@ -15,8 +17,13 @@ function parseValue(text, schema) {
   }
 }
 
-export function createWorkbench(state) {
+export function createWorkbench(state, world) {
   const { server } = state;
+  const lane = createLane();
+  const from = h("span", { className: "place" }, "You");
+  const to = h("span", { className: "place" });
+  const strip = h("div", { className: "strip", "aria-hidden": "true" }, from, to);
+  let vanBusy = 0;
   const drafts = new Map(); // tool name → argument text, so switching tools keeps what was typed
   const results = new Map(); // tool name → its last result, for the same reason
   const spec = new Map(server.build.flatMap((event) => (event.type === "chosen" ? event.tools.map((tool) => [tool.name, tool.spec]) : [])));
@@ -30,7 +37,7 @@ export function createWorkbench(state) {
   let refresh = () => {};
 
   const rows = new Map(server.tools.map((tool) => {
-    const button = h("button", { type: "button", className: method(tool.method), title: tool.title, onclick: () => state.openTool(tool.name) }, h("i"), h("span", {}, ...breakable(shortName(tool.name, server.tools))));
+    const button = h("button", { type: "button", title: tool.title, onclick: () => state.openTool(tool.name) }, crate(tool.path), h("span", {}, ...breakable(shortName(tool.name, server.tools))), h("small", {}, tool.method));
     return [tool.name, button];
   }));
   const shown = () => {
@@ -105,9 +112,9 @@ export function createWorkbench(state) {
     }
     versions.append(all);
     requestAnimationFrame(measure);
-    return h("div", { className: `face ${method(tool.method)}` }, h("div", { className: "enter" },
+    return h("div", { className: "face" }, h("div", { className: "enter" },
       h("div", { className: "who" },
-        h("h2", {}, tool.title || tool.name),
+        h("h1", {}, crate(tool.path), tool.title || tool.name),
         h("div", { className: "where" }, h("button", { type: "button", className: "copy", title: "Copy the tool's name", onclick: () => copy(tool.name, `Copied ${tool.name}`) }, h("span", {}, ...breakable(tool.name)), icon(COPY)), h("span", {}, `${tool.method} ${tool.path}`)),
         h("span", { className: "effect" }, effect(tool))),
       h("div", {}, says, versions),
@@ -142,7 +149,7 @@ export function createWorkbench(state) {
 
   /** The exact request the server would send, from the server's own code, with the arguments picked out. */
   function requestView(tool) {
-    const node = h("div", { className: `request ${method(tool.method)}` });
+    const node = h("div", { className: "request" });
     let last = [];
     let latest = 0;
     let timer;
@@ -182,15 +189,7 @@ export function createWorkbench(state) {
     return { node, update };
   }
 
-  /** The time taken, rolling up from zero when it's new. */
-  function clock(ms, fresh) {
-    const node = counter();
-    node.set(fresh ? "0".repeat(String(ms).length) : ms, true);
-    if (fresh) requestAnimationFrame(() => requestAnimationFrame(() => node.set(ms)));
-    return node;
-  }
-
-  function outcome(tool, { result, ms, error }, fresh) {
+  function outcome(tool, { result, ms, error }) {
     const text = error ?? result.content.map((item) => item.text ?? "").join("\n");
     const failed = Boolean(error || result.isError);
     const images = error ? [] : result.content.filter((item) => item.type === "image");
@@ -201,7 +200,7 @@ export function createWorkbench(state) {
     const canToggle = !failed && parseResult(text);
     return [
       h("div", { className: "outcome", role: "status" },
-        ...(failed ? [h("b", {}, "Failed")] : ms === undefined ? [] : [clock(ms, fresh), h("span", {}, "ms")]),
+        ...(failed ? [h("b", {}, "Failed")] : ms === undefined ? [] : [h("b", { className: "good" }, `${ms.toLocaleString()} ms`)]),
         !error && h("span", { className: "soft" }, `${failed ? `after ${ms.toLocaleString()} ms` : `about ${count(Math.ceil(text.length / 4), "token")} for the agent to read`}`),
         h("span", { className: "end" },
           canToggle && h("button", { type: "button", className: "link", onclick: (event) => ((raw = !raw), (event.currentTarget.textContent = raw ? "As a tree" : "As sent"), draw()) }, "As sent"),
@@ -220,9 +219,9 @@ export function createWorkbench(state) {
 
     const preview = requestView(tool);
     preview.update(collect(), 0);
-    const wire = h("div", { className: `wire ${method(tool.method)}`, "aria-hidden": "true" }, h("span", {}, "You"), h("i"), h("span", { title: server.name }, server.name), h("i"), h("span"));
+    lane.paint(colour(tool.path));
     const output = h("div");
-    const go = h("button", { type: "submit", className: "solid" });
+    const go = h("button", { type: "submit", className: "cta" });
     const note = h("span", { className: "soft" });
     let armed;
     const disarm = () => {
@@ -234,7 +233,7 @@ export function createWorkbench(state) {
       go.classList.toggle("danger", Boolean(armed));
       go.textContent = armed ? "Yes, change real data" : state.mode === "mock" ? "Run on sample data" : "Run";
       note.textContent = armed ? "" : state.mode === "mock" ? "Nothing leaves this computer" : writes ? "This can change real data" : `${navigator.platform.startsWith("Mac") ? "⌘" : "Ctrl"} Enter`;
-      wire.lastChild.textContent = wire.lastChild.title = state.mode === "mock" ? "sample data" : server.baseUrl ? new URL(server.baseUrl).host : "no address set";
+      to.textContent = state.mode === "mock" ? "sample data" : server.baseUrl ? new URL(server.baseUrl).host : "no address set";
     };
 
     const fields = new Map();
@@ -256,7 +255,7 @@ export function createWorkbench(state) {
     const rest = properties.filter((entry) => !first.includes(entry));
     const hidden = rest.length > 3 || (rest.length && first.length);
     const form = h("form", { autocomplete: "off" },
-      h("h3", {}, "Arguments"),
+      h("h2", {}, "Arguments"),
       !properties.length && h("p", { className: "idle" }, "This tool takes no arguments."),
       ...(hidden ? [...first.map(row), h("details", { className: "more", open: !first.length && rest.length < 6 }, h("summary", {}, `${count(rest.length, "optional argument")}`), rest.map(row))] : properties.map(row)),
       h("div", { className: "go" }, go, note),
@@ -282,23 +281,25 @@ export function createWorkbench(state) {
       go.disabled = true;
       go.textContent = "Running…";
       output.replaceChildren();
-      wire.className = `wire ${method(tool.method)} out`;
-      flood(preview.node, 640);
+      const mine = ++vanBusy;
+      lane.send(colour(tool.path));
+      world.refresh();
       let answer;
       try {
         answer = await busy(api("/api/call", { mode: state.mode, name: tool.name, arguments: args }).then((response) => response.json()));
       } catch {
         answer = { error: "The inspector stopped. Start it again from the terminal." };
       }
-      // Let the packet arrive before it comes back; a fast API would otherwise look like nothing happened.
-      if (!calm.matches && (answer.ms ?? 0) < 650) await new Promise((resolve) => setTimeout(resolve, 650 - (answer.ms ?? 0)));
-      wire.className = `wire ${method(tool.method)} back${answer.error || answer.result?.isError ? " bad" : ""}`;
-      if (!calm.matches) await new Promise((resolve) => setTimeout(resolve, 420));
+      // The result comes off the van, but nobody waits for one that isn't being drawn.
+      const back = lane.answer(!(answer.error || answer.result?.isError));
+      world.refresh();
+      if (!calm.matches && !document.hidden && mine === vanBusy) await Promise.race([back, new Promise((resolve) => setTimeout(resolve, 2600))]);
       results.set(tool.name, answer);
-      output.replaceChildren(...outcome(tool, answer, true));
+      output.replaceChildren(...outcome(tool, answer));
+      for (const node of output.children) arrive(node, { from: "translateY(20px)" });
       go.disabled = false;
       label();
-      if (output.getBoundingClientRect().top > innerHeight * 0.62) wire.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
+      if (output.getBoundingClientRect().top > innerHeight * 0.62) strip.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
     });
     form.addEventListener("keydown", (event) => {
       if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) event.preventDefault(), form.requestSubmit();
@@ -317,7 +318,7 @@ export function createWorkbench(state) {
       old.replaceChildren(...next.childNodes);
     } else work.append(next);
     work.querySelector(".columns")?.remove();
-    work.append(h("div", { className: "columns" }, h("div", {}, h("h3", {}, "Request"), preview.node, wire, output, h("details", { className: "more" }, h("summary", {}, "Input schema"), h("pre", { className: "raw" }, JSON.stringify(tool.inputSchema, null, 2))))));
+    work.append(h("div", { className: "columns" }, h("div", {}, strip, h("h2", {}, "Request"), preview.node, output, h("details", { className: "more" }, h("summary", {}, "Input schema"), h("pre", { className: "raw" }, JSON.stringify(tool.inputSchema, null, 2))))));
     work.lastChild.prepend(form);
     // Keep the arguments beside a long result, unless they need scrolling themselves.
     form.classList.toggle("stay", form.offsetHeight < work.clientHeight);
@@ -327,5 +328,5 @@ export function createWorkbench(state) {
   }
 
   renderList();
-  return { root, open, rows: () => rows, focusFilter: () => filter.focus(), refresh: () => refresh() };
+  return { root, open, show: () => world.show(lane, strip), focusFilter: () => filter.focus(), refresh: () => refresh() };
 }

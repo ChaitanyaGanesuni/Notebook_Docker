@@ -1,6 +1,6 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -15,7 +15,20 @@ import { type Dict, UserError } from "../types.ts";
 /** The page's own files. Nothing here is secret, so they load without the token; everything under /api needs it. */
 const PAGE = new URL("./page/", import.meta.url);
 const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", woff2: "font/woff2" };
-const FILES = new Set(["style.css", "app.js", "dom.js", "stage.js", "mosaic.js", "workbench.js", "json.js", "ask.js", "palette.js", "fonts/archivo.woff2", "fonts/martian-mono.woff2"]);
+const FILES = new Set([
+  ...["style.css", "app.js", "dom.js", "start.js", "build.js", "workbench.js", "ask.js", "json.js", "palette.js"],
+  ...["world.js", "parts.js", "factory.js", "town.js", "lane.js", "vendor/three.module.min.js", "vendor/rounded-box.js"],
+  ...["fonts/fredoka.woff2", "fonts/figtree.woff2"],
+]);
+
+/** What the page sends to start a build. */
+export interface BuildRequest {
+  source: string;
+  goal: string;
+  readOnly: boolean;
+}
+/** Compiles, reporting as it goes, and resolves to the finished server's folder. */
+export type Build = (request: BuildRequest, publish: (event: Stamped) => void) => Promise<string>;
 
 export interface Inspector {
   url: string;
@@ -103,12 +116,46 @@ async function open(dir: string): Promise<Project> {
   return { dir, api, tools, fixtures, build, mock, mockEnv, clients: { live, mock: mocked }, buildRequest };
 }
 
-/** With `dir`, inspects a compiled server. Without, waits for `attach` and shows the build until then. */
-export async function startInspector({ dir, port, model }: { dir?: string; port: number; model?: string }): Promise<Inspector> {
+async function closeProject({ mock, clients }: Project): Promise<void> {
+  mock.closeAllConnections();
+  mock.close();
+  await Promise.allSettled(Object.values(clients).map((client) => client.close()));
+}
+
+/** Servers compiled in the current folder, newest first. Only these can be opened from the page, because opening one runs its code. */
+async function compiledHere(): Promise<{ dir: string; title: string; tools: number }[]> {
+  const entries = await readdir(".", { withFileTypes: true });
+  const found = await Promise.all(entries.filter((entry) => entry.isDirectory()).map(async ({ name }) => {
+    try {
+      const [api, tools, { mtimeMs }] = await Promise.all([readFile(path.join(name, "api.json"), "utf8"), readdir(path.join(name, "tools")), stat(path.join(name, "api.json"))]);
+      const { title, baseUrlEnv } = JSON.parse(api);
+      return baseUrlEnv && existsSync(path.join(name, "node_modules")) ? [{ dir: name, title: String(title), tools: tools.length, mtimeMs }] : [];
+    } catch {
+      return []; // some other folder
+    }
+  }));
+  return found.flat().sort((a, b) => b.mtimeMs - a.mtimeMs).slice(0, 6).map(({ dir, title, tools }) => ({ dir, title, tools }));
+}
+
+/** With `dir`, inspects a compiled server. Without, follows the build that's about to be published, or with `idle` waits for the page to start one. */
+export async function startInspector({ dir, idle, port, model, build }: { dir?: string; idle?: boolean; port: number; model?: string; build?: Build }): Promise<Inspector> {
   let project = dir === undefined ? undefined : await open(dir);
+  let building = !project && !idle;
   const history: Stamped[] = [];
   const watchers = new Set<(event: Dict) => void>();
   const tell = (event: Dict) => watchers.forEach((watcher) => watcher(event));
+  const publish = (event: Stamped) => {
+    building = event.type !== "failed";
+    history.push(event);
+    tell(event);
+  };
+  const attach = async (built: string) => {
+    const opened = await open(built);
+    if (project) await closeProject(project);
+    project = opened;
+    building = false;
+    tell({ type: "ready" });
+  };
 
   // The page can call the API with the user's credentials, so other sites and other local users must not reach
   // it: every request needs this token, and the Host check stops DNS rebinding.
@@ -148,7 +195,7 @@ export async function startInspector({ dir, port, model }: { dir?: string; port:
         const write = lines();
         history.forEach(write);
         write({ type: "caught-up" });
-        if (project) return void response.end();
+        if (!building) return void response.end();
         const watcher = (event: Dict) => {
           write(event);
           if (event.type !== "ready" && event.type !== "failed") return;
@@ -158,9 +205,26 @@ export async function startInspector({ dir, port, model }: { dir?: string; port:
         watchers.add(watcher);
         return void response.on("close", () => watchers.delete(watcher));
       }
-      if (!project && url.pathname === "/api/server") return send(200, { building: true });
-      if (!project) return send(409, { error: "Still building.", building: true });
-      const { dir, api, tools, fixtures, clients, mockEnv, build, buildRequest } = project;
+      if (building && url.pathname === "/api/server") return send(200, { building });
+      if (building) return send(409, { error: "Still building.", building });
+      if (request.method === "GET" && url.pathname === "/api/start") return send(200, { canBuild: Boolean(build), recent: await compiledHere() });
+      if (build && request.method === "POST" && url.pathname === "/api/build") {
+        const { source, goal, readOnly } = await readJson(request);
+        if (typeof source !== "string" || !source.trim()) return send(400, { error: "Paste a link first." });
+        building = true;
+        history.length = 0;
+        send(202, {});
+        // The reason has already been published by the time this rejects.
+        return void build({ source: source.trim(), goal: String(goal ?? ""), readOnly: readOnly === true }, publish).then(attach).catch((error: Error) => building && publish({ type: "failed", message: error.message, t: 0 }));
+      }
+      if (request.method === "POST" && url.pathname === "/api/open") {
+        const wanted = (await readJson(request)).dir;
+        if (!(await compiledHere()).some((item) => item.dir === wanted)) return send(404, { error: "There's no compiled server there." });
+        await attach(wanted);
+        return send(200, {});
+      }
+      if (!project) return send(url.pathname === "/api/server" ? 200 : 409, { idle: true, error: "No server is open." });
+      const { dir, api, tools, fixtures, clients, mockEnv, buildRequest } = project;
       const clientName = api.name.replace(/-mcp-server$/, "");
 
       if (request.method === "GET" && url.pathname === "/api/server") {
@@ -168,9 +232,11 @@ export async function startInspector({ dir, port, model }: { dir?: string; port:
         return send(200, {
           title: api.title,
           name: api.name,
+          dir,
+          canBuild: Boolean(build),
           baseUrl: process.env[api.baseUrlEnv] || api.baseUrl,
           instructions: clients.live.getInstructions(),
-          build,
+          build: project.build,
           config: { mcpServers: { [clientName]: launchCommand(dir) } },
           connected: Object.fromEntries(await Promise.all(CLIENTS.map(async (client) => [client, await isInstalled(client, clientName, dir)]))),
           tools: listed.tools.map((tool) => {
@@ -235,32 +301,15 @@ export async function startInspector({ dir, port, model }: { dir?: string; port:
   let finish = () => {};
   const closed = new Promise<void>((resolve) => (finish = resolve));
   const close = async () => {
-    process.off("SIGINT", close);
-    process.off("SIGTERM", close);
     server.closeAllConnections();
     server.close();
-    project?.mock.closeAllConnections();
-    project?.mock.close();
-    await Promise.allSettled(Object.values(project?.clients ?? {}).map((client) => client.close()));
+    if (project) await closeProject(project);
     finish();
   };
-  // Until there's a project, Ctrl+C should simply stop the build.
-  const handleSignals = () => {
-    process.once("SIGINT", close);
-    process.once("SIGTERM", close);
-  };
-  if (project) handleSignals();
   return {
     url: `http://127.0.0.1:${actual}/?token=${token}`,
-    publish(event) {
-      history.push(event);
-      tell(event);
-    },
-    async attach(built) {
-      project = await open(built);
-      handleSignals();
-      tell({ type: "ready" });
-    },
+    publish,
+    attach,
     close,
     closed,
   };

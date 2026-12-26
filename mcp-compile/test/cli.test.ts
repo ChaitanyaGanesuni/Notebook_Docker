@@ -106,7 +106,7 @@ test("inspector: serves tools and mock calls, and only to its own page", async (
     const token = url.searchParams.get("token")!;
     assert.equal((await fetch(`${url.origin}/`)).status, 403);
     assert.equal((await fetch(`${url.origin}/api/server`)).status, 403);
-    assert.match(await (await fetch(inspector.url)).text(), /<title>MCP inspector/);
+    assert.match(await (await fetch(inspector.url)).text(), /<title>mcp-compile/);
     const headers = { "x-inspector-token": token };
     const server = await (await fetch(`${url.origin}/api/server`, { headers })).json() as any;
     assert.equal(server.tools.length, 5);

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import type { ClaudeOptions } from "../ai/claude.ts";
 import { type Api, UserError } from "../types.ts";
@@ -17,6 +18,8 @@ export interface SourceOptions {
 const rawUrl = (url: string) => url.replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\//, "https://raw.githubusercontent.com/$1/");
 
 export async function loadApi(source: string, options: SourceOptions): Promise<{ api: Api; kind: string }> {
+  // Links are often pasted without the https://.
+  if (/^[a-z\d-]+(\.[a-z\d-]+)*\.[a-z]{2,}\//i.test(source) && !existsSync(source)) return loadApi(`https://${source}`, options);
   if (!isUrl(source)) {
     const text = await readFile(source, "utf8").catch((error: NodeJS.ErrnoException) => {
       throw new UserError(error.code === "ENOENT" ? `No such file: ${source}. Pass a spec file or an http(s) URL.` : `Can't read ${source}: ${error.message}`);

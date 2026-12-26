@@ -1,13 +1,14 @@
-import { $, api, CHECK, copy, h, icon, method, toast } from "./dom.js";
+import { $, api, CHECK, copy, crate, h, icon, toast } from "./dom.js";
 
 export function createPalette(state, actions) {
   const dialog = $("palette");
+  dialog.replaceChildren();
   const input = h("input", { type: "text", placeholder: "Go to a tool, or do something", "aria-label": "Search", role: "combobox", "aria-controls": "palette-list", "aria-expanded": "true", autocomplete: "off", spellcheck: false });
   const list = h("ul", { id: "palette-list", role: "listbox" });
   dialog.append(input, list);
   const entries = [
     ...actions().map(({ label, hint, run }) => ({ label, hint, run, text: label })),
-    ...state.server.tools.map((tool) => ({ label: tool.title || tool.name, hint: tool.name, verb: tool.method, run: () => state.openTool(tool.name), text: `${tool.title} ${tool.name} ${tool.method} ${tool.path}` })),
+    ...state.server.tools.map((tool) => ({ label: tool.title || tool.name, hint: tool.name, path: tool.path, run: () => state.openTool(tool.name), text: `${tool.title} ${tool.name} ${tool.method} ${tool.path}` })),
   ];
   let shown = [];
   let at = 0;
@@ -24,7 +25,7 @@ export function createPalette(state, actions) {
   const render = () => {
     const wanted = input.value.toLowerCase().split(/[\s_]+/).filter(Boolean);
     shown = entries.filter((entry) => wanted.every((word) => entry.text.toLowerCase().includes(word))).slice(0, 60);
-    list.replaceChildren(...(shown.length ? shown.map((entry, index) => h("li", { role: "option", className: entry.verb ? method(entry.verb) : "", onclick: () => choose(entry), onpointermove: () => at !== index && select(index) }, h("i"), h("b", {}, entry.label), entry.hint && h("span", {}, entry.hint))) : [h("li", { className: "none" }, "Nothing matches that.")]));
+    list.replaceChildren(...(shown.length ? shown.map((entry, index) => h("li", { role: "option", onclick: () => choose(entry), onpointermove: () => at !== index && select(index) }, entry.path ? crate(entry.path) : h("i", { className: "crate do", "aria-hidden": "true" }), h("b", {}, entry.label), entry.hint && h("span", {}, entry.hint))) : [h("li", { className: "none" }, "Nothing matches that.")]));
     select(0);
   };
   input.addEventListener("input", render);
@@ -33,7 +34,7 @@ export function createPalette(state, actions) {
     else if (event.key === "ArrowUp") event.preventDefault(), select(at - 1);
     else if (event.key === "Enter") event.preventDefault(), choose(shown[at]);
   });
-  dialog.addEventListener("click", (event) => event.target === dialog && dialog.close());
+  dialog.onclick = (event) => event.target === dialog && dialog.close();
   return () => {
     if (dialog.open) return dialog.close();
     input.value = "";
@@ -47,12 +48,13 @@ const CLIENTS = { "claude-desktop": ["Claude Desktop", "Quit and reopen it after
 
 export function createConnect(state) {
   const dialog = $("connect");
+  dialog.replaceChildren();
   const done = () => h("span", { className: "done" }, icon(CHECK), "Added");
   const rows = Object.entries(CLIENTS).map(([client, [name, hint]]) => {
     const small = h("small", {}, hint);
     const button = h("button", {
       type: "button",
-      className: "solid",
+      className: "small-cta",
       onclick: async () => {
         button.disabled = true;
         const answer = await api("/api/connect", { client }).then((response) => response.json(), () => ({ error: "The inspector stopped. Start it again from the terminal." }));
@@ -74,6 +76,6 @@ export function createConnect(state) {
     ...rows,
     h("details", {}, h("summary", {}, "Any other MCP client"), h("pre", { className: "raw" }, config), h("button", { type: "button", className: "link", onclick: () => copy(config, "Copied the config") }, "Copy the config")),
   );
-  dialog.addEventListener("click", (event) => event.target === dialog && dialog.close());
+  dialog.onclick = (event) => event.target === dialog && dialog.close();
   return () => dialog.showModal();
 }

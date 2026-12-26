@@ -1,6 +1,14 @@
 # mcp-compile
 
-Point it at an API's docs. Get a working, tested MCP server that Claude Desktop, Cursor or Claude Code can use.
+Paste a link to an API's docs. Get a working, tested MCP server that Claude Desktop, Cursor or Claude Code can use.
+
+```bash
+mcp-compile
+```
+
+That opens a page in your browser where you paste the link and watch a small factory build the server. The docs go in the hopper and every endpoint drops into a bin. A claw lifts out the ones Claude picks, a pencil writes each label as Claude writes it, and the tested tools roll into a truck. Then you ask Claude a question and see it use them. Everything the factory does follows the real build.
+
+You can also do it all from the terminal, and the same page opens to follow along:
 
 ```bash
 mcp-compile https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json \
@@ -16,8 +24,6 @@ mcp-compile https://raw.githubusercontent.com/github/rest-api-description/main/d
 
 Compiled in 38.7s
 ```
-
-While it runs, a browser page shows the same thing as a picture. Every endpoint is a tile on a map of the API's areas. You see Claude pick them one by one, the rest fall away, and the picks become cards. Its descriptions appear on the cards word by word as it writes them, then each test request lands on the tool it chose.
 
 ## Install
 
@@ -46,7 +52,8 @@ mcp-compile ask ./weather-mcp-server "What's the forecast for Denver tomorrow?"
 ## Use
 
 ```bash
-mcp-compile <url-or-file>                        # compile, test, open the inspector
+mcp-compile                                      # open the page and paste a link there
+mcp-compile <url-or-file>                        # compile, test, open the page
 mcp-compile <url-or-file> --install cursor       # …and register it with a client
 mcp-compile ask ./acme-mcp-server "Which orders are late?"
 mcp-compile inspect ./acme-mcp-server
@@ -80,14 +87,15 @@ There is no build step, and the only runtime dependency is the official MCP SDK.
 
 **Tests** call each tool through a real MCP client and compare the HTTP request with one worked out separately from the spec. They prove requests match the docs; they can't prove the docs match the API.
 
-**The inspector** shows exactly what an agent sees. Colour always means the HTTP method.
+**The page** has three parts. A tool keeps the same colour in all of them.
 
+- *Factory*: the build, live or replayed. A replay shortens the long waits. *New* builds another API, and servers already compiled in the current folder are listed so you can reopen them.
 - *Tools*: the description Claude wrote beside the one from the docs, the exact request as you fill in arguments, and live or sample runs. A live run that changes data needs a second click.
-- *Ask Claude*: ask a question and watch each tool light up as Claude calls it, with its data flowing into the answer. Open a call to see exactly what came back. It can only use read-only tools here.
-- *Build*: replay the compile in about 25 seconds. Long waits are shortened, and the page says so.
-- *Connect*: add the server to Claude Desktop, Cursor or Claude Code.
+- *Ask Claude*: ask a question and a van drives to each tool Claude calls and back. Open a call to see exactly what came back. It can only use read-only tools here.
 
-`Ctrl K` (or `⌘K`) finds anything, `/` filters tools and `Ctrl Enter` runs one. It follows your system's dark mode and reduced-motion settings. `--no-open` stops the browser opening by itself, and `--no-inspect` turns the page off.
+*Connect* adds the server to Claude Desktop, Cursor or Claude Code.
+
+`Ctrl K` (or `⌘K`) finds anything, `/` filters tools and `Ctrl Enter` runs one. The page follows your system's dark mode and reduced-motion settings, and still works without 3D graphics, in words only. `--no-open` stops the browser opening by itself, and `--no-inspect` turns the page off.
 
 **The routing check** has a fresh model read only the descriptions and choose a tool for realistic requests. Treat it as a smoke test for tools that overlap. In A/B runs on GitHub and Stripe (40 to 60 tools), the specs' own text already scored 98 to 100%, and Claude's descriptions scored the same.
 
@@ -104,7 +112,7 @@ Node only honours `HTTPS_PROXY` when asked. On versions where `mcp-compile` can'
 - API docs are untrusted text. Claude reads them with no tools, no MCP servers and none of your settings, and its answers are checked before use. A hostile spec could still put misleading words in a description, so read `tools/` before using a spec you don't trust.
 - Path arguments can't climb to another endpoint, and API keys aren't forwarded when the API redirects to another host.
 - Tools are annotated read-only or destructive so clients can ask before changing things.
-- The inspector listens on localhost only and needs the token in its URL.
+- The page is served on localhost only and needs the token in its URL. It can only reopen servers compiled in the folder you started it from.
 
 ## Limits
 
@@ -121,6 +129,6 @@ npm run typecheck
 npm run dev -- <source> [options]
 ```
 
-`src/compile.ts` is the pipeline: load (`src/load`) → choose and describe (`src/ai`) → build tools (`src/tools.ts`, `src/schema.ts`) → write (`src/generate.ts`) → test (`src/verify.ts`). The generated server's code is in `templates/server`. Each stage also emits events (`src/events.ts`), and both the terminal picture (`src/ui.ts`) and the build page (`src/inspector/page/stage.js`) are drawn from those. The page is plain HTML, CSS and JavaScript with no build step.
+`src/compile.ts` is the pipeline: load (`src/load`) → choose and describe (`src/ai`) → build tools (`src/tools.ts`, `src/schema.ts`) → write (`src/generate.ts`) → test (`src/verify.ts`). The generated server's code is in `templates/server`. Each stage also emits events (`src/events.ts`), and both the terminal picture (`src/ui.ts`) and the factory are drawn from those. The page (`src/inspector/page`) is plain HTML, CSS and JavaScript with no build step: `factory.js`, `town.js` and `lane.js` are the three scenes, `world.js` draws them, and `build.js`, `ask.js` and `workbench.js` are the words around them.
 
-The inspector bundles the Archivo and Martian Mono typefaces under the SIL Open Font License; the licences are beside them in `src/inspector/page/fonts`.
+The page bundles [three.js](https://threejs.org) (MIT) and the Fredoka and Figtree typefaces (SIL Open Font License). The licences are beside them in `src/inspector/page/vendor` and `src/inspector/page/fonts`.

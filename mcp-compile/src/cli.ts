@@ -2,11 +2,11 @@
 import http from "node:http";
 import { parseArgs } from "node:util";
 import { ask } from "./ai/ask.ts";
-import { compile, type CompileResult } from "./compile.ts";
-import { recorder, saveBuild } from "./events.ts";
+import { compile, type CompileOptions, type CompileResult } from "./compile.ts";
+import { recorder, saveBuild, type Stamped } from "./events.ts";
 import { needsCredentials, readProject } from "./generate.ts";
 import { CLIENTS, installClient, parseClients } from "./install.ts";
-import { type Inspector, startInspector } from "./inspector/server.ts";
+import { type Build, type Inspector, startInspector } from "./inspector/server.ts";
 import { openBrowser } from "./open.ts";
 import { UserError } from "./types.ts";
 import { createReporter, paint, seconds, tile } from "./ui.ts";
@@ -14,6 +14,7 @@ import { createReporter, paint, seconds, tile } from "./ui.ts";
 const HELP = `mcp-compile: any API's docs in, a tested MCP server out
 
 Usage
+  mcp-compile                                 Open a page where you paste a link and watch it build
   mcp-compile <source> [options]              Compile and test a server, and watch it in the browser
   mcp-compile inspect <dir>                   Reopen the inspector for a compiled server
   mcp-compile ask <dir> "<question>"          Let Claude Code answer using only that server
@@ -99,6 +100,25 @@ function summarize(result: CompileResult, elapsed: number): void {
   if (result.tools.some(({ tool }) => needsCredentials(tool))) print(`  Credentials: copy .env.example to .env there and fill it in`);
 }
 
+/** One compile, shown in the terminal and passed on to whoever else is watching. */
+async function run(options: CompileOptions, onEvent: (event: Stamped) => void): Promise<CompileResult> {
+  const started = performance.now();
+  const terminal = createReporter();
+  const reporter = recorder(terminal, onEvent);
+  let result: CompileResult;
+  try {
+    result = await compile(options, reporter);
+  } catch (error) {
+    reporter.emit({ type: "failed", message: (error as Error).message });
+    throw error;
+  } finally {
+    terminal.stop();
+  }
+  await saveBuild(result.dir, reporter.events);
+  summarize(result, performance.now() - started);
+  return result;
+}
+
 /** Exit through `process.exit`, so the cursor comes back and any Claude we started stops too. */
 const interrupted = () => process.exit(130);
 const terminated = () => process.exit(143);
@@ -107,8 +127,9 @@ async function main(): Promise<void> {
   process.once("SIGINT", interrupted);
   process.once("SIGTERM", terminated);
   const { values, positionals } = parse();
-  const [command, ...rest] = positionals;
-  if (values.help || !command) {
+  const [command = "", ...rest] = positionals;
+  const openStart = !command && (values.inspect ?? process.stdout.isTTY);
+  if (values.help || !(command || openStart)) {
     process.stdout.write(HELP);
     if (!values.help) process.exitCode = 1;
     return;
@@ -121,16 +142,45 @@ async function main(): Promise<void> {
   };
   const keepRunning = async (inspector: Inspector) => {
     print(`\nInspector: ${paint("underline", inspector.url)}\n${paint("dim", "Ctrl+C to stop")}`);
-    // From here the inspector handles signals, closing the servers it runs.
+    // From here, stop by closing the servers the inspector runs.
     process.off("SIGINT", interrupted);
     process.off("SIGTERM", terminated);
+    process.once("SIGINT", inspector.close);
+    process.once("SIGTERM", inspector.close);
     await inspector.closed;
     process.exit();
   };
 
+  if (values["base-url"] !== undefined && !/^https?:\/\//.test(values["base-url"])) throw new UserError("--base-url must start with http:// or https://");
+  const settings = {
+    maxTools: integer("max-tools", values["max-tools"], 1, 500),
+    include: regex("include", values.include),
+    exclude: regex("exclude", values.exclude),
+    readOnly: values["read-only"],
+    baseUrl: values["base-url"],
+    model: values.model,
+    ai: values.ai,
+    routingCheck: values["routing-check"],
+    force: values.force,
+  };
+  /** Builds started from the page never replace anything, so there's nothing to confirm there. */
+  const build: Build = async (request, publish) => {
+    print();
+    const options = { ...settings, source: request.source, goal: request.goal, readOnly: settings.readOnly || request.readOnly, keepBoth: true };
+    return (await run(options, publish).catch((error: Error) => {
+      print(`${paint("red", "✗")} ${error.message}`);
+      throw error;
+    })).dir;
+  };
+
+  if (openStart) {
+    const inspector = await startInspector({ idle: true, port, model: values.model, build });
+    browse(inspector.url);
+    return keepRunning(inspector);
+  }
   if (command === "inspect") {
     if (rest.length !== 1) throw new UserError("Usage: mcp-compile inspect <dir>");
-    const inspector = await startInspector({ dir: rest[0]!, port, model: values.model });
+    const inspector = await startInspector({ dir: rest[0]!, port, model: values.model, build });
     browse(inspector.url);
     return keepRunning(inspector);
   }
@@ -153,46 +203,20 @@ async function main(): Promise<void> {
   if (rest.length) throw new UserError(`Unexpected argument "${rest[0]}". Run mcp-compile --help for usage.`);
 
   const clients = values.install === undefined ? [] : parseClients(values.install); // fail on a typo before the work, not after
-  if (values["base-url"] !== undefined && !/^https?:\/\//.test(values["base-url"])) throw new UserError("--base-url must start with http:// or https://");
-  const started = performance.now();
   // Don't leave a server running in CI unless asked to.
-  const inspector = (values.inspect ?? process.stdout.isTTY) ? await startInspector({ port, model: values.model }) : undefined;
+  const inspector = (values.inspect ?? process.stdout.isTTY) ? await startInspector({ port, model: values.model, build }) : undefined;
   if (inspector) print(`${paint("dim", "Watch it build:")} ${paint("underline", inspector.url)}\n`);
-  const terminal = createReporter();
-  const reporter = recorder(terminal, (event) => {
-    inspector?.publish(event);
-    // Only once there's something to watch: a mistyped URL shouldn't pop up a browser tab.
-    if (event.type === "read" && inspector) browse(inspector.url);
-  });
   let result: CompileResult;
   try {
-    result = await compile(
-      {
-        source: command,
-        out: values.out,
-        name: values.name,
-        goal: values.goal,
-        maxTools: integer("max-tools", values["max-tools"], 1, 500),
-        include: regex("include", values.include),
-        exclude: regex("exclude", values.exclude),
-        readOnly: values["read-only"],
-        baseUrl: values["base-url"],
-        model: values.model,
-        ai: values.ai,
-        routingCheck: values["routing-check"],
-        force: values.force,
-      },
-      reporter,
-    );
+    result = await run({ ...settings, source: command, goal: values.goal, out: values.out, name: values.name }, (event) => {
+      inspector?.publish(event);
+      // Only once there's something to watch: a mistyped URL shouldn't pop up a browser tab.
+      if (event.type === "read" && inspector) browse(inspector.url);
+    });
   } catch (error) {
-    reporter.emit({ type: "failed", message: (error as Error).message });
     await inspector?.close();
     throw error;
-  } finally {
-    terminal.stop();
   }
-  await saveBuild(result.dir, reporter.events);
-  summarize(result, performance.now() - started);
   for (const client of clients) print(`${paint("green", "✓")} ${await installClient(client, result.slug.replace(/_/g, "-"), result.dir, values.force)}`);
   if (inspector) {
     await inspector.attach(result.dir);

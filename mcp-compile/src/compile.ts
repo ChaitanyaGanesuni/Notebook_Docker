@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { ClaudeError, type ClaudeOptions, usage } from "./ai/claude.ts";
 import { checkRouting, describeTools, planWithAi, planWithoutAi, type Plan, type RoutingReport, writeRequests } from "./ai/enrich.ts";
@@ -21,6 +22,8 @@ export interface CompileOptions extends Filters {
   ai: boolean;
   routingCheck: boolean;
   force: boolean;
+  /** When the folder is taken, write to the next free name instead of stopping. */
+  keepBoth?: boolean;
 }
 
 /** Progress reporting, so the pipeline knows nothing about terminals. */
@@ -43,6 +46,7 @@ export interface CompileResult {
 }
 
 export async function compile(options: CompileOptions, report: Reporter): Promise<CompileResult> {
+  usage.calls = usage.costUsd = 0; // the inspector can compile more than once
   let claude: ClaudeOptions | undefined = options.ai ? { model: options.model } : undefined;
   const wantedSlug = options.name ? snake(options.name).slice(0, 24) : undefined;
   if (options.name && !wantedSlug) throw new UserError("--name needs at least one letter or digit.");
@@ -81,7 +85,8 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
   const { slug } = plan;
   report.done(plan.chosen.length < operations.length ? `${plan.chosen.length} of ${operations.length}, named ${slug}_*` : `all ${plan.chosen.length}, named ${slug}_*`);
 
-  const dir = path.resolve(options.out ?? serverName(slug));
+  let dir = path.resolve(options.out ?? serverName(slug));
+  for (let copy = 2; options.keepBoth && existsSync(dir); copy++) dir = path.resolve(`${serverName(slug)}-${copy}`);
   if (!options.out) await checkTarget(dir, options.force);
 
   renameAuthEnv(api.auth, api.title, slug, wantedSlug);

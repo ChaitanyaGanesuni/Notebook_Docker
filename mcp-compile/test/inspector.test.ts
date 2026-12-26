@@ -5,7 +5,7 @@ import { request } from "node:http";
 import path from "node:path";
 import { test } from "node:test";
 import { type BuildEvent, loadBuild, recorder, saveBuild } from "../src/events.ts";
-import { startInspector } from "../src/inspector/server.ts";
+import { type BuildRequest, startInspector } from "../src/inspector/server.ts";
 import { TerminalMosaic } from "../src/ui.ts";
 import { runTests } from "../src/verify.ts";
 import { build, fixture, quiet, tempDir } from "./helpers.ts";
@@ -88,9 +88,9 @@ test("inspector: only the page's own files are public, and previews never hold c
   const inspector = await startInspector({ dir, port: 6460 });
   try {
     const { url, get, post } = open(inspector);
-    for (const file of ["style.css", "app.js", "fonts/archivo.woff2"]) assert.equal((await fetch(new URL(file, url))).status, 200, file);
+    for (const file of ["style.css", "app.js", "vendor/three.module.min.js", "fonts/fredoka.woff2"]) assert.equal((await fetch(new URL(file, url))).status, 200, file);
     // Raw paths, because fetch tidies `..` away before sending.
-    for (const file of ["/../server.ts", "/%2e%2e/server.ts", "/fonts/../../server.ts", "/fonts/Archivo-OFL.txt/../../server.ts", "/index.html"]) {
+    for (const file of ["/../server.ts", "/%2e%2e/server.ts", "/fonts/../../server.ts", "/fonts/fredoka-OFL.txt/../../server.ts", "/index.html"]) {
       const status = await new Promise((resolve, reject) => request({ host: "127.0.0.1", port: url.port, path: file }, (response) => (response.resume(), resolve(response.statusCode))).on("error", reject).end());
       assert.equal(status, 403, file);
     }
@@ -162,44 +162,77 @@ test("cli: stopping a build stops the Claude it started", { skip: process.platfo
   }
 });
 
-test("page map: every chosen tile is drawn, whether or not Claude's picks were recorded", async () => {
-  // Just enough browser for the canvas code to run and be measured.
-  const drawn: number[][] = [];
-  const context = new Proxy({} as Record<string, unknown>, {
-    get: (target, name) => (name === "fillRect" ? (...box: number[]) => drawn.push(box) : name === "measureText" ? () => ({ width: 40 }) : (target[name as string] ?? (() => {}))),
-    set: (target, name, value) => ((target[name as string] = value), true),
+test("inspector: the page can start builds, retry a failed one, and reopen only servers compiled here", async () => {
+  const { dir } = await project();
+  const asked: BuildRequest[] = [];
+  const cwd = process.cwd();
+  process.chdir(path.dirname(dir));
+  const inspector = await startInspector({
+    idle: true,
+    port: 6480,
+    async build(request, publish) {
+      asked.push(request);
+      publish({ type: "start", source: request.source, steps: [], ai: false, t: 0 });
+      if (asked.length > 1) return dir;
+      publish({ type: "failed", message: "No such API.", t: 1 });
+      throw new Error("No such API.");
+    },
   });
-  const element = () => ({ style: { setProperty() {} }, append() {}, remove() {}, getContext: () => context });
-  let frame: ((now: number) => void) | undefined;
-  const fakes = {
-    document: { createElement: element, body: element(), documentElement: element(), getElementById: () => null, fonts: { load: async () => {} } },
-    matchMedia: () => ({ matches: false, addEventListener() {} }),
-    getComputedStyle: () => ({ color: "red" }),
-    requestAnimationFrame: (next: (now: number) => void) => ((frame = next), 1),
-    location: { search: "" },
-    devicePixelRatio: 1,
-  };
-  const before = Object.fromEntries(Object.keys(fakes).map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
-  for (const [name, value] of Object.entries(fakes)) Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
   try {
-    // @ts-expect-error the page is plain JavaScript
-    const { Mosaic } = await import("../src/inspector/page/mosaic.js");
-    const endpoints = Array.from({ length: 600 }, (_, index) => ["GET", `/a${index % 78}/${index}`, `a${index % 78}`, 1]);
-    for (const picked of [false, true]) {
-      const mosaic = new Mosaic(element(), endpoints);
-      const chosen = endpoints.map((_, index) => index).slice(0, 500);
-      mosaic.resize(1440, 600, 58);
-      mosaic.appear(true);
-      if (picked) chosen.forEach((index) => mosaic.pick(index));
-      mosaic.sort(chosen, true);
-      mosaic.settle(true);
-      drawn.length = 0;
-      frame!(performance.now());
-      const visible = drawn.filter(([, , width, height]) => width! > 1 && height! > 20);
-      assert.equal(visible.length, 500, picked ? "with picks" : "without picks");
-      assert.ok(chosen.every((index) => mosaic.rect(index).x >= 0 && mosaic.rect(index).x + mosaic.rect(index).w <= 1440), "all inside the page");
-    }
+    const { get, post, url } = open(inspector);
+    assert.equal((await (await get("/api/server")).json()).idle, true);
+    const { canBuild, recent } = await (await get("/api/start")).json();
+    assert.ok(canBuild && recent.some((item: { dir: string }) => item.dir === path.basename(dir)));
+
+    assert.equal((await fetch(new URL("/api/build", url), { method: "POST", body: "{}" })).status, 403, "needs the token");
+    assert.equal((await post("/api/build", { source: " " })).status, 400);
+    for (const wanted of [dir, "..", "/", `../${path.basename(path.dirname(dir))}/${path.basename(dir)}`]) assert.equal((await post("/api/open", { dir: wanted })).status, 404, `opened ${wanted}`);
+
+    assert.equal((await post("/api/build", { source: " https://shop.test/spec " })).status, 202);
+    const failed = await lines(await get("/api/events"));
+    assert.deepEqual(failed.map((event) => event.type), ["start", "failed", "caught-up"]);
+    assert.equal((await (await get("/api/server")).json()).idle, true, "still there for another try");
+
+    assert.equal((await post("/api/build", { source: "https://shop.test/spec", goal: "orders", readOnly: true })).status, 202);
+    assert.equal((await post("/api/build", { source: "https://other.test" })).status, 409, "one at a time");
+    assert.ok(!(await lines(await get("/api/events"))).some((event) => event.type === "failed"), "the last build's events are gone");
+    assert.deepEqual(asked, [{ source: "https://shop.test/spec", goal: "", readOnly: false }, { source: "https://shop.test/spec", goal: "orders", readOnly: true }]);
+    assert.ok((await (await get("/api/server")).json()).tools.length > 0);
+    assert.equal((await post("/api/open", { dir: path.basename(dir) })).status, 200);
   } finally {
-    for (const [name, descriptor] of Object.entries(before)) descriptor ? Object.defineProperty(globalThis, name, descriptor) : delete (globalThis as Record<string, unknown>)[name];
+    await inspector.close();
+    process.chdir(cwd);
+  }
+});
+
+test("factory: every tool ends up in the truck, however many there are and whatever was recorded", async () => {
+  // @ts-expect-error the page is plain JavaScript
+  const { createFactory } = await import("../src/inspector/page/factory.js");
+  const factory = createFactory({});
+  for (const [total, kept, picks, letters] of [[1307, 30, 30, 30], [600, 500, 0, 0], [71, 29, 40, 12], [4, 4, 0, 0], [1, 1, 1, 0]] as const) {
+    const label = `${kept} of ${total}, ${picks} picks`;
+    const { on } = factory;
+    factory.reset();
+    on.feed();
+    on.read(Array.from({ length: total }, (_, index) => ["GET", `/a${index % 78}/${index}`]));
+    // Claude may name some that don't make the final list.
+    for (let index = 0; index < picks; index++) on.pick(total - 1 - index);
+    factory.settle();
+    const tools = Array.from({ length: kept }, (_, index) => ({ name: `t${index}`, title: "", endpoint: total - 1 - index, spec: "" }));
+    on.choose(tools);
+    on.expectMail(letters > 0);
+    tools.forEach((tool) => on.label(tool.name));
+    for (let index = 0; index < letters; index++) on.letter(tools[index % kept]!.name, index > 0, "a request");
+    on.routed();
+    on.test();
+    on.finish();
+    factory.settle();
+    factory.draw(0);
+    const { state } = factory;
+    assert.equal(state.phase, "done", label);
+    assert.equal(state.boxes.length, kept, label);
+    assert.equal(state.delivered ?? 0, letters, label);
+    assert.equal(new Set(state.boxes.map((box: { home: number[] }) => box.home.join())).size, kept, `${label}: two boxes in one place`);
+    assert.ok(state.boxes.every(({ home: [x, y] }: { home: [number, number] }) => Math.abs(x) + state.shelf.cell / 2 <= 3.75 && y + state.shelf.cell / 2 < 4.9), `${label}: a box sticks out`);
   }
 });
