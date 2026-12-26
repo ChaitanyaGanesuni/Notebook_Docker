@@ -3,7 +3,7 @@ import http from "node:http";
 import { parseArgs } from "node:util";
 import { ask } from "./ai/ask.ts";
 import { compile, type CompileResult } from "./compile.ts";
-import { readProject } from "./generate.ts";
+import { needsCredentials, readProject } from "./generate.ts";
 import { CLIENTS, installClient, parseClients } from "./install.ts";
 import { startInspector } from "./inspector/server.ts";
 import { UserError } from "./types.ts";
@@ -92,7 +92,7 @@ function summarize(result: CompileResult, elapsed: number): void {
   for (const miss of result.routing?.misses ?? []) print(`  ${paint("yellow", "~")} "${miss.request}" went to ${miss.chose}, not ${miss.expected}`);
   const cost = result.costUsd ? `, $${result.costUsd.toFixed(2)} of Claude usage at API prices` : "";
   print(`\n${paint("bold", `Compiled in ${seconds(elapsed)}`)}${cost}\n  ${result.dir}`);
-  if (result.tools.some(({ tool }) => tool.request.security.length)) print(`  Credentials: copy .env.example to .env there and fill it in`);
+  if (result.tools.some(({ tool }) => needsCredentials(tool))) print(`  Credentials: copy .env.example to .env there and fill it in`);
 }
 
 async function main(): Promise<void> {

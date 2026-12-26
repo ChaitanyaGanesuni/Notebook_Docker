@@ -27,6 +27,20 @@ npm install      # also builds
 npm link         # puts mcp-compile on your PATH
 ```
 
+## Try it without an API key
+
+The US National Weather Service API is public, so this works straight away:
+
+```bash
+mcp-compile https://api.weather.gov/openapi.json --install claude-desktop
+```
+
+Quit and reopen Claude Desktop, then ask "What's the forecast for Denver tomorrow, and are there any weather alerts in Texas?" To ask from the terminal instead:
+
+```bash
+mcp-compile ask ./weather-mcp-server "What's the forecast for Denver tomorrow?"
+```
+
 ## Use
 
 ```bash
@@ -71,6 +85,10 @@ There is no build step, and the only runtime dependency is the official MCP SDK.
 ## Credentials
 
 Copy `.env.example` to `.env` in the generated server. The server reads that file itself, because desktop apps don't see your shell's environment. Nothing secret is written to client configs.
+
+## Behind a proxy
+
+Node only honours `HTTPS_PROXY` when asked. On versions where `mcp-compile` can't turn that on itself, it tells you to set `NODE_USE_ENV_PROXY=1`, which needs Node 22.21 or newer. Desktop apps don't see your shell's variables, so there both go in the `env` block of the client's config entry.
 
 ## Safety
 

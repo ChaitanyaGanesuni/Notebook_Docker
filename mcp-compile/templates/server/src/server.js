@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
+import http from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fromJsonSchema, McpServer } from "@modelcontextprotocol/server";
 import { buildRequest } from "./request.js";
@@ -48,6 +49,12 @@ async function follow(request, signal) {
   throw new Error("The API redirected too many times.");
 }
 
+/** Older Node versions ignore HTTPS_PROXY unless told otherwise, and then fail with a misleading DNS error. */
+function proxyHint() {
+  const ignored = (process.env.HTTPS_PROXY || process.env.https_proxy) && !http.setGlobalProxyFromEnv && !process.env.NODE_USE_ENV_PROXY;
+  return ignored ? " This Node ignores HTTPS_PROXY: start the server with NODE_USE_ENV_PROXY=1 (needs Node 22.21 or newer)." : "";
+}
+
 export async function callTool(tool, args, { env = process.env, signal } = {}) {
   const request = buildRequest(tool, args, api, env);
   const timeout = AbortSignal.timeout(TIMEOUT_MS);
@@ -63,7 +70,7 @@ export async function callTool(tool, args, { env = process.env, signal } = {}) {
   } catch (error) {
     if (timeout.aborted) throw new Error(`The API didn't answer within ${TIMEOUT_MS / 1000} seconds. Try a narrower request.`);
     // Name the host only: the full URL can carry an API key.
-    if (error.message === "fetch failed") throw new Error(`Could not reach ${request.url.host}: ${error.cause?.message || error.cause?.code || "network error"}.`);
+    if (error.message === "fetch failed") throw new Error(`Could not reach ${request.url.host}: ${error.cause?.message || error.cause?.code || "network error"}.${proxyHint()}`);
     throw error;
   }
 }

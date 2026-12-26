@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { test } from "node:test";
 import { isGrounded, readPage, specCandidates } from "../src/load/docs.ts";
+import { proxyHint } from "../src/load/fetch.ts";
 import { loadApi } from "../src/load/index.ts";
 import { requestSchema, sample } from "../src/schema.ts";
 import { clip, plain, slugify, snake } from "../src/text.ts";
@@ -53,6 +54,29 @@ test("allOf merges and oneOf relaxes to anyOf", () => {
   assert.deepEqual(Object.keys(schema.properties), ["a", "b"]);
   assert.equal(schema.additionalProperties, undefined);
   assert.equal(schema.properties.b.anyOf.length, 2);
+});
+
+test("a fractional multipleOf is explained, not enforced", () => {
+  const { schema } = requestSchema({}, { type: "object", properties: { lat: { type: "number", description: "Latitude.", multipleOf: 0.0001 }, count: { type: "integer", multipleOf: 5 } } });
+  assert.deepEqual(schema.properties.lat, { type: "number", description: "Latitude. Multiple of 0.0001." });
+  assert.equal(schema.properties.count.multipleOf, 5);
+});
+
+test("credentials are optional when the spec also allows a bare User-Agent or nothing", async () => {
+  const load = async (security: object[]) => {
+    const file = path.join(tempDir(), "spec.json");
+    writeFileSync(file, JSON.stringify({
+      openapi: "3.1.0", info: { title: "Open", version: "1" }, servers: [{ url: "https://open.test" }], security,
+      components: { securitySchemes: { agent: { type: "apiKey", in: "header", name: "User-Agent" }, key: { type: "apiKey", in: "header", name: "API-Key" }, cert: { type: "mutualTLS" } } },
+      paths: { "/x": { get: { responses: { 200: {} } } } },
+    }));
+    return (await loadApi(file, { claude: undefined, warn() {}, progress() {} })).api.operations[0]!.security;
+  };
+  assert.deepEqual(await load([{ agent: [] }, { key: [] }]), [["key"], []]);
+  assert.deepEqual(await load([{}, { key: [] }]), [["key"], []]);
+  assert.deepEqual(await load([{ agent: [], key: [] }]), [["key"]], "both together still need the key");
+  assert.deepEqual(await load([{ cert: [] }, { key: [] }]), [["key"]], "a scheme we can't do isn't the same as none");
+  assert.deepEqual(await load([{ agent: [] }]), []);
 });
 
 test("Swagger 2.0 becomes the same thing", async () => {
@@ -128,6 +152,13 @@ test("a remote spec can't make us read local files or other origins", async () =
   assert.equal(warnings.length, 2);
   const { schema } = requestSchema(api.doc, api.operations[0]!.body!.schema);
   assert.deepEqual(schema.properties.pet.properties, { name: { type: "string" } });
+});
+
+test("an ignored proxy is named as the cause", () => {
+  assert.match(proxyHint({ HTTPS_PROXY: "http://proxy:8080" }, false), /NODE_USE_ENV_PROXY=1/);
+  assert.equal(proxyHint({ HTTPS_PROXY: "http://proxy:8080", NODE_USE_ENV_PROXY: "1" }, false), "");
+  assert.equal(proxyHint({ HTTPS_PROXY: "http://proxy:8080" }, true), "");
+  assert.equal(proxyHint({}, false), "");
 });
 
 test("unusable sources explain themselves", async () => {

@@ -10,6 +10,12 @@ const COPIED = [
 ];
 const isObject = (value: unknown): value is Dict => typeof value === "object" && value !== null && !Array.isArray(value);
 
+/**
+ * A fractional `multipleOf` can't be enforced: in floating point 39.7392 is not a multiple of 0.0001, so
+ * validators reject good input. Tell the model instead.
+ */
+export const stepNote = (step: unknown): string => (typeof step === "number" && !Number.isInteger(step) ? `Multiple of ${step}.` : "");
+
 class TooLarge extends Error {}
 
 interface Context {
@@ -54,6 +60,8 @@ function convert(node: any, context: Context, depth: number, stack: string[]): D
 
   const own: Dict = {};
   for (const key of COPIED) if (node[key] !== undefined) own[key] = node[key];
+  const step = stepNote(own.multipleOf);
+  if (step) delete own.multipleOf;
   const types = [node.type].flat().filter((type) => typeof type === "string" && type !== "file");
   if (!types.length && isObject(node.properties)) types.push("object");
   if (!types.length && node.items) types.push("array");
@@ -90,7 +98,7 @@ function convert(node: any, context: Context, depth: number, stack: string[]): D
   if (isObject(node.additionalProperties)) own.additionalProperties = convert(node.additionalProperties, context, depth + 1, stack);
   else if (typeof node.additionalProperties === "boolean") own.additionalProperties = node.additionalProperties;
 
-  const description = plain(node.description) || plain(node.title);
+  const description = [plain(node.description) || plain(node.title), step].filter(Boolean).join(" ");
   if (description) own.description = description;
   const example = node.example ?? (Array.isArray(node.examples) ? node.examples[0] : undefined);
   if (example !== undefined) own.examples = [example];

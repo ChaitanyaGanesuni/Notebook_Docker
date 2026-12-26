@@ -211,11 +211,11 @@ export function upgradeSwagger2(doc: Dict): Dict {
   };
 }
 
-/** Auth schemes → environment variables. Header schemes that only carry a User-Agent are dropped: we always send one. */
-export function readAuth(schemes: Dict, slug: string): { auth: Record<string, AuthScheme>; ignored: Set<string> } {
+/** Auth schemes → environment variables. `free` ones only ask for a User-Agent, which we always send. */
+export function readAuth(schemes: Dict, slug: string): { auth: Record<string, AuthScheme>; free: Set<string> } {
   const prefix = slug.toUpperCase();
   const auth: Record<string, AuthScheme> = {};
-  const ignored = new Set<string>();
+  const free = new Set<string>();
   const owner = new Map<string, string>();
   const claim = (id: string, kind: string, names: string[]): string[] => {
     // Bearer-style schemes can share one token; anything else that collides gets a name of its own.
@@ -232,16 +232,14 @@ export function readAuth(schemes: Dict, slug: string): { auth: Record<string, Au
       auth[id] = { kind: "bearer", env: claim(id, "bearer", [`${prefix}_TOKEN`]) };
     } else if (type === "apikey" && typeof scheme.name === "string") {
       if (scheme.name.toLowerCase() === "user-agent") {
-        ignored.add(id);
+        free.add(id);
         continue;
       }
       const kind = scheme.in === "query" ? "query" : scheme.in === "cookie" ? "cookie" : "header";
       auth[id] = { kind, name: scheme.name, env: claim(id, `${kind}:${scheme.name}`, [`${prefix}_API_KEY`]) };
-    } else {
-      ignored.add(id);
     }
   }
-  return { auth, ignored };
+  return { auth, free };
 }
 
 /** Prefer JSON, then forms, then whatever is offered. */
@@ -274,7 +272,7 @@ function readParam(doc: Dict, raw: any): Param | undefined {
   };
 }
 
-function readOperation(doc: Dict, route: string, method: string, item: Dict, op: Dict, auth: Dict, ignored: Set<string>): Operation {
+function readOperation(doc: Dict, route: string, method: string, item: Dict, op: Dict, auth: Dict, free: Set<string>): Operation {
   const params = new Map<string, Param>();
   for (const raw of [...(Array.isArray(item.parameters) ? item.parameters : []), ...(Array.isArray(op.parameters) ? op.parameters : [])]) {
     const param = readParam(doc, raw);
@@ -320,10 +318,10 @@ function readOperation(doc: Dict, route: string, method: string, item: Dict, op:
   }
 
   const requirements: any[] = Array.isArray(op.security) ? op.security : Array.isArray(doc.security) ? doc.security : [];
-  const security = requirements
-    .filter(isObject)
-    .map((requirement) => Object.keys(requirement).filter((id) => !ignored.has(id) && auth[id]))
-    .filter((ids) => ids.length > 0);
+  const alternatives = requirements.filter(isObject).map((requirement) => Object.keys(requirement).filter((id) => !free.has(id)));
+  const security = alternatives.map((ids) => ids.filter((id) => auth[id])).filter((ids) => ids.length > 0);
+  // Last, so credentials are still used when there are some.
+  if (security.length && alternatives.some((ids) => !ids.length)) security.push([]);
 
   const firstSegment = route.split("/").find((part) => part && !part.startsWith("{") && !/^(api|v\d+)$/i.test(part));
   const summary = plain(op.summary ?? "");
@@ -365,14 +363,14 @@ export async function loadOpenApi(input: Dict, source: string, { slug, warn }: L
   await bundleExternalRefs(input, location, warn);
   const doc = String(input.swagger ?? "").startsWith("2") ? upgradeSwagger2(input) : input;
   const title = plain(doc.info?.title ?? "") || "API";
-  const { auth, ignored } = readAuth(deref(doc, doc.components?.securitySchemes) ?? {}, slug ?? slugify(title));
+  const { auth, free } = readAuth(deref(doc, doc.components?.securitySchemes) ?? {}, slug ?? slugify(title));
 
   const operations: Operation[] = [];
   for (const [route, rawItem] of Object.entries<any>(doc.paths ?? {})) {
     const item = deref(doc, rawItem);
     if (!isObject(item)) continue;
     for (const method of METHODS) {
-      if (isObject(item[method])) operations.push(readOperation(doc, route, method, item, item[method], auth, ignored));
+      if (isObject(item[method])) operations.push(readOperation(doc, route, method, item, item[method], auth, free));
     }
   }
   if (!operations.length) throw new UserError("The spec parsed, but it has no operations under `paths`.");

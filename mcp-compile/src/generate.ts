@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RoutingReport } from "./ai/enrich.ts";
 import { slim } from "./schema.ts";
-import { type Api, type CompiledTool, type Dict, UserError } from "./types.ts";
+import { type Api, type CompiledTool, type Dict, type Tool, UserError } from "./types.ts";
 
 const TEMPLATE = fileURLToPath(new URL("../templates/server/", import.meta.url));
 /** Marks a directory as ours, so recompiling can replace it without --force. */
@@ -81,19 +81,20 @@ export async function writeProject(project: Project): Promise<void> {
   );
   await writeFile(path.join(dir, ".gitignore"), "node_modules/\n.env\n");
   const envNames = [...new Set(Object.values(auth).flatMap((scheme) => scheme.env))];
+  const optional = !tools.some(({ tool }) => needsCredentials(tool));
   await writeFile(
     path.join(dir, ".env.example"),
     [
       "# Copy to .env and fill in what you need. The server reads .env itself, so desktop apps pick it up too.",
-      ...envNames.map((env) => `${env}=`),
+      ...envNames.map((env) => (optional ? `# ${env}=  (optional)` : `${env}=`)),
       `# ${baseUrlEnv(slug)}=${api.baseUrl}`,
       "",
     ].join("\n"),
   );
-  await writeFile(path.join(dir, "README.md"), readme(project, name, envNames));
+  await writeFile(path.join(dir, "README.md"), readme(project, name, envNames, optional));
 }
 
-function readme({ dir, api, tools, routing, slug, aiDescriptions }: Project, name: string, envNames: string[]): string {
+function readme({ dir, api, tools, routing, slug, aiDescriptions }: Project, name: string, envNames: string[], optional: boolean): string {
   const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
   const config = { mcpServers: { [slug]: { command: "node", args: [path.join(path.resolve(dir), "src/index.js")] } } };
   return `# ${name}
@@ -107,7 +108,7 @@ npm install
 npm test          # every tool, against a mock of the API
 npm run inspect   # official MCP Inspector
 \`\`\`
-${envNames.length ? `\nCredentials go in \`.env\` (see \`.env.example\`): ${envNames.map((env) => `\`${env}\``).join(", ")}.\n` : ""}${api.baseUrl ? "" : `\nThe spec doesn't say where the API lives. Set \`${baseUrlEnv(slug)}\` in \`.env\`.\n`}
+${envNames.length ? `\n${optional ? "Optional credentials" : "Credentials"} go in \`.env\` (see \`.env.example\`): ${envNames.map((env) => `\`${env}\``).join(", ")}.\n` : ""}${api.baseUrl ? "" : `\nThe spec doesn't say where the API lives. Set \`${baseUrlEnv(slug)}\` in \`.env\`.\n`}
 To use it in Claude Desktop or Cursor, add this to the client's MCP config, or run \`mcp-compile install\`:
 
 \`\`\`json
@@ -123,6 +124,9 @@ ${tools.map(({ tool }) => `| \`${tool.name}\` | \`${cell(`${tool.request.method}
 Each tool is one file in \`tools/\`. Edit a description there, or delete a file to remove its tool.
 ${aiDescriptions ? "\nDescriptions were written by Claude from the API's docs. If you don't trust the source of those docs, read them before use.\n" : ""}${routing ? `\n## Routing check\n\nA fresh model saw only the tool descriptions and picked the intended tool for ${routing.correct} of ${routing.total} realistic requests.\n${routing.misses.length ? `\n${routing.misses.map((miss) => `- "${cell(miss.request)}" went to \`${miss.chose}\`, not \`${miss.expected}\``).join("\n")}\n` : ""}` : ""}`;
 }
+
+/** False when the API also accepts calls without credentials. */
+export const needsCredentials = (tool: Tool): boolean => tool.request.security.length > 0 && tool.request.security.every((ids) => ids.length > 0);
 
 /** Rough tokens the tool list costs in every conversation that has this server connected. */
 export function contextCost(tools: CompiledTool[]): number {

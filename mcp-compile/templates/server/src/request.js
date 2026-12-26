@@ -148,6 +148,6 @@ export function buildRequest(tool, args, api, env) {
     headers,
     body: body?.data,
     authHeaders,
-    missingEnv: ready ? [] : [...new Set(options.flat().map((scheme) => scheme.env[0]))],
+    missingEnv: ready?.length ? [] : [...new Set(options.flat().map((scheme) => scheme.env[0]))],
   };
 }

@@ -34,7 +34,7 @@ export interface Operation {
   params: Param[];
   body?: Body;
   response?: { status: number; contentType: string; schema?: Dict; example?: unknown };
-  /** Alternatives; each is a set of auth scheme ids that must be used together. Empty = no auth. */
+  /** Alternatives; each is a set of auth scheme ids that must be used together. Empty = no auth; a last `[]` = optional. */
   security: string[][];
   /** Constant headers the API requires on this call (from Postman collections). */
   headers: Record<string, string>;

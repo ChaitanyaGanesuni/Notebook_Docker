@@ -23,6 +23,8 @@ export async function ask(
 ): Promise<void> {
   const allowed = tools.filter((tool) => options.allowWrites || tool.annotations?.readOnlyHint).map((tool) => `mcp__api__${tool.name}`);
   const config = { mcpServers: { api: { ...launchCommand(dir), env: options.env ?? {} } } };
+  const style = "Your answer is shown as plain text: no Markdown, no tables. Keep it short.";
+  const blocked = "Tools that change data are blocked in this session. If the user asks for a change, look up what you can, then say briefly what you would have done.";
   const args = [
     "-p",
     "--output-format", "stream-json",
@@ -33,7 +35,7 @@ export async function ask(
     "--no-session-persistence",
     "--tools", "",
     "--permission-mode", "dontAsk",
-    ...(options.allowWrites ? [] : ["--append-system-prompt", "Tools that change data are blocked in this session. If the user asks for a change, look up what you can, then say briefly what you would have done."]),
+    "--append-system-prompt", options.allowWrites ? style : `${style} ${blocked}`,
     ...(allowed.length ? ["--allowed-tools", allowed.join(",")] : []),
     ...(options.model ? ["--model", options.model] : []),
   ];
@@ -52,8 +54,8 @@ export async function ask(
         if (block.type === "tool_use") onEvent({ type: "tool", name: String(block.name).replace("mcp__api__", ""), input: block.input });
         if (block.type === "tool_result") {
           const text = [block.content].flat().map((item: any) => (typeof item === "string" ? item : (item?.text ?? ""))).join("\n");
-          const blocked = block.is_error === true && text.startsWith("Permission to use ");
-          onEvent({ type: "result", isError: block.is_error === true, text: blocked ? "Blocked: this tool can change data." : text });
+          const refused = block.is_error === true && text.startsWith("Permission to use ");
+          onEvent({ type: "result", isError: block.is_error === true, text: refused ? "Blocked: this tool can change data." : text });
         }
       }
       if (event.type === "result") {

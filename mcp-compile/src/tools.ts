@@ -1,5 +1,5 @@
 import { AjvJsonSchemaValidator } from "@modelcontextprotocol/client/validators/ajv";
-import { requestSchema, responseSchema, sample, slim } from "./schema.ts";
+import { requestSchema, responseSchema, sample, slim, stepNote } from "./schema.ts";
 import { clip, snake } from "./text.ts";
 import type { Api, BodyBinding, CompiledTool, Dict, ExpectedRequest, Operation, ParamBinding, TestCase, Tool } from "./types.ts";
 
@@ -64,7 +64,7 @@ export function buildTool(api: Api, op: Operation, name: string): { tool: Tool; 
     const converted = requestSchema(api.doc, param.schema, 4000);
     loosened ||= converted.loosened;
     const arg = argName(param.name, param.in);
-    const description = param.description || converted.schema.description;
+    const description = param.description ? [param.description, stepNote(param.schema.multipleOf)].filter(Boolean).join(" ") : converted.schema.description;
     properties[arg] = { ...converted.schema, ...(description ? { description } : {}) };
     if (param.required) required.push(arg);
     const { style, explode, multiSegment } = param;
