@@ -103,6 +103,37 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **Then shorten.** What only repeats what the viewer already knows can go. Leave the full length to the one big picture.
 - Clips with such moves need `drawings: 30`, otherwise the move stutters.
 
+### Moving the camera
+
+Clip makers like to keep the camera calm. For a fight or a big reveal, bake the moves in yourself. `config/moves/shikari.yaml` holds all thirty
+of them for `config/films/shikari.yaml`:
+
+```bash
+python -m src.main move config/moves/shikari.yaml --clips my_clips            # writes my_clips/k_sword.mp4 and so on
+python -m src.main move config/moves/shikari.yaml --clips my_clips --only k_sword
+```
+
+```yaml
+moves:
+  - name: k_sword
+    clip: part3.mp4
+    time: [[0, 4.62], [0.42, 5.42], [1.05, 5.92], [1.4, 6.3]]        # second on screen, second of the clip
+    camera: [[0, 0.5, 0.36, 0.7, -4], [0.4, 0.5, 0.46, 0.9, 0], [1.4, 0.5, 0.42, 0.82, 3]]   # second, x, y, width, tilt
+    shake: [[0.4, 32, 0.55]]                                         # second, pixels, seconds until it is gone
+    flash: [[0.4, 0.45, [225, 245, 255]]]                            # second, strength, colour
+    drawings: 24
+```
+
+- **Let the time breathe.** Race up to the blow and slow down in it: here 0.8 s of the clip take 0.42 s, and the splinters fly in slow motion.
+  The clip may also run backwards. An arrow that flies away from the viewer then flies at them.
+- **Shake only on a hit**, exactly when it lands, and let the sound come from the same moment. A shake without a cause looks like a mistake.
+- **Tilt the camera in a fight and straighten it in a prayer.** Two to five degrees are enough. The tilt returns when the feelings do.
+- **One flight per shot, with a goal**: into the burning eye, up from the feet to the face, back from a small man to a god as high as the sky.
+- Below a width of about 0.45, a clip of 768 pixels becomes soft. Go there only for a moment, as the end of a move.
+- **Stop everything once.** After eight fast shots, one that is nearly still and nearly silent is the strongest of all.
+
+In the film file, use the new clips with `drawings: 30`.
+
 **What it costs.** The app itself costs nothing. Canva and Kling have their own limits and prices: Canva stops for a while when your AI
 allowance is used up, and Kling charges credits for every clip, also for a bad one. So test an idea with one clip before you make the rest.
 
@@ -111,8 +142,9 @@ allowance is used up, and Kling charges credits for every clip, also for a bad o
 A film file says what is seen and heard, and when. `config/films/nandanar.yaml` (moving),
 `config/films/kailash.yaml` (heroic), `config/films/upamanyu.yaml` (quiet, without a narrator),
 `config/films/kannappa.yaml` (starts with its climax, without a narrator), `config/films/neelkanth.yaml` (built around one
-entrance, without a narrator) and `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
-`ek_boond_45.yaml` is its short version with joined shots) are complete examples.
+entrance, without a narrator), `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
+`ek_boond_45.yaml` is its short version with joined shots) and `config/films/shikari.yaml` (a fight with a moving camera)
+are complete examples.
 
 ```yaml
 shots:
@@ -134,7 +166,8 @@ music:
 - `pitch: -2` makes a voice two semitones deeper without changing its length; `hall: [2.8, -9]` gives it an echo of 2.8 seconds at -9 dB.
 - `cards` shows a picture with a transparent background, such as the bundled `har_har_mahadev.png`:
   `{file: har_har_mahadev.png, shot: hold, at: 0.1, seconds: 1.7}`. Your own cards go into the clips folder (1080x1920 PNG).
-  `up: 0.4` moves a card up by 40% of the height, so that it does not cover a face.
+  `up: 0.4` moves a card up by 40% of the height, so that it does not cover a face. `har_har_mahadev_wide.png` leaves a gap in the middle for something
+  that stands between the words.
 - `at` counts from the beginning of the shot. If you make a shot longer, everything after it moves along.
 - `voice` is `narrator` or a character from `config/characters.json`. [Acted voices](studio_voices.md) must be installed, unless the line
   names a `recording`.

@@ -14,6 +14,7 @@ from src.film_cutter import load_film
 from src.hardware import detect_hardware
 from src.logging_setup import setup_logging
 from src.models import AssetKind, Job, JobConfig, JobStatus, Language, StoryCategory
+from src.moving_camera import bake, load_moves
 
 
 def environment_checks(app: App) -> list[tuple[str, bool | None, str]]:
@@ -132,6 +133,16 @@ def _cut(app: App, args: argparse.Namespace) -> int:
     return 0
 
 
+def _move(args: argparse.Namespace) -> int:
+    moves = load_moves(args.moves)
+    if unknown := set(args.only or ()) - {m.name for m in moves}:
+        raise InputError(f"There is no move called {', '.join(sorted(unknown))} in {args.moves.name}.")
+    for wanted in moves:
+        if not args.only or wanted.name in args.only:
+            print(f"{bake(wanted, args.clips, args.clips / f'{wanted.name}.mp4')} ({wanted.seconds:.2f} s)", flush=True)
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m src.main", description="Topic in, narrated mythology short out.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -167,6 +178,10 @@ def _parser() -> argparse.ArgumentParser:
     cut.add_argument("--clips", type=Path, required=True, help="folder with the clips, music and recordings the film file names")
     cut.add_argument("--output", type=Path, help="the finished MP4")
     cut.add_argument("--quality", choices=["draft", "preview", "final"], default="final")
+    move = commands.add_parser("move", help="bake camera flights, tilts, shakes and slow motion into your own clips")
+    move.add_argument("moves", type=Path, help="for example config/moves/shikari.yaml")
+    move.add_argument("--clips", type=Path, required=True, help="folder with the clips; the new ones are written there, too")
+    move.add_argument("--only", nargs="+", metavar="NAME", help="bake only these")
     voices = commands.add_parser("voices", help="list narration voices and their licences")
     voices.add_argument("--install", metavar="VOICE")
     commands.add_parser("wan-test", help="render a few Wan 2.1 frames to see whether this computer can")
@@ -201,6 +216,8 @@ def _run(app: App, args: argparse.Namespace) -> int:
             return _report(app, app.orchestrator.run(args.job_id, args.until))
         case "cut":
             return _cut(app, args)
+        case "move":
+            return _move(args)
         case "voices":
             return _voices(app, args)
         case "wan-test":

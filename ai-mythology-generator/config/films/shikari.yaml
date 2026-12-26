@@ -1,0 +1,161 @@
+# "शिकारी": Arjuna fights a stranger in the snow who turns out to be the one he prays to. 60 seconds, thirty shots, and the camera never rests.
+# All clips that begin with k_ are parts of six clips with camera flights, tilts, shakes, slow motion and one arrow that flies backwards:
+#   python -m src.main move config/moves/shikari.yaml --clips my_clips      (see "Moving the camera" in docs/own_clips.md)
+# How it holds the viewer: every shot of the first half answers the last one with a stronger blow, then everything stops dead (stop), the quiver is
+# empty, and the fight goes on without weapons. After the fall the question is "where are you?", and the garland gives the answer before a word is spoken.
+title: "शिकारी"
+language: hi
+source_type: traditional_retelling
+source_note: >-
+  Based on the Kirata chapters of the Mahabharata (Vana Parva 38-41): Arjuna prays to Shiva in the Himalayas; Shiva comes as a hunter, both shoot the same
+  boar, they fight, Arjuna's endless arrows run out, and the garland that he lays on a clay linga appears on the hunter's head. Here it hangs around the
+  hunter's neck. The few words that are spoken and the embrace at the end were written for this film.
+captions: {style: plain, size: 126, bottom: 640}
+shots:
+  # name, part of the clip, time on screen; the clips k_... hold camera moves and changes that join two shots
+  - {name: call, clip: k_call.mp4, start: 0, end: 2.733, look: clear, drawings: 30}
+  - {name: beast, clip: k_beast.mp4, start: 0, end: 1.7, look: clear, drawings: 30}
+  - {name: draw, clip: k_draw.mp4, start: 0, end: 1.5, look: clear, drawings: 30}
+  - {name: ride, clip: k_ride.mp4, start: 0, end: 1.533, look: clear, drawings: 30}
+  - {name: hit, clip: k_hit.mp4, start: 0, end: 1.333, look: clear, drawings: 30}
+  - {name: claim, clip: k_claim.mp4, start: 0, end: 1.267, look: clear, drawings: 30}
+  - {name: face, clip: k_face.mp4, start: 0, end: 2.267, look: clear, drawings: 30}
+  - {name: challenge, clip: k_challenge.mp4, start: 0, end: 1.6, look: clear, drawings: 30}
+  - {name: storm, clip: k_storm.mp4, start: 0, end: 1.133, look: clear, drawings: 30}
+  - {name: stop, clip: k_stop.mp4, start: 0, end: 2.3, look: clear, drawings: 30}
+  - {name: empty, clip: k_empty.mp4, start: 0, end: 1.133, look: clear, drawings: 30}
+  - {name: doubt, clip: k_doubt.mp4, start: 0, end: 0.733, look: clear, drawings: 30}
+  - {name: run, clip: k_run.mp4, start: 0, end: 1.3, look: clear, drawings: 30}
+  - {name: catch, clip: k_catch.mp4, start: 0, end: 1.333, look: clear, drawings: 30}
+  - {name: sword, clip: k_sword.mp4, start: 0, end: 1.4, look: clear, drawings: 30}
+  - {name: wrestle, clip: k_wrestle.mp4, start: 0, end: 1.467, look: clear, drawings: 30}
+  - {name: thrown, clip: k_thrown.mp4, start: 0, end: 1.467, look: clear, drawings: 30}
+  - {name: above, clip: k_down.mp4, start: 0, end: 2.3, look: clear, drawings: 30}
+  - {name: clay, clip: k_down.mp4, start: 2.3, end: 3.6, look: clear, drawings: 30}
+  - {name: gift, clip: k_gift.mp4, start: 0, end: 2.733, look: clear, drawings: 30}
+  - {name: gone, clip: k_gone.mp4, start: 0, end: 1.833, look: clear, drawings: 30}
+  - {name: here, clip: k_here.mp4, start: 0, end: 2.4, look: clear, drawings: 30}
+  - {name: knows, clip: k_knows.mp4, start: 0, end: 2.2, look: clear, drawings: 30}
+  - {name: change, clip: k_change.mp4, start: 0, end: 3.6, look: clear, drawings: 30}
+  - {name: giant, clip: k_giant.mp4, start: 0, end: 3.3, look: clear, drawings: 30}
+  - {name: foot, clip: k_foot.mp4, start: 0, end: 2.0, look: clear, drawings: 30}
+  - {name: hand, clip: k_hand.mp4, start: 0, end: 3.2, look: clear, drawings: 30}
+  - {name: embrace, clip: k_embrace.mp4, start: 0, end: 2.0, look: clear, drawings: 30}
+  - {name: arrow, clip: k_arrow.mp4, start: 0, end: 1.2, look: clear, drawings: 30}
+  - {name: last, clip: k_last.mp4, start: 0, end: 5.6, look: clear, drawings: 30}
+lines:
+  - {shot: call,      at: 0.25, voice: devotee, longest_pause: 3, db: 5, hall: [2.4, -12], text: "महादेव... एक बार आओ।", recording: voice/a1.wav}
+  - {shot: face,      at: 0.60, voice: sage, longest_pause: 3, db: 5, pitch: -1.5, hall: [1.6, -13], text: "ये शिकार मेरा है।", recording: voice/h1.wav}
+  - {shot: challenge, at: 0.28, voice: devotee, longest_pause: 3, db: 5, text: "कौन हो तुम?", recording: voice/a2.wav}
+  - {shot: gift,      at: 1.33, voice: devotee, longest_pause: 3, db: 5, text: "कहाँ हो... महादेव?", recording: voice/a3.wav}
+  - {shot: here,      at: 1.32, voice: shiva, longest_pause: 3, db: 5, pitch: -1.5, hall: [3.4, -8], text: "यहीं।", recording: voice/h2.wav}
+  - {shot: knows,     at: 0.88, voice: devotee, longest_pause: 3, db: 4, hall: [2.0, -13], text: "आप...!", recording: voice/a4.wav}
+  - {shot: hand,      at: 0.35, voice: shiva, longest_pause: 3, db: 5, pitch: -1.5, hall: [3.4, -8], text: "तूने बुलाया था...", recording: voice/s1.wav}
+  - {shot: hand,      at: 2.26, voice: shiva, longest_pause: 3, db: 5, pitch: -1.5, hall: [3.4, -8], text: "मैं आ गया।", recording: voice/s2.wav}
+sounds:
+  # many of these begin a little before the cut: the ear is in the next shot before the eye
+  - {sound: wind, shot: call, at: 0.0, db: 0, seconds: 30.5, loop: true, levels: [[call, 0, -20], [call, 0.8, -28], [beast, 0, -30], [face, 0, -26], [storm, 0, -40], [stop, 0.1, -40], [stop, 0.6, -24], [empty, 0, -28], [run, 0, -40], [thrown, 0.5, -40], [thrown, 0.9, -20], [above, 0.3, -13], [above, 1.6, -20], [above, 2.1, -12], [clay, 0.6, -40]]}
+  - {sound: heartbeat, shot: call, at: 0.0, db: -11, seconds: 2.6}
+  - {sound: riser, shot: call, at: 1.2, db: -8}
+  - {sound: beast_run, shot: beast, at: -1.5, db: 0, levels: [[call, 1.3, -26], [beast, 0, -8], [beast, 1.4, -4], [beast, 1.7, -14]]}
+  - {sound: boom, shot: beast, at: 0.0, db: -2}
+  - {sound: stone_break, shot: beast, at: 1.1, db: -10}
+  - {sound: whoosh, shot: draw, at: -0.12, db: -8}
+  - {sound: stone_grind, shot: draw, at: 0.1, db: -20, seconds: 1.0}
+  - {sound: bow_shot, shot: draw, at: 1.16, db: 0}
+  - {sound: arrow_ride, shot: ride, at: -0.15, db: -3, seconds: 2.1}
+  - {sound: whoosh, shot: ride, at: 0.75, db: -4}
+  - {sound: explosion, shot: hit, at: 0.48, db: -5}
+  - {sound: boom, shot: hit, at: 0.48, db: 2}
+  - {sound: hit, shot: hit, at: 0.48, db: -1}
+  - {sound: hit, shot: claim, at: 0.02, db: -5}
+  - {sound: step, shot: claim, at: 0.36, db: -5}
+  - {sound: gong, shot: face, at: 0.0, db: -13}
+  - {sound: rumble, shot: face, at: 0.0, db: 0, seconds: 5.0, loop: true, levels: [[face, 0, -22], [challenge, 0, -20], [storm, 0, -16], [storm, 1.1, -10]]}
+  - {sound: damru, shot: face, at: 0.05, db: -21, seconds: 2.0}
+  - {sound: heartbeat, shot: challenge, at: 0.0, db: -9, seconds: 1.5}
+  - {sound: stone_grind, shot: challenge, at: 1.0, db: -18, seconds: 0.6}
+  - {sound: arrow_rain, shot: storm, at: -0.1, db: 0, seconds: 1.32}
+  # every sound stops with the arrows
+  - {sound: boom, shot: stop, at: 0.02, db: 2}
+  - {sound: bowl, shot: stop, at: 0.12, db: -9}
+  - {sound: chimes, shot: stop, at: 0.35, db: -16}
+  - {sound: damru, shot: stop, at: 0.7, db: -25, seconds: 0.9}
+  - {sound: wood_clack, shot: stop, at: 1.86, db: -12}
+  - {sound: wood_clack, shot: stop, at: 1.98, db: -9}
+  - {sound: wood_clack, shot: stop, at: 2.13, db: -14}
+  - {sound: wood_clack, shot: empty, at: 0.08, db: -15}
+  - {sound: whoosh, shot: empty, at: 0.12, db: -18}
+  - {sound: heartbeat, shot: empty, at: 0.35, db: -5, seconds: 1.5}
+  - {sound: riser, shot: doubt, at: -0.5, db: -8}
+  - {sound: running, shot: run, at: 0.0, db: -8, seconds: 1.3}
+  - {sound: step, shot: run, at: 0.05, db: -9}
+  - {sound: step, shot: run, at: 0.6, db: -8}
+  - {sound: whoosh, shot: catch, at: -0.05, db: -5}
+  - {sound: hit, shot: catch, at: 0.16, db: 2}
+  - {sound: boom, shot: catch, at: 0.16, db: 2}
+  - {sound: whip, shot: catch, at: 1.0, db: -9}
+  - {sound: whoosh, shot: sword, at: 0.12, db: -3}
+  - {sound: blade_break, shot: sword, at: 0.39, db: 0}
+  - {sound: boom, shot: sword, at: 0.39, db: 0}
+  - {sound: hit, shot: wrestle, at: 0.08, db: -2}
+  - {sound: whoosh, shot: wrestle, at: 0.35, db: -10}
+  - {sound: step, shot: wrestle, at: 0.58, db: -5}
+  - {sound: step, shot: wrestle, at: 1.08, db: -5}
+  - {sound: whoosh, shot: thrown, at: 0.1, db: -3}
+  - {sound: snow_fall, shot: thrown, at: 0.5, db: 2}
+  - {sound: boom, shot: thrown, at: 0.5, db: 3}
+  - {sound: heartbeat, shot: above, at: 0.5, db: -13, seconds: 1.8}
+  - {sound: whoosh, shot: above, at: 1.75, db: -8}  # the camera falls down to him
+  - {sound: stone_grind, shot: clay, at: 0.0, db: -22, seconds: 0.5}
+  - {sound: hit, shot: clay, at: 0.27, db: -17}
+  - {sound: night_crickets, shot: clay, at: 0.0, db: 0, seconds: 7.0, loop: true, levels: [[clay, 0, -44], [clay, 1.0, -36], [gone, 0, -36], [here, 0, -50]]}
+  - {sound: fire, shot: clay, at: 0.0, db: 0, seconds: 8.2, loop: true, levels: [[clay, 0, -34], [gift, 0, -30], [gone, 0.5, -36], [here, 0.3, -24], [here, 2.0, -40]]}
+  - {sound: riser, shot: gone, at: -0.7, db: -12}
+  - {sound: chimes, shot: gone, at: 0.36, db: -7}
+  - {sound: whoosh, shot: gone, at: 0.6, db: -14}
+  - {sound: chimes, shot: gone, at: 1.1, db: -14}
+  - {sound: bowl, shot: here, at: 0.0, db: -12}
+  - {sound: damru, shot: here, at: 0.25, db: -20, seconds: 1.0}
+  - {sound: boom, shot: here, at: 1.34, db: -5}
+  - {sound: heartbeat, shot: knows, at: 0.15, db: -8, seconds: 2.0}
+  - {sound: riser, shot: change, at: 0.6, db: -8}
+  - {sound: chimes, shot: change, at: 0.1, db: -11}
+  - {sound: chimes, shot: change, at: 1.5, db: -9}
+  - {sound: rumble, shot: change, at: 0.0, db: 0, seconds: 7.0, loop: true, levels: [[change, 0, -34], [change, 2.0, -18], [change, 3.5, -10], [giant, 0.9, -6], [giant, 2.0, -14], [giant, 3.3, -40]]}
+  - {sound: bowl, shot: change, at: 2.55, db: -8}
+  - {sound: riser, shot: giant, at: -1.4, db: -6}
+  - {sound: whoosh, shot: giant, at: 0.2, db: -4}
+  - {sound: boom, shot: giant, at: 0.9, db: 4}
+  - {sound: gong, shot: giant, at: 0.9, db: -5}
+  - {sound: thunder, shot: giant, at: 0.85, db: -8, seconds: 2.4}
+  - {sound: shankh, shot: giant, at: 1.0, db: -9, seconds: 2.6}
+  - {sound: temple_bells, shot: giant, at: 1.1, db: -12, seconds: 2.6}
+  - {sound: wind, shot: foot, at: -0.4, db: 0, seconds: 12.0, loop: true, levels: [[foot, -0.4, -40], [foot, 0.4, -26], [hand, 0, -34], [embrace, 0, -30], [arrow, 0, -36], [last, 0.5, -22], [last, 3.0, -30]]}
+  - {sound: chimes, shot: foot, at: 0.2, db: -15}
+  - {sound: bowl, shot: hand, at: 0.0, db: -14}
+  - {sound: boom, shot: hand, at: 2.24, db: -9}
+  - {sound: heartbeat, shot: embrace, at: 0.3, db: -12, seconds: 1.6}
+  - {sound: chimes, shot: embrace, at: 0.5, db: -16}
+  - {sound: riser, shot: arrow, at: -0.6, db: -8}
+  - {sound: chimes, shot: arrow, at: 0.15, db: -9}
+  - {sound: whoosh, shot: last, at: -0.1, db: -4}
+  - {sound: boom, shot: last, at: 0.03, db: 2}
+  - {sound: shankh, shot: last, at: 0.5, db: -8, seconds: 3.6}
+  - {sound: temple_bells, shot: last, at: 1.6, db: -6}
+  - {sound: gong, shot: last, at: 2.0, db: -11}
+music:
+  # one key (D) from the first to the last second; the drums stop dead when the arrows stop, and again when he falls
+  - {file: tanpura.ogg, shot: call, at: 0.0, start: 0.0, seconds: 15.1, db: -13, fade_in: 0.3, fade_out: 0.1}
+  - {file: hunt.ogg, shot: beast, at: -0.02, start: 0.0, seconds: 8.1, db: 1, fade_in: 0.02, fade_out: 0.8}
+  - {file: demon_roar.ogg, shot: beast, at: 0.25, start: 0.0, seconds: 2.2, db: -2, fade_in: 0.02, fade_out: 0.5}
+  - {file: duel.ogg, shot: challenge, at: 0.0, start: 1.4, seconds: 2.75, db: 1, fade_in: 0.6, fade_out: 0.03}
+  - {file: clash.ogg, shot: run, at: -0.02, start: 0.0, seconds: 6.04, db: 2, fade_in: 0.02, fade_out: 0.04}
+  - {file: tanpura.ogg, shot: above, at: 0.4, start: 2.0, seconds: 32.5, db: -11, fade_in: 1.0, fade_out: 0.8}
+  - {file: lost.ogg, shot: above, at: 0.1, start: 2.3, seconds: 7.0, db: 5, fade_in: 0.4, fade_out: 1.2}
+  - {file: recognition.ogg, shot: here, at: -1.6, start: 16.2, seconds: 12.0, db: 1, fade_in: 1.0, fade_out: 0.9}  # grows until he stands as high as the sky
+  - {file: noble.ogg, shot: giant, at: 0.4, start: 7.7, seconds: 4.4, db: 1, fade_in: 0.5, fade_out: 1.4}
+  - {file: father.ogg, shot: foot, at: -0.2, start: 5.6, seconds: 7.9, db: 4, fade_in: 0.6, fade_out: 0.8}
+  - {file: finale.ogg, shot: last, at: -0.45, start: 12.2, seconds: 6.05, db: 3, fade_in: 0.4, fade_out: 0.5}  # its last chord is the end of the film
+cards:
+  - {file: har_har_mahadev_wide.png, shot: last, at: 2.4, seconds: 3.2, fade: 0.5, up: 0.02}

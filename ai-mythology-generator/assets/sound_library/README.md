@@ -1,1 +1,1 @@
-Mixed from recordings that their authors released as CC0 (public domain) on Freesound. `library.json` names each source. `night_crickets`, `plate`, `damru`, `shankh`, `drop`, `waterfall` and `stream` were calculated for this project.
+Mixed from recordings that their authors released as CC0 (public domain) on Freesound. `library.json` names each source. `night_crickets`, `plate`, `damru`, `shankh`, `drop`, `waterfall`, `stream`, `bow_shot`, `arrow_ride`, `arrow_rain`, `blade_break`, `snow_fall`, `hit` and `beast_run` were calculated for this project.

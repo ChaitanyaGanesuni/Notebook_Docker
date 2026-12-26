@@ -222,5 +222,54 @@
     "licence": "CC0 1.0 (public domain)",
     "title": "Small stream made of many tiny drops",
     "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "bow_shot": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Bow shot: the string snaps and the arrow is gone",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "arrow_ride": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Arrow in flight, heard from right beside it",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "arrow_rain": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Hundreds of arrows pass over",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "blade_break": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "A sword bursts like glass",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "snow_fall": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "A body falls into deep snow",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "hit": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Arrow hits wood or ground",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "beast_run": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "A huge animal gallops nearer",
+    "source": "Calculated for this project from sine tones and noise; no recording was used"
   }
 }

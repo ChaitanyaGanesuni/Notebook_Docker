@@ -13,7 +13,7 @@ tools.
   seconds of video on a 4-core computer.
 - **Drawn placeholders** for the other stories, labelled as such by the app. You can also upload your own picture for any shot, or use AI
   pictures if you have an NVIDIA graphics card.
-- **Your own clips** from Canva, Kling or a phone, cut into a finished short with acted voices, music, real sounds and captions.
+- **Your own clips** from Canva, Kling or a phone, cut into a finished short with camera moves, acted voices, music, real sounds and captions.
   See [docs/own_clips.md](docs/own_clips.md).
 
 ## Install
