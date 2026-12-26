@@ -54,7 +54,7 @@ export function createStart({ onBuild, onOpen, eager }) {
     fill: (source) => (link.value = source),
     async refresh() {
       const { recent: servers = [] } = await api("/api/start").then((response) => response.json(), () => ({}));
-      recent.replaceChildren(...(servers.length ? [h("h2", {}, "Built here before"), h("div", {}, servers.map((server, index) => arrive(h("button", { type: "button", title: server.dir, onclick: () => onOpen(server.dir) }, h("b", {}, server.title), h("span", {}, count(server.tools, "tool"))), { delay: index * 60 })))] : []));
+      recent.replaceChildren(...(servers.length ? [h("h2", {}, "Built here before"), h("div", {}, servers.map((server, index) => arrive(h("button", { type: "button", title: server.dir, onclick: () => onOpen(server.dir) }, h("b", {}, server.title), h("span", {}, servers.filter((other) => other.title === server.title).length > 1 ? server.dir : count(server.tools, "tool"))), { delay: index * 60 })))] : []));
     },
   };
 }
