@@ -104,6 +104,16 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **Then shorten.** What only repeats what the viewer already knows can go. Leave the full length to the one big picture.
 - Clips with such moves need `drawings: 30`, otherwise the move stutters.
 
+### Telling a story in parts
+
+One story can be two or three shorts of 30 to 40 seconds. `config/films/rudraksha_1.yaml` and `rudraksha_2.yaml` show it with the clips of one film:
+
+- **Cut at the highest tension, not at a pause.** Part 1 stops with the third eye open and the arrow on the string.
+- **End with a question that the viewer cannot answer.** "Will he win?" is weak, because everybody knows. "After this arrow, Mahadev wept. Why?" is strong.
+- **Total silence for half a second, then the question** on the beat of a heart. Limit ringing sounds with `seconds`, otherwise they fill the silence.
+- **Each part must work alone.** Many people see part 2 first. Begin with the challenge, the answer and the last picture of part 1, in at most eight seconds.
+- **Say which part it is**: `bhag_1.png`, `bhag_2.png` and `bhag_3.png` in `assets/cards` stand small at the top for the first two seconds.
+
 ### Moving the camera
 
 Clip makers like to keep the camera calm. For a fight or a big reveal, bake the moves in yourself. `config/moves/shikari.yaml` holds all thirty
@@ -149,7 +159,8 @@ A film file says what is seen and heard, and when. `config/films/nandanar.yaml` 
 `config/films/kannappa.yaml` (starts with its climax, without a narrator), `config/films/neelkanth.yaml` (built around one
 entrance, without a narrator), `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
 `ek_boond_45.yaml` is its short version with joined shots), `config/films/shikari.yaml` (a fight with a moving camera) and
-`config/films/rudraksha.yaml` (a war in the first half, a tear in the second, one join after the other) are complete examples.
+`config/films/rudraksha.yaml` (a war in the first half, a tear in the second, one join after the other; `rudraksha_1.yaml` and `rudraksha_2.yaml`
+tell it in two parts) are complete examples.
 
 ```yaml
 shots:

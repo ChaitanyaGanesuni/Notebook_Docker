@@ -1,0 +1,103 @@
+# "रुद्राक्ष", part 1 of 2 (34 seconds): the cities fall, he wakes, the king laughs, the third eye opens. Then it goes dark, and the question for part 2 appears.
+# The whole story in one film is config/films/rudraksha.yaml; the clips k_... are the same (config/moves/rudraksha.yaml).
+# k_dark is made by hand from the last picture of k_third: everything goes black, only the three eyes glow on and beat with the heart.
+title: रुद्राक्ष, भाग 1
+language: hi
+source_type: traditional_retelling
+source_note: 'Based on the legend of the three flying cities (Tripura) and of the first Rudraksha in the Shiva Purana and the Rudraksha-Jabala Upanishad: the cities can only be destroyed by one arrow in the one moment when they stand in a line; the gods build a chariot with the sun and the moon as wheels, Mount Meru is the bow; the bead grows out of a tear of Shiva. The lords of the cities were devotees of Shiva. The small girl and the few words that are spoken were written for this film.'
+captions: {style: plain, size: 126, bottom: 640}
+shots:
+- {name: fall, clip: k_fall.mp4, start: 0, end: 2.133, look: clear, drawings: 30}
+- {name: girl, clip: k_girl.mp4, start: 0, end: 2.033, look: clear, drawings: 30}
+- {name: eye, clip: k_eye.mp4, start: 0, end: 0.967, look: clear, drawings: 30}
+- {name: wake, clip: k_wake.mp4, start: 0, end: 1.2, look: clear, drawings: 30}
+- {name: rise, clip: k_rise.mp4, start: 0, end: 1.733, look: clear, drawings: 30}
+- {name: palm, clip: k_palm.mp4, start: 0, end: 2.333, look: clear, drawings: 30}
+- {name: look, clip: k_look.mp4, start: 0, end: 1.733, look: clear, drawings: 30}
+- {name: king, clip: k_king.mp4, start: 0, end: 3.5, look: clear, drawings: 30}
+- {name: one, clip: k_one.mp4, start: 0, end: 2.467, look: clear, drawings: 30}
+- {name: wheels, clip: k_wheels.mp4, start: 0, end: 1.933, look: clear, drawings: 30}
+- {name: bow, clip: k_bow.mp4, start: 0, end: 1.667, look: clear, drawings: 30}
+- {name: charge, clip: k_charge.mp4, start: 0, end: 1.933, look: clear, drawings: 30}
+- {name: wait, clip: k_wait.mp4, start: 0, end: 1.667, look: clear, drawings: 30}
+- {name: line, clip: k_line.mp4, start: 0, end: 2.633, look: clear, drawings: 30}
+- {name: third, clip: k_third.mp4, start: 0, end: 2.6, look: clear, drawings: 30}
+- {name: dark, clip: k_dark.mp4, start: 0, end: 3.6, look: clear, drawings: 30}
+lines:
+- {shot: girl, at: 0.76, voice: child, longest_pause: 3, db: 8, hall: [2.4, -12], text: महादेव!, recording: voice/g1.wav}
+- {shot: king, at: 0.03, voice: king, longest_pause: 3, db: 4, hall: [1.8, -13], text: 'तीन नगर... और एक बाण? असंभव!', recording: voice/k1.wav}
+- {shot: one, at: 0.4, voice: shiva, longest_pause: 3, db: 8, pitch: -1.5, hall: [3.0, -11], text: एक ही... काफ़ी है।, recording: voice/s1.wav}
+sounds:
+- {sound: boom, shot: fall, at: 0.0, db: 1, seconds: 3.2}
+- {sound: whoosh, shot: fall, at: 0.05, db: -4}
+- {sound: fire, shot: fall, at: 0.0, db: 0, seconds: 12.2, loop: true, levels: [[fall, 0, -12], [girl, 0, -20], [eye, 0, -40], [rise, 0, -26], [palm, 0, -20], [look, 0, -30]]}
+- {sound: explosion, shot: fall, at: 0.55, db: -8, seconds: 2.2}
+- {sound: whoosh, shot: fall, at: 1.35, db: -3}
+- {sound: explosion, shot: girl, at: -0.12, db: -4, seconds: 1.9}
+- {sound: stone_break, shot: girl, at: 0.1, db: -12, seconds: 1.6}
+- {sound: heartbeat, shot: eye, at: 0.05, db: -5, seconds: 1.6}
+- {sound: drop, shot: eye, at: 0.55, db: -10}
+- {sound: bowl, shot: eye, at: 0.1, db: -15}
+- {sound: stone_break, shot: wake, at: 0.0, db: -6, seconds: 1.4}
+- {sound: chimes, shot: wake, at: 0.05, db: -12}
+- {sound: riser, shot: wake, at: -0.88, db: -4, start: 1.1}
+- {sound: boom, shot: wake, at: 0.62, db: 3}
+- {sound: gong, shot: wake, at: 0.62, db: -8}
+- {sound: explosion, shot: rise, at: 0.0, db: -4, seconds: 1.9}
+- {sound: rumble, shot: rise, at: 0.0, db: 0, seconds: 5.8, loop: true, levels: [[rise, 0, -8], [palm, 0.8, -8], [look, 0.6, -18]]}
+- {sound: shankh, shot: rise, at: 0.1, db: -10, seconds: 1.9}
+- {sound: whoosh, shot: rise, at: 1.2, db: -4}
+- {sound: explosion, shot: palm, at: 0.68, db: 0, seconds: 3.0}
+- {sound: boom, shot: palm, at: 0.68, db: 4, seconds: 3.4}
+- {sound: stone_break, shot: palm, at: 0.74, db: -4}
+- {sound: hit, shot: palm, at: 0.68, db: 0}
+- {sound: gong, shot: look, at: 1.0, db: -12}
+- {sound: whoosh, shot: king, at: -0.15, db: -8}
+- {sound: wind, shot: king, at: 0.0, db: 0, seconds: 8.5, loop: true, levels: [[king, 0, -24], [one, 0, -30], [wheels, 0, -24], [bow, 1.5, -36]]}
+- {sound: heartbeat, shot: one, at: 0.0, db: -14, seconds: 0.5}
+- {sound: riser, shot: one, at: 1.7, db: -5, start: 1.38}
+- {sound: whoosh, shot: wheels, at: 0.1, db: -5}
+- {sound: gong, shot: wheels, at: 0.45, db: -6}
+- {sound: boom, shot: wheels, at: 0.45, db: 2}
+- {sound: stone_grind, shot: wheels, at: 0.45, db: -14, seconds: 0.7}
+- {sound: bowl, shot: wheels, at: 1.05, db: -7}
+- {sound: boom, shot: wheels, at: 1.05, db: 0}
+- {sound: stone_grind, shot: bow, at: 0.0, db: -14, seconds: 0.8}
+- {sound: hit, shot: bow, at: 0.35, db: -4}
+- {sound: whip, shot: bow, at: 0.75, db: -12}
+- {sound: chimes, shot: bow, at: 0.35, db: -14}
+- {sound: beast_run, shot: charge, at: -0.35, db: -2, seconds: 2.4}
+- {sound: whoosh, shot: charge, at: 1.25, db: -2}
+- {sound: thunder, shot: charge, at: 0.0, db: -10, seconds: 1.8}
+- {sound: explosion, shot: wait, at: 0.0, db: -5, seconds: 2.2}
+- {sound: arrow_rain, shot: wait, at: 0.0, db: -8, seconds: 1.6}
+- {sound: explosion, shot: wait, at: 0.55, db: -7, seconds: 1.8}
+- {sound: explosion, shot: wait, at: 1.15, db: -6, seconds: 1.3}
+- {sound: rumble, shot: line, at: 0.0, db: 0, seconds: 1.3, loop: true, levels: [[line, 0, -10], [line, 0.8, -16], [line, 1.15, -50]]}
+- {sound: stone_grind, shot: line, at: 0.15, db: -12, seconds: 0.9}
+- {sound: flame_out, shot: line, at: 0.7, db: -8, seconds: 0.8}
+- {sound: chimes, shot: line, at: 1.6, db: -14}
+- {sound: heartbeat, shot: line, at: 1.85, db: -13, seconds: 2.4}
+- {sound: stone_grind, shot: third, at: 0.1, db: -18, seconds: 1.2}
+- {sound: fire, shot: third, at: 0.6, db: 0, seconds: 2.0, loop: true, levels: [[third, 0.6, -36], [third, 1.4, -18], [third, 2.55, -8]]}
+- {sound: riser, shot: third, at: 0.1, db: -3, start: 1.24}
+- {sound: boom, shot: third, at: 1.46, db: 3, seconds: 1.12}
+- {sound: gong, shot: third, at: 1.46, db: -7, seconds: 1.12}
+- {sound: shankh, shot: third, at: 1.5, db: -9, seconds: 1.1}
+- {sound: riser, shot: third, at: 1.5, db: -5, start: 1.5, seconds: 1.1}
+- {sound: heartbeat, shot: dark, at: 0.45, db: 0, seconds: 2.75}
+- {sound: boom, shot: dark, at: 2.35, db: 2, seconds: 1.2}
+- {sound: gong, shot: dark, at: 2.35, db: -9, seconds: 1.2}
+music:
+- {file: doom.ogg, shot: fall, at: 0.0, start: 13.83, seconds: 5.2, db: 0, fade_in: 0.01, fade_out: 0.6}
+- {file: doom.ogg, shot: rise, at: 0.0, start: 0.0, seconds: 5.85, db: 1, fade_in: 0.01, fade_out: 0.5}
+- {file: doom.ogg, shot: king, at: -0.4, start: 5.4, seconds: 3.95, db: -7, fade_in: 0.4, fade_out: 0.3}
+- {file: tanpura.ogg, shot: king, at: 0.0, start: 0.0, seconds: 6.3, db: -13, fade_in: 1.0, fade_out: 0.4}
+- {file: cosmos.ogg, shot: wheels, at: 0.0, start: 0.0, seconds: 3.75, db: 3, fade_in: 0.01, fade_out: 0.2}
+- {file: chariot.ogg, shot: charge, at: 0.0, start: 0.0, seconds: 4.55, db: 3, fade_in: 0.01, fade_out: 0.25}
+- {file: tanpura.ogg, shot: line, at: 1.3, start: 2.0, seconds: 3.6, db: -21, fade_in: 0.6, fade_out: 0.4}
+- {file: doom.ogg, shot: third, at: 1.46, start: 16.86, seconds: 1.14, db: 2, fade_in: 0.01, fade_out: 0.02}
+cards:
+- {file: bhag_1.png, shot: fall, at: 0, seconds: 2.0, fade: 0.15}
+- {file: phir_ro_pade.png, shot: dark, at: 0.42, seconds: 1.8, fade: 0.25}
+- {file: kyon_bhag_2.png, shot: dark, at: 2.33, seconds: 1.27, fade: 0.1}
