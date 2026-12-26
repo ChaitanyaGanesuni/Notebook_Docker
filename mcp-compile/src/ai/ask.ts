@@ -4,6 +4,8 @@ import { ClaudeError, type ClaudeOptions, runClaude } from "./claude.ts";
 
 export interface AskEvent {
   type: "tool" | "result" | "answer";
+  /** Pairs a result with its call; Claude often makes several at once. */
+  id?: string;
   name?: string;
   input?: Dict;
   isError?: boolean;
@@ -51,11 +53,11 @@ export async function ask(
       }
       const blocks: Dict[] = Array.isArray(event.message?.content) ? event.message.content : [];
       for (const block of blocks) {
-        if (block.type === "tool_use") onEvent({ type: "tool", name: String(block.name).replace("mcp__api__", ""), input: block.input });
+        if (block.type === "tool_use") onEvent({ type: "tool", id: block.id, name: String(block.name).replace("mcp__api__", ""), input: block.input });
         if (block.type === "tool_result") {
           const text = [block.content].flat().map((item: any) => (typeof item === "string" ? item : (item?.text ?? ""))).join("\n");
           const refused = block.is_error === true && text.startsWith("Permission to use ");
-          onEvent({ type: "result", isError: block.is_error === true, text: refused ? "Blocked: this tool can change data." : text });
+          onEvent({ type: "result", id: block.tool_use_id, isError: block.is_error === true, text: refused ? "Blocked: this tool can change data." : text });
         }
       }
       if (event.type === "result") {

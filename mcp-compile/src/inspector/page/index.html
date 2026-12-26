@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP inspector</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232451f5' d='M0 0h7.5v7.5H0z'/%3E%3Cpath fill='%2300805a' d='M8.5 0H16v7.5H8.5z'/%3E%3Cpath fill='%23ffb000' d='M0 8.5h7.5V16H0z'/%3E%3Cpath fill='%23d92b27' d='M8.5 8.5H16V16H8.5z'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="mark" id="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <strong class="service" id="service">mcp-compile</strong>
+  <nav class="tabs" id="tabs" aria-label="Views" hidden>
+    <button type="button" data-view="tools">Tools</button>
+    <button type="button" data-view="ask">Ask Claude</button>
+    <button type="button" data-view="build">Build</button>
+  </nav>
+  <div class="bar-end" id="bar-end" hidden>
+    <button type="button" class="quiet" id="open-palette" aria-label="Search tools and actions"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.4 10.4 14 14"/></svg><span>Search</span><kbd id="palette-key">Ctrl K</kbd></button>
+    <div class="switch" role="group" aria-label="Where calls go">
+      <button type="button" data-mode="live" title="Call the real API">Live</button>
+      <button type="button" data-mode="mock" title="Answer with generated sample data, without credentials">Mock</button>
+    </div>
+    <button type="button" class="solid" id="open-connect">Connect</button>
+  </div>
+</header>
+<div id="view" class="view"></div>
+<div id="toasts" class="toasts" role="status"></div>
+<dialog id="palette" class="palette" aria-label="Search tools and actions"></dialog>
+<dialog id="connect" class="connect" aria-labelledby="connect-title"></dialog>
+<noscript>The inspector needs JavaScript.</noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

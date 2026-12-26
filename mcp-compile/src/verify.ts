@@ -1,12 +1,14 @@
 import { spawn } from "cross-spawn";
+import { createInterface } from "node:readline";
 import { UserError } from "./types.ts";
 
-function run(command: string, args: string[], cwd: string): Promise<{ code: number | null; output: string }> {
+function run(command: string, args: string[], cwd: string, onLine?: (line: string) => void): Promise<{ code: number | null; output: string }> {
   return new Promise((resolve, reject) => {
     // Inheriting a parent test runner's context makes nested `node --test` report nothing.
     const { NODE_TEST_CONTEXT: _, ...env } = process.env;
     const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
     let output = "";
+    if (onLine) createInterface({ input: child.stdout! }).on("line", onLine);
     child.stdout!.on("data", (chunk) => (output += chunk));
     child.stderr!.on("data", (chunk) => (output += chunk));
     child.on("error", reject);
@@ -25,8 +27,12 @@ export interface TestRun {
   output: string;
 }
 
-export async function runTests(dir: string): Promise<TestRun> {
-  const { code, output } = await run(process.execPath, ["--test", "--test-reporter=tap", "test/tools.test.js"], dir);
+export async function runTests(dir: string, onTest?: (name: string, ok: boolean) => void): Promise<TestRun> {
+  const onLine = (line: string) => {
+    const [, not, name] = /^\s*(not )?ok \d+ - (.+)$/.exec(line) ?? [];
+    if (name && !name.endsWith(".test.js")) onTest?.(name, !not);
+  };
+  const { code, output } = await run(process.execPath, ["--test", "--test-reporter=tap", "test/tools.test.js"], dir, onLine);
   const count = (label: string) => Number(new RegExp(`^# ${label} (\\d+)$`, "m").exec(output)?.[1] ?? 0);
   const [passed, failed] = [count("pass"), count("fail")];
   // A crash before any test runs exits non-zero with nothing counted.

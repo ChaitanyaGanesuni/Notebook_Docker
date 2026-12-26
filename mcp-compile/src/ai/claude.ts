@@ -1,3 +1,4 @@
+import type { ChildProcess } from "node:child_process";
 import { tmpdir } from "node:os";
 import { spawn } from "cross-spawn"; // plain spawn can't run npm's .cmd shims on Windows
 import type { Dict } from "../types.ts";
@@ -13,12 +14,18 @@ export class ClaudeError extends Error {}
 /** Totals across a compile, for the final report. */
 export const usage = { calls: 0, costUsd: 0 };
 
+/** Claude must not outlive us: it would carry on spending the user's quota with nobody to read the answer. */
+const running = new Set<ChildProcess>();
+process.on("exit", () => running.forEach((child) => child.kill()));
+
 export function runClaude(args: string[], stdin: string, options: { timeoutMs: number; cwd?: string; onLine?: (line: string) => void }): Promise<string> {
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.CLAUDE_BIN || "claude", args, {
       cwd: options.cwd ?? tmpdir(), // away from the user's project, so its CLAUDE.md can't steer the output
       stdio: ["pipe", "pipe", "pipe"],
     });
+    running.add(child);
+    child.on("exit", () => running.delete(child));
     let stdout = "";
     let stderr = "";
     let pending = "";

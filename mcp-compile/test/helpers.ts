@@ -23,7 +23,7 @@ export function tempDir(): string {
   return dir;
 }
 
-export const quiet: Reporter & { warnings: string[] } = { warnings: [], start() {}, update() {}, done() {}, warn(message) { this.warnings.push(message); } };
+export const quiet: Reporter & { warnings: string[] } = { warnings: [], start() {}, update() {}, done() {}, emit() {}, warn(message) { this.warnings.push(message); } };
 
 export async function load(name: string) {
   const warnings: string[] = [];

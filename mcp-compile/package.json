@@ -12,7 +12,7 @@
     "templates"
   ],
   "scripts": {
-    "build": "tsc && node -e \"fs.cpSync('src/inspector/index.html','dist/inspector/index.html')\"",
+    "build": "tsc && node -e \"fs.cpSync('src/inspector/page','dist/inspector/page',{recursive:true})\"",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.ts\"",

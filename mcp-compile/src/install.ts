@@ -45,6 +45,16 @@ export async function addToConfig(file: string, name: string, dir: string, force
   await rename(`${file}.tmp`, file);
 }
 
+/** Whether a client's config already launches this server. Claude Code keeps its own, so it's never known here. */
+export async function isInstalled(client: ClientName, name: string, dir: string): Promise<boolean> {
+  if (client === "claude-code") return false;
+  try {
+    return JSON.parse(await readFile(configPath(client), "utf8")).mcpServers?.[name]?.args?.[0] === launchCommand(dir).args[0];
+  } catch {
+    return false;
+  }
+}
+
 export async function installClient(client: ClientName, name: string, dir: string, force: boolean): Promise<string> {
   if (client === "claude-code") {
     const { command, args } = launchCommand(dir);

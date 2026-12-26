@@ -17,6 +17,8 @@ mcp-compile https://raw.githubusercontent.com/github/rest-api-description/main/d
 Compiled in 38.7s
 ```
 
+While it runs, a browser page shows the same thing as a picture: every endpoint is a tile, the ones Claude picks fly out and become tools, and descriptions, routing checks and test results land on them as they happen.
+
 ## Install
 
 Needs Node 20.17+ and [Claude Code](https://code.claude.com/docs) signed in. Without Claude Code it still works, using the docs' own wording.
@@ -78,7 +80,14 @@ There is no build step, and the only runtime dependency is the official MCP SDK.
 
 **Tests** call each tool through a real MCP client and compare the HTTP request with one worked out separately from the spec. They prove requests match the docs; they can't prove the docs match the API.
 
-**The inspector** shows exactly what an agent sees, runs tools live or against sample data, and lets you ask Claude a question to watch which tools it picks. Claude can only use read-only tools there.
+**The inspector** shows exactly what an agent sees. Colour always means the HTTP method.
+
+- *Tools*: the description Claude wrote beside the one from the docs, the exact request as you fill in arguments, and live or sample runs. A live run that changes data needs a second click.
+- *Ask Claude*: ask a question and watch which tools it calls and how long each takes. It can only use read-only tools here.
+- *Build*: replay the compile in about 15 seconds. Long waits are shortened, and the page says so.
+- *Connect*: add the server to Claude Desktop, Cursor or Claude Code.
+
+`Ctrl K` (or `⌘K`) finds anything, `/` filters tools and `Ctrl Enter` runs one. It follows your system's dark mode and reduced-motion settings. `--no-open` stops the browser opening by itself, and `--no-inspect` turns the page off.
 
 **The routing check** has a fresh model read only the descriptions and choose a tool for realistic requests. Treat it as a smoke test for tools that overlap. In A/B runs on GitHub and Stripe (40 to 60 tools), the specs' own text already scored 98 to 100%, and Claude's descriptions scored the same.
 
@@ -112,4 +121,6 @@ npm run typecheck
 npm run dev -- <source> [options]
 ```
 
-`src/compile.ts` is the pipeline: load (`src/load`) → choose and describe (`src/ai`) → build tools (`src/tools.ts`, `src/schema.ts`) → write (`src/generate.ts`) → test (`src/verify.ts`). The generated server's code is in `templates/server`.
+`src/compile.ts` is the pipeline: load (`src/load`) → choose and describe (`src/ai`) → build tools (`src/tools.ts`, `src/schema.ts`) → write (`src/generate.ts`) → test (`src/verify.ts`). The generated server's code is in `templates/server`. Each stage also emits events (`src/events.ts`), and both the terminal picture (`src/ui.ts`) and the build page (`src/inspector/page/stage.js`) are drawn from those. The page is plain HTML, CSS and JavaScript with no build step.
+
+The inspector bundles the Archivo and Martian Mono typefaces under the SIL Open Font License; the licences are beside them in `src/inspector/page/fonts`.

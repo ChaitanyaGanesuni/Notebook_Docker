@@ -3,16 +3,18 @@ import http from "node:http";
 import { parseArgs } from "node:util";
 import { ask } from "./ai/ask.ts";
 import { compile, type CompileResult } from "./compile.ts";
+import { recorder, saveBuild } from "./events.ts";
 import { needsCredentials, readProject } from "./generate.ts";
 import { CLIENTS, installClient, parseClients } from "./install.ts";
-import { startInspector } from "./inspector/server.ts";
+import { type Inspector, startInspector } from "./inspector/server.ts";
+import { openBrowser } from "./open.ts";
 import { UserError } from "./types.ts";
-import { createReporter, paint, seconds } from "./ui.ts";
+import { createReporter, paint, seconds, tile } from "./ui.ts";
 
 const HELP = `mcp-compile: any API's docs in, a tested MCP server out
 
 Usage
-  mcp-compile <source> [options]              Compile a server, test it, open the inspector
+  mcp-compile <source> [options]              Compile and test a server, and watch it in the browser
   mcp-compile inspect <dir>                   Reopen the inspector for a compiled server
   mcp-compile ask <dir> "<question>"          Let Claude Code answer using only that server
   mcp-compile install <dir> <client>[,...]    Register it with ${CLIENTS.join(", ")}
@@ -32,7 +34,8 @@ Options
       --model <model>     Claude model to use (default: your Claude Code setting)
       --no-ai             Use the docs' own wording; don't call Claude Code
       --no-routing-check  Skip testing whether Claude picks the right tools
-      --no-inspect        Don't open the inspector afterwards
+      --no-inspect        Don't start the inspector
+      --no-open           Start it, but don't open a browser
       --allow-writes      ask: also allow tools that change data
       --port <n>          Inspector port (default: 6280, or the next free one)
       --force             Replace a server compiled earlier, or an existing client entry
@@ -58,6 +61,7 @@ function parse() {
         ai: { type: "boolean", default: true },
         "routing-check": { type: "boolean", default: true },
         inspect: { type: "boolean" },
+        open: { type: "boolean", default: true },
         "allow-writes": { type: "boolean", default: false },
         port: { type: "string", default: "6280" },
         force: { type: "boolean", default: false },
@@ -87,7 +91,7 @@ const print = (text = "") => process.stderr.write(`${text}\n`);
 
 function summarize(result: CompileResult, elapsed: number): void {
   print();
-  for (const { tool } of result.tools.slice(0, 12)) print(`  ${paint("cyan", tool.name.padEnd(40))} ${tool.title}`);
+  for (const { tool } of result.tools.slice(0, 12)) print(`  ${tile(tool.request.method)} ${tool.name.padEnd(40)} ${paint("dim", tool.title)}`);
   if (result.tools.length > 12) print(paint("dim", `  … and ${result.tools.length - 12} more`));
   for (const miss of result.routing?.misses ?? []) print(`  ${paint("yellow", "~")} "${miss.request}" went to ${miss.chose}, not ${miss.expected}`);
   const cost = result.costUsd ? `, $${result.costUsd.toFixed(2)} of Claude usage at API prices` : "";
@@ -95,7 +99,13 @@ function summarize(result: CompileResult, elapsed: number): void {
   if (result.tools.some(({ tool }) => needsCredentials(tool))) print(`  Credentials: copy .env.example to .env there and fill it in`);
 }
 
+/** Exit through `process.exit`, so the cursor comes back and any Claude we started stops too. */
+const interrupted = () => process.exit(130);
+const terminated = () => process.exit(143);
+
 async function main(): Promise<void> {
+  process.once("SIGINT", interrupted);
+  process.once("SIGTERM", terminated);
   const { values, positionals } = parse();
   const [command, ...rest] = positionals;
   if (values.help || !command) {
@@ -106,15 +116,23 @@ async function main(): Promise<void> {
   // Honours HTTPS_PROXY on the Node versions that have it; our Node 22 typings don't.
   (http as { setGlobalProxyFromEnv?: () => void }).setGlobalProxyFromEnv?.();
   const port = integer("port", values.port, 1, 65_535);
-  const inspect = async (dir: string) => {
-    const inspector = await startInspector({ dir, port, model: values.model });
+  const browse = (url: string) => {
+    if (values.open && process.stdout.isTTY) openBrowser(url);
+  };
+  const keepRunning = async (inspector: Inspector) => {
     print(`\nInspector: ${paint("underline", inspector.url)}\n${paint("dim", "Ctrl+C to stop")}`);
+    // From here the inspector handles signals, closing the servers it runs.
+    process.off("SIGINT", interrupted);
+    process.off("SIGTERM", terminated);
     await inspector.closed;
+    process.exit();
   };
 
   if (command === "inspect") {
     if (rest.length !== 1) throw new UserError("Usage: mcp-compile inspect <dir>");
-    return inspect(rest[0]!);
+    const inspector = await startInspector({ dir: rest[0]!, port, model: values.model });
+    browse(inspector.url);
+    return keepRunning(inspector);
   }
   if (command === "install") {
     if (rest.length !== 2) throw new UserError(`Usage: mcp-compile install <dir> <${CLIENTS.join("|")}>[,...]`);
@@ -137,7 +155,15 @@ async function main(): Promise<void> {
   const clients = values.install === undefined ? [] : parseClients(values.install); // fail on a typo before the work, not after
   if (values["base-url"] !== undefined && !/^https?:\/\//.test(values["base-url"])) throw new UserError("--base-url must start with http:// or https://");
   const started = performance.now();
-  const reporter = createReporter();
+  // Don't leave a server running in CI unless asked to.
+  const inspector = (values.inspect ?? process.stdout.isTTY) ? await startInspector({ port, model: values.model }) : undefined;
+  if (inspector) print(`${paint("dim", "Watch it build:")} ${paint("underline", inspector.url)}\n`);
+  const terminal = createReporter();
+  const reporter = recorder(terminal, (event) => {
+    inspector?.publish(event);
+    // Only once there's something to watch: a mistyped URL shouldn't pop up a browser tab.
+    if (event.type === "read" && inspector) browse(inspector.url);
+  });
   let result: CompileResult;
   try {
     result = await compile(
@@ -158,14 +184,20 @@ async function main(): Promise<void> {
       },
       reporter,
     );
+  } catch (error) {
+    reporter.emit({ type: "failed", message: (error as Error).message });
+    await inspector?.close();
+    throw error;
   } finally {
-    reporter.stop();
+    terminal.stop();
   }
+  await saveBuild(result.dir, reporter.events);
   summarize(result, performance.now() - started);
   for (const client of clients) print(`${paint("green", "✓")} ${await installClient(client, result.slug.replace(/_/g, "-"), result.dir, values.force)}`);
-  // Don't leave a server running in CI unless asked to.
-  if (values.inspect ?? process.stdout.isTTY) await inspect(result.dir);
-  else print(`\nTry it:  mcp-compile inspect ${result.dir}`);
+  if (inspector) {
+    await inspector.attach(result.dir);
+    await keepRunning(inspector);
+  } else print(`\nTry it:  mcp-compile inspect ${result.dir}`);
 }
 
 main().catch((error: Error) => {

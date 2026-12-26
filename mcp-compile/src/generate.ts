@@ -79,7 +79,7 @@ export async function writeProject(project: Project): Promise<void> {
       devDependencies: { "@modelcontextprotocol/client": "^2.6.0" },
     }),
   );
-  await writeFile(path.join(dir, ".gitignore"), "node_modules/\n.env\n");
+  await writeFile(path.join(dir, ".gitignore"), "node_modules/\n.env\n.mcp-compile/\n");
   const envNames = [...new Set(Object.values(auth).flatMap((scheme) => scheme.env))];
   const optional = !tools.some(({ tool }) => needsCredentials(tool));
   await writeFile(

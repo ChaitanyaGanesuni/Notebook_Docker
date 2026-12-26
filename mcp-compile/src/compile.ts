@@ -1,6 +1,7 @@
 import path from "node:path";
 import { ClaudeError, type ClaudeOptions, usage } from "./ai/claude.ts";
 import { checkRouting, describeTools, planWithAi, planWithoutAi, type Plan, type RoutingReport, writeRequests } from "./ai/enrich.ts";
+import type { BuildEvent, EndpointRow } from "./events.ts";
 import { checkTarget, contextCost, serverName, writeProject } from "./generate.ts";
 import { loadApi } from "./load/index.ts";
 import { type Filters, filterOperations } from "./select.ts";
@@ -28,6 +29,8 @@ export interface Reporter {
   update(detail: string): void;
   done(detail: string): void;
   warn(message: string): void;
+  /** Structured detail for anything richer than a line of text. */
+  emit(event: BuildEvent): void;
 }
 
 export interface CompileResult {
@@ -51,12 +54,22 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
   };
   if (options.out) await checkTarget(options.out, options.force);
 
+  const steps = ["Read the API", "Choose tools", ...(options.ai ? ["Write descriptions", ...(options.routingCheck ? ["Check routing"] : [])] : []), "Generate and test"];
+  report.emit({ type: "start", source: options.source, steps, ai: options.ai });
   report.start("Read the API");
   const { api, kind } = await loadApi(options.source, { slug: wantedSlug, claude, warn: report.warn, progress: report.update });
   if (options.baseUrl) api.baseUrl = options.baseUrl.replace(/\/+$/, "");
   const operations = filterOperations(api.operations, options);
   if (!operations.length) throw new UserError(`None of the ${api.operations.length} operations match your filters.`);
   report.done(`${kind}, ${api.title}, ${api.operations.length} endpoints${operations.length < api.operations.length ? ` (${operations.length} after filters)` : ""}`);
+
+  const kept = new Set(operations);
+  // Same-tag endpoints side by side, so the picture of the API shows its parts.
+  const order = new Map<string, number>();
+  for (const op of api.operations) if (!order.has(op.tag)) order.set(op.tag, order.size);
+  const pictured = [...api.operations].sort((a, b) => order.get(a.tag)! - order.get(b.tag)!);
+  const endpoints = pictured.map((op): EndpointRow => [op.method, op.path, op.tag, kept.has(op) ? 1 : 0]);
+  report.emit({ type: "read", title: api.title, kind, baseUrl: api.baseUrl, endpoints });
 
   report.start("Choose tools");
   const planOptions = { goal: options.goal, maxTools: options.maxTools, slug: wantedSlug };
@@ -76,6 +89,9 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
   }
   const built = plan.chosen.map(({ op, name }) => ({ op, ...buildTool(api, op, name) }));
 
+  const position = new Map(pictured.map((op, index) => [op, index]));
+  report.emit({ type: "chosen", slug, tools: built.map(({ op, tool }) => ({ name: tool.name, title: tool.title, endpoint: position.get(op)!, spec: tool.description })) });
+
   let routing: RoutingReport | undefined;
   let examples = new Map<string, Record<string, unknown>>();
   let described = 0;
@@ -84,7 +100,13 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
     report.start("Write descriptions");
     // The routing requests come from the docs, not from our descriptions, so the two can run side by side.
     const requests = options.routingCheck ? writeRequests(built, settings).catch((error: Error) => error) : undefined;
-    const { descriptions, failures } = await describeTools(api, built, settings, (done) => report.update(`${done}/${built.length}`));
+    void requests?.then((written) => {
+      if (!(written instanceof Error)) report.emit({ type: "requests", requests: written });
+    });
+    const { descriptions, failures } = await describeTools(api, built, settings, (done, written) => {
+      report.emit({ type: "described", tools: written });
+      report.update(`${done}/${built.length}`);
+    });
     for (const { tool } of built) {
       const written = descriptions.get(tool.name);
       if (!written) continue;
@@ -106,6 +128,7 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
         report.warn(`Routing check failed: ${checked.message}`);
       } else {
         routing = checked;
+        report.emit({ type: "routed", misses: routing.misses });
         report.done(`Claude picked the right tool for ${routing.correct} of ${routing.total} realistic requests`);
       }
     }
@@ -123,11 +146,14 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
   report.update("npm install");
   await installDependencies(dir);
   report.update("running tests");
-  const tests = await runTests(dir);
+  const perTool = tools.map(({ tool, cases }) => [tool.name, cases.length + (tool.inputSchema.required?.length ? 1 : 0)]);
+  report.emit({ type: "testing", perTool: Object.fromEntries(perTool) });
+  const tests = await runTests(dir, (name, ok) => report.emit({ type: "tested", name, ok }));
   if (tests.failed) {
     throw new UserError(`${tests.failed} generated tests failed (${tests.passed} passed). The server is in ${dir}, but don't trust the tools below:\n${describeFailures(tests.output)}`);
   }
   report.done(`${tests.passed} tests passed, ~${(contextCost(tools) / 1000).toFixed(1)}k tokens of tool definitions`);
+  report.emit({ type: "done", tests: tests.passed, costUsd: usage.costUsd });
   return { dir, slug, tools, tests, routing, costUsd: usage.costUsd };
 }
 

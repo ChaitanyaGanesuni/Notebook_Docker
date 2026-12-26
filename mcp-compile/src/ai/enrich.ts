@@ -140,7 +140,7 @@ export async function describeTools(
   api: Api,
   items: { op: Operation; tool: Tool }[],
   claude: ClaudeOptions,
-  onProgress: (done: number) => void,
+  onProgress: (done: number, written: { name: string; title: string; description: string }[]) => void,
 ): Promise<{ descriptions: Map<string, Description>; failures: string[] }> {
   const catalog = items.map(({ op, tool }) => `- ${tool.name}: ${clip(op.summary, 90)}`).join("\n");
   const names = new Set(items.map(({ tool }) => tool.name));
@@ -160,17 +160,21 @@ Write for that agent:
   let done = 0;
 
   await pool(batches, 6, async (batch) => {
+    const finished: { name: string; title: string; description: string }[] = [];
     const prompt = `Every tool in the server, for telling siblings apart:\n${catalog}\n\nDescribe these ${batch.length}:\n\n${batch.map(({ op, tool }) => brief(api, op, tool)).join("\n\n")}`;
     try {
       const answer = await askClaude<{ tools: Described[] }>(system, prompt, DESCRIBE_SCHEMA, claude);
       for (const { tool } of batch) {
         const written = answer.tools.find((item) => item.tool === tool.name);
-        if (written) descriptions.set(tool.name, compose(tool, written, names));
+        if (!written) continue;
+        const composed = compose(tool, written, names);
+        descriptions.set(tool.name, composed);
+        finished.push({ name: tool.name, title: composed.title || tool.title, description: composed.description });
       }
     } catch (error) {
       failures.push((error as Error).message);
     }
-    onProgress((done += batch.length));
+    onProgress((done += batch.length), finished);
   });
   return { descriptions, failures };
 }

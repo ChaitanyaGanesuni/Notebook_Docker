@@ -3,18 +3,26 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { pathToFileURL } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { ask } from "../ai/ask.ts";
+import { loadBuild, type Stamped } from "../events.ts";
 import { readProject } from "../generate.ts";
-import { launchCommand } from "../install.ts";
+import { CLIENTS, type ClientName, installClient, isInstalled, launchCommand } from "../install.ts";
 import { type Dict, UserError } from "../types.ts";
 
-const PAGE = fileURLToPath(new URL("./index.html", import.meta.url));
+/** The page's own files. Nothing here is secret, so they load without the token; everything under /api needs it. */
+const PAGE = new URL("./page/", import.meta.url);
+const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", woff2: "font/woff2" };
+const FILES = new Set(["style.css", "app.js", "dom.js", "stage.js", "mosaic.js", "workbench.js", "json.js", "ask.js", "palette.js", "fonts/archivo.woff2", "fonts/martian-mono.woff2"]);
 
 export interface Inspector {
   url: string;
+  /** Show a build as it happens. */
+  publish(event: Stamped): void;
+  /** Serve a finished project: its tools become callable, and pages watching the build are told. */
+  attach(dir: string): Promise<void>;
   close(): Promise<void>;
   /** Resolves when the inspector stops. */
   closed: Promise<void>;
@@ -68,13 +76,39 @@ async function readJson(request: IncomingMessage): Promise<Dict> {
   return JSON.parse(text);
 }
 
-export async function startInspector({ dir, port, model }: { dir: string; port: number; model?: string }): Promise<Inspector> {
+interface Project {
+  dir: string;
+  api: Dict;
+  tools: Dict[];
+  fixtures: Map<string, Dict>;
+  build: Stamped[];
+  mock: Server;
+  mockEnv: Record<string, string>;
+  clients: { live: Client; mock: Client };
+  /** The generated server's own request builder, so the preview can't disagree with what gets sent. */
+  buildRequest: (tool: Dict, args: Dict, api: Dict, env: Dict) => { url: URL; method: string; body: unknown; missingEnv: string[] };
+}
+
+async function open(dir: string): Promise<Project> {
   const { api, tools, fixtures } = await readProject(dir);
   if (!existsSync(path.join(dir, "node_modules"))) throw new UserError(`Run npm install in ${dir} first.`);
-
   const mock = createMockApi(tools, fixtures);
   const mockEnv = { [api.baseUrlEnv]: `http://127.0.0.1:${await listen(mock, 0)}` };
-  const clients: Record<string, Client> = { live: await connect(dir, {}), mock: await connect(dir, mockEnv) };
+  const [live, mocked, build, { buildRequest }] = await Promise.all([
+    connect(dir, {}),
+    connect(dir, mockEnv),
+    loadBuild(dir),
+    import(pathToFileURL(path.resolve(dir, "src/request.js")).href),
+  ]);
+  return { dir, api, tools, fixtures, build, mock, mockEnv, clients: { live, mock: mocked }, buildRequest };
+}
+
+/** With `dir`, inspects a compiled server. Without, waits for `attach` and shows the build until then. */
+export async function startInspector({ dir, port, model }: { dir?: string; port: number; model?: string }): Promise<Inspector> {
+  let project = dir === undefined ? undefined : await open(dir);
+  const history: Stamped[] = [];
+  const watchers = new Set<(event: Dict) => void>();
+  const tell = (event: Dict) => watchers.forEach((watcher) => watcher(event));
 
   // The page can call the API with the user's credentials, so other sites and other local users must not reach
   // it: every request needs this token, and the Host check stops DNS rebinding.
@@ -90,43 +124,94 @@ export async function startInspector({ dir, port, model }: { dir: string; port: 
       const url = new URL(request.url ?? "/", "http://localhost");
       const { port: actual } = server.address() as { port: number };
       if (![`127.0.0.1:${actual}`, `localhost:${actual}`].includes(request.headers.host ?? "")) return send(403, { error: "Unexpected Host header." });
-      if (request.method === "GET" && url.pathname === "/") {
-        if (!authorized(url.searchParams.get("token"))) return send(403, { error: "Open the full URL printed in the terminal, including the token." });
+      const file = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+      if (request.method === "GET" && (file === "index.html" || FILES.has(file))) {
+        if (file === "index.html" && !authorized(url.searchParams.get("token"))) return send(403, { error: "Open the full URL printed in the terminal, including the token." });
+        const content = await readFile(new URL(file, PAGE));
         response.writeHead(200, {
-          "content-type": "text/html; charset=utf-8",
+          "content-type": TYPES[file.split(".").pop()!]!,
           "cache-control": "no-store",
           "referrer-policy": "no-referrer",
-          "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:",
+          "x-content-type-options": "nosniff",
+          "content-security-policy": "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         });
-        return response.end(await readFile(PAGE));
+        return response.end(content);
       }
       if (!authorized(request.headers["x-inspector-token"]?.toString() ?? null)) return send(403, { error: "Missing token." });
 
+      const lines = () => {
+        response.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
+        return (event: Dict) => void response.write(`${JSON.stringify(event)}\n`);
+      };
+
+      if (request.method === "GET" && url.pathname === "/api/events") {
+        const write = lines();
+        history.forEach(write);
+        write({ type: "caught-up" });
+        if (project) return void response.end();
+        const watcher = (event: Dict) => {
+          write(event);
+          if (event.type !== "ready" && event.type !== "failed") return;
+          watchers.delete(watcher);
+          response.end();
+        };
+        watchers.add(watcher);
+        return void response.on("close", () => watchers.delete(watcher));
+      }
+      if (!project && url.pathname === "/api/server") return send(200, { building: true });
+      if (!project) return send(409, { error: "Still building.", building: true });
+      const { dir, api, tools, fixtures, clients, mockEnv, build, buildRequest } = project;
+      const clientName = api.name.replace(/-mcp-server$/, "");
+
       if (request.method === "GET" && url.pathname === "/api/server") {
-        const listed = await clients.live!.listTools();
+        const listed = await clients.live.listTools();
         return send(200, {
           title: api.title,
           name: api.name,
           baseUrl: process.env[api.baseUrlEnv] || api.baseUrl,
-          instructions: clients.live!.getInstructions(),
+          instructions: clients.live.getInstructions(),
+          build,
+          config: { mcpServers: { [clientName]: launchCommand(dir) } },
+          connected: Object.fromEntries(await Promise.all(CLIENTS.map(async (client) => [client, await isInstalled(client, clientName, dir)]))),
           tools: listed.tools.map((tool) => {
             const source = tools.find((item) => item.name === tool.name);
             return { ...tool, method: source?.request.method, path: source?.request.path, example: fixtures.get(tool.name)?.cases?.[0]?.args ?? {} };
           }),
         });
       }
+      if (request.method === "POST" && url.pathname === "/api/preview") {
+        const { name, arguments: args } = await readJson(request);
+        const tool = tools.find((item) => item.name === name);
+        if (!tool) return send(404, { error: "No such tool." });
+        try {
+          // No credentials in the environment we pass, so none can reach the page.
+          const { url: target, method, body, missingEnv } = buildRequest(tool, args, api, { [api.baseUrlEnv]: process.env[api.baseUrlEnv] });
+          return send(200, { method, url: target.href, body: typeof body === "string" ? body : body ? "(form or file upload)" : undefined, credentials: missingEnv });
+        } catch (error) {
+          return send(200, { problem: (error as Error).message });
+        }
+      }
+      if (request.method === "POST" && url.pathname === "/api/connect") {
+        const { client } = await readJson(request);
+        if (!CLIENTS.includes(client)) return send(400, { error: "Unknown client." });
+        try {
+          return send(200, { message: await installClient(client as ClientName, clientName, dir, false) });
+        } catch (error) {
+          return send(200, { error: (error as Error).message });
+        }
+      }
       if (request.method === "POST" && url.pathname === "/api/call") {
         const { mode, name, arguments: args } = await readJson(request);
         const started = performance.now();
-        const result = await clients[mode === "mock" ? "mock" : "live"]!.callTool({ name, arguments: args });
+        const result = await clients[mode === "mock" ? "mock" : "live"].callTool({ name, arguments: args });
         return send(200, { result, ms: Math.round(performance.now() - started) });
       }
       if (request.method === "POST" && url.pathname === "/api/ask") {
         const { mode, question } = await readJson(request);
-        response.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
-        const write = (event: Dict) => response.write(`${JSON.stringify(event)}\n`);
+        const write = lines();
+        const started = performance.now();
         try {
-          await ask(dir, String(question), tools, { model, env: mode === "mock" ? mockEnv : {} }, (event) => write({ ...event }));
+          await ask(dir, String(question), tools, { model, env: mode === "mock" ? mockEnv : {} }, (event) => write({ ...event, at: Math.round(performance.now() - started) }));
         } catch (error) {
           write({ type: "error", text: (error as Error).message });
         }
@@ -154,12 +239,29 @@ export async function startInspector({ dir, port, model }: { dir: string; port: 
     process.off("SIGTERM", close);
     server.closeAllConnections();
     server.close();
-    mock.closeAllConnections();
-    mock.close();
-    await Promise.allSettled(Object.values(clients).map((client) => client.close()));
+    project?.mock.closeAllConnections();
+    project?.mock.close();
+    await Promise.allSettled(Object.values(project?.clients ?? {}).map((client) => client.close()));
     finish();
   };
-  process.once("SIGINT", close);
-  process.once("SIGTERM", close);
-  return { url: `http://127.0.0.1:${actual}/?token=${token}`, close, closed };
+  // Until there's a project, Ctrl+C should simply stop the build.
+  const handleSignals = () => {
+    process.once("SIGINT", close);
+    process.once("SIGTERM", close);
+  };
+  if (project) handleSignals();
+  return {
+    url: `http://127.0.0.1:${actual}/?token=${token}`,
+    publish(event) {
+      history.push(event);
+      tell(event);
+    },
+    async attach(built) {
+      project = await open(built);
+      handleSignals();
+      tell({ type: "ready" });
+    },
+    close,
+    closed,
+  };
 }
