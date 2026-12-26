@@ -49,7 +49,7 @@ jobs:
           - part: interfaces
             files: tests/test_comfyui.py tests/test_wan.py tests/test_dashboard.py tests/test_main.py
           - part: film
-            files: tests/test_film_look.py tests/test_film_cutter.py
+            files: tests/test_film_look.py tests/test_film_cutter.py tests/test_moving_camera.py
     name: test (${{ matrix.part }})
     steps:
       - uses: actions/checkout@v4
