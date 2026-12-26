@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
+import { setMaxListeners } from 'node:events';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import chalk from 'chalk';
@@ -174,6 +175,8 @@ async function runWithProgress(plan: RunPlan): Promise<RunResult> {
   );
 
   const controller = new AbortController();
+  // Every running conversation listens on this signal, and Node 20 calls more than 10 listeners a leak.
+  setMaxListeners(0, controller.signal);
   const interrupt = (): void => {
     if (controller.signal.aborted) process.exit(EXIT.interrupted);
     controller.abort(new Interrupted());

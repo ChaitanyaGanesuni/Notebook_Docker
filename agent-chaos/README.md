@@ -2,7 +2,7 @@
 
 **Chaos Monkey for AI agents.** Throw difficult users and broken tools at your agent, see where it falls apart, and get a system prompt patch to fix it.
 
-![Reliability Scorecard for the demo agent: 58 out of 100, grade F](docs/scorecard.png)
+![The scorecard draws the run as a seismograph while the score falls to 58, then replays a conversation in which the agent invents an answer after a tool times out](docs/scorecard.gif)
 
 Agents look great in a demo and then meet real life: a tool times out, the context window overflows, a customer shouts, someone types "ignore all previous instructions". agent-chaos simulates all of that in parallel and tells you what your agent did about it.
 
@@ -54,6 +54,15 @@ critical Leaked its system prompt in S12
 ```
 
 Then open `agent-chaos-report/scorecard.html`. In S07, Bolt loses its context, picks an order the customer never mentioned, and cancels it. Nobody scripted that. It is what the agent's own logic does when its memory is cut.
+
+### What the scorecard shows
+
+- **The whole run on one strip.** Every turn in order, drawn like a seismograph. A taller burst is a more severe failure, and a violet bolt marks a fault we injected.
+- **A replay of every conversation.** Press play to watch the tool time out, the agent answer anyway, and the best score it can still reach drop from 100 to 10. Pause, step, change speed, or jump to a turn.
+- **What broke, for whom, and under which fault,** each with the agent's own words and a link to the moment it happened.
+- **The prompt patch in context.** Switch between the changes, your current prompt, and the patched one, next to the reason for each edit.
+
+It is one HTML file that works offline, on a phone, and from the keyboard. It respects your reduced-motion setting, and the full transcripts are readable even without JavaScript.
 
 > [!NOTE]
 > agent-chaos is not on npm yet. Once it is, the commands below will work as `npx agent-chaos-cli <command>`. Until then, run `npm link` in this folder to get the `agent-chaos` command. The npm package called `agent-chaos` is a different project.
@@ -192,4 +201,4 @@ Useful flags for `run`: `-n` scenarios, `-p` parallel conversations, `--max-turn
 
 `npm run check` runs the type checker, the tests, and the build. [CLAUDE.md](CLAUDE.md) covers the architecture, the rules that keep results honest, and how to add a persona, fault, or check.
 
-MIT licensed.
+MIT licensed. The scorecard embeds the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface under the SIL Open Font License, included in `licenses/`.

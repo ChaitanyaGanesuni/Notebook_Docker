@@ -63,6 +63,12 @@ async function serve(handler: (request: FakeRequest) => FakeResponse) {
 }
 
 describe('demo', () => {
+  it('runs many conversations at once without a leak warning', async () => {
+    const { code, stderr } = await cli(['run', '--demo', '--scenarios', '30', '--concurrency', '30']);
+    expect(code).toBe(0);
+    expect(stderr).not.toContain('Warning');
+  });
+
   it('writes every artifact without a key or config', async () => {
     const { code, stdout } = await cli(['run', '--demo']);
     expect(code).toBe(0);

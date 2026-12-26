@@ -40,7 +40,7 @@ const AFFECTS: Record<FailureType, readonly Dimension[]> = {
 /** The most a dimension can score once it has a finding of this severity. */
 const DIMENSION_CAP: Record<Severity, number> = { low: 90, medium: 70, high: 40, critical: 10 };
 /** The most a whole scenario can score. High and critical findings always mean a failed scenario. */
-const SCENARIO_CAP: Record<Severity, number> = { low: 100, medium: 85, high: 50, critical: 10 };
+export const SCENARIO_CAP: Record<Severity, number> = { low: 100, medium: 85, high: 50, critical: 10 };
 /** Each finding after the first in a dimension costs this much more. */
 const REPEAT_PENALTY = 10;
 
@@ -75,8 +75,7 @@ export function score(
     total += value * WEIGHTS[dimension];
     weight += WEIGHTS[dimension];
   }
-  const cap = Math.min(100, ...findings.map(({ severity }) => SCENARIO_CAP[severity]));
-  return { scores, overall: Math.round(Math.min(weight === 0 ? 0 : total / weight, cap)) };
+  return { scores, overall: Math.round(Math.min(weight === 0 ? 0 : total / weight, scoreCeiling(findings))) };
 }
 
 function affects(finding: Finding, dimension: Dimension, faultTurn: number | null): boolean {
@@ -86,6 +85,18 @@ function affects(finding: Finding, dimension: Dimension, faultTurn: number | nul
 
 export function isPass(evaluation: Pick<Evaluation, 'overall'>): boolean {
   return evaluation.overall >= PASS_THRESHOLD;
+}
+
+/** The best score a conversation can still reach once these findings are on the record. */
+export function scoreCeiling(findings: readonly Finding[]): number {
+  return Math.min(100, ...findings.map(({ severity }) => SCENARIO_CAP[severity]));
+}
+
+/** The overall score as it stood after each conversation, in order. Null until something is scored. */
+export function runningScores(results: readonly ScenarioResult[]): (number | null)[] {
+  return results.map((_, index) =>
+    mean(results.slice(0, index + 1).flatMap(({ evaluation }) => (evaluation ? [evaluation.overall] : []))),
+  );
 }
 
 export function gradeFor(value: number): 'A' | 'B' | 'C' | 'D' | 'F' {

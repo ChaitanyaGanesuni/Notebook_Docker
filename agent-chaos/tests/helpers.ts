@@ -1,3 +1,4 @@
+import { setMaxListeners } from 'node:events';
 import { createServer, type IncomingHttpHeaders } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { ChatModel, ChatReply, ChatRequest } from '../src/llm/client.js';
@@ -13,6 +14,7 @@ import {
 } from '../src/types.js';
 
 export const never = new AbortController().signal;
+setMaxListeners(0, never);
 
 export function profile(overrides: Partial<AgentProfile> = {}): AgentProfile {
   return AgentProfileSchema.parse({ name: 'Test agent', description: 'Helps people with their orders.', ...overrides });

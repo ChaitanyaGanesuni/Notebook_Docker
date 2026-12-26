@@ -18,7 +18,7 @@ CLI that stress-tests AI agents with simulated users and injected faults, scores
 3. `chaos/faultInjector.ts` delivers one planned fault per conversation and records whether it landed.
 4. `evaluator/checks.ts` finds provable failures, `judge.ts` adds LLM findings, and `scoring.ts` turns both into numbers.
 5. `evaluator/patcher.ts` turns failures into prompt edits and computes the diff.
-6. `reporter/*` renders the `RunResult`. Reporters never compute scores.
+6. `reporter/*` renders the `RunResult`. Reporters never compute scores. `reporter/htmlReport.ts` assembles the page from `reporter/html/*`.
 
 `src/types.ts` owns the domain model. Define a Zod schema there first and infer the type from it.
 
@@ -35,14 +35,22 @@ CLI that stress-tests AI agents with simulated users and injected faults, scores
 ## Security
 
 - Transcripts are untrusted. In HTML, interpolate only through the `html` tag. In the terminal, use `sanitizeForTerminal`. In judge prompts, keep them inside the random fence.
-- The scorecard loads nothing external, and its CSP allows only our script hash.
+- The scorecard loads nothing external, and its CSP allows only our two script hashes. In `html/script.ts`, write text with `textContent`, never `innerHTML`.
 - Keys come from the environment. Config stores variable names, and keys must never reach `RunResult`, logs, or error messages.
 - `--demo` never touches the network.
 
+## The scorecard
+
+- The server renders everything, including every transcript. The script only hides, reveals, and moves it, so the page must stay readable with JavaScript off.
+- Animation shows what happened: the pen, the falling score ceiling, a tool call that hangs. Do not add decoration. Every animation ends in the page's resting state, and `still` (reduced motion) must skip it.
+- Warm colors only mean severity, violet only means a fault we injected, and neither appears without an icon, a label, or a height that says the same.
+- `html/font.ts` is a generated subset of Archivo. Its license is in `licenses/`.
+- Tests cannot see layout. After a visual change, open a demo report at desktop and phone width, and play one conversation.
+
 ## Extending
 
-- Fault: add it to `FAULT_KINDS`, then `faultInjector.ts`, each adapter's `supports`, and `LABELS`.
-- Persona: add it to `PERSONA_IDS`, then `personas.ts` and `FITTING_PERSONAS`. `style` must leave identifiers intact.
+- Fault: add it to `FAULT_KINDS`, then `faultInjector.ts`, each adapter's `supports`, `LABELS`, and `FAULT_ABOUT` in `htmlReport.ts`.
+- Persona: add it to `PERSONA_IDS`, then `personas.ts`, `FITTING_PERSONAS`, and `FACES` in `html/markup.ts`. `style` must leave identifiers intact.
 - Failure type: add it to `FAILURE_TYPES`, then `LABELS`, `AFFECTS` in `scoring.ts`, and `GUARDRAILS` in `patcher.ts`.
 - Changing the shape of `RunResult` breaks `agent-chaos report` for old files, so bump `schemaVersion`.
 
