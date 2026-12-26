@@ -8,8 +8,10 @@ import json
 import os
 import tempfile
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Executor, ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
+from multiprocessing import get_context
 from pathlib import Path
 from typing import Literal, Self
 
@@ -272,9 +274,9 @@ class FilmCutter:
             if shot.end > info.duration + 0.1:
                 raise InputError(f"Shot '{shot.name}' needs {shot.clip} up to {shot.end:.1f} s, but the clip is only {info.duration:.1f} s long.")
 
-    def picture(self, shot: FilmShot, frames: int, folder: Path, size: tuple[int, int]) -> Path:
+    def picture(self, shot: FilmShot, frames: int, folder: Path, size: tuple[int, int], painters: Executor | None = None) -> Path:
         """One shot in its final size and length, kept for the next time. In-between pictures are calculated, so that slow motion and
-        24 fps clips run smoothly."""
+        24 fps clips run smoothly. The look is painted by one of the `painters`, if there are any."""
         clip, (width, height) = self._file(folder, shot.clip), size
         about = clip.stat()
         key = fingerprint(PICTURE_VERSION, clip.name, about.st_size, about.st_mtime_ns, shot.model_dump(exclude={"name"}), frames, self.fps, size)
@@ -286,7 +288,8 @@ class FilmCutter:
         start, end, restyled = shot.start, shot.end, target.with_suffix(".look.mp4")
         if shot.look or shot.camera or shot.drawings or shot.light != 1:
             slowed = (shot.seconds or shot.footage) / shot.footage
-            restyle_clip(clip, start, end, restyled, shot.look, shot.camera, shot.drawings * slowed if shot.drawings else None, shot.light, size)
+            order = (clip, start, end, restyled, shot.look, shot.camera, shot.drawings * slowed if shot.drawings else None, shot.light, size)
+            painters.submit(restyle_clip, *order).result() if painters else restyle_clip(*order)
             clip, start, end = restyled, 0.0, shot.footage
         smooth = [f"fps={self.fps}" if shot.drawings else f"minterpolate=fps={self.fps}:mi_mode=mci:mc_mode=aobmc:vsbmc=1:scd=none"]
         larger = (probe(clip).height or height) < height
@@ -417,8 +420,11 @@ class FilmCutter:
             on_progress(0.4, "Sound")
             write_wav(work / "mix.wav", self.soundtrack(film, timeline, speech, folder), self.rate)
             loudness = self.music._master(work / "mix.wav", work / "sound.wav", timeline.duration)
-            with ThreadPoolExecutor(os.cpu_count() or 1) as pool:
-                jobs = [pool.submit(self.picture, shot, cut.frames, folder, (size.width, size.height))
+            hands = os.cpu_count() or 1
+            # every painter is a process of its own: threads of one Python program would wait for each other half of the time
+            painting = ProcessPoolExecutor(hands, mp_context=get_context("spawn")) if any(shot.look for shot in film.shots) else nullcontext()
+            with painting as painters, ThreadPoolExecutor(hands) as pool:
+                jobs = [pool.submit(self.picture, shot, cut.frames, folder, (size.width, size.height), painters)
                         for shot, cut in zip(film.shots, timeline.cuts, strict=True)]
                 pictures = []
                 for number, job in enumerate(jobs, 1):

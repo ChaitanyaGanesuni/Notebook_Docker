@@ -19,6 +19,11 @@ from src.ffmpeg_utils import probe, require_tool
 LOOKS = {"flat_close": (6, 0.65), "flat_wide": (3, 0.4)}  # radius at a width of 768, share of the filtered picture; wide: small faces keep their eyes
 WEDGES = 8
 SUM = np.ones((1, 3), np.float32)
+GREY = np.float32([[0.114, 0.587, 0.299]])
+STRIP = 32  # rows that are painted together: they fit into the fast memory of the processor, which makes the looks twice as fast
+VALUES = np.arange(256, dtype=np.float32)
+BRIGHTER = ((VALUES / 255) ** 0.86).astype(np.float32)
+LINE_SHARE = np.clip((VALUES - 3) / 9, 0, 0.9).astype(np.float32)  # how much of the crisp drawing a place gets, by the strength of its line
 STILL, MOVING = 5.0, 12.0  # difference from the last drawing (0-255) up to which a place keeps its old paint, and from which it is drawn anew
 
 
@@ -34,33 +39,48 @@ def _wedges(radius: int) -> list[np.ndarray]:
 
 
 def flatten(picture: np.ndarray, radius: int, rounds: int = 2) -> np.ndarray:
-    wedges = _wedges(max(1, radius))
+    radius = max(1, radius)
+    wedges, rows = _wedges(radius), len(picture)
     for _ in range(rounds):
-        source = picture.astype(np.float32) / 255
-        squares = source * source
-        total, weights = np.zeros_like(source), np.zeros(source.shape[:2], np.float32)
-        for wedge in wedges:
-            mean = cv2.filter2D(source, -1, wedge)
-            unrest = cv2.transform(cv2.filter2D(squares, -1, wedge) - mean * mean, SUM)
-            calm = np.maximum(unrest, 1e-6, out=unrest) * 85 ** 2
-            calm *= calm
-            calm *= calm  # the 4th power: a wedge with an edge in it counts for almost nothing
-            calm = 1 / (1 + calm) + 1e-9
-            total += mean * calm[..., None]
-            weights += calm
-        picture = np.clip(total / weights[..., None] * 255, 0, 255).astype(np.uint8)
+        painted = np.empty_like(picture)
+        for top in range(0, rows, STRIP):
+            first, last = max(0, top - radius), min(rows, top + STRIP)
+            source = picture[first:min(rows, last + radius)].astype(np.float32) / 255
+            squares = cv2.transform(source * source, SUM)
+            total, weights = np.zeros_like(source), np.zeros(source.shape[:2], np.float32)
+            for wedge in wedges:
+                mean = cv2.filter2D(source, -1, wedge)
+                calm = cv2.filter2D(squares, -1, wedge) - cv2.transform(mean * mean, SUM)
+                np.maximum(calm, 1e-6, out=calm)
+                calm *= 85 ** 2
+                calm *= calm
+                calm *= calm  # the 4th power: a wedge with an edge in it counts for almost nothing
+                calm += 1
+                np.divide(1, calm, out=calm)
+                calm += 1e-9
+                mean *= calm[..., None]
+                total += mean
+                weights += calm
+            total *= 255 / weights[..., None]
+            painted[top:last] = np.clip(total[top - first:last - first], 0, 255).astype(np.uint8)
+        picture = painted
     return cv2.addWeighted(picture, 1.5, cv2.GaussianBlur(picture, (0, 0), 2.0), -0.5, 0)
 
 
 def glow(picture: np.ndarray) -> np.ndarray:
     """Brighter and more colourful; warm places a little warmer, cold places a little colder."""
-    x = (picture.astype(np.float32) / 255) ** 0.86
-    grey = (x @ np.array([0.114, 0.587, 0.299], np.float32))[..., None]
-    x = grey + (x - grey) * 1.22
-    warm = np.clip((x[..., 2:] - x[..., :1]) * 2, 0, 1)
-    cold = np.clip((x[..., :1] - x[..., 2:]) * 2, 0, 1)
-    x *= 1 + warm * np.array([-0.08, 0, 0.07], np.float32) + cold * np.array([0.06, 0.01, -0.06], np.float32)
-    return (np.clip(x, 0, 1) * 255).astype(np.uint8)
+    bright = np.empty_like(picture)
+    for top in range(0, len(picture), STRIP):
+        x = cv2.LUT(picture[top:top + STRIP], BRIGHTER)
+        grey = cv2.transform(x, GREY)[..., None]
+        x = grey + (x - grey) * 1.22
+        warmth = (x[..., 2] - x[..., 0]) * 2
+        warm, cold = np.clip(warmth, 0, 1), np.clip(-warmth, 0, 1)
+        x[..., 0] *= 1 - 0.08 * warm + 0.06 * cold
+        x[..., 1] *= 1 + 0.01 * cold
+        x[..., 2] *= 1 + 0.07 * warm - 0.06 * cold
+        bright[top:top + STRIP] = (np.clip(x, 0, 1) * 255).astype(np.uint8)
+    return bright
 
 
 def clean(picture: np.ndarray) -> np.ndarray:
@@ -76,10 +96,15 @@ def clear(picture: np.ndarray) -> np.ndarray:
     calm = cv2.addWeighted(flatten(bright, round(3 * picture.shape[1] / 1080)), 0.35, bright, 0.65, 0)
     near = np.ones((3, 3), np.uint8)
     dark, light = cv2.erode(calm, near), cv2.dilate(calm, near)
-    crisp = np.clip(cv2.addWeighted(calm, 2.8, cv2.GaussianBlur(calm, (0, 0), 1.6), -1.8, 0), dark, light)
-    line = cv2.GaussianBlur((light - dark).max(axis=2), (0, 0), 1.2).astype(np.float32)
-    share = np.clip((line - 3) / 9, 0, 0.9)[..., None]
-    return (crisp * share + calm * (1 - share) + 0.5).astype(np.uint8)
+    crisp = cv2.min(cv2.max(cv2.addWeighted(calm, 2.8, cv2.GaussianBlur(calm, (0, 0), 1.6), -1.8, 0), dark), light)
+    blue, green, red = cv2.split(cv2.subtract(light, dark))
+    share = cv2.LUT(cv2.GaussianBlur(cv2.max(cv2.max(blue, green), red), (0, 0), 1.2), LINE_SHARE)
+    drawn = np.empty_like(calm)
+    for top in range(0, len(calm), STRIP):
+        rows = slice(top, top + STRIP)
+        below = calm[rows].astype(np.float32)
+        drawn[rows] = ((crisp[rows] - below) * share[rows][..., None] + below + 0.5).astype(np.uint8)
+    return drawn
 
 
 def lighten(picture: np.ndarray, light: float) -> np.ndarray:
@@ -110,7 +135,7 @@ class HeldDrawings:
             if self.kept is None:
                 self.kept = fresh
             else:
-                change = np.abs(cv2.GaussianBlur(fresh, (0, 0), 2) - cv2.GaussianBlur(self.kept, (0, 0), 2)).max(axis=2)
+                change = np.abs(cv2.GaussianBlur(fresh - self.kept, (0, 0), 2)).max(axis=2)
                 change = cv2.GaussianBlur(cv2.dilate(change, np.ones((9, 9), np.uint8)), (0, 0), 4)
                 share = np.clip((change - STILL) / (MOVING - STILL), 0, 1)[..., None]
                 self.kept = self.kept * (1 - share) + fresh * share

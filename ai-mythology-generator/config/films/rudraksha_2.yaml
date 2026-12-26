@@ -1,101 +1,173 @@
-# "रुद्राक्ष", part 2 of 2 (41 seconds): eight seconds tell a new viewer what is at stake (question, answer, third eye), then the arrow flies.
-# The whole story in one film is config/films/rudraksha.yaml; the clips k_... are the same (config/moves/rudraksha.yaml).
-title: रुद्राक्ष, भाग 2
+# "रुद्राक्ष", part 2 of 3 (77 seconds): the king is no true devotee, the universe becomes a chariot, and one arrow ends the three cities.
+# He thanks Mahadev for it. The world rejoices, and Mahadev weeps. Why?
+# The clips q_... are made with config/moves/rudraksha_parts.yaml, the clips k_... with config/moves/rudraksha.yaml.
+title: "रुद्राक्ष · भाग 2"
 language: hi
 source_type: traditional_retelling
-source_note: 'Based on the legend of the three flying cities (Tripura) and of the first Rudraksha in the Shiva Purana and the Rudraksha-Jabala Upanishad: the cities can only be destroyed by one arrow in the one moment when they stand in a line; the gods build a chariot with the sun and the moon as wheels, Mount Meru is the bow; the bead grows out of a tear of Shiva. The lords of the cities were devotees of Shiva. The small girl and the few words that are spoken were written for this film.'
-captions: {style: plain, size: 126, bottom: 640}
+source_note: >-
+  Based on the legend of the three flying cities (Tripura) in the Shiva Purana: the cities can only be destroyed by one arrow in the one moment, once in a
+  thousand years, when they stand in a line; the earth becomes the chariot, sun and moon its wheels, Mount Meru the bow and Vishnu the arrow; the lords of the
+  cities, sons of Tarakasura, were worshippers of Shiva. In this film one of the three brothers, Tarakaksha, stands for all of them; his thanks in the light is
+  inspired by the Purana, in which he remembers Shiva in the fire. The small girl and all dialogues were written for this film.
+captions: {style: plain, size: 130, bottom: 640}
 shots:
-- {name: king, clip: k_king.mp4, start: 0, end: 3.5, look: clear, drawings: 30}
-- {name: one, clip: k_one.mp4, start: 0, end: 2.467, look: clear, drawings: 30}
-- {name: third, clip: k_third.mp4, start: 0, end: 2.6, look: clear, drawings: 30}
-- {name: loose, clip: k_loose.mp4, start: 0, end: 1.733, look: clear, drawings: 30}
-- {name: through, clip: k_through.mp4, start: 0, end: 2.333, look: clear, drawings: 30}
-- {name: king2, clip: k_king2.mp4, start: 0, end: 1.9, look: clear, drawings: 30}
-- {name: ring, clip: k_ring.mp4, start: 0, end: 2.333, look: clear, drawings: 30}
-- {name: snow, clip: k_snow.mp4, start: 0, end: 2.3, look: clear, drawings: 30}
-- {name: ask, clip: k_ask.mp4, start: 0, end: 2.6, look: clear, drawings: 30}
-- {name: grief, clip: k_grief.mp4, start: 0, end: 3.533, look: clear, drawings: 30}
-- {name: drop, clip: k_drop.mp4, start: 0, end: 1.933, look: clear, drawings: 30}
-- {name: bead, clip: k_bead.mp4, start: 0, end: 2.233, look: clear, drawings: 30}
-- {name: tear, clip: k_tear.mp4, start: 0, end: 3.1, look: clear, drawings: 30}
-- {name: touch, clip: k_touch.mp4, start: 0, end: 1.4, look: clear, drawings: 30}
-- {name: promise, clip: k_promise.mp4, start: 0, end: 2.867, look: clear, drawings: 30}
-- {name: last, clip: k_last.mp4, start: 0, end: 4.9, look: clear, drawings: 30}
+  - {name: plea,    clip: q_plea.mp4,    start: 0, end: 2.7, look: clear, drawings: 30}
+  - {name: word,    clip: q_word.mp4,    start: 0, end: 5.2, look: clear, drawings: 30}
+  - {name: law,     clip: q_law.mp4,     start: 0, end: 4.533, look: clear, drawings: 30}
+  - {name: defy,    clip: q_defy.mp4,    start: 0, end: 4.1, look: clear, drawings: 30}
+  - {name: fly,     clip: q_fly.mp4,     start: 0, end: 0.933, look: clear, drawings: 30}
+  - {name: one,     clip: k_one.mp4,     start: 0, end: 2.467, look: clear, drawings: 30}
+  - {name: wheels,  clip: q_wheels.mp4,  start: 0, end: 5.2, look: clear, drawings: 30}
+  - {name: bow,     clip: q_bow.mp4,     start: 0, end: 2.6, look: clear, drawings: 30}
+  - {name: charge,  clip: q_charge.mp4,  start: 0, end: 2.6, look: clear, drawings: 30}
+  - {name: wait,    clip: q_wait.mp4,    start: 0, end: 4.4, look: clear, drawings: 30}
+  - {name: line,    clip: q_line.mp4,    start: 0, end: 3.7, look: clear, drawings: 30}
+  - {name: offer,   clip: q_offer.mp4,   start: 0, end: 4.6, look: clear, drawings: 30}
+  - {name: pride,   clip: q_pride.mp4,   start: 0, end: 4.4, look: clear, drawings: 30}
+  - {name: sorry,   clip: q_sorry.mp4,   start: 0, end: 3.7, look: clear, drawings: 30}
+  - {name: third,   clip: k_third.mp4,   start: 0, end: 2.6, look: clear, drawings: 30}
+  - {name: loose,   clip: k_loose.mp4,   start: 0, end: 1.733, look: clear, drawings: 30}
+  - {name: through, clip: k_through.mp4, start: 0, end: 2.333, look: clear, drawings: 30}
+  - {name: thanks,  clip: q_thanks.mp4,  start: 0, end: 5.167, look: clear, drawings: 30}
+  - {name: sparks,  clip: q_sparks.mp4,  start: 0, end: 2.167, look: clear, drawings: 30}
+  - {name: joy,     clip: q_joy.mp4,     start: 0, end: 3.767, look: clear, drawings: 30}
+  - {name: alone,   clip: q_alone.mp4,   start: 0, end: 3.867, look: clear, drawings: 30}
+  - {name: weep,    clip: q_weep.mp4,    start: 0, end: 4.367, look: clear, drawings: 30}
 lines:
-- {shot: king, at: 0.03, voice: king, longest_pause: 3, db: 4, hall: [1.8, -13], text: 'तीन नगर... और एक बाण? असंभव!', recording: voice/k1.wav}
-- {shot: one, at: 0.4, voice: shiva, longest_pause: 3, db: 8, pitch: -1.5, hall: [3.0, -11], text: एक ही... काफ़ी है।, recording: voice/s1.wav}
-- {shot: ask, at: 0.4, voice: child, longest_pause: 3, db: 5, text: आप..., recording: voice/g2a.wav}
-- {shot: ask, at: 1.23, voice: child, longest_pause: 3, db: 5, text: 'रो रहे हो?', recording: voice/g2b.wav}
-- {shot: grief, at: 0.38, voice: shiva, longest_pause: 3, db: 5, pitch: -1.5, hall: [2.8, -10], text: वो भी..., recording: voice/s2a.wav}
-- {shot: grief, at: 2.12, voice: shiva, longest_pause: 3, db: 5, pitch: -1.5, hall: [2.8, -10], text: मेरे ही थे।, recording: voice/s2b.wav}
-- {shot: tear, at: 0.52, voice: shiva, longest_pause: 3, db: 8, pitch: -1.5, hall: [3.4, -9], text: मेरा आँसू है..., recording: voice/s3a.wav}
-- {shot: tear, at: 2.08, voice: shiva, longest_pause: 3, db: 5, pitch: -1.5, hall: [3.4, -8], text: रुद्राक्ष।, caption_bottom: 676, recording: voice/s3b.wav}
-- {shot: promise, at: 0.32, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [2.8, -10], text: डर लगे..., caption_bottom: 676, recording: voice/s4a.wav}
-- {shot: promise, at: 1.66, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [2.8, -9], text: तो इसे थाम लेना।, recording: voice/s4b.wav}
+  - {shot: plea,    at: 0.10, voice: king, longest_pause: 3, db: 5, hall: [1.8, -14], text: "मैंने हज़ार साल आपका नाम जपा है!", recording: voice/d3.wav}
+  - {shot: word,    at: 0.02, voice: shiva, longest_pause: 3, db: 6, pitch: -1.5, hall: [2.8, -11], text: "तूने मेरा नाम जपा,", recording: voice/e1.wav}
+  - {shot: word,    at: 1.93, voice: shiva, longest_pause: 3, db: 6, pitch: -1.5, hall: [2.8, -11], text: "तारकाक्ष...", recording: voice/e2.wav}
+  - {shot: word,    at: 3.33, voice: shiva, longest_pause: 3, db: 6, pitch: -1.5, hall: [2.8, -10], text: "और मेरे ही बच्चों को जलाया।", recording: voice/e3.wav}
+  - {shot: law,     at: 0.58, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [3.2, -9], text: "जो निर्बल को रुलाए...", recording: voice/e4.wav}
+  - {shot: law,     at: 2.88, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [3.4, -8], text: "वो मेरा भक्त नहीं।", recording: voice/e5.wav}
+  - {shot: defy,    at: -0.06, voice: king, longest_pause: 3, db: 5, hall: [1.8, -13], text: "तो चलाइए बाण!", recording: voice/e6.wav}
+  - {shot: defy,    at: 1.42, voice: king, longest_pause: 3, db: 5, hall: [1.8, -13], text: "तीन नगर... एक बाण...", recording: voice/e7.wav}
+  - {shot: defy,    at: 3.54, voice: king, longest_pause: 3, db: 5, hall: [2.4, -10], text: "असंभव!", recording: voice/e8.wav}
+  - {shot: one,     at: 0.40, voice: shiva, longest_pause: 3, db: 8, pitch: -1.5, hall: [3.0, -11], text: "एक ही... काफ़ी है।", recording: voice/s1.wav}
+  - {shot: wheels,  at: 0.25, voice: narrator, longest_pause: 0.35, db: 6, text: "महादेव के लिए, पृथ्वी रथ बन गई।", recording: voice/n17a.wav}
+  - {shot: wheels,  at: 3.05, voice: narrator, longest_pause: 0.3, db: 8, text: "सूरज और चाँद, उसके पहिए।", recording: voice/n17b.wav}
+  - {shot: bow,     at: 0.30, voice: narrator, longest_pause: 0.35, db: 6, text: "मेरु पर्वत बना धनुष...", recording: voice/n17c.wav}
+  - {shot: charge,  at: 0.08, voice: narrator, longest_pause: 0.35, db: 8, text: "और स्वयं विष्णु... उनका बाण।", recording: voice/n17d.wav}
+  - {shot: wait,    at: 0.12, voice: narrator, longest_pause: 0.25, db: 6.5, text: "पर तीनों नगर...", recording: voice/n18a.wav}
+  - {shot: wait,    at: 1.72, voice: narrator, longest_pause: 0.25, db: 6.5, text: "हज़ार साल में बस एक पल के लिए,", recording: voice/n18b.wav}
+  - {shot: line,    at: 0.20, voice: narrator, longest_pause: 0.25, db: 6.5, text: "एक सीध में आते थे।", recording: voice/n18c.wav}
+  - {shot: offer,   at: 0.33, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [2.8, -11], text: "अब भी लौट आ, पुत्र।", recording: voice/g1.wav}
+  - {shot: offer,   at: 2.75, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [2.8, -11], text: "मैं सब क्षमा कर दूँगा।", recording: voice/g2.wav}
+  - {shot: pride,   at: 0.50, voice: king, longest_pause: 3, db: 5, hall: [2.0, -13], text: "तारकाक्ष...", recording: voice/g3.wav}
+  - {shot: pride,   at: 2.20, voice: king, longest_pause: 3, db: 5, hall: [2.4, -11], text: "झुकना नहीं जानता!", recording: voice/g4.wav}
+  - {shot: sorry,   at: 0.35, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [2.8, -10], text: "तो फिर...", recording: voice/g5.wav}
+  - {shot: sorry,   at: 2.10, voice: shiva, longest_pause: 3, db: 7, pitch: -1.5, hall: [3.2, -9], text: "मुझे क्षमा करना, पुत्र।", recording: voice/g6.wav}
+  - {shot: thanks,  at: 0.35, voice: king, longest_pause: 3, db: 6, hall: [2.6, -10], text: "अब समझा, प्रभु...", recording: voice/h1.wav}
+  - {shot: thanks,  at: 2.60, voice: king, longest_pause: 3, db: 6, hall: [2.6, -10], text: "आपके हाथों मरना भी...", recording: voice/h2a.wav}
+  - {shot: thanks,  at: 4.08, voice: king, longest_pause: 3, db: 6, hall: [2.6, -10], text: "वरदान है।", recording: voice/h2b.wav}
+  - {shot: joy,     at: -0.15, voice: child, longest_pause: 3, db: 5, text: "हम बच गए!", recording: voice/h3.wav}
+  - {shot: joy,     at: 2.20, voice: child, longest_pause: 3, db: 5, text: "महादेव जीत गए!", recording: voice/h4.wav}
+  - {shot: alone,   at: 1.20, voice: narrator, longest_pause: 0.6, db: 6, text: "सारी दुनिया जीत गई थी...", recording: voice/n16a.wav}
+  - {shot: weep,    at: 0.30, voice: narrator, longest_pause: 0.5, db: 6, text: "पर महादेव... रो रहे थे।", recording: voice/n16b.wav}
 sounds:
-- {sound: wind, shot: king, at: 0.0, db: 0, seconds: 5.9, loop: true, levels: [[king, 0, -24], [one, 0, -30], [one, 2.35, -44]]}
-- {sound: heartbeat, shot: one, at: 0.0, db: -14, seconds: 0.5}
-- {sound: stone_grind, shot: third, at: 0.1, db: -18, seconds: 1.2}
-- {sound: fire, shot: third, at: 0.6, db: 0, seconds: 3.4, loop: true, levels: [[third, 0.6, -36], [third, 1.4, -18], [loose, 0.4, -14], [loose, 0.5, -40]]}
-- {sound: riser, shot: third, at: 0.1, db: -3, start: 1.24}
-- {sound: boom, shot: third, at: 1.46, db: 3}
-- {sound: gong, shot: third, at: 1.46, db: -7}
-- {sound: shankh, shot: third, at: 1.5, db: -9, seconds: 1.5}
-- {sound: bow_shot, shot: loose, at: 0.1, db: 2}
-- {sound: boom, shot: loose, at: 0.48, db: 4, seconds: 2.2}
-- {sound: explosion, shot: loose, at: 0.48, db: -4, seconds: 1.8}
-- {sound: arrow_ride, shot: loose, at: 0.55, db: -3, seconds: 3.6}
-- {sound: explosion, shot: through, at: 0.52, db: -1, seconds: 1.6}
-- {sound: stone_break, shot: through, at: 0.55, db: -3}
-- {sound: boom, shot: through, at: 0.52, db: 2, seconds: 1.6}
-- {sound: explosion, shot: through, at: 1.5, db: -1, seconds: 1.6}
-- {sound: stone_break, shot: through, at: 1.53, db: -3}
-- {sound: boom, shot: through, at: 1.5, db: 2, seconds: 1.6}
-- {sound: explosion, shot: through, at: 2.0, db: 0, seconds: 1.7}
-- {sound: boom, shot: through, at: 2.0, db: 3, seconds: 2.0}
-- {sound: bowl, shot: king2, at: 0.75, db: -12}
-- {sound: riser, shot: king2, at: 0.3, db: -2, start: 1.0}
-- {sound: boom, shot: ring, at: 0.35, db: 5}
-- {sound: explosion, shot: ring, at: 0.37, db: -2}
-- {sound: gong, shot: ring, at: 0.36, db: -4}
-- {sound: thunder, shot: ring, at: 0.5, db: -9, seconds: 2.6}
-- {sound: whoosh, shot: ring, at: 0.8, db: -6}
-- {sound: chimes, shot: ring, at: 1.3, db: -12}
-- {sound: wind, shot: ring, at: 1.6, db: 0, seconds: 24.5, loop: true, levels: [[ring, 1.6, -40], [snow, 0.4, -27], [ask, 0, -32], [grief, 0, -36], [drop, 0.4, -24], [bead, 0, -38], [tear, 0, -32], [promise, 0, -38], [last, 1.0, -26]]}
-- {sound: chimes, shot: snow, at: 0.9, db: -18}
-- {sound: heartbeat, shot: grief, at: 1.15, db: -13, seconds: 1.0}
-- {sound: bowl, shot: grief, at: 3.0, db: -13}
-- {sound: chimes, shot: drop, at: 0.1, db: -13}
-- {sound: riser, shot: drop, at: 0.35, db: -10, start: 0.65}
-- {sound: drop, shot: bead, at: 0.3, db: 0}
-- {sound: chimes, shot: bead, at: 0.36, db: -8}
-- {sound: bowl, shot: bead, at: 0.36, db: -8}
-- {sound: boom, shot: bead, at: 0.36, db: -8}
-- {sound: rumble, shot: tear, at: 0.0, db: 0, seconds: 2.4, loop: true, levels: [[tear, 0, -22], [tear, 0.5, -34], [tear, 2.0, -44]]}
-- {sound: boom, shot: tear, at: 2.1, db: -8}
-- {sound: chimes, shot: touch, at: 0.7, db: -9}
-- {sound: bowl, shot: touch, at: 0.7, db: -11}
-- {sound: riser, shot: promise, at: 1.55, db: -7, start: 1.26}
-- {sound: whoosh, shot: last, at: -0.12, db: -6}
-- {sound: boom, shot: last, at: 0.02, db: 3}
-- {sound: shankh, shot: last, at: 0.35, db: -7, seconds: 3.4}
-- {sound: temple_bells, shot: last, at: 1.4, db: -3}
-- {sound: birds, shot: last, at: 1.8, db: -20, seconds: 3.0}
-- {sound: gong, shot: last, at: 3.45, db: -5}
-- {sound: boom, shot: king, at: 0, db: 3, seconds: 2.6}
-- {sound: gong, shot: king, at: 0, db: -8, seconds: 2.6}
-- {sound: thunder, shot: king, at: 0.05, db: -12, seconds: 2.4}
+  - {sound: heartbeat, shot: plea, at: 0.0, db: -10, seconds: 2.6}
+  - {sound: fire, shot: plea, at: 0.0, db: 0, seconds: 16.0, loop: true, levels: [[plea, 0, -24], [word, 0, -28], [law, 0, -26], [defy, 0, -22]]}
+  - {sound: whoosh, shot: word, at: -0.12, db: -10}
+  - {sound: bowl, shot: word, at: 0.0, db: -14}
+  - {sound: heartbeat, shot: word, at: 1.2, db: -15, seconds: 3.6}
+  # the trident meets the ground
+  - {sound: riser, shot: law, at: -0.75, db: -8, start: 1.3}
+  - {sound: boom, shot: law, at: 0.5, db: 4}
+  - {sound: stone_break, shot: law, at: 0.52, db: -4}
+  - {sound: thunder, shot: law, at: 0.9, db: -6, seconds: 2.6}
+  - {sound: damru, shot: law, at: 0.7, db: -12, seconds: 1.8}
+  - {sound: gong, shot: law, at: 2.7, db: -8}
+  - {sound: riser, shot: law, at: 2.9, db: -9, start: 0.9}
+  - {sound: whoosh, shot: defy, at: -0.1, db: -8}
+  - {sound: boom, shot: defy, at: 2.6, db: -1, seconds: 2.0}
+  - {sound: explosion, shot: fly, at: 0.05, db: -3, seconds: 1.8}
+  - {sound: whoosh, shot: fly, at: 0.1, db: -2}
+  - {sound: heartbeat, shot: one, at: 0.0, db: -14, seconds: 0.5}
+  - {sound: riser, shot: one, at: 1.7, db: -5, start: 1.38}
+  # the whole universe arms itself
+  - {sound: whoosh, shot: wheels, at: 0.1, db: -5}
+  - {sound: gong, shot: wheels, at: 0.5, db: -6}
+  - {sound: boom, shot: wheels, at: 0.5, db: 2}
+  - {sound: stone_grind, shot: wheels, at: 0.5, db: -14, seconds: 1.2}
+  - {sound: bowl, shot: wheels, at: 1.2, db: -7}
+  - {sound: boom, shot: wheels, at: 1.2, db: 0}
+  - {sound: chimes, shot: wheels, at: 2.6, db: -14}
+  - {sound: wind, shot: wheels, at: 0.0, db: 0, seconds: 7.8, loop: true, levels: [[wheels, 0, -24], [bow, 2.4, -30]]}
+  - {sound: stone_grind, shot: bow, at: 0.0, db: -14, seconds: 0.8}
+  - {sound: hit, shot: bow, at: 0.35, db: -4}
+  - {sound: whip, shot: bow, at: 0.95, db: -12}
+  - {sound: chimes, shot: bow, at: 0.35, db: -14}
+  - {sound: beast_run, shot: charge, at: -0.35, db: -2, seconds: 2.95}
+  - {sound: thunder, shot: charge, at: 0.0, db: -10, seconds: 1.8}
+  - {sound: whoosh, shot: charge, at: 1.75, db: -2}
+  - {sound: explosion, shot: wait, at: 0.0, db: -6, seconds: 2.2}
+  - {sound: arrow_rain, shot: wait, at: 0.4, db: -10, seconds: 1.6}
+  - {sound: explosion, shot: wait, at: 1.1, db: -10, seconds: 1.8}
+  - {sound: arrow_rain, shot: wait, at: 2.0, db: -11, seconds: 1.6}
+  - {sound: explosion, shot: wait, at: 2.6, db: -9, seconds: 1.6}
+  - {sound: fire, shot: wait, at: 0.0, db: 0, seconds: 5.6, loop: true, levels: [[wait, 0, -18], [line, 0, -24], [line, 1.0, -50]]}
+  # the cities stand in one line: every sound of the world stops
+  - {sound: rumble, shot: line, at: 0.0, db: 0, seconds: 2.0, loop: true, levels: [[line, 0, -10], [line, 1.2, -16], [line, 1.8, -50]]}
+  - {sound: stone_grind, shot: line, at: 0.15, db: -12, seconds: 1.2}
+  - {sound: flame_out, shot: line, at: 1.4, db: -8, seconds: 0.8}
+  - {sound: chimes, shot: line, at: 2.2, db: -14}
+  - {sound: wind, shot: offer, at: 0.0, db: 0, seconds: 12.7, loop: true, levels: [[offer, 0, -30], [pride, 0, -38], [sorry, 0, -32]]}
+  - {sound: heartbeat, shot: offer, at: 0.0, db: -15, seconds: 4.4}
+  - {sound: fire, shot: pride, at: 0.0, db: 0, seconds: 4.4, loop: true, levels: [[pride, 0, -26], [pride, 4.2, -20]]}
+  - {sound: boom, shot: pride, at: 2.2, db: -2, seconds: 2.0}
+  - {sound: heartbeat, shot: sorry, at: 0.0, db: -10, seconds: 3.4}
+  - {sound: drop, shot: sorry, at: 1.5, db: -10}
+  - {sound: stone_grind, shot: third, at: 0.1, db: -18, seconds: 1.2}
+  - {sound: fire, shot: third, at: 0.6, db: 0, seconds: 3.4, loop: true, levels: [[third, 0.6, -36], [third, 1.4, -18], [loose, 0.4, -14], [loose, 0.5, -40]]}
+  - {sound: riser, shot: third, at: 0.1, db: -3, start: 1.24}
+  - {sound: boom, shot: third, at: 1.46, db: 3}
+  - {sound: gong, shot: third, at: 1.46, db: -7}
+  - {sound: shankh, shot: third, at: 1.5, db: -9, seconds: 1.5}
+  - {sound: bow_shot, shot: loose, at: 0.1, db: 2}
+  - {sound: boom, shot: loose, at: 0.48, db: 4, seconds: 2.2}
+  - {sound: explosion, shot: loose, at: 0.48, db: -4, seconds: 1.8}
+  - {sound: arrow_ride, shot: loose, at: 0.55, db: -3, seconds: 3.6}
+  - {sound: explosion, shot: through, at: 0.52, db: -1, seconds: 1.6}
+  - {sound: stone_break, shot: through, at: 0.55, db: -3}
+  - {sound: boom, shot: through, at: 0.52, db: 2, seconds: 1.6}
+  - {sound: explosion, shot: through, at: 1.50, db: -1, seconds: 1.6}
+  - {sound: stone_break, shot: through, at: 1.53, db: -3}
+  - {sound: boom, shot: through, at: 1.50, db: 2, seconds: 1.6}
+  - {sound: explosion, shot: through, at: 2.0, db: 0, seconds: 1.7}
+  - {sound: boom, shot: through, at: 2.0, db: 3, seconds: 2.0}
+  # inside the light there is no war any more
+  - {sound: bowl, shot: thanks, at: 0.0, db: -8}
+  - {sound: chimes, shot: thanks, at: 0.1, db: -12}
+  - {sound: wind, shot: thanks, at: 0.0, db: 0, seconds: 7.3, loop: true, levels: [[thanks, 0, -34], [sparks, 0, -30]]}
+  - {sound: temple_bells, shot: thanks, at: 4.3, db: -16, seconds: 3.0}
+  - {sound: whoosh, shot: sparks, at: 0.5, db: -14}
+  - {sound: chimes, shot: sparks, at: 0.4, db: -9}
+  - {sound: whoosh, shot: joy, at: -0.15, db: -10}
+  - {sound: chimes, shot: joy, at: 0.3, db: -14}
+  - {sound: temple_bells, shot: joy, at: 0.0, db: -12, seconds: 3.8}
+  # she sees him: the feast stops
+  - {sound: wind, shot: alone, at: 0.0, db: 0, seconds: 8.2, loop: true, levels: [[alone, 0, -24], [weep, 0, -30]]}
+  - {sound: heartbeat, shot: alone, at: 0.2, db: -14, seconds: 3.6}
+  - {sound: drop, shot: weep, at: 2.1, db: -8}
+  - {sound: gong, shot: weep, at: 2.6, db: -10}
+  - {sound: temple_bells, shot: weep, at: 2.6, db: -16, seconds: 1.75}
 music:
-- {file: tanpura.ogg, shot: king, at: 0.0, start: 0.0, seconds: 5.9, db: -13, fade_in: 0.3, fade_out: 0.4}
-- {file: onslaught.ogg, shot: loose, at: 0.48, start: 0.0, seconds: 5.45, db: 2, fade_in: 0.01, fade_out: 0.1}
-- {file: victory.ogg, shot: ring, at: -0.38, start: 0.0, seconds: 4.2, db: 4, fade_in: 0.05, fade_out: 1.5}
-- {file: tanpura.ogg, shot: snow, at: 0.0, start: 4.0, seconds: 19.5, db: -11, fade_in: 1.0, fade_out: 0.8}
-- {file: great_tear.ogg, shot: snow, at: 0.1, start: 0.0, seconds: 10.6, db: 4, fade_in: 0.05, fade_out: 0.8}
-- {file: wonder.ogg, shot: bead, at: 0.36, start: 0.0, seconds: 6.6, db: 3, fade_in: 0.02, fade_out: 1.0}
-- {file: glory.ogg, shot: touch, at: 0.5, start: 9.2, seconds: 3.9, db: 1, fade_in: 1.0, fade_out: 0.3}
-- {file: glory.ogg, shot: last, at: 0.0, start: 18.22, seconds: 4.9, db: 5, fade_in: 0.02, fade_out: 0.4}
-- {file: doom.ogg, shot: king, at: 0, start: 5.8, seconds: 3.65, db: -6, fade_in: 0.02, fade_out: 0.3}
+  # one key (D) from the first to the last second; it stops while the cities stand in line and before his last word
+  - {file: tanpura.ogg, shot: plea, at: 0.0, start: 4.0, seconds: 8.5, db: -13, fade_in: 0.1, fade_out: 0.5}
+  - {file: longing.ogg, shot: plea, at: 0.0, start: 7.0, seconds: 8.4, db: -9, fade_in: 0.1, fade_out: 0.5}
+  - {file: doom.ogg, shot: law, at: 0.5, start: 0.0, seconds: 8.2, db: 0, fade_in: 0.01, fade_out: 0.5}
+  - {file: doom.ogg, shot: fly, at: 0.05, start: 13.83, seconds: 2.2, db: 0, fade_in: 0.01, fade_out: 0.9}
+  - {file: tanpura.ogg, shot: one, at: 0.0, start: 0.0, seconds: 2.6, db: -13, fade_in: 0.6, fade_out: 0.3}
+  - {file: cosmos.ogg, shot: wheels, at: 0.0, start: 0.0, seconds: 7.75, db: 0, fade_in: 0.01, fade_out: 0.3}
+  - {file: awe_drums.ogg, shot: wheels, at: 0.5, start: 2.9, seconds: 7.3, db: -9, fade_in: 0.05, fade_out: 0.4}
+  - {file: chariot.ogg, shot: charge, at: 0.0, start: 0.0, seconds: 8.3, db: -3, fade_in: 0.01, fade_out: 0.7}
+  - {file: tanpura.ogg, shot: line, at: 1.8, start: 2.0, seconds: 14.6, db: -15, fade_in: 0.8, fade_out: 0.5}
+  - {file: longing.ogg, shot: offer, at: 0.0, start: 3.0, seconds: 12.4, db: -7, fade_in: 0.5, fade_out: 0.9}
+  - {file: onslaught.ogg, shot: loose, at: 0.48, start: 0.0, seconds: 3.6, db: 2, fade_in: 0.01, fade_out: 0.05}
+  - {file: tender.ogg, shot: thanks, at: 0.0, start: 13.0, seconds: 7.5, db: 1, fade_in: 0.4, fade_out: 0.4}  # its swell is his thanks
+  - {file: uplift.ogg, shot: joy, at: -0.2, start: 5.5, seconds: 4.0, db: -2, fade_in: 0.02, fade_out: 0.12}
+  - {file: tanpura.ogg, shot: alone, at: 0.4, start: 2.0, seconds: 7.8, db: -14, fade_in: 1.0, fade_out: 0.4}
+  - {file: grace.ogg, shot: alone, at: 0.6, start: 0.4, seconds: 7.6, db: -1, fade_in: 0.8, fade_out: 0.4}
 cards:
-- {file: har_har_mahadev.png, shot: last, at: 2.2, seconds: 2.7, fade: 0.5, up: 0.015}
-- {file: bhag_2.png, shot: king, at: 0, seconds: 2.0, fade: 0.15}
+  - {file: bhag_2.png, shot: plea, at: 0, seconds: 1.9, fade: 0.15}
+  - {file: jawab_bhag_3.png, shot: weep, at: 2.6, seconds: 1.76, fade: 0.2}

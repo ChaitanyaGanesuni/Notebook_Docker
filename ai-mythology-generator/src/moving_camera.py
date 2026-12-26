@@ -30,6 +30,7 @@ class Move(BaseModel):
     shake: list[tuple[float, float, float]] = Field(default_factory=list)  # (second, pixels, seconds until it is gone)
     flash: list[tuple[float, float, tuple[int, int, int]]] = Field(default_factory=list)  # (second, strength 0-1, (red, green, blue))
     drawings: int = Field(12, ge=4, le=30)  # new pictures of the clip a second; the camera always moves smoothly
+    between: bool = False  # slow motion with newly drawn pictures between those of the clip, instead of showing each one several times
     shutter: float = Field(0.5, ge=0, le=1)  # share of a picture's time in which it is exposed: 0.5 blurs fast moves like film, 0.1 keeps them sharp
 
     @property
@@ -133,6 +134,31 @@ def _pictures(clip: Path, begin: float, end: float) -> tuple[list[np.ndarray], i
     return found, first, fps
 
 
+class Between:
+    """Draws the pictures between two neighbours of a clip: everything travels a part of its way from the first to the second."""
+
+    def __init__(self, pictures: list[np.ndarray]):
+        self.pictures = pictures
+        self.flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+        self.pair, self.ways = -1, ()
+        height, width = pictures[0].shape[:2]
+        self.x, self.y = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
+
+    def at(self, place: float) -> np.ndarray:
+        """The picture at `place`: 3 is the fourth picture of the clip, 3.5 the one halfway to the fifth."""
+        place = float(np.clip(place, 0, len(self.pictures) - 1))
+        number, share = int(place), place % 1
+        if share < 0.02 or number == len(self.pictures) - 1:
+            return self.pictures[number]
+        pair = self.pictures[number:number + 2]
+        if self.pair != number:
+            grey = [cv2.cvtColor(p, cv2.COLOR_BGR2GRAY) for p in pair]
+            self.pair, self.ways = number, (self.flow.calc(*grey, None), self.flow.calc(*grey[::-1], None))
+        moved = [cv2.remap(p, self.x - part * way[..., 0], self.y - part * way[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                 for p, way, part in zip(pair, self.ways, (share, 1 - share), strict=True)]
+        return cv2.addWeighted(moved[0], 1 - share, moved[1], share, 0)
+
+
 def bake(move: Move, clips: Path, target: Path) -> Path:
     """Write the moved clip. It has no sound: voices and noises are placed by the film file."""
     source = clips / move.clip
@@ -146,11 +172,13 @@ def bake(move: Move, clips: Path, target: Path) -> Path:
     command = [require_tool("ffmpeg"), "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}", "-r", str(FPS), "-i", "-",
                "-c:v", "libx264", "-crf", "8", "-preset", "fast", "-pix_fmt", "yuv420p", str(target)]
     writer = subprocess.Popen(command, stdin=subprocess.PIPE)
+    between = Between(pictures) if move.between else None
     for number in range(round(move.seconds * FPS)):
         second = number / FPS
         drawn = int(second * move.drawings + 1e-6) / move.drawings if move.drawings < FPS else second
-        place = round(float(np.interp(drawn, moments, places)) * fps) - first
-        writer.stdin.write(expose(move, pictures[int(np.clip(place, 0, len(pictures) - 1))], second).tobytes())
+        place = float(np.interp(drawn, moments, places)) * fps
+        picture = between.at(place - first) if between else pictures[int(np.clip(round(place) - first, 0, len(pictures) - 1))]
+        writer.stdin.write(expose(move, picture, second).tobytes())
     writer.stdin.close()
     if writer.wait():
         raise MediaError(f"'{move.name}' could not be written to {target}.")

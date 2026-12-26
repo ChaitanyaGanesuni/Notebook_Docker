@@ -88,6 +88,26 @@ def test_held_drawings_change_only_twelve_times_a_second(clips):
     assert len(levels) == 30 and sum(abs(a - b) > 2 for a, b in zip(levels, levels[1:], strict=False)) == 11
 
 
+def test_slow_motion_draws_the_pictures_in_between(tmp_path):
+    writer = cv2.VideoWriter(str(tmp_path / "part1.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 24, (W, H))
+    for number in range(24):  # a white square travels three pixels to the right with every picture
+        picture = np.full((H, W, 3), 40, np.uint8)
+        picture[120:180, 20 + 3 * number:80 + 3 * number] = 255
+        writer.write(picture)
+    writer.release()
+
+    def places(**options):
+        move = Move(name="slow", clip="part1.mp4", time=[(0, 0.2), (1, 0.45)], drawings=30, **options)
+        video, found = cv2.VideoCapture(str(bake(move, tmp_path, tmp_path / "slow.mp4"))), []
+        while (read := video.read())[0]:
+            found.append(float(np.average(np.arange(W), weights=np.maximum(read[1][150, :, 0].astype(float) - 60, 0))))
+        return np.diff(found)
+
+    repeated, drawn = places(), places(between=True)
+    assert len(repeated) == len(drawn) == 29 and sum(repeated < 0.2) > 18 and repeated.max() > 2.5
+    assert drawn.min() > 0.2 and drawn.max() < 1.2
+
+
 def test_command_bakes_the_chosen_moves(clips, capsys):
     (clips / "moves.yaml").write_text("moves:\n  - {name: k_one, clip: part1.mp4, time: [[0, 0], [0.2, 0.2]]}\n"
                                       "  - {name: k_two, clip: part1.mp4, time: [[0, 1], [0.2, 0.5]], shake: [[0, 5, 0.2]]}\n", encoding="utf-8")

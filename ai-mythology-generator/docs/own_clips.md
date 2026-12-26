@@ -106,13 +106,18 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 
 ### Telling a story in parts
 
-One story can be two or three shorts of 30 to 40 seconds. `config/films/rudraksha_1.yaml` and `rudraksha_2.yaml` show it with the clips of one film:
+A big story becomes two or three shorts of about a minute. `config/films/rudraksha_1.yaml`, `rudraksha_2.yaml` and `rudraksha_3.yaml` show it, with their
+camera moves in `config/moves/rudraksha_parts.yaml`:
 
-- **Cut at the highest tension, not at a pause.** Part 1 stops with the third eye open and the arrow on the string.
-- **End with a question that the viewer cannot answer.** "Will he win?" is weak, because everybody knows. "After this arrow, Mahadev wept. Why?" is strong.
-- **Total silence for half a second, then the question** on the beat of a heart. Limit ringing sounds with `seconds`, otherwise they fill the silence.
-- **Each part must work alone.** Many people see part 2 first. Begin with the challenge, the answer and the last picture of part 1, in at most eight seconds.
-- **Say which part it is**: `bhag_1.png`, `bhag_2.png` and `bhag_3.png` in `assets/cards` stand small at the top for the first two seconds.
+- **Let people talk to each other.** Single words between big pictures feel like bits and pieces. A claim, an answer, a surprise ("I am his devotee, too") and
+  a question that hurts tell more than ten explosions. One 15 second clip carries three or four such sentences, spoken by the painted mouths.
+- **The narrator joins the scenes**, he does not describe them: what happened before, what nobody can see, and the question at the end.
+- **Cut at the highest tension, not at a pause**, and end with a question that the viewer cannot answer. "Will he win?" is weak, because everybody knows.
+  "On one side a weeping child, on the other his own devotee. Whom will Mahadev choose?" is strong.
+- **Near silence and a heartbeat before the question**, then one blow. Limit ringing sounds with `seconds`, otherwise they fill the silence.
+- **Each part must work alone.** Many people see part 2 first. Begin it with the one sentence of the last part that explains everything.
+- **Say which part it is**: `bhag_1.png`, `bhag_2.png` and `bhag_3.png` in `assets/cards` stand small at the top for the first two seconds;
+  `jawab_bhag_2.png` and `jawab_bhag_3.png` close a part.
 
 ### Moving the camera
 
@@ -137,6 +142,8 @@ moves:
 
 - **Let the time breathe.** Race up to the blow and slow down in it: here 0.8 s of the clip take 0.42 s, and the splinters fly in slow motion.
   The clip may also run backwards. An arrow that flies away from the viewer then flies at them.
+- **Slow a quiet face down with `between: true`** (and `drawings: 30`). The app then draws new pictures between those of the clip. One second of a rising
+  tear fills four seconds without a stutter. It suits small, calm movements; a waving arm would leave traces.
 - **Shake only on a hit**, exactly when it lands, and let the sound come from the same moment. A shake without a cause looks like a mistake.
 - **Keep the great moment sharp.** Fast moves are blurred as on film (`shutter: 0.5`). Where a face or an eye must stay clear during a shake, use `shutter: 0.1`.
 - **Tilt the camera in a fight and straighten it in a prayer.** Two to five degrees are enough. The tilt returns when the feelings do.
@@ -159,8 +166,8 @@ A film file says what is seen and heard, and when. `config/films/nandanar.yaml` 
 `config/films/kannappa.yaml` (starts with its climax, without a narrator), `config/films/neelkanth.yaml` (built around one
 entrance, without a narrator), `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
 `ek_boond_45.yaml` is its short version with joined shots), `config/films/shikari.yaml` (a fight with a moving camera) and
-`config/films/rudraksha.yaml` (a war in the first half, a tear in the second, one join after the other; `rudraksha_1.yaml` and `rudraksha_2.yaml`
-tell it in two parts) are complete examples.
+`config/films/rudraksha.yaml` (a war in the first half, a tear in the second, one join after the other; `rudraksha_1.yaml` to
+`rudraksha_3.yaml` tell the whole story in three parts, with a narrator and full conversations) are complete examples.
 
 ```yaml
 shots:
