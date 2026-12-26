@@ -1,4 +1,4 @@
-import { api, breakable, busy, calm, coded, COPY, copy, count, h, icon, method, shortName } from "./dom.js";
+import { api, breakable, busy, calm, coded, COPY, copy, count, counter, EASE, flood, h, icon, method, shortName } from "./dom.js";
 import { parseResult, resultView } from "./json.js";
 
 const typeOf = (schema) => (schema.enum ? "choice" : schema.anyOf ? schema.anyOf.map(typeOf).join(" or ") : [schema.type ?? "any"].flat().join(" or "));
@@ -68,25 +68,48 @@ export function createWorkbench(state) {
     const says = h("div", { className: "says" });
     const fill = (text) => says.replaceChildren(...text.split("\n").filter(Boolean).map((line) => h("p", {}, ...linked(line))));
     fill(tool.description);
-    let versions;
+    const versions = h("div", { className: "versions" });
+    const all = h("button", {
+      type: "button",
+      className: "all",
+      "aria-expanded": false,
+      onclick: () => {
+        const before = says.offsetHeight;
+        const open = says.classList.toggle("open");
+        all.setAttribute("aria-expanded", open);
+        all.textContent = open ? "Show less" : "Read all of it";
+        if (!calm.matches) says.animate([{ maxHeight: `${before}px` }, { maxHeight: `${says.offsetHeight}px` }], { duration: 320, easing: EASE });
+      },
+    }, "Read all of it");
+    /** Only offer to open what doesn't fit. */
+    const measure = () => {
+      const cut = says.classList.contains("open") || says.scrollHeight > says.clientHeight + 2;
+      says.classList.toggle("cut", cut);
+      all.hidden = !cut;
+    };
     if (rewritten.has(tool.name) && spec.get(tool.name)) {
       const options = [["Written by Claude", tool.description], ["From the docs", spec.get(tool.name)]];
-      versions = h("div", { className: "versions", role: "group", "aria-label": "Description version" }, options.map(([label, text], index) => h("button", {
+      versions.setAttribute("role", "group");
+      versions.setAttribute("aria-label", "Description version");
+      versions.append(...options.map(([label, text], index) => h("button", {
         type: "button",
         "aria-pressed": index === 0,
         onclick: (event) => {
-          for (const button of versions.children) button.setAttribute("aria-pressed", button === event.currentTarget);
+          for (const button of versions.querySelectorAll("[aria-pressed]")) button.setAttribute("aria-pressed", button === event.currentTarget);
           fill(text);
+          measure();
           says.classList.remove("enter");
           requestAnimationFrame(() => says.classList.add("enter"));
         },
       }, label)));
     }
+    versions.append(all);
+    requestAnimationFrame(measure);
     return h("div", { className: `face ${method(tool.method)}` }, h("div", { className: "enter" },
-      h("div", { className: "top" }, h("span", {}, `${tool.method} ${tool.path}`), h("span", {}, effect(tool))),
       h("div", { className: "who" },
         h("h2", {}, tool.title || tool.name),
-        h("button", { type: "button", className: "copy", title: "Copy the tool's name", onclick: () => copy(tool.name, `Copied ${tool.name}`) }, h("span", {}, ...breakable(tool.name)), icon(COPY))),
+        h("div", { className: "where" }, h("button", { type: "button", className: "copy", title: "Copy the tool's name", onclick: () => copy(tool.name, `Copied ${tool.name}`) }, h("span", {}, ...breakable(tool.name)), icon(COPY)), h("span", {}, `${tool.method} ${tool.path}`)),
+        h("span", { className: "effect" }, effect(tool))),
       h("div", {}, says, versions),
     ));
   }
@@ -159,7 +182,15 @@ export function createWorkbench(state) {
     return { node, update };
   }
 
-  function outcome(tool, { result, ms, error }) {
+  /** The time taken, rolling up from zero when it's new. */
+  function clock(ms, fresh) {
+    const node = counter();
+    node.set(fresh ? "0".repeat(String(ms).length) : ms, true);
+    if (fresh) requestAnimationFrame(() => requestAnimationFrame(() => node.set(ms)));
+    return node;
+  }
+
+  function outcome(tool, { result, ms, error }, fresh) {
     const text = error ?? result.content.map((item) => item.text ?? "").join("\n");
     const failed = Boolean(error || result.isError);
     const images = error ? [] : result.content.filter((item) => item.type === "image");
@@ -170,7 +201,7 @@ export function createWorkbench(state) {
     const canToggle = !failed && parseResult(text);
     return [
       h("div", { className: "outcome", role: "status" },
-        h("b", {}, failed ? "Failed" : ms === undefined ? "" : `${ms.toLocaleString()} ms`),
+        ...(failed ? [h("b", {}, "Failed")] : ms === undefined ? [] : [clock(ms, fresh), h("span", {}, "ms")]),
         !error && h("span", { className: "soft" }, `${failed ? `after ${ms.toLocaleString()} ms` : `about ${count(Math.ceil(text.length / 4), "token")} for the agent to read`}`),
         h("span", { className: "end" },
           canToggle && h("button", { type: "button", className: "link", onclick: (event) => ((raw = !raw), (event.currentTarget.textContent = raw ? "As a tree" : "As sent"), draw()) }, "As sent"),
@@ -252,6 +283,7 @@ export function createWorkbench(state) {
       go.textContent = "Running…";
       output.replaceChildren();
       wire.className = `wire ${method(tool.method)} out`;
+      flood(preview.node, 640);
       let answer;
       try {
         answer = await busy(api("/api/call", { mode: state.mode, name: tool.name, arguments: args }).then((response) => response.json()));
@@ -263,7 +295,7 @@ export function createWorkbench(state) {
       wire.className = `wire ${method(tool.method)} back${answer.error || answer.result?.isError ? " bad" : ""}`;
       if (!calm.matches) await new Promise((resolve) => setTimeout(resolve, 420));
       results.set(tool.name, answer);
-      output.replaceChildren(...outcome(tool, answer));
+      output.replaceChildren(...outcome(tool, answer, true));
       go.disabled = false;
       label();
       if (output.getBoundingClientRect().top > innerHeight * 0.62) wire.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });

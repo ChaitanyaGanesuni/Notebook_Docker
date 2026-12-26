@@ -37,7 +37,7 @@ test("tool names are unique, prefixed once and short", () => {
 test("Claude's answers are used only where they check out", async () => {
   fakeClaude(`
     const schema = JSON.parse(process.argv[process.argv.indexOf("--json-schema") + 1]).properties;
-    const reply = (value) => console.log(JSON.stringify({ is_error: false, structured_output: value, total_cost_usd: 0.01 }));
+    const reply = (value) => console.log(JSON.stringify({ type: "result", is_error: false, structured_output: value, total_cost_usd: 0.01 }));
     if (schema.service) return reply({ service: "Sink!", instructions: "Start with read_file.", tools: [{ operation: 0, name: "read_file" }, { operation: 0, name: "again" }, { operation: 99, name: "invented" }] });
     if (schema.requests) return reply({ requests: [{ operation: 0, message: "open the readme" }] });
     if (schema.choices) return reply({ choices: [{ message: 0, tool: "sink_read_file" }] });

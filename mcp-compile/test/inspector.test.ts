@@ -161,3 +161,45 @@ test("cli: stopping a build stops the Claude it started", { skip: process.platfo
     assert.ok(!alive(), `${signal} left Claude running`);
   }
 });
+
+test("page map: every chosen tile is drawn, whether or not Claude's picks were recorded", async () => {
+  // Just enough browser for the canvas code to run and be measured.
+  const drawn: number[][] = [];
+  const context = new Proxy({} as Record<string, unknown>, {
+    get: (target, name) => (name === "fillRect" ? (...box: number[]) => drawn.push(box) : name === "measureText" ? () => ({ width: 40 }) : (target[name as string] ?? (() => {}))),
+    set: (target, name, value) => ((target[name as string] = value), true),
+  });
+  const element = () => ({ style: { setProperty() {} }, append() {}, remove() {}, getContext: () => context });
+  let frame: ((now: number) => void) | undefined;
+  const fakes = {
+    document: { createElement: element, body: element(), documentElement: element(), getElementById: () => null, fonts: { load: async () => {} } },
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    getComputedStyle: () => ({ color: "red" }),
+    requestAnimationFrame: (next: (now: number) => void) => ((frame = next), 1),
+    location: { search: "" },
+    devicePixelRatio: 1,
+  };
+  const before = Object.fromEntries(Object.keys(fakes).map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
+  for (const [name, value] of Object.entries(fakes)) Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
+  try {
+    // @ts-expect-error the page is plain JavaScript
+    const { Mosaic } = await import("../src/inspector/page/mosaic.js");
+    const endpoints = Array.from({ length: 600 }, (_, index) => ["GET", `/a${index % 78}/${index}`, `a${index % 78}`, 1]);
+    for (const picked of [false, true]) {
+      const mosaic = new Mosaic(element(), endpoints);
+      const chosen = endpoints.map((_, index) => index).slice(0, 500);
+      mosaic.resize(1440, 600, 58);
+      mosaic.appear(true);
+      if (picked) chosen.forEach((index) => mosaic.pick(index));
+      mosaic.sort(chosen, true);
+      mosaic.settle(true);
+      drawn.length = 0;
+      frame!(performance.now());
+      const visible = drawn.filter(([, , width, height]) => width! > 1 && height! > 20);
+      assert.equal(visible.length, 500, picked ? "with picks" : "without picks");
+      assert.ok(chosen.every((index) => mosaic.rect(index).x >= 0 && mosaic.rect(index).x + mosaic.rect(index).w <= 1440), "all inside the page");
+    }
+  } finally {
+    for (const [name, descriptor] of Object.entries(before)) descriptor ? Object.defineProperty(globalThis, name, descriptor) : delete (globalThis as Record<string, unknown>)[name];
+  }
+});

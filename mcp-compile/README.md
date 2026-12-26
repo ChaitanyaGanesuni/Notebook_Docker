@@ -17,7 +17,7 @@ mcp-compile https://raw.githubusercontent.com/github/rest-api-description/main/d
 Compiled in 38.7s
 ```
 
-While it runs, a browser page shows the same thing as a picture: every endpoint is a tile, the ones Claude picks fly out and become tools, and descriptions, routing checks and test results land on them as they happen.
+While it runs, a browser page shows the same thing as a picture. Every endpoint is a tile on a map of the API's areas. You see Claude pick them one by one, the rest fall away, and the picks become cards. Its descriptions appear on the cards word by word as it writes them, then each test request lands on the tool it chose.
 
 ## Install
 
@@ -83,8 +83,8 @@ There is no build step, and the only runtime dependency is the official MCP SDK.
 **The inspector** shows exactly what an agent sees. Colour always means the HTTP method.
 
 - *Tools*: the description Claude wrote beside the one from the docs, the exact request as you fill in arguments, and live or sample runs. A live run that changes data needs a second click.
-- *Ask Claude*: ask a question and watch which tools it calls and how long each takes. It can only use read-only tools here.
-- *Build*: replay the compile in about 15 seconds. Long waits are shortened, and the page says so.
+- *Ask Claude*: ask a question and watch each tool light up as Claude calls it, with its data flowing into the answer. Open a call to see exactly what came back. It can only use read-only tools here.
+- *Build*: replay the compile in about 25 seconds. Long waits are shortened, and the page says so.
 - *Connect*: add the server to Claude Desktop, Cursor or Claude Code.
 
 `Ctrl K` (or `⌘K`) finds anything, `/` filters tools and `Ctrl Enter` runs one. It follows your system's dark mode and reduced-motion settings. `--no-open` stops the browser opening by itself, and `--no-inspect` turns the page off.

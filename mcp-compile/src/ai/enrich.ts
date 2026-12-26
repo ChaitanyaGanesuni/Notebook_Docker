@@ -27,7 +27,7 @@ export function planWithoutAi(api: Api, operations: Operation[], options: { goal
 }
 
 /** One call that sees the whole API: choose the operations worth exposing and name them consistently. */
-export async function planWithAi(api: Api, operations: Operation[], options: { goal: string; maxTools: number; slug?: string }, claude: ClaudeOptions): Promise<Plan> {
+export async function planWithAi(api: Api, operations: Operation[], options: { goal: string; maxTools: number; slug?: string }, claude: ClaudeOptions, onPick?: (op: Operation) => void): Promise<Plan> {
   const fallback = planWithoutAi(api, operations, options);
   const listed = operations.length > MAX_LISTED ? rankOperations(operations, options.goal, MAX_LISTED) : operations;
   const mustChoose = operations.length > options.maxTools;
@@ -51,7 +51,13 @@ ${listed.map((op, index) => `${index} ${op.key} [${op.tag}] ${clip(op.summary, 9
     instructions: string("Two or three sentences for the agent: what this server is for, and how its tools fit together (which tool provides the ids that others need). Don't list the tools."),
     tools: { type: "array", items: object({ operation: { type: "integer", description: "Number from the list" }, name: string("Tool name without the service prefix") }) },
   });
-  const answer = await askClaude<{ service: string; instructions: string; tools: { operation: number; name: string }[] }>(system, prompt, schema, claude);
+  const picked = new Set<Operation>();
+  const answer = await askClaude<{ service: string; instructions: string; tools: { operation: number; name: string }[] }>(system, prompt, schema, claude, (soFar) => {
+    for (const { operation } of soFar.tools ?? []) {
+      const op = listed[operation];
+      if (op && !picked.has(op) && picked.size < options.maxTools) picked.add(op), onPick?.(op);
+    }
+  });
 
   const service = snake(answer.service).slice(0, 20).replace(/_+$/, "");
   const slug = options.slug ?? (/^[a-z][a-z0-9_]*$/.test(service) ? service : fallback.slug);
@@ -141,6 +147,8 @@ export async function describeTools(
   items: { op: Operation; tool: Tool }[],
   claude: ClaudeOptions,
   onProgress: (done: number, written: { name: string; title: string; description: string }[]) => void,
+  /** Each tool's description while it's being written; `fresh` marks its first piece. */
+  onWriting?: (tool: string, text: string, fresh: boolean) => void,
 ): Promise<{ descriptions: Map<string, Description>; failures: string[] }> {
   const catalog = items.map(({ op, tool }) => `- ${tool.name}: ${clip(op.summary, 90)}`).join("\n");
   const names = new Set(items.map(({ tool }) => tool.name));
@@ -163,7 +171,18 @@ Write for that agent:
     const finished: { name: string; title: string; description: string }[] = [];
     const prompt = `Every tool in the server, for telling siblings apart:\n${catalog}\n\nDescribe these ${batch.length}:\n\n${batch.map(({ op, tool }) => brief(api, op, tool)).join("\n\n")}`;
     try {
-      const answer = await askClaude<{ tools: Described[] }>(system, prompt, DESCRIBE_SCHEMA, claude);
+      const seen = new Map<string, string>();
+      const answer = await askClaude<{ tools: Described[] }>(system, prompt, DESCRIBE_SCHEMA, claude, (soFar) => {
+        for (const { tool, summary, useWhen } of (soFar.tools ?? []) as Partial<Described>[]) {
+          if (!tool || !summary || !names.has(tool)) continue;
+          const text = useWhen ? `${summary} Use when ${useWhen}` : summary;
+          const before = seen.get(tool);
+          if (text === before) continue;
+          const fresh = before === undefined || !text.startsWith(before);
+          onWriting?.(tool, fresh ? text : text.slice(before!.length), fresh);
+          seen.set(tool, text);
+        }
+      });
       for (const { tool } of batch) {
         const written = answer.tools.find((item) => item.tool === tool.name);
         if (!written) continue;
@@ -217,7 +236,12 @@ Write the way people talk: a concrete situation with concrete values, one or two
  * Check that the descriptions do their job: a fresh model sees only what an MCP client would show it and picks a
  * tool for each request.
  */
-export async function checkRouting(tools: Tool[], requests: { tool: string; request: string }[], claude: ClaudeOptions): Promise<RoutingReport> {
+export async function checkRouting(
+  tools: Tool[],
+  requests: { tool: string; request: string }[],
+  claude: ClaudeOptions,
+  onDecision?: (decision: { request: string; tool: string; chose: string }) => void,
+): Promise<RoutingReport> {
   const known = requests.filter(({ tool }) => tools.some((item) => item.name === tool));
   // Neither list may reveal the answer by its order.
   const shuffled = [...known].sort((a, b) => a.request.localeCompare(b.request));
@@ -228,7 +252,16 @@ export async function checkRouting(tools: Tool[], requests: { tool: string; requ
     .join("\n\n");
   const prompt = `Your tools:\n\n${listing}\n\nUser messages:\n\n${shuffled.map(({ request }, index) => `${index}: ${request}`).join("\n")}`;
   const schema = object({ choices: { type: "array", items: object({ message: { type: "integer" }, tool: { type: "string" } }) } });
-  const { choices } = await askClaude<{ choices: { message: number; tool: string }[] }>(system, prompt, schema, claude);
+  const told = new Set<number>();
+  const tell = (made: { message: number; tool: string }[]) => {
+    for (const { message, tool } of made) {
+      const asked = shuffled[message];
+      if (asked && !told.has(message)) told.add(message), onDecision?.({ ...asked, chose: tool });
+    }
+  };
+  // The last choice may still be missing part of its tool's name.
+  const { choices } = await askClaude<{ choices: { message: number; tool: string }[] }>(system, prompt, schema, claude, (soFar) => tell((soFar.choices ?? []).slice(0, -1)));
+  tell(choices);
   const picked = new Map(choices.map((choice) => [choice.message, choice.tool]));
   const misses = shuffled.flatMap(({ tool, request }, index) => {
     const chose = picked.get(index) ?? "none";

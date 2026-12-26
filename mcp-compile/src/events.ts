@@ -13,10 +13,16 @@ export type BuildEvent =
   | { type: "step-done"; detail: string }
   | { type: "warn"; message: string }
   | { type: "read"; title: string; kind: string; baseUrl: string; endpoints: EndpointRow[] }
+  /** Claude is still choosing, and has just named this one. `chosen` has the final word. */
+  | { type: "picked"; endpoint: number }
   /** `endpoint` indexes into the rows from `read`; `spec` is the description before Claude rewrote it. */
   | { type: "chosen"; slug: string; tools: { name: string; title: string; endpoint: number; spec: string }[] }
+  /** The next few words of a description as Claude writes it. `fresh` starts that tool's text over. */
+  | { type: "writing"; tool: string; text: string; fresh?: true }
   | { type: "described"; tools: { name: string; title: string; description: string }[] }
   | { type: "requests"; requests: { tool: string; request: string }[] }
+  /** One routing decision: `tool` is the right answer, `chose` is what Claude picked. */
+  | { type: "decided"; request: string; tool: string; chose: string }
   | { type: "routed"; misses: { request: string; expected: string; chose: string }[] }
   | { type: "testing"; perTool: Record<string, number> }
   | { type: "tested"; name: string; ok: boolean }

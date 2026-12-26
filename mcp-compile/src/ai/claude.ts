@@ -2,6 +2,7 @@ import type { ChildProcess } from "node:child_process";
 import { tmpdir } from "node:os";
 import { spawn } from "cross-spawn"; // plain spawn can't run npm's .cmd shims on Windows
 import type { Dict } from "../types.ts";
+import { partialJson } from "./partial.ts";
 
 export interface ClaudeOptions {
   /** Passed to `claude --model`. Unset means whatever model the user's Claude Code is set to. */
@@ -62,11 +63,12 @@ export function runClaude(args: string[], stdin: string, options: { timeoutMs: n
  * API docs are untrusted text, so the model gets no tools, no MCP servers and none of the user's settings:
  * the worst a hostile spec can do is produce a bad string, and callers validate those.
  * Keep `system` and `schema` short: they travel as arguments, which Windows caps at 8 KB. Bulk goes in `prompt`.
+ * `onPartial` gets the answer as far as it's been written, for showing progress. Only the returned value is validated.
  */
-export async function askClaude<T>(system: string, prompt: string, schema: Dict, options: ClaudeOptions): Promise<T> {
+export async function askClaude<T>(system: string, prompt: string, schema: Dict, options: ClaudeOptions, onPartial?: (soFar: any) => void): Promise<T> {
   const args = [
     "-p",
-    "--output-format", "json",
+    ...(onPartial ? ["--output-format", "stream-json", "--verbose", "--include-partial-messages"] : ["--output-format", "json"]),
     "--json-schema", JSON.stringify(schema),
     "--system-prompt", system,
     "--tools", "",
@@ -76,10 +78,22 @@ export async function askClaude<T>(system: string, prompt: string, schema: Dict,
     "--effort", "low",
     ...(options.model ? ["--model", options.model] : []),
   ];
-  const output = await runClaude(args, prompt, { timeoutMs: options.timeoutMs ?? 120_000 });
+  let written = "";
+  let last = "";
+  const onLine = (line: string) => {
+    last = line;
+    if (!line.startsWith('{"type":"stream_event"')) return;
+    const { event } = JSON.parse(line);
+    // A second block means Claude Code rejected the first and asked again, so start over.
+    if (event.type === "content_block_start") written = "";
+    if (event.delta?.type !== "input_json_delta") return;
+    written += event.delta.partial_json;
+    onPartial!(partialJson(written) ?? {});
+  };
+  const output = await runClaude(args, prompt, { timeoutMs: options.timeoutMs ?? 120_000, onLine: onPartial && onLine });
   let result: Dict;
   try {
-    result = JSON.parse(output);
+    result = JSON.parse(onPartial ? (output.trimEnd().split("\n").findLast((line) => line.startsWith('{"type":"result"')) ?? last) : output);
   } catch {
     throw new ClaudeError(`Unreadable output from Claude Code: ${output.slice(0, 200)}`);
   }

@@ -71,10 +71,12 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
   const endpoints = pictured.map((op): EndpointRow => [op.method, op.path, op.tag, kept.has(op) ? 1 : 0]);
   report.emit({ type: "read", title: api.title, kind, baseUrl: api.baseUrl, endpoints });
 
+  const position = new Map(pictured.map((op, index) => [op, index]));
+
   report.start("Choose tools");
   const planOptions = { goal: options.goal, maxTools: options.maxTools, slug: wantedSlug };
   let plan: Plan | undefined;
-  if (claude) plan = await planWithAi(api, operations, planOptions, claude).catch(withoutClaude) as Plan | undefined;
+  if (claude) plan = await planWithAi(api, operations, planOptions, claude, (op) => report.emit({ type: "picked", endpoint: position.get(op)! })).catch(withoutClaude) as Plan | undefined;
   plan ??= planWithoutAi(api, operations, planOptions);
   const { slug } = plan;
   report.done(plan.chosen.length < operations.length ? `${plan.chosen.length} of ${operations.length}, named ${slug}_*` : `all ${plan.chosen.length}, named ${slug}_*`);
@@ -89,7 +91,6 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
   }
   const built = plan.chosen.map(({ op, name }) => ({ op, ...buildTool(api, op, name) }));
 
-  const position = new Map(pictured.map((op, index) => [op, index]));
   report.emit({ type: "chosen", slug, tools: built.map(({ op, tool }) => ({ name: tool.name, title: tool.title, endpoint: position.get(op)!, spec: tool.description })) });
 
   let routing: RoutingReport | undefined;
@@ -106,7 +107,7 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
     const { descriptions, failures } = await describeTools(api, built, settings, (done, written) => {
       report.emit({ type: "described", tools: written });
       report.update(`${done}/${built.length}`);
-    });
+    }, (tool, text, fresh) => report.emit({ type: "writing", tool, text, ...(fresh && { fresh }) }));
     for (const { tool } of built) {
       const written = descriptions.get(tool.name);
       if (!written) continue;
@@ -122,7 +123,7 @@ export async function compile(options: CompileOptions, report: Reporter): Promis
     if (requests && described) {
       report.start("Check routing");
       const written = await requests;
-      const checked = written instanceof Error ? written : await checkRouting(built.map(({ tool }) => tool), written, settings).catch((error: Error) => error);
+      const checked = written instanceof Error ? written : await checkRouting(built.map(({ tool }) => tool), written, settings, (decision) => report.emit({ type: "decided", ...decision })).catch((error: Error) => error);
       if (checked instanceof Error) {
         report.done("skipped");
         report.warn(`Routing check failed: ${checked.message}`);
