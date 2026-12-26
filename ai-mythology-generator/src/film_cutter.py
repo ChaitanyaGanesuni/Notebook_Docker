@@ -52,7 +52,7 @@ class FilmShot(_Part):
     fade_out: float = 0  # to black
     look: Literal["flat_close", "flat_wide", "clear"] | None = None  # flat planes of colour instead of soft shading, or crisp lines
     light: float = Field(1.0, ge=0.5, le=2)  # above 1 lifts the middle tones of dark scenes
-    drawings: int | None = Field(None, ge=4, le=24)  # new drawings a second (12: like animation by hand); None: as smooth as possible
+    drawings: int | None = Field(None, ge=4, le=30)  # new drawings a second (12: like animation by hand); None: as smooth as possible
     camera: list[tuple[float, float, float, float]] = Field(default_factory=list)  # (seconds of the shot's footage, left, top, width): shows a part
 
     @property

@@ -86,6 +86,23 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **`captions: {style: plain, size: 126}`** shows each line quietly in white instead of word by word in yellow. Plain captions stand above the
   lowest 670 of 1920 pixels, which Shorts and Reels cover with names and buttons. Use `camera` to move a face up if they would hide the mouth.
 
+### Joining shots
+
+`config/films/ek_boond_45.yaml` tells the story of `ek_boond.yaml` in 45 instead of 58 seconds, and every shot leads into the next one. How to get there:
+
+- **Look at the last picture of a shot and the first picture of the next one side by side.** That shows at once what jumps: open eyes that are closed
+  after the cut, a man who knelt and now stands, snow that is gone, a moon that hangs in the air.
+- **Cut on a falling or moving thing.** The tear leaves the chin at the lower edge, and the next shot begins when it enters at the top. Cut both
+  shots exactly there, and remove everything that happens afterwards.
+- **Let one colour or light run across the cut.** The drop at the fingers of Shiva was clear and the drop in the hand turquoise; tinted in the
+  same colour, they are one drop.
+- **Join two sizes of the same person with a camera move.** Put the head of the close-up exactly on the head of the wide picture, zoom both together
+  in half a second, and fade the close-up away from the outside in while they move.
+- **Put the ear in the next shot before the eye.** Start the sound of the next shot half a second early: the waterfall is heard in the eye before
+  the river is seen. A tanpura (`tanpura.ogg`) under pieces of music in the same key (D) makes them one piece.
+- **Then shorten.** What only repeats what the viewer already knows can go. Leave the full length to the one big picture.
+- Clips with such moves need `drawings: 30`, otherwise the move stutters.
+
 **What it costs.** The app itself costs nothing. Canva and Kling have their own limits and prices: Canva stops for a while when your AI
 allowance is used up, and Kling charges credits for every clip, also for a bad one. So test an idea with one clip before you make the rest.
 
@@ -94,8 +111,8 @@ allowance is used up, and Kling charges credits for every clip, also for a bad o
 A film file says what is seen and heard, and when. `config/films/nandanar.yaml` (moving),
 `config/films/kailash.yaml` (heroic), `config/films/upamanyu.yaml` (quiet, without a narrator),
 `config/films/kannappa.yaml` (starts with its climax, without a narrator), `config/films/neelkanth.yaml` (built around one
-entrance, without a narrator) and `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator)
-are complete examples.
+entrance, without a narrator) and `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
+`ek_boond_45.yaml` is its short version with joined shots) are complete examples.
 
 ```yaml
 shots:
@@ -111,7 +128,8 @@ music:
 - `start` and `end` are seconds inside the clip. `seconds` is the time on screen; leave it out for normal speed.
 - `look` and `camera` change the picture of a shot. `camera: [[0, 0.1, 0, 0.8]]` shows the part that begins 10% from the left and is 80% wide,
   for example to hide a mistake at the edge. With several entries (seconds, left, top, width) the view glides from one to the next.
-- `drawings: 12` shows twelve new drawings a second and keeps the rest of the picture still, as in cartoons drawn by hand.
+- `drawings: 12` shows twelve new drawings a second and keeps the rest of the picture still, as in cartoons drawn by hand. The most is 30,
+  for clips that contain a camera move.
 - `light: 1.4` lifts the middle tones of a night scene, so that it can be seen on a phone. Black stays black, and the colours get calmer.
 - `pitch: -2` makes a voice two semitones deeper without changing its length; `hall: [2.8, -9]` gives it an echo of 2.8 seconds at -9 dB.
 - `cards` shows a picture with a transparent background, such as the bundled `har_har_mahadev.png`:
