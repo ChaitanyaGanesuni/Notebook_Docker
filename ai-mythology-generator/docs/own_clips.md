@@ -84,7 +84,8 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **`look` makes the rest flat.** `flat_close` for faces, `flat_wide` for small figures. It also makes orange and blue glow. It runs on your
   computer and takes a few minutes for a whole film; finished shots are kept for the next time.
 - **`captions: {style: plain, size: 126}`** shows each line quietly in white instead of word by word in yellow. Plain captions stand above the
-  lowest 670 of 1920 pixels, which Shorts and Reels cover with names and buttons. Use `camera` to move a face up if they would hide the mouth.
+  lowest 670 of 1920 pixels, which Shorts and Reels cover with names and buttons. Use `camera` to move a face up if they would hide the mouth, or give
+  the line its own height with `caption_bottom: 700`.
 
 ### Joining shots
 
@@ -106,7 +107,7 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 ### Moving the camera
 
 Clip makers like to keep the camera calm. For a fight or a big reveal, bake the moves in yourself. `config/moves/shikari.yaml` holds all thirty
-of them for `config/films/shikari.yaml`:
+of them for `config/films/shikari.yaml`, `config/moves/rudraksha.yaml` those of `config/films/rudraksha.yaml`:
 
 ```bash
 python -m src.main move config/moves/shikari.yaml --clips my_clips            # writes my_clips/k_sword.mp4 and so on
@@ -127,10 +128,14 @@ moves:
 - **Let the time breathe.** Race up to the blow and slow down in it: here 0.8 s of the clip take 0.42 s, and the splinters fly in slow motion.
   The clip may also run backwards. An arrow that flies away from the viewer then flies at them.
 - **Shake only on a hit**, exactly when it lands, and let the sound come from the same moment. A shake without a cause looks like a mistake.
+- **Keep the great moment sharp.** Fast moves are blurred as on film (`shutter: 0.5`). Where a face or an eye must stay clear during a shake, use `shutter: 0.1`.
 - **Tilt the camera in a fight and straighten it in a prayer.** Two to five degrees are enough. The tilt returns when the feelings do.
 - **One flight per shot, with a goal**: into the burning eye, up from the feet to the face, back from a small man to a god as high as the sky.
 - Below a width of about 0.45, a clip of 768 pixels becomes soft. Go there only for a moment, as the end of a move.
 - **Stop everything once.** After eight fast shots, one that is nearly still and nearly silent is the strongest of all.
+  Silence needs help: an explosion from the library rings on for seven seconds. Give the last ones before the silence a `seconds:` of 1 to 2.
+- **End each move where the next shot begins**: fly into her eye, and the next shot is that eye; end in the light, and begin in the light.
+  If such a film is too long, let the whole move run a little faster. Do not cut its end off, because the end is the join.
 
 In the film file, use the new clips with `drawings: 30`.
 
@@ -143,8 +148,8 @@ A film file says what is seen and heard, and when. `config/films/nandanar.yaml` 
 `config/films/kailash.yaml` (heroic), `config/films/upamanyu.yaml` (quiet, without a narrator),
 `config/films/kannappa.yaml` (starts with its climax, without a narrator), `config/films/neelkanth.yaml` (built around one
 entrance, without a narrator), `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
-`ek_boond_45.yaml` is its short version with joined shots) and `config/films/shikari.yaml` (a fight with a moving camera)
-are complete examples.
+`ek_boond_45.yaml` is its short version with joined shots), `config/films/shikari.yaml` (a fight with a moving camera) and
+`config/films/rudraksha.yaml` (a war in the first half, a tear in the second, one join after the other) are complete examples.
 
 ```yaml
 shots:

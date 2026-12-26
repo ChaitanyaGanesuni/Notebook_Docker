@@ -61,6 +61,20 @@ def test_zoom_shows_the_wanted_part_and_a_flash_is_bright_only_for_a_moment():
     assert levels[1] > levels[0] + 60 and levels[2] < levels[0] + 5
 
 
+def test_a_short_shutter_keeps_a_shaken_picture_sharp():
+    picture = np.full((H, W, 3), 30, np.uint8)
+    picture[:, ::12] = picture[:, 1::12] = 230
+    film = Move(name="hit", clip="a.mp4", time=[(0, 0), (1, 1)], camera=[(0, 0.5, 0.5, 0.6, 0)], shake=[(0, 40, 0.8)])
+    sharp = film.model_copy(update={"shutter": 0.05})
+
+    def detail(move):
+        return cv2.Laplacian(expose(move, picture, 0.02), cv2.CV_64F).var()
+
+    assert detail(sharp) > 1.5 * detail(film)
+    with pytest.raises(ValueError, match="shutter"):
+        Move(name="hit", clip="a.mp4", time=[(0, 0), (1, 1)], shutter=2)
+
+
 def test_clip_can_run_backwards_and_faster(clips):
     bake(Move(name="back", clip="part1.mp4", time=[(0, 1.8), (1, 0.2)], drawings=30), clips, clips / "back.mp4")
     info, levels = probe(clips / "back.mp4"), brightness(clips / "back.mp4")

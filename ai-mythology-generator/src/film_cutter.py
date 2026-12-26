@@ -87,6 +87,7 @@ class FilmLine(_Placed):
     recording: str | None = None  # a finished recording; without the file, the line is acted
     pitch: float = Field(0, ge=-6, le=6)  # semitones; -2 makes a voice larger and older
     hall: tuple[float, float] | None = None  # (seconds, dB) of the echo; None: a large hall for gods, a small room for everybody else
+    caption_bottom: int | None = Field(None, ge=0, le=1500)  # plain captions: another height for this line, so that it does not lie on a mouth
 
 
 class FilmSound(_Placed):
@@ -454,6 +455,10 @@ class FilmCutter:
     def _captions(subtitles: SubtitleEngine, film: Film, timeline: Timeline, ass: Path, srt: Path) -> None:
         config = JobConfig(topic=film.title, language=film.language, show_title=False, show_cta=False)
         cues, plain = subtitles.cues(timeline), film.captions.style == "plain"
+        begins = {cut.shot_id: cut.start_frame / timeline.fps for cut in timeline.cuts}
+        lines = sorted((begins[line.shot] + line.at, line.caption_bottom or 0) for line in film.lines)
+        for cue in cues:
+            cue.bottom = next((bottom for begin, bottom in reversed(lines) if begin <= cue.start + 0.05), 0)
         srt.write_text(subtitles.srt(cues), encoding="utf-8")
         ass.write_text(subtitles.ass(cues if plain else [], timeline, film, config, [] if plain else subtitles.moving_cues(timeline)), encoding="utf-8")
 

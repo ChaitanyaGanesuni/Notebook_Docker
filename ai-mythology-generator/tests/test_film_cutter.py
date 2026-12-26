@@ -15,6 +15,7 @@ from src.flat_look import HeldDrawings, clean, clear, flatten, glow, lighten, vi
 from src.main import main
 
 RATE = 48000
+LONGEST_SHORT = 180  # seconds; YouTube counts vertical videos up to three minutes as Shorts (support.google.com/youtube/answer/15424877)
 
 
 def small_film(**changes) -> dict:
@@ -52,7 +53,7 @@ def test_every_film_file_is_valid_and_its_sounds_and_music_exist(app, tmp_path):
         length = app.cutter.cuts(film)[-1]
         for piece in film.music:
             assert len(app.cutter._music(piece, tmp_path)) == round(piece.seconds * RATE)
-        assert (length.start_frame + length.frames) / 30 <= 60, "longer than a short"
+        assert (length.start_frame + length.frames) / 30 <= LONGEST_SHORT, "longer than a short"
 
 
 def test_shots_are_counted_in_whole_frames(app):
@@ -107,6 +108,15 @@ def test_plain_captions_are_small_white_lines_without_a_lit_word(app, clips, tmp
     colour = app.settings.subtitles.moving_colour
     assert "Narration,Mukta,70," in texts["plain"] and colour not in texts["plain"] and "Dialogue: 0" in texts["plain"]
     assert colour in texts["moving"] and ",Narration,,0" not in texts["moving"]
+
+
+def test_one_line_can_have_its_caption_at_another_height(app, clips, tmp_path):
+    lines = [{"shot": "one", "text": "प्रभु!", "recording": "line.wav"}, {"shot": "two", "at": 0.1, "text": "एक बार।", "recording": "line.wav", "caption_bottom": 700}]
+    film = Film.model_validate(small_film(captions={"style": "plain", "size": 70, "bottom": 640}, lines=lines))
+    timeline = app.cutter.timeline(film, app.cutter.speak(film, clips, lambda share: None))
+    app.cutter._captions(app.cutter._subtitles(film), film, timeline, tmp_path / "c.ass", tmp_path / "c.srt")
+    heights = [row.split(",")[7] for row in (tmp_path / "c.ass").read_text(encoding="utf-8").splitlines() if row.startswith("Dialogue")]
+    assert heights == ["0", "700"]  # 0: the height of the style, here 640
 
 
 @pytest.mark.parametrize(("captions", "margin"), [({"style": "plain"}, PLAIN_BOTTOM), ({"style": "plain", "bottom": 500}, 500), ({"bottom": 700}, 700)])

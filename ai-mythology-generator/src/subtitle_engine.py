@@ -26,6 +26,7 @@ class Cue:
     start: float
     end: float
     lines: list[str]
+    bottom: int = 0  # distance from the lower edge at a height of 1920; 0: as in the settings
 
 
 @dataclass
@@ -225,10 +226,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             cs = round(seconds * 100)
             return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 
-        def event(style: str, start: float, end: float, lines: list[str], effect: str = "", layer: int = 0) -> str:
-            return f"Dialogue: {layer},{stamp(start)},{stamp(end)},{style},,0,0,0,,{effect}" + r"\N".join(lines)
+        def event(style: str, start: float, end: float, lines: list[str], effect: str = "", layer: int = 0, bottom: int = 0) -> str:
+            return f"Dialogue: {layer},{stamp(start)},{stamp(end)},{style},,0,0,{bottom},,{effect}" + r"\N".join(lines)
 
-        events = [event("Narration", c.start, c.end, c.lines, r"{\fad(80,60)}") for c in cues]
+        events = [event("Narration", c.start, c.end, c.lines, r"{\fad(80,60)}", bottom=c.bottom) for c in cues]
         for cue in moving or []:
             marks = [begin for line in cue.lines for _, begin in line]
             for number, begin in enumerate(marks):

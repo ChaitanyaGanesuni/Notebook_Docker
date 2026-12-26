@@ -17,7 +17,6 @@ from src.errors import InputError, MediaError
 from src.ffmpeg_utils import probe, require_tool
 
 FPS = 30
-SHUTTER = 0.5  # share of a picture's time in which it is exposed: fast moves get natural motion blur
 MOST_EXPOSURES = 14
 
 
@@ -31,6 +30,7 @@ class Move(BaseModel):
     shake: list[tuple[float, float, float]] = Field(default_factory=list)  # (second, pixels, seconds until it is gone)
     flash: list[tuple[float, float, tuple[int, int, int]]] = Field(default_factory=list)  # (second, strength 0-1, (red, green, blue))
     drawings: int = Field(12, ge=4, le=30)  # new pictures of the clip a second; the camera always moves smoothly
+    shutter: float = Field(0.5, ge=0, le=1)  # share of a picture's time in which it is exposed: 0.5 blurs fast moves like film, 0.1 keeps them sharp
 
     @property
     def seconds(self) -> float:
@@ -103,10 +103,10 @@ def _shot(picture: np.ndarray, seen: tuple[float, float, float, float]) -> np.nd
 def expose(move: Move, picture: np.ndarray, second: float) -> np.ndarray:
     """What the camera sees at `second`. While it moves fast, several views are laid over each other, as on film."""
     height, width = picture.shape[:2]
-    first, last = (view(move, t, width, height) for t in (second, second + SHUTTER / FPS))
+    first, last = (view(move, t, width, height) for t in (second, second + move.shutter / FPS))
     way = np.hypot((last[0] - first[0]) * width, (last[1] - first[1]) * height) / first[2] + abs(last[2] - first[2]) * width / first[2] / 2
     count = int(np.clip(way / 3, 1, MOST_EXPOSURES))
-    seen = sum(_shot(picture, view(move, second + SHUTTER / FPS * i / count, width, height)) for i in range(count)) / count
+    seen = sum(_shot(picture, view(move, second + move.shutter / FPS * i / count, width, height)) for i in range(count)) / count
     for begin, strength, (red, green, blue) in move.flash:
         if second >= begin:
             light = strength * np.exp(-9 * (second - begin))
