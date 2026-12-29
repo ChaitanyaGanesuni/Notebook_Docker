@@ -1,0 +1,163 @@
+{
+  "_comment": "Wan 2.1 image-to-video, API format, core nodes only. Made for Wan2.1-Fun-1.3B-InP, the small model that accepts a start image. %name% values are filled in by providers/wan_provider.py, which swaps the 'unet' node for UnetLoaderGGUF when wan.unet_gguf is set.",
+  "unet": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "%unet%",
+      "weight_dtype": "default"
+    }
+  },
+  "sampling": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "unet",
+        0
+      ],
+      "shift": 8.0
+    }
+  },
+  "clip": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "%text_encoder%",
+      "type": "wan",
+      "device": "cpu"
+    }
+  },
+  "vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "%vae%"
+    }
+  },
+  "clip_vision": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "%clip_vision%"
+    }
+  },
+  "image": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "%image%"
+    }
+  },
+  "vision": {
+    "class_type": "CLIPVisionEncode",
+    "inputs": {
+      "clip_vision": [
+        "clip_vision",
+        0
+      ],
+      "image": [
+        "image",
+        0
+      ],
+      "crop": "none"
+    }
+  },
+  "positive": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "%positive%",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "negative": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "%negative%",
+      "clip": [
+        "clip",
+        0
+      ]
+    }
+  },
+  "video": {
+    "class_type": "WanFunInpaintToVideo",
+    "inputs": {
+      "positive": [
+        "positive",
+        0
+      ],
+      "negative": [
+        "negative",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ],
+      "width": "%width%",
+      "height": "%height%",
+      "length": "%frames%",
+      "batch_size": 1,
+      "clip_vision_output": [
+        "vision",
+        0
+      ],
+      "start_image": [
+        "image",
+        0
+      ]
+    }
+  },
+  "sampler": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "sampling",
+        0
+      ],
+      "positive": [
+        "video",
+        0
+      ],
+      "negative": [
+        "video",
+        1
+      ],
+      "latent_image": [
+        "video",
+        2
+      ],
+      "seed": "%seed%",
+      "steps": "%steps%",
+      "cfg": "%cfg%",
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "decode": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "sampler",
+        0
+      ],
+      "vae": [
+        "vae",
+        0
+      ],
+      "tile_size": 256,
+      "overlap": 64,
+      "temporal_size": 32,
+      "temporal_overlap": 4
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "decode",
+        0
+      ],
+      "filename_prefix": "mythology/wan"
+    }
+  }
+}

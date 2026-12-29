@@ -1,0 +1,104 @@
+- id: folklore_listening_banyan
+  category: folklore
+  source_type: original_fiction
+  source_note:
+    hi: "लोककथा शैली में लिखी गई एक मौलिक काल्पनिक कथा।"
+    en: "An original fictional story written in the style of a folk tale."
+  keywords: [folklore, folk, village, tree, banyan, water, drought, well, nature, earth, child, girl, rain, लोककथा, गाँव, पेड़, बरगद, पानी, सूखा, कुआँ, प्रकृति, धरती, बच्ची]
+  title:
+    hi: ["बरगद जो सुनता था", "प्यासे पेड़ का वरदान"]
+    en: ["The Banyan That Listened", "The Thirsty Tree's Gift"]
+  story:
+    hi: "सूखे गाँव में लोग पुराने बरगद को काटने की सोचते हैं। नन्ही मीरा अपने हिस्से का आख़िरी पानी उसकी जड़ों में डाल देती है, और धरती से मीठे पानी की धारा फूट पड़ती है।"
+    en: "In a village dying of drought, people plan to cut down an old banyan. Little Meera gives its roots her last drink of water, and a sweet spring bursts from the earth."
+  beats:
+    - role: hook
+      hi: ["सूखे गाँव में एक बरगद था, जो लोगों की बातें सुनता था।", "और एक दिन उसने जवाब दिया।"]
+      en: ["In a dying village stood a banyan that listened to people.", "And one day, it answered."]
+      visual: "a giant ancient banyan tree glowing faintly in a dry village"
+      env: village
+      light: moonlit_night
+      who: []
+      angle: "low angle"
+      move: tilt_up
+      motion: "hanging roots sway, faint glow"
+      sfx: [wind]
+    - role: setup
+      hi: ["तीन साल से बारिश नहीं हुई थी, कुआँ भी सूख चुका था।", "लोग बूँद बूँद के लिए तरसते थे।"]
+      en: ["It had not rained for three years, and the well had run dry.", "People longed for a single drop."]
+      visual: "cracked dry earth and a tired villager beside an empty well"
+      env: village
+      light: golden_hour
+      who: [villager]
+      angle: "wide shot"
+      move: pan_right
+      motion: "dust blows over cracked earth"
+      sfx: [wind]
+    - role: threat
+      drop: 2
+      hi: ["गाँव वाले बरगद को काटकर बेचने की सोचने लगे।", "कुल्हाड़ियाँ तेज़ होने लगीं।"]
+      en: ["The villagers began to think of cutting the banyan down to sell.", "They started sharpening their axes."]
+      visual: "villagers with axes standing near a huge banyan tree"
+      env: village
+      light: storm_night
+      who: [villager]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "axes glint, dust swirls"
+      sfx: [drum, wind]
+    - role: kindness
+      hi: ["नन्ही मीरा ने पेड़ से पूछा, बाबा, क्या तुम भी प्यासे हो?", "पत्तों में एक हल्की सी सरसराहट हुई।"]
+      en: ["Little Meera asked the tree, Baba, are you thirsty too?", "A soft rustle passed through its leaves."]
+      visual: "a little girl touching the trunk of a giant banyan tree"
+      env: forest
+      light: golden_hour
+      who: [child]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "leaves rustle gently"
+      sfx: [wind, flute]
+    - role: sacrifice
+      hi: ["उसने अपने हिस्से का आख़िरी पानी उसकी जड़ों में डाल दिया।", "उस रात वह ख़ुद प्यासी सो गई।"]
+      en: ["She poured her own last share of water onto its roots.", "That night she went to sleep thirsty."]
+      visual: "a little girl pouring water from a small clay pot onto tree roots"
+      env: forest
+      light: moonlit_night
+      who: [child]
+      angle: "close-up"
+      move: drift
+      motion: "water glitters, roots glow"
+      sfx: [river]
+    - role: climax
+      hi: ["धरती काँपी, और जड़ों से मीठे पानी की धारा फूट पड़ी।", "सूखा कुआँ ऊपर तक भर गया।"]
+      en: ["The earth trembled, and sweet water burst from the roots.", "The dry well filled to its brim."]
+      visual: "a glowing spring of water bursting from banyan roots, an amazed child"
+      env: forest
+      light: divine_light
+      who: [child]
+      angle: "wide shot"
+      move: tilt_up
+      motion: "water leaps, light rays spread"
+      sfx: [river, bell]
+    - role: resolution
+      drop: 1
+      hi: ["जो कुल्हाड़ी लेकर आए थे, वे हाथ जोड़कर खड़े रह गए।", "किसी के पास कहने को कुछ नहीं था।"]
+      en: ["Those who had come with axes stood with folded hands.", "No one had a word to say."]
+      visual: "humbled villagers with folded hands before a glowing tree"
+      env: village
+      light: dawn_rays
+      who: [villager, child]
+      angle: "wide shot"
+      move: pan_left
+      motion: "morning light spreads"
+      sfx: [birds, bell]
+    - role: ending
+      hi: ["जो धरती को पहले देता है, धरती उसे कभी प्यासा नहीं रखती।", "पेड़ आज भी सुनते हैं, बस पूछकर देखो।"]
+      en: ["Give to the earth first, and she will never leave you thirsty.", "The trees are still listening. Just ask."]
+      visual: "a green flourishing village around a great banyan at sunrise"
+      env: village
+      light: dawn_rays
+      who: [child]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "birds fly, leaves shimmer"
+      sfx: [birds, river]

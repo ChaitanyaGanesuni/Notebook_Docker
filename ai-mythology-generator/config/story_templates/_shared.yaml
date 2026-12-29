@@ -1,0 +1,11 @@
+# Lines shared by every template.
+call_to_action:
+  hi: ["ऐसी ही कथाओं के लिए जुड़े रहिए।", "कथा अच्छी लगी हो तो किसी अपने को भेजिए।"]
+  en: ["Follow for more stories like this.", "Send this to someone who needs it today."]
+
+# Words in a topic that describe the request rather than the story.
+ignored_topic_words: [create, make, generate, video, short, shorts, reel, youtube, cinematic, stylized, stylised,
+  animated, animation, "3d", second, seconds, sec, minute, minutes, mythology, mythological, indian, hindu, story,
+  stories, tale, about, lord, god, the, a, an, of, and, or, in, on, for, to, with, how, why, what, when, who, his,
+  her, from, is, was, by, that, this, shri, sri, बनाओ, बनाइए, वीडियो, कहानी, कथा, के, की, का, को, में, पर, और,
+  एक, है, था, थी, से, ने, भगवान, श्री, बारे, जब, क्यों, कैसे, लिए]

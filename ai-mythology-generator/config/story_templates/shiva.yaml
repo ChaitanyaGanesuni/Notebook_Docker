@@ -1,0 +1,517 @@
+- id: shiva_markandeya
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "पुराणों में मिलने वाली मार्कंडेय की पारंपरिक कथा का संक्षिप्त रूपांतर। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional story of Markandeya found in the Puranas. Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, markandeya, markandey, yama, yamraj, death, noose, boy, devotion, devotee, bhakti, faith, power, protection, immortal, शिव, महादेव, मार्कंडेय, यम, यमराज, मृत्यु, काल, भक्ति, भक्त, श्रद्धा, शक्ति, शरण, अमर]
+  title:
+    hi: ["जब मृत्यु हार गई", "मार्कंडेय की आख़िरी रात"]
+    en: ["The Night Death Stepped Back", "Markandeya's Last Night"]
+  story:
+    hi: "सोलह वर्ष के मार्कंडेय के जीवन की आख़िरी रात है। यमराज उसे लेने आते हैं, पर वह शिवलिंग से लिपटा रहता है। यम का पाश शिवलिंग पर गिरता है, और महादेव स्वयं प्रकट होकर अपने भक्त की रक्षा करते हैं।"
+    en: "It is the last night of sixteen-year-old Markandeya's life. Yama, lord of death, comes for him, but the boy will not let go of the Shivling. The noose falls around the Shivling itself, and Mahadev appears to protect his devotee."
+  beats:
+    - role: hook
+      stage: vigil
+      hi: ["वह सोलह का था, और यह उसकी आख़िरी रात थी।", "पर मार्कंडेय भागा नहीं।"]
+      en: ["He was sixteen. And this was written to be his last night.", "But Markandeya did not run."]
+      visual: "teenage boy kneeling alone before a tall dark stone shivling in a vast night temple, seen from behind, tiny against huge carved pillars"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [markandeya]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "lamp flames bend in a cold wind, dust drifts through moonlight"
+      sfx: [wind, temple_ambience]
+      cuts:
+        - "extreme close-up | zoom_in | markandeya | frightened wide brown eyes of the teenage boy, a tiny lamp flame reflected in them | boy_eyes"
+        - "close-up | drift | | a brass oil lamp, its flame bending in a sudden cold wind | lamp"
+    - role: prayer
+      stage: prayer
+      say: markandeya
+      hi: ["महादेव, मैं आपको नहीं छोड़ूँगा।", "चाहे कोई भी आए।"]
+      en: ["Mahadev, I will not let go of you.", "No matter who comes."]
+      visual: "teenage boy with his forehead pressed against the dark stone shivling, eyes closed, whispering a prayer"
+      env: temple_sanctum
+      light: lamp_glow
+      who: [markandeya]
+      angle: "close-up"
+      move: zoom_in
+      motion: "lips move in prayer, a tear rolls down"
+      sfx: [bell]
+      cuts:
+        - "extreme close-up | pan_right | | trembling young hands gripping rough dark stone, rudraksha beads around the wrist | hands_on_stone"
+        - "extreme close-up | tilt_down | markandeya | a single tear running down the cheek of the teenage boy | tear"
+    - role: arrival
+      stage: arrival
+      drop: 2
+      hi: ["तभी सीढ़ियों पर भारी क़दम गूँजे।", "मंदिर के दीपक एक साथ काँप उठे।"]
+      en: ["Then heavy steps echoed on the temple stairs.", "Every lamp trembled at once."]
+      visual: "Yama walking in through a tall stone doorway, a dark horned silhouette against bright blue moonlight, a thick rope trailing from his hand"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [yama]
+      angle: "low angle"
+      move: tilt_up
+      motion: "slow heavy steps, blue mist drifts through the doorway"
+      sfx: [thunder, wind]
+      cuts:
+        - "close-up | zoom_in | yama | heavy feet of Yama striking the stone floor, a thick rope dragging behind him | steps"
+        - "close-up | drift | | small clay lamps around the shivling trembling, almost going out | lamps_tremble"
+    - role: demand
+      stage: demand
+      say: yama
+      hi: ["मार्कंडेय, तुम्हारा समय पूरा हुआ।", "मृत्यु किसी की प्रतीक्षा नहीं करती।"]
+      en: ["Markandeya, your time is over.", "Death waits for no one."]
+      visual: "Yama standing between tall pillars against blue moonlight, looking down, a rope noose in his hand"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [yama]
+      angle: "low angle"
+      move: tilt_up
+      motion: "red robes move in the wind, the noose sways"
+      sfx: [thunder]
+      cuts:
+        - "extreme close-up | zoom_in | yama | stern dark face of Yama, burning eyes, half lit by blue moonlight | yama_face"
+        - "close-up | drift | | a powerful dark hand with gold rings pulling a thick rope noose tight | noose_in_hand"
+      detail:
+        - "close-up | drift | | a powerful dark hand with gold rings pulling a thick rope noose tight | noose_in_hand"
+    - role: trial
+      stage: noose_falls
+      hi: ["यम ने पाश फेंका, और वह शिवलिंग पर जा गिरा।", "उस पल धरती काँप उठी।"]
+      en: ["Yama threw his noose, and it fell around the Shivling itself.", "In that moment, the earth shook."]
+      visual: "a thick rope noose pulled tight around a dark stone shivling and the teenage boy who holds on to it, dust falling from the ceiling"
+      env: temple_sanctum
+      light: lamp_and_moon
+      who: [markandeya]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "the rope tightens, dust falls, the lamps swing"
+      sfx: [wind, thunder]
+      cuts:
+        - "close-up | pan_left | | a rope noose flying through dark air, motion streaks | noose_flies"
+        - "extreme close-up | zoom_in | | blinding golden light bursting out of the dark stone shivling | light_breaks"
+    - role: climax
+      stage: shiva_appears
+      say: shiva
+      hi: ["रुको यम। यह मेरी शरण में है।", "मेरे भक्त को कोई छू नहीं सकता।"]
+      en: ["Stop, Yama. He is under my protection.", "No one may touch my devotee."]
+      visual: "Lord Shiva emerging from blazing golden light, trident in hand, long hair flying in the wind"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva]
+      angle: "low angle"
+      move: tilt_up
+      motion: "light bursts outward, embers rise, hair flies"
+      sfx: [conch, fire]
+      cuts:
+        - "extreme close-up | zoom_in | shiva | the calm powerful face of Lord Shiva, eyes opening, golden light on his cheek | shiva_face"
+        - "medium shot | zoom_out | yama | Yama lowering his head and stepping back, golden light on his face | yama_steps_back"
+    - role: surrender
+      stage: yama_bows
+      drop: 1
+      hi: ["काल भी महादेव के आगे झुक गया।", "और मंदिर फिर रोशनी से भर गया।"]
+      en: ["Even Death bowed before Mahadev.", "And the temple filled with light again."]
+      visual: "Yama kneeling with folded hands in golden light, his noose lying on the stone floor"
+      env: temple_sanctum
+      light: divine_light
+      who: [yama]
+      angle: "high angle"
+      move: zoom_out
+      motion: "embers float, the light softens"
+      sfx: [bell]
+      cuts:
+        - "close-up | drift | | a rope noose lying loose on a stone floor in warm golden light | rope_on_floor"
+        - "close-up | pan_right | | rows of small clay lamps lighting up one after another | lamps_light_up"
+      detail:
+        - "close-up | pan_right | | rows of small clay lamps lighting up one after another | lamps_light_up"
+    - role: ending
+      stage: blessing
+      hi: ["सच्ची भक्ति के आगे मृत्यु भी हार जाती है।", "मार्कंडेय सदा के लिए सोलह का रहा।"]
+      en: ["Before true devotion, even death steps back.", "Markandeya stayed sixteen forever."]
+      visual: "Lord Shiva resting his large blue hand on the head of the kneeling teenage boy, soft golden light behind them"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva, markandeya]
+      angle: "medium shot"
+      move: zoom_out
+      motion: "embers rise slowly, the boy looks up and smiles"
+      sfx: [bell, birds]
+      cuts:
+        - "close-up | zoom_in | markandeya | the teenage boy smiling through tears in warm golden light | boy_smiles"
+        - "close-up | drift | | a large blue hand resting gently on the shoulder of the teenage boy | hand_on_shoulder"
+      detail:
+        - "close-up | drift | | a large blue hand resting gently on the shoulder of the teenage boy | hand_on_shoulder"
+
+- id: shiva_nandanar
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "तमिल परंपरा के पेरिय पुराणम् में मिलने वाली नंदनार की कथा का संक्षिप्त रूपांतर। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional story of Nandanar from the Tamil Periya Puranam. Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, nandi, nandanar, bull, statue, stone, temple, darshan, glimpse, devotee, devotion, bhakti, longing, शिव, महादेव, नंदी, नंदनार, पत्थर, मूर्ति, मंदिर, दर्शन, झलक, भक्त, भक्ति]
+  title:
+    hi: ["जब नंदी ने रास्ता दिया", "पत्थर के नंदी सरक गए"]
+    en: ["When Nandi Moved Aside", "The Stone That Made Way"]
+  story:
+    hi: "नंदनार मीलों पैदल चलकर महादेव के मंदिर पहुँचते हैं, पर उन्हें भीतर जाने की अनुमति नहीं है। द्वार के सामने पत्थर के विशाल नंदी बैठे हैं और शिवलिंग दिखाई नहीं देता। नंदनार बाहर से ही एक झलक माँगते हैं। महादेव के कहने पर पत्थर के नंदी एक ओर सरक जाते हैं और भक्त को दर्शन मिल जाते हैं।"
+    en: "Nandanar walks for miles to the temple of Mahadev, but he is not allowed inside. A huge stone Nandi sits before the gate and hides the Shivling. From outside he asks for a single glimpse. At Mahadev's word the stone Nandi slides aside, and the devotee sees his Lord."
+  beats:
+    - role: hook
+      stage: temple_night
+      hi: ["उन्हें मंदिर के भीतर जाने की अनुमति नहीं थी।", "फिर भी नंदनार मीलों पैदल चलकर आए।"]
+      en: ["He was not allowed inside the temple.", "Still, Nandanar walked for miles to see his Lord."]
+      visual: "a lone bearded devotee crossing a dark stone courtyard at night towards a glowing pillared temple, seen from behind, tiny against the carved roof"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "he walks slowly towards the light, lamps flicker"
+      sfx: [wind, temple_ambience]
+      cuts:
+        - "close-up | zoom_in | nandanar | the bearded devotee's hopeful face in warm lamplight, deep blue night behind him | devotee_face"
+    - role: setup
+      stage: nandi_blocks
+      hi: ["सामने पत्थर के विशाल नंदी बैठे थे। शिवलिंग दिखता ही नहीं था।", "उन्होंने हर ओर से झाँककर देखा।"]
+      en: ["A huge stone Nandi sat in front. The Shivling was hidden.", "He looked from every side."]
+      visual: "over the shoulder of a devotee, a huge dark stone statue of Nandi the bull blocks the view into a lamp-lit temple hall"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "he leans left and right to look past the statue"
+      sfx: [bell]
+      cuts:
+        - "medium shot | drift | | a huge dark stone statue of Nandi the bull with a marigold garland, seated on a plinth before a temple at night | nandi_side"
+        - "extreme close-up | zoom_in | | the carved stone eye of the Nandi statue in lamplight | nandi_eye"
+      detail:
+        - "extreme close-up | zoom_in | | the carved stone eye of the Nandi statue in lamplight | nandi_eye"
+    - role: longing
+      stage: devotee_waits
+      drop: 2
+      hi: ["नंदनार वहीं हाथ जोड़े खड़े रहे।", "रात गहरी होती गई।"]
+      en: ["Nandanar stood there with folded hands.", "The night grew deeper."]
+      visual: "a devotee with folded hands standing before a temple gate at night, a stone bull hides the shrine"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "low angle"
+      move: zoom_in
+      motion: "lamps flicker, the cloth on his shoulder moves in the wind"
+      sfx: [wind]
+      cuts:
+        - "close-up | drift | | a small clay lamp on a carved stone pillar flickering in the night wind | hall_lamp"
+    - role: plea
+      stage: devotee_prays
+      say: nandanar
+      hi: ["प्रभु, बस एक झलक दे दीजिए।", "मैं बाहर से ही लौट जाऊँगा।"]
+      en: ["Lord, give me just one glimpse.", "Then I will go home."]
+      visual: "the bearded devotee kneeling on cold stone with folded hands, looking up in prayer, night sky behind him"
+      env: temple_courtyard
+      light: lamp_and_moon
+      who: [nandanar]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "his lips move in prayer"
+      sfx: [bell]
+      cuts:
+        - "extreme close-up | zoom_in | nandanar | a tear running down the devotee's cheek into his beard | devotee_tear"
+    - role: climax
+      stage: shiva_listens
+      say: shiva
+      hi: ["नंदी, मेरे भक्त को रास्ता दो।", "उसकी पुकार मुझ तक पहुँच गई है।"]
+      en: ["Nandi, make way for my devotee.", "His call has reached me."]
+      visual: "Lord Shiva standing beside a tall dark shivling in a lamp-lit shrine, one hand resting on the stone, looking out with kindness"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva]
+      angle: "low angle"
+      move: zoom_in
+      motion: "lamp flames sway, his hair moves softly"
+      sfx: [conch]
+      cuts:
+        - "close-up | zoom_in | shiva | the gentle smiling face of Lord Shiva beside the dark stone | shiva_smiles"
+    - role: trial
+      stage: nandi_moves
+      hi: ["और पत्थर के नंदी अपने आप सरकने लगे!", "धरती गूँज उठी।"]
+      en: ["And the stone Nandi began to move by itself!", "The ground rumbled."]
+      visual: "a huge stone Nandi statue sliding aside by itself in a cloud of dust, golden light from the shrine reaching a kneeling devotee"
+      env: temple_courtyard
+      light: divine_light
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "the statue slides to the right, dust rises, light spreads over the floor"
+      sfx: [thunder, drum]
+      cuts:
+        - "close-up | drift | | the heavy stone base of the statue trembling, dust and grit jumping, a clay lamp beside it | stone_trembles"
+        - "medium shot | pan_right | | the garlanded stone Nandi grinding sideways over the floor in rising dust | nandi_turns"
+    - role: resolution
+      stage: path_of_light
+      drop: 1
+      hi: ["रोशनी की एक राह सीधे उन तक आई।", "सामने थे उनके महादेव।"]
+      en: ["A path of light came straight to him.", "And there was his Mahadev."]
+      visual: "folded hands in the foreground, a path of golden light on the stone floor leading between pillars to a glowing shivling"
+      env: temple_courtyard
+      light: divine_light
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "golden dust floats in the light"
+      sfx: [flute, bell]
+      cuts:
+        - "close-up | zoom_in | | the dark stone shivling glowing in the light of many small lamps | shivling_glow"
+    - role: ending
+      stage: arms_raised
+      hi: ["सच्ची भक्ति को पत्थर भी रास्ता देते हैं।", "कहते हैं, वहाँ नंदी आज भी एक ओर बैठे हैं।"]
+      en: ["For true devotion, even stone makes way.", "They say Nandi still sits to one side there today."]
+      visual: "a devotee kneeling with raised arms in a path of golden light before a temple at night, the stone Nandi sitting to the side"
+      env: temple_courtyard
+      light: divine_light
+      who: [nandanar]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "the camera rises slowly, golden dust floats"
+      sfx: [bell, conch]
+      cuts:
+        - "close-up | zoom_in | nandanar | the devotee's face lit by golden light, smiling through tears | devotee_joy"
+        - "medium shot | zoom_out | | the garlanded stone Nandi sitting to one side, the lit way to the shivling open beside him | nandi_at_rest"
+      detail:
+        - "medium shot | zoom_out | | the garlanded stone Nandi sitting to one side, the lit way to the shivling open beside him | nandi_at_rest"
+
+- id: shiva_last_lamp
+  category: shiva
+  source_type: original_fiction
+  source_note:
+    hi: "यह एक मौलिक काल्पनिक कथा है, किसी शास्त्र का प्रसंग नहीं।"
+    en: "This is an original fictional story, not an episode from scripture."
+  keywords: [shiva, shiv, mahadev, bholenath, nandi, devotion, devotee, bhakti, faith, power, lamp, temple, compassion, kindness, शिव, महादेव, भोलेनाथ, नंदी, भक्ति, भक्त, श्रद्धा, शक्ति, दीपक, मंदिर, करुणा]
+  title:
+    hi: ["महादेव का आख़िरी दीपक", "जब ख़ाली दीया जल उठा"]
+    en: ["Mahadev's Last Lamp", "The Lamp That Lit Itself"]
+  story:
+    hi: "बूढ़ा माधो बरसों से एक टूटे शिव मंदिर में हर शाम दीपक जलाता है। एक तूफ़ानी रात वह दीपक का बचा हुआ तेल एक घायल बैल के घावों पर लगा देता है। ख़ाली दीया लेकर वह महादेव से क्षमा माँगता है, और तभी दीया अपने आप जल उठता है। वह बैल नंदी था।"
+    en: "Old Madho has lit a lamp in a ruined Shiva temple every evening for years. One stormy night he uses the last of his oil to soothe a wounded bull. He asks Mahadev's forgiveness for the empty lamp, and it lights by itself. The bull was Nandi."
+  beats:
+    - role: hook
+      hi: ["तूफ़ानी रात। बस एक चम्मच तेल, और महादेव का आख़िरी दीपक।", "क्या आज मंदिर में सचमुच अंधेरा छा जाएगा?"]
+      en: ["A storm. One last spoon of oil. And a lamp that must not go out.", "Would Mahadev's temple fall dark tonight?"]
+      visual: "old devotee shielding a tiny clay lamp from storm wind at the door of a ruined stone temple"
+      env: ruined_temple
+      light: storm_night
+      who: [devotee]
+      angle: "close-up"
+      move: zoom_in
+      motion: "flame flickers, rain streaks past, cloth whips in the wind"
+      sfx: [thunder, wind]
+      cuts:
+        - "extreme close-up | zoom_in | | old wrinkled hands cupping a small burning clay lamp, rain blowing past"
+        - "extreme close-up | drift | devotee | worried eyes of the old man lit by a tiny flame"
+    - role: setup
+      hi: ["बूढ़ा माधो बरसों से हर शाम इस टूटे शिव मंदिर में दीपक जलाता था।", "न कोई पुजारी था, न कोई भीड़। बस वह और उसके महादेव।"]
+      en: ["For years, old Madho had lit one lamp every evening in this broken Shiva temple.", "No priest, no crowd. Only him and his Mahadev."]
+      visual: "old devotee walking towards an ancient overgrown temple carrying a small brass lamp"
+      env: ruined_temple
+      light: golden_hour
+      who: [devotee]
+      angle: "wide shot"
+      move: pan_right
+      motion: "incense smoke drifts, leaves fall slowly"
+      sfx: [temple_ambience, bell]
+      cuts:
+        - "close-up | pan_right | | bare old feet climbing worn mossy stone steps"
+        - "close-up | zoom_in | | a trembling hand lighting a clay lamp before a dark stone shivling"
+    - role: doubt
+      drop: 2
+      hi: ["गाँव वाले हँसते थे, इस खंडहर में भगवान नहीं रहते, माधो।", "माधो मुस्कुराकर कहता, जहाँ याद है, वहीं महादेव हैं।"]
+      en: ["The villagers laughed. No god lives in that ruin, Madho.", "He only smiled. Where he is remembered, he is there."]
+      visual: "villagers mocking an old smiling devotee in a village lane"
+      env: village
+      light: golden_hour
+      who: [villager, devotee]
+      angle: "medium shot"
+      move: drift
+      motion: "villagers gesture, dust floats in sunlight"
+      sfx: [wind]
+      cuts:
+        - "close-up | drift | villager | a mocking villager laughing, pointing"
+        - "close-up | zoom_in | devotee | the old man smiling quietly, eyes lowered"
+    - role: trial
+      hi: ["उस रात रास्ते में उसे एक घायल बैल मिला, ठंड से काँपता हुआ।", "उसकी आँखों में दर्द था, और चारों ओर कोई नहीं।"]
+      en: ["That night, on the forest path, he found a wounded bull shivering in the rain.", "There was pain in its eyes, and no one else around."]
+      visual: "old devotee discovering a wounded white bull lying on a forest path in the rain"
+      env: forest
+      light: storm_night
+      who: [nandi, devotee]
+      angle: "wide shot"
+      move: zoom_in
+      motion: "rain falls, the bull breathes heavily"
+      sfx: [rain, thunder]
+      cuts:
+        - "extreme close-up | zoom_in | nandi | the dark wet eye of the wounded white bull, rain on its lashes"
+        - "close-up | drift | | muddy bare feet stopping in a rain puddle, lightning reflected"
+    - role: sacrifice
+      hi: ["माधो ने दीपक का सारा तेल उसके घावों पर लगा दिया।", "अब दीपक के लिए कुछ भी नहीं बचा था।"]
+      en: ["Madho poured all of his lamp oil onto its wounds.", "Now there was nothing left for the lamp."]
+      visual: "kind old devotee gently applying oil to the wounds of a white bull"
+      env: forest
+      light: moonlit_night
+      who: [devotee, nandi]
+      angle: "medium shot"
+      move: pan_left
+      motion: "gentle hand movement, the bull calms"
+      sfx: [rain]
+      cuts:
+        - "extreme close-up | tilt_down | | golden oil pouring from a clay lamp into an open palm"
+        - "close-up | zoom_in | nandi | the white bull closing its eyes in relief under a gentle old hand"
+    - role: despair
+      drop: 1
+      hi: ["ख़ाली दीया लेकर वह रो पड़ा, क्षमा करना प्रभु, आज अंधेरा है।", "बाहर बिजली कड़क रही थी, भीतर सन्नाटा था।"]
+      en: ["Holding the empty lamp, he wept. Forgive me, Lord, tonight there is only darkness.", "Outside, lightning cracked. Inside, silence."]
+      visual: "old devotee kneeling with an unlit clay lamp before a dark Shiva shrine"
+      env: temple_sanctum
+      light: moonlit_night
+      who: [devotee]
+      angle: "high angle"
+      move: zoom_out
+      motion: "shoulders tremble, faint smoke"
+      sfx: [thunder, wind]
+      cuts:
+        - "extreme close-up | zoom_in | | an empty clay lamp with a cold black wick in shaking hands"
+        - "extreme close-up | tilt_down | devotee | a tear falling from the old man's cheek"
+    - role: climax
+      hi: ["तभी ख़ाली दीया अपने आप जल उठा, और सामने स्वयं महादेव थे।", "उनके पास वही बैल था, नंदी, तेजस्वी और शांत।"]
+      en: ["Then the empty lamp burst into flame, and before him stood Mahadev himself.", "Beside him was the same bull. Nandi, radiant and calm."]
+      visual: "Lord Shiva appearing in golden divine light with Nandi before a kneeling devotee, hundreds of lamps glowing"
+      env: temple_sanctum
+      light: divine_light
+      who: [shiva, nandi, devotee]
+      angle: "low angle"
+      move: tilt_up
+      motion: "light rays expand, embers rise"
+      sfx: [conch, bell, fire]
+      cuts:
+        - "extreme close-up | zoom_in | | a dry wick bursting into a bright golden flame by itself"
+        - "extreme close-up | zoom_in | shiva | the calm glowing face of Lord Shiva, eyes opening"
+    - role: ending
+      hi: ["महादेव बोले, जो पीड़ा में साथ दे, वही सच्ची भक्ति है।", "उस रात के बाद माधो का दीपक कभी नहीं बुझा।"]
+      en: ["Mahadev said, to stand with those in pain is true devotion.", "After that night, Madho's lamp never went out again."]
+      visual: "Lord Shiva blessing the old devotee, the temple restored and shining with lamps"
+      env: temple_sanctum
+      light: lamp_glow
+      who: [shiva, devotee]
+      angle: "medium shot"
+      move: zoom_out
+      motion: "lamps flicker, incense smoke curls"
+      sfx: [bell, temple_ambience]
+      cuts:
+        - "close-up | zoom_in | devotee | the old man smiling through tears in golden light"
+        - "close-up | drift | | hundreds of small clay lamps glowing on temple steps"
+
+- id: shiva_neelkanth
+  category: shiva
+  source_type: traditional_retelling
+  source_note:
+    hi: "समुद्र मंथन की पारंपरिक कथा का संक्षिप्त रूपांतर (भागवत पुराण, अष्टम स्कंध)। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional churning-of-the-ocean story (Bhagavata Purana, Book 8). Dialogue and staging are imagined."
+  keywords: [shiva, shiv, mahadev, neelkanth, nilkanth, poison, halahala, ocean, churning, samudra, manthan, sacrifice, kailash, throat, शिव, महादेव, नीलकंठ, विष, हलाहल, समुद्र, मंथन, त्याग, कैलाश]
+  title:
+    hi: ["महादेव नीलकंठ क्यों कहलाए?", "जब शिव ने विष पी लिया"]
+    en: ["Why Is Shiva's Throat Blue?", "The Night Shiva Drank the Poison"]
+  story:
+    hi: "देवता और असुर अमृत के लिए क्षीरसागर मथते हैं, पर पहले हलाहल विष निकलता है जो तीनों लोकों को जलाने लगता है। महादेव सृष्टि को बचाने के लिए विष पीकर उसे अपने कंठ में रोक लेते हैं और नीलकंठ कहलाते हैं।"
+    en: "Gods and asuras churn the ocean of milk for nectar, but the halahala poison rises first and begins to burn the three worlds. To save creation Shiva drinks it and holds it in his throat, which turns blue: Neelkanth."
+  beats:
+    - role: hook
+      hi: ["अमृत से पहले विष निकला, इतना भयंकर कि सृष्टि काँप उठी।", "और उसे रोकने वाला कोई नहीं था।"]
+      en: ["Before the nectar came the poison, so terrible that all creation shook.", "And there was no one who could stop it."]
+      visual: "dark poison cloud erupting from a churning cosmic ocean"
+      env: ocean_shore
+      light: storm_night
+      who: []
+      angle: "wide shot"
+      move: zoom_in
+      motion: "waves surge, dark smoke billows"
+      sfx: [thunder, ocean]
+    - role: setup
+      hi: ["देवता और असुर मिलकर क्षीरसागर मथ रहे थे, अमृत की चाह में।", "मंदराचल मथनी बना, और वासुकि नाग बने रस्सी।"]
+      en: ["Gods and asuras were churning the ocean of milk together, hungry for the nectar.", "Mount Mandara was the rod, and the serpent Vasuki the rope."]
+      visual: "a great mountain rising from the ocean of milk as gods and asuras churn it"
+      env: ocean_shore
+      light: golden_hour
+      who: []
+      angle: "wide shot"
+      move: pan_right
+      motion: "waves circle the mountain"
+      sfx: [ocean]
+    - role: trial
+      hi: ["तभी निकला हलाहल विष, और तीनों लोक जलने लगे।", "न देवता उसे छू सके, न असुर।"]
+      en: ["Then the halahala rose, and the three worlds began to burn.", "Neither god nor asura could touch it."]
+      visual: "a sage-like god recoiling from glowing blue poison fumes over the sea"
+      env: ocean_shore
+      light: storm_night
+      who: [sage]
+      angle: "low angle"
+      move: tilt_up
+      motion: "poison fumes swirl upward"
+      sfx: [fire, thunder]
+    - role: plea
+      drop: 2
+      hi: ["घबराए हुए देवता कैलाश पहुँचे और महादेव को पुकारा।", "उनके पास और कोई आशा नहीं बची थी।"]
+      en: ["The frightened gods ran to Kailash and called out to Mahadev.", "They had no other hope left."]
+      visual: "gods pleading on snowy Mount Kailash before meditating Shiva and Nandi"
+      env: himalaya
+      light: moonlit_night
+      who: [shiva, nandi]
+      angle: "wide shot"
+      move: drift
+      motion: "snow drifts slowly"
+      sfx: [wind]
+    - role: decision
+      hi: ["महादेव ने आँखें खोलीं, और विष को हथेली में भर लिया।", "एक पल भी नहीं सोचा कि उनका क्या होगा।"]
+      en: ["Mahadev opened his eyes and gathered the poison into his palm.", "Not for one moment did he ask what would become of him."]
+      visual: "Lord Shiva holding glowing blue poison in his cupped palm, calm and resolute"
+      env: himalaya
+      light: moonlit_night
+      who: [shiva]
+      angle: "close-up"
+      move: zoom_in
+      motion: "blue glow pulses in his palm"
+      sfx: [wind, drum]
+    - role: climax
+      hi: ["सबके लिए वे सारा विष पी गए, और उसे कंठ में ही रोक लिया।", "उनका गला नीला पड़ गया, पर चेहरा शांत रहा।"]
+      en: ["For everyone else, he drank it all, and held it in his throat.", "His neck turned blue, yet his face stayed calm."]
+      visual: "Lord Shiva with a glowing blue throat, radiant divine light behind him"
+      env: himalaya
+      light: divine_light
+      who: [shiva]
+      angle: "low angle"
+      move: tilt_up
+      motion: "blue light settles in his throat, rays spread"
+      sfx: [conch, thunder]
+    - role: resolution
+      drop: 1
+      hi: ["अंधेरा छँट गया, और सृष्टि ने फिर से साँस ली।", "देवता झुके, असुर भी झुके।"]
+      en: ["The darkness lifted, and creation breathed again.", "The gods bowed. So did the asuras."]
+      visual: "sunrise over a calm ocean, dark clouds clearing"
+      env: ocean_shore
+      light: dawn_rays
+      who: []
+      angle: "wide shot"
+      move: pan_left
+      motion: "clouds part, calm waves"
+      sfx: [ocean, bell]
+    - role: ending
+      hi: ["जो दूसरों का विष पीकर भी शांत रहे, वही नीलकंठ है।", "हर हर महादेव।"]
+      en: ["The one who drinks the world's poison and stays at peace, that is Neelkanth.", "Har Har Mahadev."]
+      visual: "Lord Shiva meditating peacefully on a snowy peak with Nandi beside him"
+      env: himalaya
+      light: dawn_rays
+      who: [shiva, nandi]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "slow breathing, drifting mist"
+      sfx: [bell, wind]

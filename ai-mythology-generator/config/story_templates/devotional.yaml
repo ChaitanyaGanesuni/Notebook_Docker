@@ -1,0 +1,104 @@
+- id: devotional_handful_of_rice
+  category: devotional
+  source_type: original_fiction
+  source_note:
+    hi: "यह एक मौलिक काल्पनिक कथा है, किसी शास्त्र का प्रसंग नहीं।"
+    en: "This is an original fictional story, not an episode from scripture."
+  keywords: [devotion, devotional, bhakti, god, offering, temple, rice, hunger, hungry, poor, giving, faith, mother, भक्ति, भगवान, भोग, मंदिर, चावल, भूखा, ग़रीब, दान, श्रद्धा, माँ]
+  title:
+    hi: ["मुट्ठी भर चावल", "भगवान ने किसका भोग स्वीकारा?"]
+    en: ["A Handful of Rice", "Whose Offering Did God Accept?"]
+  story:
+    hi: "बूढ़ी गौरी तीन दिन भूखी रहकर भगवान के लिए मुट्ठी भर चावल बचाती है, पर मंदिर की सीढ़ी पर वह उन्हें एक भूखे बच्चे को खिला देती है। सुबह वही चावल मूर्ति की हथेली पर चमकते मिलते हैं।"
+    en: "Old Gauri goes hungry for three days to save a handful of rice for God, then feeds it to a starving child on the temple steps. In the morning the same rice is found shining in the idol's palm."
+  beats:
+    - role: hook
+      hi: ["सोने के थालों के बीच, एक काँपता हाथ और मुट्ठी भर चावल।", "भगवान किसे स्वीकार करेंगे?"]
+      en: ["Among plates of gold, one trembling hand and a fistful of rice.", "Which one would God accept?"]
+      visual: "wrinkled hands of an old woman holding a little rice, golden temple plates behind"
+      env: temple_courtyard
+      light: lamp_glow
+      who: [old_woman]
+      angle: "close-up"
+      move: zoom_in
+      motion: "hands tremble, lamps flicker"
+      sfx: [bell, temple_ambience]
+    - role: setup
+      hi: ["बूढ़ी गौरी ने तीन दिन भूखे रहकर ये चावल भगवान के लिए बचाए थे।", "उसके पास देने को और कुछ नहीं था।"]
+      en: ["Old Gauri had gone hungry for three days to save this rice for God.", "She had nothing else to give."]
+      visual: "an old woman in a small mud hut collecting grains of rice"
+      env: village
+      light: dawn_rays
+      who: [old_woman]
+      angle: "medium shot"
+      move: pan_right
+      motion: "dust in morning light"
+      sfx: [birds]
+    - role: trial
+      hi: ["मंदिर की सीढ़ी पर उसे एक भूखा बच्चा दिखा।", "वह कुछ माँग नहीं रहा था, बस देख रहा था।"]
+      en: ["On the temple steps she saw a starving child.", "He asked for nothing. He only looked at her."]
+      visual: "a thin hungry child sitting on temple steps looking up"
+      env: temple_courtyard
+      light: golden_hour
+      who: [child]
+      angle: "high angle"
+      move: zoom_in
+      motion: "pilgrims pass by in the blur"
+      sfx: [temple_ambience]
+    - role: choice
+      drop: 2
+      hi: ["गौरी ठिठक गई, एक ओर भगवान, एक ओर यह मासूम।", "उसकी आँखें भर आईं।"]
+      en: ["Gauri froze. On one side God, on the other this child.", "Her eyes filled with tears."]
+      visual: "an old woman torn between the shrine and a child on the steps"
+      env: temple_courtyard
+      light: golden_hour
+      who: [old_woman, child]
+      angle: "wide shot"
+      move: drift
+      motion: "incense smoke drifts between them"
+      sfx: [wind, bell]
+    - role: sacrifice
+      hi: ["उसने सारे चावल बच्चे को खिला दिए, और ख़ाली हाथ लौट गई।", "बस मन ही मन कहा, क्षमा करना प्रभु।"]
+      en: ["She fed him every grain and walked home with empty hands.", "In her heart she said, forgive me, Lord."]
+      visual: "an old woman lovingly feeding rice to a child"
+      env: temple_courtyard
+      light: lamp_glow
+      who: [old_woman, child]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "gentle feeding gesture"
+      sfx: [flute]
+    - role: climax
+      hi: ["सुबह पुजारी ने देखा, मूर्ति की हथेली पर वही चावल चमक रहे थे।", "सोने के थाल किसी ने छुए तक नहीं थे।"]
+      en: ["At dawn the priest saw that same rice shining in the idol's palm.", "The plates of gold had not been touched."]
+      visual: "an astonished temple priest before a glowing shrine, rice shining with divine light"
+      env: temple_sanctum
+      light: divine_light
+      who: [temple_priest]
+      angle: "low angle"
+      move: tilt_up
+      motion: "light pours from the shrine"
+      sfx: [conch, bell]
+    - role: resolution
+      drop: 1
+      hi: ["पुजारी ने गौरी के चरण छुए, माँ, भोग तो आपका स्वीकार हुआ।", "पूरा मंदिर मौन हो गया।"]
+      en: ["The priest touched her feet. Mother, it was your offering he accepted.", "The whole temple fell silent."]
+      visual: "a temple priest bowing to a poor old woman"
+      env: temple_courtyard
+      light: dawn_rays
+      who: [temple_priest, old_woman]
+      angle: "medium shot"
+      move: pan_left
+      motion: "petals fall"
+      sfx: [bell]
+    - role: ending
+      hi: ["भगवान थाल नहीं देखते, बस यह देखते हैं कि तुमने किसे खिलाया।", "भूखे के मुँह में गया दाना ही सच्चा भोग है।"]
+      en: ["God does not look at the plate, only at whom you fed.", "The grain that feeds the hungry is the true offering."]
+      visual: "an old woman and a smiling child in warm temple lamplight"
+      env: temple_courtyard
+      light: lamp_glow
+      who: [old_woman, child]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "lamps glow, smoke curls"
+      sfx: [bell, temple_ambience]

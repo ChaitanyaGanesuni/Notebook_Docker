@@ -1,0 +1,104 @@
+- id: vishnu_gajendra
+  category: vishnu
+  source_type: traditional_retelling
+  source_note:
+    hi: "गजेंद्र मोक्ष की पारंपरिक कथा का संक्षिप्त रूपांतर (भागवत पुराण, अष्टम स्कंध)। संवाद और दृश्य कल्पित हैं।"
+    en: "A short adaptation of the traditional Gajendra Moksha (Bhagavata Purana, Book 8). Dialogue and staging are imagined."
+  keywords: [vishnu, narayan, narayana, hari, gajendra, elephant, crocodile, moksha, surrender, prayer, garuda, sudarshan, lotus, विष्णु, नारायण, हरि, गजेंद्र, हाथी, मगरमच्छ, मोक्ष, समर्पण, प्रार्थना, गरुड़]
+  title:
+    hi: ["गजेंद्र की आख़िरी पुकार", "जब विष्णु दौड़े चले आए"]
+    en: ["Gajendra's Last Call", "The Prayer That Made Vishnu Run"]
+  story:
+    hi: "गजराज गजेंद्र को सरोवर में एक मगरमच्छ पकड़ लेता है। हज़ार वर्ष के संघर्ष के बाद, जब बल और साथी दोनों छूट जाते हैं, वह एक कमल उठाकर नारायण को पुकारता है और भगवान विष्णु उसे मुक्त करते हैं।"
+    en: "A crocodile seizes Gajendra, king of elephants, in a lake. After a thousand years of struggle, when his strength and his herd have both left him, he lifts a lotus and calls to Narayana, and Vishnu sets him free."
+  beats:
+    - role: hook
+      hi: ["हज़ार साल का संघर्ष, और अब बस एक साँस बाक़ी थी।", "किसे पुकारता वह विशाल हाथी?"]
+      en: ["A thousand years of struggle, and now only one breath remained.", "Who could the mighty elephant call?"]
+      visual: "an exhausted mighty elephant sinking in a dark lake, trunk raised"
+      env: lotus_lake
+      light: storm_night
+      who: [gajendra]
+      angle: "close-up"
+      move: zoom_in
+      motion: "water churns, the trunk trembles"
+      sfx: [river, thunder]
+    - role: setup
+      hi: ["गजराज गजेंद्र अपने झुंड के साथ एक सुंदर सरोवर में उतरा था।", "कमल खिले थे, जल शीतल था, कोई भय नहीं था।"]
+      en: ["Gajendra, king of elephants, had led his herd into a beautiful lake.", "Lotuses bloomed, the water was cool, and nothing was to be feared."]
+      visual: "a majestic elephant king entering a lotus lake"
+      env: lotus_lake
+      light: golden_hour
+      who: [gajendra]
+      angle: "wide shot"
+      move: pan_right
+      motion: "lotuses sway, ripples spread"
+      sfx: [river, birds]
+    - role: trial
+      hi: ["अचानक एक मगरमच्छ ने उसका पैर जकड़ लिया।", "जितना वह खींचता, पकड़ उतनी ही गहरी होती जाती।"]
+      en: ["Suddenly a crocodile locked its jaws around his leg.", "The harder he pulled, the deeper the grip became."]
+      visual: "a crocodile gripping the leg of a struggling elephant in splashing water"
+      env: lotus_lake
+      light: storm_night
+      who: [gajendra]
+      angle: "low angle"
+      move: drift
+      motion: "violent splashes, the elephant strains"
+      sfx: [river, drum]
+    - role: abandoned
+      drop: 2
+      hi: ["झुंड ने कोशिश की, फिर एक एक कर सब उसे छोड़ गए।", "जिस बल पर उसे गर्व था, वह भी जवाब दे गया।"]
+      en: ["The herd tried to help, then one by one they left him.", "Even the strength he was proud of gave way."]
+      visual: "a lonely elephant in a misty lake as his herd walks away"
+      env: lotus_lake
+      light: moonlit_night
+      who: [gajendra]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "mist drifts, shadows leave"
+      sfx: [wind, river]
+    - role: surrender
+      hi: ["तब उसने सूँड़ में एक कमल उठाया, और नारायण को पुकारा।", "उस पुकार में अहंकार नहीं था, बस समर्पण था।"]
+      en: ["Then he lifted a single lotus in his trunk and called out to Narayana.", "There was no pride in that call. Only surrender."]
+      visual: "elephant raising one glowing lotus towards the sky"
+      env: lotus_lake
+      light: dawn_rays
+      who: [gajendra]
+      angle: "low angle"
+      move: tilt_up
+      motion: "the lotus glows, a sun ray descends"
+      sfx: [flute, river]
+    - role: climax
+      hi: ["पुकार सुनते ही भगवान विष्णु गरुड़ पर दौड़े चले आए।", "सुदर्शन चक्र चला, और मगरमच्छ की पकड़ टूट गई।"]
+      en: ["The moment he heard it, Lord Vishnu came rushing on Garuda.", "The Sudarshan Chakra flew, and the crocodile's grip was broken."]
+      visual: "Lord Vishnu descending from the sky in divine light, a spinning golden discus"
+      env: lotus_lake
+      light: divine_light
+      who: [vishnu, gajendra]
+      angle: "low angle"
+      move: tilt_up
+      motion: "light rays burst, the discus spins"
+      sfx: [conch, bell]
+    - role: resolution
+      drop: 1
+      hi: ["उन्होंने गजेंद्र को अपने हाथों से जल से बाहर निकाला।", "काँपता हुआ गजराज उनके चरणों में झुक गया।"]
+      en: ["With his own hands he drew Gajendra out of the water.", "The trembling king bowed at his feet."]
+      visual: "Lord Vishnu gently touching the bowed head of the elephant"
+      env: lotus_lake
+      light: golden_hour
+      who: [vishnu, gajendra]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "gentle touch, calm water"
+      sfx: [bell, river]
+    - role: ending
+      hi: ["जब सारा बल हार जाए, तब सच्ची पुकार जीत जाती है।", "बस एक बार, पूरे मन से पुकारो।"]
+      en: ["When all your strength has failed, a true call still wins.", "Call just once, with your whole heart."]
+      visual: "Lord Vishnu standing serenely above a lotus lake at sunrise"
+      env: lotus_lake
+      light: dawn_rays
+      who: [vishnu]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "lotuses open, mist glows"
+      sfx: [bell, flute]

@@ -1,0 +1,104 @@
+- id: spiritual_steady_flame
+  category: spiritual
+  source_type: original_fiction
+  source_note:
+    hi: "एकाग्रता की पारंपरिक शिक्षाओं से प्रेरित एक मौलिक काल्पनिक कथा।"
+    en: "An original fictional story inspired by traditional teachings on concentration."
+  keywords: [spiritual, meditation, peace, mind, sage, rishi, himalaya, flame, storm, focus, inner, calm, soul, yoga, आध्यात्मिक, ध्यान, शांति, मन, ऋषि, हिमालय, लौ, तूफ़ान, एकाग्रता, आत्मा, योग]
+  title:
+    hi: ["तूफ़ान में एक लौ", "कौन सा तूफ़ान?"]
+    en: ["One Flame in the Storm", "What Storm?"]
+  story:
+    hi: "शांति की खोज में आरव हिमालय के एक ऋषि के पास जाता है। ऋषि उसे जलता दीया देकर तूफ़ान में शिखर तक भेजते हैं। लौ बचाने में डूबा आरव तूफ़ान को भूल जाता है, और यही ध्यान है।"
+    en: "Seeking peace, Aarav climbs to a sage in the Himalayas. The sage sends him to the peak through a storm carrying a lit lamp. Absorbed in guarding the flame, he forgets the storm, and that is meditation."
+  beats:
+    - role: hook
+      hi: ["बर्फ़ीला तूफ़ान, हाथ में एक दीया, और शर्त यह कि लौ न बुझे।", "एक चूक, और सब ख़त्म।"]
+      en: ["A blizzard, one small lamp, and a single rule: the flame must not die.", "One slip, and it was over."]
+      visual: "a young seeker shielding a small flame in a Himalayan blizzard"
+      env: himalaya
+      light: storm_night
+      who: [devotee]
+      angle: "close-up"
+      move: zoom_in
+      motion: "snow whips past, flame flickers"
+      sfx: [wind, thunder]
+    - role: setup
+      hi: ["बेचैन आरव शांति ढूँढ़ते हुए हिमालय के एक ऋषि तक पहुँचा।", "उसका मन एक पल भी नहीं ठहरता था।"]
+      en: ["Restless Aarav had climbed the Himalayas to find a sage, and peace.", "His mind would not stay still for a moment."]
+      visual: "a weary traveller approaching a meditating sage on a snowy mountain"
+      env: himalaya
+      light: golden_hour
+      who: [devotee, sage]
+      angle: "wide shot"
+      move: pan_right
+      motion: "prayer smoke drifts, snow glitters"
+      sfx: [wind, bell]
+    - role: task
+      hi: ["ऋषि ने जलता दीया दिया और कहा, इसे उस शिखर तक ले जाओ।", "बस इतना याद रखना, लौ न बुझे।"]
+      en: ["The sage gave him a lit lamp. Carry this to that peak.", "Just remember, the flame must not go out."]
+      visual: "an old sage handing a glowing lamp to a young man"
+      env: himalaya
+      light: lamp_glow
+      who: [sage, devotee]
+      angle: "medium shot"
+      move: zoom_in
+      motion: "warm light passes between their hands"
+      sfx: [fire, wind]
+    - role: storm
+      drop: 2
+      hi: ["हवा चीख़ रही थी, रास्ता टूट रहा था, मन डर रहा था।", "हर क़दम पर लौट जाने का मन हुआ।"]
+      en: ["The wind screamed, the path crumbled, and fear rose in him.", "Every step begged him to turn back."]
+      visual: "a small figure climbing a narrow snowy ridge in a violent storm"
+      env: himalaya
+      light: storm_night
+      who: [devotee]
+      angle: "wide shot"
+      move: tilt_up
+      motion: "snow and lightning"
+      sfx: [thunder, wind]
+    - role: focus
+      hi: ["आरव ने हथेलियों से लौ को ढका, और बस उसे ही देखता रहा।", "धीरे धीरे बाक़ी सब मिट गया।"]
+      en: ["Aarav cupped the flame in his palms and looked at nothing else.", "Slowly, everything else faded away."]
+      visual: "face of a young man lit by a tiny flame between his palms"
+      env: himalaya
+      light: lamp_glow
+      who: [devotee]
+      angle: "close-up"
+      move: zoom_in
+      motion: "the flame steadies, the storm blurs"
+      sfx: [fire]
+    - role: climax
+      hi: ["शिखर पर ऋषि ने पूछा, तूफ़ान कैसा था? आरव बोला, कौन सा तूफ़ान?", "और दोनों मुस्कुरा उठे।"]
+      en: ["At the peak the sage asked, how was the storm? He said, what storm?", "And they both began to smile."]
+      visual: "a sage and a young man on a radiant mountain peak above the clouds"
+      env: himalaya
+      light: divine_light
+      who: [sage, devotee]
+      angle: "low angle"
+      move: tilt_up
+      motion: "clouds part, light rays spread"
+      sfx: [conch, bell]
+    - role: teaching
+      drop: 1
+      hi: ["ऋषि बोले, यही ध्यान है, पुत्र। जहाँ बस लौ बचे, तुम भी नहीं।", "आरव की आँखें भर आईं।"]
+      en: ["This is meditation, my child. Only the flame remains, not even you.", "Aarav's eyes filled with tears."]
+      visual: "a wise sage speaking gently to a tearful young man at sunrise"
+      env: himalaya
+      light: dawn_rays
+      who: [sage, devotee]
+      angle: "medium shot"
+      move: drift
+      motion: "soft wind, golden mist"
+      sfx: [flute]
+    - role: ending
+      hi: ["तूफ़ान बाहर नहीं थमता, मन एक लौ पर टिके, तब थमता है।", "आज तुम्हारी लौ कौन सी है?"]
+      en: ["The storm outside never ends. It ends when the mind rests on one flame.", "What is your flame today?"]
+      visual: "a young man meditating beside a steady lamp on a mountain at dawn"
+      env: himalaya
+      light: dawn_rays
+      who: [devotee]
+      angle: "wide shot"
+      move: zoom_out
+      motion: "the sun rises, the flame stays still"
+      sfx: [bell, wind]

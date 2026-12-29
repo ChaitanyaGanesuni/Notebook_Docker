@@ -1,0 +1,53 @@
+# The camera moves of config/films/rudraksha_1.yaml to rudraksha_3.yaml. Shots named k_... come from config/moves/rudraksha.yaml.
+# a to i are talking clips of 15 seconds: a = the king mocks the girl, b = the snow and the three cities, c = her prayer and Mahadev's answer,
+# d = the king on his knees, e = "not my devotee", g = the last offer, h = the king in the light, i = the girl and the weeping Mahadev.
+# Two slips were painted over by hand first: a tail behind the kneeling king in d, a second moon in e.
+# part3 to part7 are the clips of config/films/rudraksha.yaml.
+moves:
+  # part 1: the call
+  - {name: p_mock, clip: a.mp4, time: [[0, 0.0], [4.53, 4.53]], camera: [[0, 0.42, 0.53, 0.84, -3], [0.9, 0.5, 0.5, 1, 0], [2.6, 0.5, 0.5, 0.96, 1], [4.53, 0.5, 0.44, 0.84, 0]], shake: [[0, 12, 0.5], [3.3, 7, 0.5]], drawings: 24}
+  - {name: p_answer, clip: a.mp4, time: [[0, 4.62], [4.72, 9.34]], camera: [[0, 0.5, 0.52, 1, 0], [2.4, 0.5, 0.48, 0.9, -1], [4.72, 0.5, 0.43, 0.74, 0]], drawings: 24}
+  - {name: p_mark, clip: a.mp4, time: [[0, 9.42], [4.13, 13.55]], camera: [[0, 0.5, 0.5, 1, 1], [2.3, 0.5, 0.46, 0.88, 0], [4.13, 0.49, 0.3, 0.42, 0]], drawings: 24}
+  - {name: p_order, clip: a.mp4, time: [[0, 13.62], [1.4, 15.04]], camera: [[0, 0.5, 0.6, 0.8, -4], [0.6, 0.5, 0.5, 1, 0], [1.4, 0.5, 0.28, 0.5, 2]], shake: [[0.46, 26, 0.9]], flash: [[0.46, 0.35, [255, 120, 60]]], drawings: 24, shutter: 0.2}
+  - {name: p_pray, clip: c.mp4, time: [[0, 0.1], [6.23, 6.33]], camera: [[0, 0.5, 0.5, 1, 0], [6.23, 0.36, 0.36, 0.72, 0]], drawings: 24}
+  - {name: p_shadow, clip: c.mp4, time: [[0, 6.42], [0.5, 6.95], [1.7, 8.42]], camera: [[0, 0.5, 0.5, 1, -8], [1.7, 0.4, 0.47, 0.44, 6]], shake: [[0.6, 10, 1.1]], drawings: 24, shutter: 0.2}
+  - {name: p_voice, clip: c.mp4, time: [[0, 9.52], [3.9, 13.42]], camera: [[0, 0.5, 0.5, 1, 0], [1.6, 0.5, 0.5, 1, 0], [3.9, 0.5, 0.4, 0.8, 0]], shake: [[0, 8, 0.8]], drawings: 24}
+  - {name: p_relief, clip: c.mp4, time: [[0, 13.5], [1.4, 15.0]], camera: [[0, 0.5, 0.5, 1, 0], [1.4, 0.5, 0.45, 0.8, 0]], drawings: 24}
+  - {name: p_enter, clip: d.mp4, time: [[0, 0.05], [3.2, 2.9], [4.4, 3.94]], camera: [[0, 0.5, 0.66, 0.6, -3], [1.5, 0.48, 0.56, 0.84, 0], [2.7, 0.46, 0.5, 1, 1], [4.4, 0.47, 0.28, 0.54, 0]], shake: [[2.9, 22, 0.8]], flash: [[2.9, 0.3, [255, 220, 150]]], drawings: 24, shutter: 0.3}
+  - {name: p_kneel, clip: d.mp4, time: [[0, 4.72], [5.42, 10.14]], camera: [[0, 0.5, 0.6, 0.8, 1], [0.6, 0.5, 0.57, 0.84, 0], [5.42, 0.5, 0.48, 0.62, 0]], shake: [[0.28, 10, 0.5]], drawings: 24}
+  - {name: p_face, clip: d.mp4, time: [[0, 10.24], [1.7, 11.94]], camera: [[0, 0.5, 0.5, 1, 0], [1.7, 0.5, 0.42, 0.84, 0]], drawings: 24}
+  - {name: p_choice, clip: d.mp4, time: [[0, 12.8], [2.4, 15.0]], camera: [[0, 0.5, 0.6, 0.72, 0], [2.4, 0.5, 0.54, 1, 0]], drawings: 24}
+  - {name: p_child, clip: c.mp4, time: [[0, 5.0], [2.1, 6.33]], camera: [[0, 0.33, 0.34, 0.66, 0], [2.1, 0.34, 0.32, 0.54, 0]], drawings: 24}
+  - {name: p_devotee, clip: d.mp4, time: [[0, 8.7], [2.6, 10.16]], camera: [[0, 0.5, 0.46, 0.7, 0], [2.6, 0.5, 0.42, 0.54, 0]], drawings: 24}
+  - {name: p_who, clip: d.mp4, time: [[0, 10.7], [4.7, 12.72]], camera: [[0, 0.5, 0.42, 0.84, 0], [4.7, 0.49, 0.36, 0.46, 0]], drawings: 24}
+  - {name: p_penance, clip: b.mp4, time: [[0, 0.1], [5.7, 4.7]], camera: [[0, 0.57, 0.47, 0.76, -2], [3.0, 0.56, 0.5, 0.8, 0], [5.7, 0.54, 0.47, 0.74, 1]], drawings: 24}
+  - {name: p_cities, clip: b.mp4, time: [[0, 4.79], [4.2, 8.87]], camera: [[0, 0.5, 0.6, 0.72, 2], [1.6, 0.5, 0.5, 1, 0], [4.2, 0.5, 0.4, 0.8, -1]], shake: [[0.3, 14, 1.2]], drawings: 24}
+  - {name: p_pride, clip: b.mp4, time: [[0, 9.0], [2.2, 11.33]], camera: [[0, 0.5, 0.46, 0.96, 0], [2.2, 0.5, 0.38, 0.6, 0]], drawings: 24}
+  - {name: p_rain, clip: b.mp4, time: [[0, 11.42], [2.6, 14.0], [4.2, 15.03]], camera: [[0, 0.5, 0.42, 0.8, -3], [1.6, 0.5, 0.5, 1, 0], [4.2, 0.5, 0.56, 0.8, 2]], shake: [[2.75, 28, 0.8]], drawings: 24, shutter: 0.2}
+
+  # part 2: one arrow
+  - {name: q_plea, clip: d.mp4, time: [[0, 6.42], [2.7, 9.12]], camera: [[0, 0.5, 0.55, 0.84, -1], [2.7, 0.5, 0.48, 0.64, 0]], drawings: 24}
+  - {name: q_word, clip: e.mp4, time: [[0, 0.02], [5.2, 5.22]], camera: [[0, 0.5, 0.52, 0.94, 0], [1.6, 0.5, 0.5, 1, 0], [5.2, 0.5, 0.48, 0.86, 0]], drawings: 24}
+  - {name: q_law, clip: e.mp4, time: [[0, 5.42], [4.55, 9.98]], camera: [[0, 0.5, 0.5, 1, 0], [1.2, 0.5, 0.4, 0.8, -1], [2.6, 0.5, 0.5, 1, 0], [4.55, 0.5, 0.44, 0.84, 0]], shake: [[0.55, 24, 0.8], [3.0, 10, 1.4]], flash: [[0.55, 0.25, [255, 220, 150]]], drawings: 24}
+  - {name: q_defy, clip: e.mp4, time: [[0, 10.08], [4.1, 14.18]], camera: [[0, 0.5, 0.52, 0.9, 1], [2.4, 0.5, 0.5, 1, 0], [4.1, 0.5, 0.42, 0.84, -2]], shake: [[2.65, 16, 0.6]], drawings: 24}
+  - {name: q_fly, clip: e.mp4, time: [[0, 14.29], [0.95, 15.04]], camera: [[0, 0.5, 0.54, 0.9, 0], [0.95, 0.5, 0.34, 0.56, 3]], shake: [[0, 18, 0.7]], drawings: 24, shutter: 0.2}
+  - {name: q_wheels, clip: part3.mp4, time: [[0, 0.12], [1.4, 0.95], [5.2, 4.3]], camera: [[0, 0.5, 0.36, 0.6, -4], [1.4, 0.5, 0.5, 1, 0], [3.2, 0.36, 0.4, 0.66, 2], [5.2, 0.66, 0.36, 0.62, -2]], shake: [[0.5, 20, 0.8], [1.2, 20, 0.8]], flash: [[0.5, 0.2, [255, 200, 110]], [1.2, 0.2, [190, 220, 255]]], drawings: 24}
+  - {name: q_bow, clip: part3.mp4, time: [[0, 4.25], [2.6, 7.2]], camera: [[0, 0.56, 0.42, 0.8, 4], [1.0, 0.5, 0.5, 1, 0], [2.6, 0.46, 0.38, 0.72, -2]], shake: [[0.35, 16, 0.6]], drawings: 24}
+  - {name: q_charge, clip: part3.mp4, time: [[0, 7.3], [2.6, 10.48]], camera: [[0, 0.5, 0.46, 0.7, 0], [0.8, 0.5, 0.5, 1, -3], [1.7, 0.5, 0.5, 1, 3], [2.6, 0.5, 0.36, 0.7, 0]], shake: [[0.6, 14, 2.0]], drawings: 24, shutter: 0.25}
+  - {name: q_wait, clip: part4.mp4, time: [[0, 0.05], [4.4, 2.95]], camera: [[0, 0.5, 0.62, 0.66, 0], [2.0, 0.5, 0.5, 1, 1], [4.4, 0.5, 0.36, 0.72, -1]], shake: [[0.8, 8, 3.4]], drawings: 24}
+  - {name: q_line, clip: part4.mp4, time: [[0, 3.3], [2.2, 5.3], [3.7, 6.86]], camera: [[0, 0.5, 0.5, 1, -5], [1.4, 0.5, 0.48, 0.9, 0], [3.7, 0.5, 0.485, 0.3, 0]], shake: [[0.2, 12, 1.0]], drawings: 24}
+  - {name: q_offer, clip: g.mp4, time: [[0, 0.05], [4.6, 4.65]], camera: [[0, 0.5, 0.5, 1, 0], [4.6, 0.5, 0.44, 0.84, 0]], drawings: 24}
+  - {name: q_pride, clip: g.mp4, time: [[0, 4.75], [4.4, 9.15]], camera: [[0, 0.5, 0.5, 1, 0], [2.2, 0.5, 0.45, 0.86, 0], [4.4, 0.5, 0.42, 0.74, 0]], shake: [[2.25, 9, 1.5]], drawings: 24}
+  - {name: q_sorry, clip: g.mp4, time: [[0, 9.25], [3.7, 12.95]], camera: [[0, 0.5, 0.46, 0.96, 0], [3.7, 0.5, 0.42, 0.8, 0]], drawings: 24}
+  - {name: q_thanks, clip: h.mp4, time: [[0, 0.0], [5.2, 5.2]], camera: [[0, 0.5, 0.5, 0.86, 0], [1.2, 0.5, 0.5, 1, 0], [5.2, 0.5, 0.46, 0.92, 0]], flash: [[0, 1.0, [255, 236, 190]]], drawings: 24}
+  - {name: q_sparks, clip: h.mp4, time: [[0, 5.3], [2.2, 7.5]], camera: [[0, 0.5, 0.62, 0.72, 0], [0.9, 0.5, 0.58, 0.8, 0], [2.2, 0.5, 0.34, 0.64, -2]], drawings: 24}
+  - {name: q_joy, clip: h.mp4, time: [[0, 7.6], [3.8, 11.4]], camera: [[0, 0.5, 0.36, 0.7, 2], [1.4, 0.5, 0.5, 1, 0], [3.8, 0.5, 0.42, 0.82, -2]], drawings: 24}
+  - {name: q_alone, clip: h.mp4, time: [[0, 11.6], [3.9, 14.92]], camera: [[0, 0.5, 0.56, 0.8, 0], [1.6, 0.5, 0.5, 1, 0], [3.9, 0.5, 0.4, 0.8, 0]], drawings: 30, between: true}
+  - {name: q_weep, clip: part5c.mp4, time: [[0, 6.25], [4.4, 7.43]], camera: [[0, 0.5, 0.45, 1, 0], [4.4, 0.52, 0.4, 0.78, 0]], drawings: 30, between: true}
+
+  # part 3: the tear
+  - {name: r_cry, clip: part5c.mp4, time: [[0, 6.6], [3.2, 7.46]], camera: [[0, 0.56, 0.42, 0.78, 0], [3.2, 0.6, 0.39, 0.54, 0]], drawings: 30, between: true}
+  - {name: r_alone, clip: h.mp4, time: [[0, 13.3], [1.9, 14.92]], camera: [[0, 0.5, 0.66, 0.6, 0], [1.9, 0.5, 0.5, 1, 0]], drawings: 30, between: true}
+  - {name: r_grief, clip: part5c.mp4, time: [[0, 4.95], [0.4, 5.47], [1, 6.05], [2.15, 7.55], [3, 8.4], [3.3, 8.62]], camera: [[0, 0.5, 0.44, 0.96, 0], [1.6, 0.5, 0.45, 0.88, 0], [3.3, 0.51, 0.46, 0.72, 0]], drawings: 30}
+  - {name: r_fall, clip: part5c.mp4, time: [[0, 8.35], [1.3, 8.84]], camera: [[0, 0.5, 0.46, 0.74, 0], [0.5, 0.56, 0.48, 0.62, 0], [1.3, 0.755, 0.6, 0.36, 0]], drawings: 30, between: true}
+  - {name: r_last, clip: part7.mp4, time: [[0, 11.25], [9.2, 15.0]], camera: [[0, 0.5, 0.44, 0.4, 0], [1.4, 0.5, 0.46, 0.66, 0], [3.6, 0.5, 0.49, 0.94, 0], [5.6, 0.5, 0.5, 1, 0], [9.2, 0.5, 0.48, 0.9, 0]], flash: [[2.6, 0.22, [255, 220, 150]]], drawings: 30, between: true}

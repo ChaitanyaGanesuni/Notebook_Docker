@@ -1,0 +1,69 @@
+{
+  "name": "Faceted cinematic 3D Indian mythology",
+  "source": "Written from the two reference videos supplied by the project owner (30 s, 1:1, 19 shots; 44 s, 16:9, 15 shots). Only the general look and rhythm are used: no frames, characters, designs or audio are copied.",
+  "observed": {
+    "look": "stylised 3D with angular, faceted planes and hand-painted brush texture; expressive faces, simple shapes, readable silhouettes",
+    "light": "warm orange lamp light against deep blue moonlight in the same frame, strong shadows, light through doorways",
+    "camera": "mostly still or slowly pushing in; many extreme close-ups of hands, eyes, feet and objects between wide temple shots",
+    "rhythm": "hard cuts, a new shot about every 1.6 s in the first video and every 3 s in the second",
+    "sound": "short spoken lines by the characters, long pauses, ambience",
+    "subtitles": "small plain white text low in the frame, one short line at a time"
+  },
+  "base_prompt": "stylized 3d animated film still, faceted low poly planes, angular shapes, hand painted brush texture, expressive stylized character design, cinematic composition, deep shadows",
+  "negative_prompt": "photograph, photorealistic, realistic skin pores, flat 2d illustration, line art, anime, statue, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
+  "character_reference_prompt": "full body character design, front view, standing, plain dark blue studio background, warm key light from the left, cool rim light from the right",
+  "visual_styles": {
+    "golden_temple": {
+      "label": "Lamplight and moonlight (default)",
+      "prompt": "warm orange oil lamp light against deep blue moonlight",
+      "grade": "eq=contrast=1.05:saturation=1.08:gamma_r=1.03:gamma_b=0.98"
+    },
+    "moonlit_mystic": {
+      "label": "Moonlit mystic",
+      "prompt": "cool blue moonlight with small golden lamp accents, mystical haze",
+      "grade": "eq=contrast=1.06:saturation=0.98:gamma_r=0.97:gamma_b=1.06"
+    },
+    "sacred_dawn": {
+      "label": "Sacred dawn",
+      "prompt": "soft peach and rose dawn light, pale blue haze, gentle shadows",
+      "grade": "eq=contrast=1.02:saturation=1.04:brightness=0.015:gamma_r=1.04"
+    },
+    "realistic": {
+      "label": "Realistic film",
+      "prompt": "Photorealistic cinematic film still from an epic big-budget Indian mythological movie, shot on ARRI Alexa 65, anamorphic lens, natural skin texture with pores, volumetric light, dust in the air, deep shadows, shallow depth of field, rich contrast, no text.",
+      "motion": "Photorealistic cinematic film, high detail.",
+      "negative": "cartoon, 3d render, illustration, painting, anime, plastic skin, statue, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
+      "grade": "eq=contrast=1.04:saturation=1.05,vignette=PI/7"
+    },
+    "painted": {
+      "label": "Painted cartoon film",
+      "opening": "A still from a dramatic, serious hand-painted animated feature film for adults. Stylized characters with realistic body proportions and chiselled, angular features, every face and body painted in hard-edged facets of light and shadow like cut wood, warm orange light on one side, dark cool shadow on the other, a thin glowing orange rim light along the edges, visible dry gouache brush strokes, no outlines.",
+      "prompt": "Muted palette of burnt orange, brown, slate and deep blue, strong contrast, deep shadows, moody cinematic light. Painted animation, no photo, no comic look, no text.",
+      "motion": "Hand-painted 2D animated film, stylized cartoon characters, painted light and shadow, consistent shapes.",
+      "negative": "photograph, photorealistic, realistic skin pores, 3d render, comic, anime, extra arms, extra limbs, extra fingers, fused fingers, deformed face, bad anatomy, modern clothes, modern buildings, text, letters, watermark, logo, signature, blurry, low quality",
+      "grade": "eq=contrast=1.03:saturation=1.04"
+    }
+  },
+  "lighting": {
+    "lamp_and_moon": "warm orange lamp light on one side, cold blue moonlight through a tall doorway on the other, long shadows",
+    "night_lamps": "warm orange lamp light on one side, cold blue moonlight on the other, long shadows",
+    "golden_hour": "warm golden hour sunlight, long shadows, glowing dust",
+    "dawn_rays": "sunrise god rays through mist, soft golden light",
+    "moonlit_night": "deep blue moonlit night, silver rim light",
+    "storm_night": "stormy night, dramatic lightning, dark blue clouds, heavy rain",
+    "lamp_glow": "dark interior lit by oil lamps, warm orange glow, deep blue shadows",
+    "divine_light": "radiant divine golden light, volumetric rays, floating embers"
+  },
+  "environments": {
+    "ruined_temple": "ancient ruined stone temple overgrown with vines, carved pillars",
+    "temple_sanctum": "inner sanctum of an ancient indian stone temple, brass oil lamps, carved pillars",
+    "temple_courtyard": "courtyard of an ancient indian temple with tall carved shikhara towers and stone steps",
+    "himalaya": "snowy himalayan peaks above the clouds, rocky ledge",
+    "forest": "dense ancient indian forest, giant banyan trees, hanging roots",
+    "forest_shrine": "small mossy stone platform under a giant banyan tree in a dense Indian forest at night, hanging roots, a few burning clay oil lamps on the stones, deep blue moonlit trees far behind",
+    "village": "ancient indian village with mud huts and thatched roofs, distant hills",
+    "ocean_shore": "vast ocean shore with giant boulders and rolling waves",
+    "lotus_lake": "calm lake covered in pink lotus flowers, misty hills",
+    "palace_court": "grand ancient indian palace hall, carved sandstone pillars, silk banners"
+  }
+}
