@@ -49,6 +49,8 @@ This is how the 59 seconds of "पत्थर का नंदी क्यो�
 - **Always leave one question open.** Is it milk? Will he get any? The lamp goes out, was it all for nothing? When the main wish is fulfilled,
   ask a new, last question ("तू... अकेला आया?") and answer it with a picture in the final seconds.
 - **Show the clue early.** He walks away with one trail of footprints; in the end there are two.
+- **Let the audience know more than the heroine.** `maa.yaml` opens with two mothers in one room and then goes back seven days. When the mother comes, everybody
+  waits for the second knock. Two clues help: her sari is dry in the pouring rain, and the dead lamp lights itself when she takes her daughter's hand.
 - **Give the hero a simple wish that both sides share.** The hunter asks the lonely stone "अकेले हो, महादेव?" and says "अब मैं हूँ ना।" So his question at
   the end ("अब अकेले नहीं हो ना?") and the answer ("अब कभी नहीं।") mean more than the miracle.
 - **Go from very small to very large.** A close hand that catches his wrist, then at once the giant above the forest, seen from below. The big picture
@@ -167,7 +169,8 @@ A film file says what is seen and heard, and when. `config/films/nandanar.yaml` 
 entrance, without a narrator), `config/films/ek_boond.yaml` (built around one small wish and one reveal, without a narrator;
 `ek_boond_45.yaml` is its short version with joined shots), `config/films/shikari.yaml` (a fight with a moving camera) and
 `config/films/rudraksha.yaml` (a war in the first half, a tear in the second, one join after the other; `rudraksha_1.yaml` to
-`rudraksha_3.yaml` tell the whole story in three parts, with a narrator and full conversations) are complete examples.
+`rudraksha_3.yaml` tell the whole story in three parts, with a narrator and full conversations) and `config/films/maa.yaml`
+(built around one riddle, quiet, without a narrator) are complete examples.
 
 ```yaml
 shots:

@@ -1,0 +1,93 @@
+# "वो रात जब महादेव माँ बन गए": a young woman, alone in a flood, calls Mahadev, and her mother comes. 49 seconds, eighteen shots.
+# All clips that begin with k_ are parts of five clips with camera moves and shortened pauses:
+#   python -m src.main move config/moves/maa.yaml --clips my_clips
+# How it holds the viewer: the first picture is the riddle (two mothers in one room), the story then goes back seven days, and everybody knows more than
+# Ratnavati does. The sari that stays dry and the lamp that lights itself are clues. The answer comes at second 36, and only one god can give it.
+title: "वो रात जब महादेव माँ बन गए"
+language: hi
+source_type: traditional_retelling
+source_note: >-
+  Based on the legend of the Thayumanavar temple on the Rockfort in Tiruchirappalli: the flooded river keeps a mother away from her daughter, and Shiva
+  comes in the shape of the mother, until the real one arrives. "Thayumanavar" means "he who became a mother". All spoken words, the lamp, the dry sari,
+  the sleepless nights and the moment in which the baby is handed back were written for this film.
+captions: {style: plain, size: 126, bottom: 640}
+shots:
+  - {name: door, clip: k_door.mp4, start: 0, end: 1.5, look: clear, drawings: 30}
+  - {name: two, clip: k_two.mp4, start: 0, end: 1.9, look: clear, drawings: 30}
+  - {name: waits, clip: k_waits.mp4, start: 0, end: 3.6, look: clear, drawings: 30}
+  - {name: river, clip: k_river.mp4, start: 0, end: 2.3, look: clear, drawings: 30}
+  - {name: prays, clip: k_prays.mp4, start: 0, end: 3.867, look: clear, drawings: 30}
+  - {name: dark, clip: k_dark.mp4, start: 0, end: 1.9, look: clear, drawings: 30}
+  - {name: comes, clip: k_comes.mp4, start: 0, end: 3.633, look: clear, drawings: 30}
+  - {name: hands, clip: k_hands.mp4, start: 0, end: 2.1, look: clear, drawings: 30}
+  - {name: newborn, clip: k_newborn.mp4, start: 0, end: 2.7, look: clear, drawings: 30}
+  - {name: nights, clip: k_nights.mp4, start: 0, end: 2.5, look: clear, drawings: 30}
+  - {name: sorry, clip: k_sorry.mp4, start: 0, end: 3.7, look: clear, drawings: 30}
+  - {name: quiet, clip: k_quiet.mp4, start: 0, end: 1.0, look: clear, drawings: 30}
+  - {name: asks, clip: k_asks.mp4, start: 0, end: 3.5, look: clear, drawings: 30}
+  - {name: glow, clip: k_glow.mp4, start: 0, end: 2.167, look: clear, drawings: 30}
+  - {name: mahadev, clip: k_mahadev.mp4, start: 0, end: 5.567, look: clear, drawings: 30}
+  - {name: gives, clip: k_gives.mp4, start: 0, end: 1.3, look: clear, light: 1.3, drawings: 30}
+  - {name: wonder, clip: k_wonder.mp4, start: 0, end: 1.9, look: clear, drawings: 30}
+  - {name: temple, clip: k_temple.mp4, start: 0, end: 3.8, look: clear, drawings: 30}
+lines:
+  - {shot: waits,   at: 1.13, voice: devotee, longest_pause: 3, db: 4, text: "माँ...", recording: voice/r1a.wav}
+  - {shot: waits,   at: 2.25, voice: devotee, longest_pause: 3, db: 4, text: "कब आओगी?", recording: voice/r1b.wav}
+  - {shot: prays,   at: 0.18, voice: devotee, longest_pause: 3, db: 4, text: "महादेव...", recording: voice/r2a.wav}
+  - {shot: prays,   at: 1.18, voice: devotee, longest_pause: 3, db: 4, text: "माँ नहीं आ पाई।", recording: voice/r2b.wav}
+  - {shot: prays,   at: 2.65, voice: devotee, longest_pause: 3, db: 4, text: "मैं बहुत अकेली हूँ।", recording: voice/r2c.wav}
+  - {shot: comes,   at: 1.23, voice: devotee, longest_pause: 3, db: 5, hall: [1.4, -16], text: "मैं आ गई...", recording: voice/m1a.wav}
+  - {shot: comes,   at: 2.70, voice: devotee, longest_pause: 3, db: 5, hall: [1.4, -16], text: "मेरी बच्ची।", recording: voice/m1b.wav}
+  - {shot: sorry,   at: 0.33, voice: devotee, longest_pause: 3, db: 4, text: "बेटी...", recording: voice/m2a.wav}
+  - {shot: sorry,   at: 1.20, voice: devotee, longest_pause: 3, db: 4, text: "माफ़ करना...", recording: voice/m2b.wav}
+  - {shot: sorry,   at: 2.45, voice: devotee, longest_pause: 3, db: 4, text: "नाव आज मिली!", recording: voice/m2c.wav}
+  - {shot: asks,    at: 1.44, voice: devotee, longest_pause: 3, db: 5, text: "तो...", recording: voice/r3a.wav}
+  - {shot: asks,    at: 2.45, voice: devotee, longest_pause: 3, db: 5, text: "आप कौन हैं?", recording: voice/r3b.wav}
+  - {shot: mahadev, at: 1.30, voice: shiva, longest_pause: 3, db: 6, pitch: -1, hall: [2.8, -10], text: "तूने माँ को पुकारा था...", recording: voice/sA.wav}
+  - {shot: mahadev, at: 3.92, voice: shiva, longest_pause: 3, db: 6, pitch: -1, hall: [2.0, -14], caption_bottom: 790, text: "तो मैं... माँ बन गया।", recording: voice/sB.wav}
+sounds:
+  - {sound: rain, shot: door, at: 0.0, db: 0, seconds: 49.0, loop: true, levels: [[door, 0, -13], [two, 0.2, -17], [two, 1.8, -20], [waits, 0, -17], [river, 0, -20], [prays, 0, -25], [dark, 0.7, -29], [dark, 1.0, -44], [dark, 1.7, -40], [comes, 0, -18], [comes, 3.5, -21], [hands, 0.2, -29], [newborn, 0, -34], [nights, 0, -28], [nights, 2.4, -26], [sorry, 0, -18], [sorry, 3.5, -22], [quiet, 0.3, -36], [asks, 0, -38], [glow, 0, -42], [glow, 1.5, -80], [temple, 3.6, -80]]}
+  - {sound: door_creak, shot: door, at: -0.02, db: -6}
+  - {sound: boom, shot: door, at: 0.0, db: 0}
+  - {sound: thunder, shot: door, at: 0.02, db: -3, seconds: 3.0}
+  - {sound: boom, shot: two, at: 0.0, db: -5}
+  - {sound: whoosh, shot: waits, at: -0.18, db: -13}
+  - {sound: wind, shot: waits, at: -0.2, db: 0, seconds: 12.0, loop: true, levels: [[two, 1.7, -40], [waits, 0.3, -21], [river, 0, -20], [prays, 0, -36], [prays, 3.5, -30], [dark, 0.35, -12], [dark, 0.9, -34], [dark, 1.8, -60]]}
+  - {sound: thunder, shot: waits, at: 2.35, db: -15, seconds: 2.6}
+  - {sound: waterfall, shot: river, at: -0.4, db: 0, seconds: 3.4, loop: true, levels: [[waits, 3.0, -40], [river, 0, -11], [river, 2.1, -13], [prays, 0.3, -50]]}
+  - {sound: splash, shot: river, at: 0.3, db: -11}
+  - {sound: thunder, shot: river, at: 1.75, db: -9, seconds: 2.4}
+  - {sound: flame_out, shot: dark, at: 0.7, db: -7}
+  - {sound: knock, shot: comes, at: -0.62, db: -3}
+  - {sound: thunder, shot: comes, at: 0.42, db: -8, seconds: 3.0}
+  - {sound: chimes, shot: hands, at: 0.55, db: -24, seconds: 1.6}
+  - {sound: fire, shot: hands, at: 0.9, db: 0, seconds: 7.0, loop: true, levels: [[hands, 0.95, -50], [hands, 1.15, -16], [hands, 1.7, -24], [newborn, 0, -30], [nights, 2.2, -32], [sorry, 0.1, -60]]}
+  - {sound: bowl, shot: hands, at: 1.05, db: -20, seconds: 3.0}
+  - {sound: baby_coo, shot: newborn, at: 0.75, db: -13}
+  - {sound: night_crickets, shot: nights, at: -0.3, db: 0, seconds: 3.6, loop: true, levels: [[newborn, 2.0, -50], [nights, 0.3, -31], [nights, 2.2, -31], [sorry, 0.1, -60]]}
+  - {sound: knock, shot: sorry, at: -0.75, db: -1}
+  - {sound: door_creak, shot: sorry, at: 0.0, db: -11, seconds: 1.4}
+  - {sound: thunder, shot: sorry, at: 0.0, db: -11, seconds: 2.6}
+  - {sound: heartbeat, shot: quiet, at: -0.1, db: -5, seconds: 4.6}
+  - {sound: riser, shot: glow, at: 0.2, db: -14}
+  - {sound: chimes, shot: glow, at: 0.7, db: -17}
+  - {sound: bowl, shot: mahadev, at: 0.0, db: -9}
+  - {sound: choir, shot: glow, at: 1.4, db: -19, seconds: 6.0}
+  - {sound: temple_bells, shot: temple, at: 0.0, db: -10}
+  - {sound: birds, shot: temple, at: -0.2, db: -20, seconds: 4.0}
+  - {sound: damru, shot: temple, at: 1.7, db: -14, seconds: 1.6}
+  - {sound: shankh, shot: temple, at: 0.4, db: -24, seconds: 3.2}
+music:
+  - {file: longing.ogg, shot: waits, at: -0.1, start: 0.0, seconds: 10.75, db: -4, fade_in: 0.6, fade_out: 0.15}
+  - {file: homecoming.ogg, shot: comes, at: 0.75, start: 0.0, seconds: 10.4, db: -6, fade_in: 0.8, fade_out: 0.9}
+  - {file: embrace.ogg, shot: glow, at: -0.1, start: 0.75, seconds: 9.0, db: -3, fade_in: 0.4, fade_out: 1.4}
+  - {file: tender.ogg, shot: gives, at: -0.35, start: 15.4, seconds: 7.3, db: -1, fade_in: 0.5, fade_out: 1.3}
+cards:
+  - {file: maa_darwaze_par.png, shot: door, at: 0.05, seconds: 1.44, fade: 0.1}
+  - {file: maa_andar_thi.png, shot: two, at: 0.12, seconds: 1.75, fade: 0.1}
+  - {file: saat_din_pehle.png, shot: waits, at: 0.05, seconds: 1.05, fade: 0.15}
+  - {file: saat_raatein.png, shot: newborn, at: 0.05, seconds: 0.95, fade: 0.2}
+  - {file: saat_raatein_2.png, shot: newborn, at: 1.0, seconds: 1.68, fade: 0.2}
+  - {file: jab_koi.png, shot: temple, at: 0.1, seconds: 1.4, fade: 0.3}
+  - {file: mahadev_aate_hain.png, shot: temple, at: 1.5, seconds: 2.3, fade: 0.3}
+  - {file: thayumanavar.png, shot: temple, at: 2.0, seconds: 1.8, fade: 0.4}

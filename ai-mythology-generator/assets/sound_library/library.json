@@ -271,5 +271,26 @@
     "licence": "CC0 1.0 (public domain)",
     "title": "A huge animal gallops nearer",
     "source": "Calculated for this project from sine tones and noise; no recording was used"
+  },
+  "knock": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "Three knocks on a wooden door",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/144946 (Knock_3b.wav by Adam_N)"
+  },
+  "door_creak": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "An old wooden door opens",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/376477 (Opening old door in Spain by askeseverin)"
+  },
+  "baby_coo": {
+    "kind": "accent",
+    "lead": 0,
+    "licence": "CC0 1.0 (public domain)",
+    "title": "A newborn coos softly",
+    "source": "Mixed from Freesound recordings released as CC0: freesound.org/s/394772 (little baby sounds.mp3 by boldcity)"
   }
 }
