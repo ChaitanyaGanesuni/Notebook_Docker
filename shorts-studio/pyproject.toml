@@ -1,0 +1,22 @@
+[project]
+name = "shorts-studio"
+version = "0.1.0"
+description = "Research, produce, approve, publish and learn from original devotional 3D animated Shorts"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pillow>=10", "opencv-python-headless>=4.9"]
+
+[project.optional-dependencies]
+publish = ["google-api-python-client>=2.100", "google-auth-oauthlib>=1.2"]
+voice = ["kokoro-onnx>=0.4"]
+transcribe = ["faster-whisper>=1.0", "soundfile>=0.12"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+studio = "studio.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["studio"]

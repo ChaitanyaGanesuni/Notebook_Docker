@@ -1,0 +1,12 @@
+# Private: unreleased stories, research, credentials and media never go into git.
+data/
+projects/
+secrets/
+*.mp4
+*.mov
+*.wav
+*.mp3
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
