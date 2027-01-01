@@ -161,6 +161,7 @@ def compose(story: dict, project: Path, native: np.ndarray | None = None) -> tup
         for ln in st.lines(story):
             a, src = voice.line_audio(project, ln, story["cast"])
             if a is not None:
+                a = voice.even_out(a)
                 a = a / max(1e-6, np.abs(a).max()) * (story["cast"][ln["who"]].get("gain", 1.0))
                 _put(speech, a, ln["start"], .72)
                 _put(wet, a, ln["start"], .1)

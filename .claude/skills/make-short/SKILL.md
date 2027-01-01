@@ -38,7 +38,7 @@ The owner chose three reference films. Every video keeps their look and their sh
 7. **Bring the scenes to life.** Upload each scene with `create-upload-url`, then `studio clips <slug> cast=<id> 01=<id> …` prints the `create-video` requests (engine `h3max`, five scenes in 15 seconds). Any other engine, and Kling, needs the owner's agreement first. Allow about six minutes between requests; when Canva is paused it names the time to try again.
    - Look at every scene of every clip. The model adds what you mention, even in "no water comes out", so describe only what should be seen.
 8. **`studio assemble <slug> clip1.mp4 clip2.mp4 clip3.mp4`** cuts each scene to story length and adds voice, music and captions. `--from 09=0.8` picks a better part of a scene, and `--from 06=0.3-0.8` plays only that stretch in slow motion when the rest went wrong. Put recorded lines in `projects/<slug>/voice/<shot>.wav`.
-9. **`studio qc <slug> --listen`**, then look at the frames yourself.
+9. **`studio qc <slug> --listen`**, then look at the frames yourself. Judge the speech by the "whole film" line; single short lines are often misheard. A folder with faster-whisper large-v3-turbo after `--listen` understands Hindi much better than the default.
 10. **Send the film** with its title, description and suggested time, and ask for approval.
 11. **`studio upload`**, or `studio package` for posting by hand.
 12. **Review after 48 hours and 7 days.** `studio metrics`, then `studio learn`. Name the shot where viewers left and what you will change.
@@ -46,5 +46,7 @@ The owner chose three reference films. Every video keeps their look and their sh
 **Kling instead of Canva:** `studio plan`, quote the credits, get the yes, then `studio send` and `studio finish` around each job. Join approved designs with `studio sheet`, make the 480p draft first, and ask again before 1080p.
 
 ## Voices
+
+Standing voices on ElevenLabs (`eleven_v4`): narrator `HOOOD6tRZaUWf6ZQtu9y`, devotee `r3CPEby3BZ6hrPxHG8h2`, Shiva `BWV4IRlW1UOtjFu9XL20`. Record all lines of one speaker in a single take, one take only, and cut them by the word times it returns. If the download host is blocked, use the `fallback_download_url` it gives.
 
 Free Kokoro voices are for drafts. For the final, use ElevenLabs (check the credits left first: direction words in brackets are charged too) or Kling's own Hindi speech. Do not use Piper's `pratham` or `priyamvada` Hindi voices: their data licence is non-commercial.

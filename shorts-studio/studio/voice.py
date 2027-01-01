@@ -54,6 +54,18 @@ def speak(text: str, voice: str = "man", speed: float = .85, pitch: float = 1.0)
     return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
 
 
+def even_out(a: np.ndarray) -> np.ndarray:
+    """Lift the quiet syllables so soft, emotional takes stay clear over the music. Pauses are left quiet."""
+    k, g = int(.03 * SR), int(.02 * SR)
+    if len(a) < k:
+        return a
+    loud = np.sqrt(np.convolve(a ** 2, np.ones(k) / k, "same")) + 1e-6
+    top = np.percentile(loud, 90)
+    gain = np.clip(top / loud, .4, 8) ** .55
+    gain = np.where(loud < top * .03, np.minimum(gain, 1), gain)
+    return (a * np.convolve(gain, np.ones(g) / g, "same")).astype(np.float32)
+
+
 def line_audio(project: Path, line: dict, cast: dict) -> tuple[np.ndarray | None, str]:
     for ext in ("wav", "mp3", "m4a"):
         if (f := project / "voice" / f"{line['shot']}.{ext}").exists():

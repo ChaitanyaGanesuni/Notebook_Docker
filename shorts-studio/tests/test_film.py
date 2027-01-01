@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from conftest import make_story
 
-from studio import animatic, assemble, audio, paths, qc, reference
+from studio import animatic, assemble, audio, paths, qc, reference, voice
 
 
 def short(home, scale=.2):
@@ -85,3 +85,12 @@ def test_a_silent_or_square_file_fails_qc(home, tmp_path):
     r = qc.check(f, make_story())
     bad = {x["check"] for x in r["rows"] if not x["ok"]}
     assert not r["ok"] and {"9:16 at 1080x1920", "Has sound", "No black gaps", "Length matches the story"} <= bad
+
+
+def test_soft_syllables_are_lifted_but_pauses_stay_quiet():
+    t = np.arange(voice.SR) / voice.SR
+    tone = np.sin(2 * np.pi * 220 * t).astype(np.float32)
+    got = voice.even_out(np.concatenate([tone * .5, tone * .005, tone * .1]))
+    rms = lambda x: float(np.sqrt((x[9600:-9600] ** 2).mean()))
+    loud, pause, soft = (rms(got[i * voice.SR:(i + 1) * voice.SR]) for i in range(3))
+    assert soft / loud > .4 and pause / loud < .02 and len(got) == 3 * voice.SR

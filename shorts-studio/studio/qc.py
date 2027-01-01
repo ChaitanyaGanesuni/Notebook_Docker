@@ -54,8 +54,12 @@ def heard(path: Path, story: dict, model: str = "small") -> list[dict]:
     a = voice.read(path, 16000)
     m, out = WhisperModel(model, device="cpu", compute_type="int8"), []
     norm = lambda t: re.sub(r"[^\u0900-\u0963\u0966-\u097Fa-z ]", "", t.lower().replace("ँ", "ं")).strip()
+    alike = lambda x, y: round(difflib.SequenceMatcher(None, norm(x).replace(" ", ""), norm(y).replace(" ", "")).ratio(), 2)
+    script = " ".join(l["text"] for l in st.lines(story))               # the whole film first: single short lines are often misheard
+    got = "".join(s.text for s in m.transcribe(a, language="hi", condition_on_previous_text=False)[0]).strip()
+    out.append(dict(shot="whole film", script=script, heard=got, match=alike(script, got)))
     for l in st.lines(story):
         seg = a[int(max(0, l["start"] - .2) * 16000):int((l["end"] + .4) * 16000)]
         got = "".join(s.text for s in m.transcribe(np.pad(seg, 8000), language="hi")[0]).strip()
-        out.append(dict(shot=l["shot"], script=l["text"], heard=got, match=round(difflib.SequenceMatcher(None, norm(l["text"]).replace(" ", ""), norm(got).replace(" ", "")).ratio(), 2)))
+        out.append(dict(shot=l["shot"], script=l["text"], heard=got, match=alike(l["text"], got)))
     return out
