@@ -96,6 +96,9 @@ def check(path: Path, cfg: dict, edit: str, lufs: float) -> dict:
     r["titles"] = boxes
     r["max_overshoot_px"] = round(max(s.check() for s in rr.shots), 2)
     need(r["max_overshoot_px"] < 1.0, "a shot looks past the source edge")
+    r["dissolves"] = rr.dissolves()
+    for x in r["dissolves"]:                                          # two suns must land on each other, or the viewer sees a ghost
+        need(x["framing_px"] < 2 and x["sun_px"] < 16, f'ghost sun in the dissolve at frame {x["frame"]}: {x}')
     r["result"] = "PASS" if not fails else "FAIL"
     r["problems"] = fails
     for m in fails:

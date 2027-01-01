@@ -33,7 +33,7 @@ At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to t
 | 0:00–0:02.5 | 3.3–5.7 s | Coral sun, *"Some sunsets feel like a goodbye."* | slow drift out | solo piano |
 | 0:02.5–0:06.7 | 7.7–11.8 s | Same move opens to the peach sky | pull-back 2.5× → 1.13× | piano, pad |
 | 0:06.7–0:10 | 0.0–3.3 s | Sun and fishing boat | slow push | left hand enters |
-| 0:10–0:13.3 | 9.7–13.0 s | Sky, tilting down to find the sun | reveal | strings begin |
+| 0:10–0:13.3 | 9.7–13.0 s | Clean cut to open sky, tilting down with the sun | reveal | strings begin |
 | 0:13.3–0:20 | 32.7–39.3 s | Birds cross; real time | almost still | build |
 | 0:20–0:33.3 | 39.3–87.5 s | **Peak:** the sun sinks, *"Some moments deserve to last forever."* | pull-back 2.2× → 1.42×, 1× → ~4.6× → 1× | full strings, top melody note |
 | 0:33.3–0:36.7 | 87.3–90.6 s | Dark water, lifting to the last of the sun | tilt up | release |
@@ -79,6 +79,7 @@ _Pending: final renders are in progress; measured results will replace this line
 6. The quiet intro was 12 dB below the peak: lifted so the hook is audible on a phone.
 
 7. Sky stepped brighter in the pull-back (frame 175) as the phone's exposure dipped: fixed by the second sky anchor described in section 3. The largest frame-to-frame change there fell from 2.01 to 0.86 levels out of 255, and the same dip in the long version from 1.77 to 0.91.
+8. The dissolve at 10.0 s showed a second sun in the water, and the one at 13.3 s doubled the sun's edge: the first is now a clean cut on the beat, and every dissolve in all three edits shares one camera path. The checker missed this at first, so it now measures the distance between the two suns in every dissolve.
 
 ## 7. Reproduce
 

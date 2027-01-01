@@ -206,6 +206,20 @@ class Renderer:
             img *= k ** 1.5
         return img
 
+    def dissolves(self):
+        """For each dissolve, the largest distance on screen between the two shots' horizons and between their suns."""
+        def at(s, f):
+            z, x, y = s.view(f)
+            i = int(np.clip(round(float(s.src(f))), 0, self.track.n - 1))
+            return np.array([x, y, y - self.track.sunh[i] * z * BASE])
+        out = []
+        for p, q in zip(self.shots, self.shots[1:]):
+            if q.fade_in:
+                f = np.arange(q.a - q.fade_in // 2, q.a + q.fade_in // 2 + 1)
+                d = np.abs([at(q, k) - at(p, k) for k in f]).max(0)
+                out.append(dict(frame=q.a, framing_px=round(float(d[:2].max()), 1), sun_px=round(float(np.hypot(d[0], d[2])), 1)))
+        return out
+
     def check(self):
         for s in self.shots:
             o = s.check()
