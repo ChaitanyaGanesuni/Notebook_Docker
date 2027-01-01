@@ -614,23 +614,22 @@
   },
   "reel": {
    "file": "sunset_instagram_reel.mp4",
-   "frames": 1000,
-   "loop": 36,
+   "frames": 600,
+   "loop": 30,
    "audio": {
     "bars": [
-     1,
-     2,
      5,
      6,
      7,
      8,
      9,
-     10,
-     12,
-     13
+     12
     ],
     "lufs": -14.0,
-    "loop": true
+    "loop": true,
+    "intensity": {
+     "5": 0.42
+    }
    },
    "look": {
     "warm_chroma": 1.65,
@@ -675,15 +674,15 @@
      "name": "hook-sun",
      "out": [
       0,
-      50
+      25
      ],
      "source": [
       [
-       -36,
-       96
+       -30,
+       120
       ],
       [
-       54,
+       36,
        186
       ]
      ],
@@ -695,19 +694,19 @@
        1290
       ],
       [
-       46,
-       2.56,
+       25,
+       2.62,
        540,
        1288
       ],
       [
-       86,
-       1.66,
+       55,
+       1.75,
        540,
-       1252
+       1254
       ],
       [
-       150,
+       100,
        1.13,
        540,
        1215
@@ -719,18 +718,18 @@
     {
      "name": "hook-pullback",
      "out": [
-      50,
-      150
+      25,
+      100
      ],
      "dissolve": 8,
      "source": [
       [
-       44,
-       225
+       20,
+       216
       ],
       [
-       150,
-       331
+       100,
+       296
       ]
      ],
      "camera": [
@@ -741,19 +740,19 @@
        1290
       ],
       [
-       46,
-       2.56,
+       25,
+       2.62,
        540,
        1288
       ],
       [
-       86,
-       1.66,
+       55,
+       1.75,
        540,
-       1252
+       1254
       ],
       [
-       150,
+       100,
        1.13,
        540,
        1215
@@ -765,34 +764,66 @@
     {
      "name": "boat",
      "out": [
-      150,
-      200
+      100,
+      150
      ],
      "source": [
       [
-       150,
+       100,
        20
       ],
       [
-       200,
+       150,
        70
       ]
      ],
      "camera": [
       [
-       150,
+       100,
        2.5,
        330,
        1150
       ],
       [
-       200,
+       150,
        2.66,
        345,
        1160
       ]
      ],
      "why": "Only human scale in the footage: a real fishing boat on the horizon"
+    },
+    {
+     "name": "birds",
+     "out": [
+      150,
+      200
+     ],
+     "source": [
+      [
+       150,
+       990
+      ],
+      [
+       200,
+       1040
+      ]
+     ],
+     "camera": [
+      [
+       150,
+       1.3,
+       552,
+       1205
+      ],
+      [
+       200,
+       1.24,
+       556,
+       1200
+      ]
+     ],
+     "why": "Sharpest water in the clip, with birds crossing the frame"
     },
     {
      "name": "tilt-down",
@@ -818,72 +849,27 @@
        2060
       ],
       [
-       307,
+       300,
        1.25,
        552,
        1200
-      ],
-      [
-       400,
-       1.18,
-       560,
-       1195
       ]
      ],
      "why": "Best sky colour in the clip, used as a reveal that lands on the sun"
     },
     {
-     "name": "birds",
-     "out": [
-      300,
-      400
-     ],
-     "dissolve": 12,
-     "source": [
-      [
-       290,
-       972
-      ],
-      [
-       400,
-       1082
-      ]
-     ],
-     "camera": [
-      [
-       196,
-       2.0,
-       540,
-       2060
-      ],
-      [
-       307,
-       1.25,
-       552,
-       1200
-      ],
-      [
-       400,
-       1.18,
-       560,
-       1195
-      ]
-     ],
-     "why": "Sharpest water in the clip, with birds crossing the frame"
-    },
-    {
      "name": "time-slips",
      "out": [
-      400,
-      800
+      300,
+      500
      ],
      "source": [
       [
-       400,
+       300,
        1180
       ],
       [
-       816,
+       510,
        2700
       ]
      ],
@@ -893,31 +879,25 @@
      },
      "camera": [
       [
-       400,
-       2.25,
+       300,
+       2.3,
        540,
        1300
       ],
       [
-       784,
-       1.44,
+       500,
+       1.62,
        540,
-       1228
+       1195
       ],
       [
-       872,
-       1.24,
-       540,
-       1200
-      ],
-      [
-       982,
+       576,
        2.0,
        540,
        1107
       ],
       [
-       1000,
+       600,
        2.04,
        540,
        1109
@@ -928,106 +908,51 @@
     {
      "name": "last-light",
      "out": [
-      800,
-      1000
+      500,
+      600
      ],
-     "dissolve": 30,
+     "dissolve": 20,
      "source": [
       [
-       780,
-       2836
+       480,
+       2935
       ],
       [
-       999,
+       600,
        3055
       ]
      ],
      "camera": [
       [
-       400,
-       2.25,
+       300,
+       2.3,
        540,
        1300
       ],
       [
-       784,
-       1.44,
+       500,
+       1.62,
        540,
-       1228
+       1195
       ],
       [
-       872,
-       1.24,
-       540,
-       1200
-      ],
-      [
-       982,
+       576,
        2.0,
        540,
        1107
       ],
       [
-       1000,
+       600,
        2.04,
        540,
        1109
       ]
      ],
-     "why": "The sun dissolving into haze; the last steady footage before the camera drops",
-     "ease": false
+     "ease": false,
+     "why": "The sun dissolving into haze; the last steady footage before the camera drops"
     }
    ],
-   "titles": [
-    {
-     "out": [
-      3,
-      96
-     ],
-     "lines": [
-      "Some sunsets",
-      "feel like a goodbye."
-     ],
-     "y": 440,
-     "size": 112,
-     "stagger": 3,
-     "fade": [
-      14,
-      16
-     ]
-    },
-    {
-     "out": [
-      430,
-      566
-     ],
-     "lines": [
-      "Some moments",
-      "deserve to last forever."
-     ],
-     "y": 450,
-     "size": 100,
-     "fade": [
-      24,
-      24
-     ]
-    },
-    {
-     "out": [
-      826,
-      962
-     ],
-     "lines": [
-      "Chasing sunsets."
-     ],
-     "y": 560,
-     "size": 108,
-     "fade": [
-      28,
-      24
-     ]
-    }
-   ],
+   "titles": [],
    "crf": 19
   },
   "enhanced": {
