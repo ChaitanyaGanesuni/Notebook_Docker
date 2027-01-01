@@ -81,7 +81,7 @@ Picture and music both loop: the last ember sits exactly where the opening sun a
 ## 5. Quality control
 
 <!--QC-->
-All three exports pass. Each was measured on the finished file, and its frames and transitions were reviewed as stills.
+All exports pass. Each was measured on the finished file, and its frames and transitions were reviewed as stills.
 
 | | Master | Reel | Long version |
 |---|---|---|---|
@@ -96,6 +96,11 @@ All three exports pass. Each was measured on the finished file, and its frames a
 | Loudness, true peak | −16.0 LUFS, −1.5 dB | −14.1 LUFS, −1.5 dB | −16.0 LUFS, −1.5 dB |
 | Framing past the source edge | 0 px | 0 px | 0 px |
 | Text inside safe margins | yes | no text | no text |
+
+The two later versions pass the same checks:
+
+- **Master without text:** 43.33 s, 1080 × 1920, 77.6 MB, largest sky change 1.09, −16.0 LUFS.
+- **Single take in 4K:** 20.00 s, 600 frames, 2160 × 3840, 95.0 MB, 38 Mbit/s, largest sky change 0.59, −14.2 LUFS. The sun stays within 1.4 px of its natural path, measured at 1080 × 1920.
 
 - **Reel loop:** the change from the last frame to the first matches any other pair of frames (1.57 against 1.2–1.4), and the sound joins without a click.
 - **Remaining softness:** in the master, the sun's upper edge blurs for a few frames at 13.3 s, because the sun really sank between those two shots.
