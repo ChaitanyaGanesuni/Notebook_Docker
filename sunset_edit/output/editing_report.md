@@ -54,6 +54,8 @@ At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to t
 
 Picture and music both loop: the last ember sits exactly where the opening sun appears, so the full sun grows out of it.
 
+**The single take in 4K** (`sunset_single_take_4k.mp4`, 20.0 s, 2160 × 3840) is one unbroken real-time shot, source 30.7–50.7 s: the sharpest water in the clip, a strong sun, and birds crossing. The frame is fixed. There are no cuts, zooms, speed changes, titles, added glow or vignette; the colour grade is the same as the other versions. The 4K size is an enlargement of the 576 × 1024 original, so it adds pixels, not new detail; the water is smoothed slightly to hide compression marks that 4K would expose.
+
 **The long version (93.3 s)** keeps nearly all usable footage in real time, with no text. It is 0–6.2 s, 7.2–13.3 s, and one unbroken 82-second take from 19.6 s to 101.8 s.
 
 ## 3. Picture

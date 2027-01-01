@@ -50,7 +50,8 @@ def check(path: Path, cfg: dict, edit: str, lufs: float) -> dict:
     a = next((s for s in pr["streams"] if s["codec_type"] == "audio"), None)
     r.update(size=f'{v["width"]}x{v["height"]}', fps=v["avg_frame_rate"], frames=int(v["nb_read_frames"]), codec=f'{v["codec_name"]} {v["profile"]} {v["pix_fmt"]}',
              seconds=round(float(pr["format"]["duration"]), 2), mbps=round(int(pr["format"]["bit_rate"]) / 1e6, 1), megabytes=round(int(pr["format"]["size"]) / 1e6, 1))
-    need((v["width"], v["height"]) == (1080, 1920), "resolution is not 1080x1920")
+    size = tuple(e.get("size", (1080, 1920)))
+    need((v["width"], v["height"]) == size, "resolution is not {}x{}".format(*size))
     need(r["frames"] == e["frames"], f'expected {e["frames"]} frames, found {r["frames"]}')
     need(v["avg_frame_rate"] == "30/1", "not constant 30 fps")
     need(v["pix_fmt"] == "yuv420p", "pixel format is not yuv420p")

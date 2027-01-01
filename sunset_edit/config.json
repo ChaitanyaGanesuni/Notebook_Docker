@@ -1295,6 +1295,68 @@
    "extends": "master",
    "file": "sunset_cinematic_master_no_text.mp4",
    "titles": []
+  },
+  "single_take": {
+   "file": "sunset_single_take_4k.mp4",
+   "frames": 600,
+   "size": [
+    2160,
+    3840
+   ],
+   "crf": 17,
+   "maxrate": "45M",
+   "bufsize": "60M",
+   "level": "5.1",
+   "audio": {
+    "bars": [
+     5,
+     6,
+     9,
+     10,
+     12,
+     14
+    ],
+    "lufs": -14.0,
+    "intensity": {
+     "5": 0.16
+    }
+   },
+   "look": {
+    "glow": 0,
+    "vignette": 0,
+    "grain": 0.004,
+    "sea_soft": 0.9,
+    "sea_shutter": 1.6
+   },
+   "titles": [],
+   "shots": [
+    {
+     "name": "single-take",
+     "out": [
+      0,
+      600
+     ],
+     "source": [
+      [
+       0,
+       921
+      ],
+      [
+       600,
+       1521
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       1.15,
+       540,
+       1215
+      ]
+     ],
+     "why": "One unbroken real-time take with a fixed frame: sharpest water, strong sun, birds crossing"
+    }
+   ]
   }
  },
  "thumbnail": {

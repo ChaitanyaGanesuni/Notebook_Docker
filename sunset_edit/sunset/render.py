@@ -120,6 +120,7 @@ class Renderer:
         mag = z / self.track.scale[c]                                                   # enlargement beyond the full frame
         ss = max(.85 + 1.3 * max(0, mag - 1.1), .42 * v + 7.5 * min(v - 1, 4))                                # closer framing -> slower shutter, hides codec blocks
                                                                                         # water here stays correlated ~18 frames; silk needs ~2 s
+        ss = max(ss, self.look.get("sea_shutter", 0))
         j = np.arange(int(np.floor(p - 2.2 * ss)), int(np.ceil(p + 2.2 * ss)) + 1)
         if len(j) > 25:
             j = np.unique(np.round(np.linspace(j[0], j[-1], 25)).astype(int))
@@ -133,8 +134,9 @@ class Renderer:
             lum = sea @ np.array([.114, .587, .299], np.float32)
             dif = cv2.resize(sea - lum[..., None], (OW // 12, max(2, (OH - y0) // 12)), interpolation=cv2.INTER_AREA)
             dif = cv2.GaussianBlur(dif, (0, 0), 7, borderType=cv2.BORDER_REPLICATE)
-            if mag > 1.15:
-                lum = cv2.GaussianBlur(lum, (0, 0), 1.25 * (mag - .9))
+            soft_px = max(1.25 * (mag - .9) if mag > 1.15 else 0, self.look.get("sea_soft", 0))
+            if soft_px:
+                lum = cv2.GaussianBlur(lum, (0, 0), soft_px)
             sea = lum[..., None] + cv2.resize(dif, (OW, OH - y0), interpolation=cv2.INTER_CUBIC)
             q = cv2.resize(sea, (OW // 8, max(2, (OH - y0) // 8)), interpolation=cv2.INTER_AREA)
             q = cv2.resize(cv2.GaussianBlur(q, (0, 0), 5), (OW, OH - y0), interpolation=cv2.INTER_LINEAR)
@@ -264,8 +266,11 @@ def render(cfg: dict, edit: str, out: Path, audio: Path, workers: int = 4, a: in
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst)]
     if audio:
         cmd += ["-ss", f"{a / 30:.5f}", "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", n["audio_bitrate"], "-ar", "48000"]
-    cmd += ["-c:v", "libx264", "-preset", n["preset"], "-crf", str(e.get("crf", n["crf"])), "-maxrate", n["maxrate"], "-bufsize", n["bufsize"],
-            "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-g", "60", "-bf", "2", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1",
+    if "size" in e:                                                             # the 1080p render already holds all the source detail, so 4K is a clean resize
+        k = e.get("sharpen", 0)
+        cmd += ["-vf", "scale={}:{}:flags=lanczos+accurate_rnd+full_chroma_int".format(*e["size"]) + (f",unsharp=7:7:{k}:7:7:0" if k else "")]
+    cmd += ["-c:v", "libx264", "-preset", n["preset"], "-crf", str(e.get("crf", n["crf"])), "-maxrate", e.get("maxrate", n["maxrate"]),
+            "-bufsize", e.get("bufsize", n["bufsize"]), "-profile:v", "high", "-level", e.get("level", "4.2"), "-pix_fmt", "yuv420p", "-g", "60", "-bf", "2", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1",
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv", "-r", "30",
             "-t", f"{(b - a) / 30:.5f}", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
