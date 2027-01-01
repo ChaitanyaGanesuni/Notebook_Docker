@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import assemble, db, jobs, learn, metrics, paths, prompts, publish, qc, reference, research
+from . import assemble, canva, db, jobs, learn, metrics, paths, prompts, publish, qc, reference, research
 from . import story as st
 
 
@@ -37,13 +37,17 @@ def main(argv: list[str] | None = None) -> int:
     cmd("check", "check a story before spending anything", slug)
     cmd("install-voice", "download the free Hindi draft voices")
     cmd("animatic", "free moving storyboard with sound", slug)
-    cmd("plan", "queue the paid jobs and show the estimate", slug)
+    cmd("pictures", "the Canva picture requests: cast first, then three scenes at a time", slug)
+    cmd("split", "cut a wide Canva picture into its scenes", slug, ("sheet", dict(type=Path)), ("first", dict(help="id of the left-most scene")))
+    cmd("preview", "free film from the scene pictures: camera moves, voice, music, captions", slug)
+    cmd("clips", "the Canva video requests, five scenes each", slug, ("assets", dict(nargs="+", metavar="scene=asset_id", help="cast=… and one per shot")))
+    cmd("plan", "Kling route: queue the paid jobs and show the estimate", slug)
     cmd("allow", "record the credits the owner agreed to spend", slug, ("credits", dict(type=float)), ("--words", dict(required=True, help="what the owner wrote")))
     cmd("jobs", "list paid jobs and the remaining budget", slug)
     cmd("send", "release one paid job and print its request", ("id", dict(type=int)))
     cmd("finish", "record what a paid job returned", ("id", dict(type=int)), ("--generation", {}), ("--output", {}), ("--credits", dict(type=float)), ("--failed", dict(action="store_true")))
     cmd("sheet", "join approved designs into a reference sheet", slug, ("images", dict(nargs="+", type=Path)))
-    cmd("assemble", "cut the finished film from a generated clip", slug, ("clip", dict(type=Path)), ("--native-audio", dict(action="store_true", help="keep the clip's own sound")),
+    cmd("assemble", "cut the finished film from one Kling clip or the Canva clips in order", slug, ("clip", dict(type=Path, nargs="+")), ("--from", dict(nargs="*", default=[], dest="begin", metavar="scene=seconds", help="where to begin inside a scene")), ("--native-audio", dict(action="store_true", help="keep the clip's own sound")),
         ("--no-english", dict(action="store_true")))
     cmd("qc", "technical checks on the film", slug, ("--animatic", dict(action="store_true")), ("--listen", dict(nargs="?", const="small", metavar="MODEL", help="also transcribe the speech (Whisper model name or folder)")))
     cmd("package", "folder for posting by hand", slug)
@@ -105,6 +109,20 @@ def run(a, con) -> int | None:
         from . import animatic
         need_ok(a.slug, con)
         show(animatic.build(a.slug))
+    elif c == "pictures":
+        need_ok(a.slug, con)
+        s = st.load(a.slug)
+        show([canva.cast_picture(s), *canva.scene_pictures(s)])
+    elif c == "split":
+        ids = [x["id"] for x in st.load(a.slug)["shots"]]
+        k = ids.index(a.first)
+        print("\n".join(map(str, canva.split(a.slug, a.sheet, ids[k:k + canva.PER_SHEET]))))
+    elif c == "preview":
+        need_ok(a.slug, con)
+        show(assemble.build(a.slug, frames=canva.still_frames(st.load(a.slug), a.slug), name="preview"))
+    elif c == "clips":
+        need_ok(a.slug, con)
+        show(canva.clip_specs(st.load(a.slug), dict(x.split("=", 1) for x in a.assets)))
     elif c == "plan":
         need_ok(a.slug, con)
         jobs.add(con, a.slug, prompts.plan(st.load(a.slug)))
@@ -125,9 +143,13 @@ def run(a, con) -> int | None:
         print(assemble.reference_sheet(a.images, paths.project(a.slug) / "sheet.jpg"))
     elif c == "assemble":
         need_ok(a.slug, con)
-        sheet = paths.project(a.slug) / "sheet.jpg"
-        skip = assemble.sheet_frames(a.clip, sheet) if sheet.exists() else 0
-        show(dict(trimmed_seconds=skip, **assemble.build(a.slug, clip=a.clip, skip=skip, native_audio=a.native_audio, english=not a.no_english)))
+        sheet, story = paths.project(a.slug) / "sheet.jpg", st.load(a.slug)
+        if len(a.clip) == 1 and len(story["shots"]) > canva.PER_CLIP:
+            skip = assemble.sheet_frames(a.clip[0], sheet) if sheet.exists() else 0
+            show(dict(trimmed_seconds=skip, **assemble.build(a.slug, clip=a.clip[0], skip=skip, native_audio=a.native_audio, english=not a.no_english)))
+        else:
+            begin = {k: float(v) for k, v in (x.split("=", 1) for x in a.begin)}
+            show(assemble.build(a.slug, frames=canva.film_frames(story, a.clip, begin), english=not a.no_english))
         publish.register(con, a.slug)
     elif c == "qc":
         story, f = st.load(a.slug), paths.project(a.slug) / ("animatic.mp4" if a.animatic else "film.mp4")

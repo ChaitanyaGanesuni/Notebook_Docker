@@ -116,8 +116,9 @@ def new(slug: str) -> Path:
         raise FileExistsError(f"{slug} already exists")
     p.mkdir(parents=True)
     shot = lambda i, beat, dur, **k: dict(id=f"{i:02}", beat=beat, dur=dur, place="main", frame="medium", camera="locked", cast=[], action="", sfx=[], **k)
+    from . import canva                                        # imported here because canva itself reads stories
     (p / "story.json").write_text(json.dumps(dict(
-        title="", logline="", style="", levers={k: v[0] for k, v in LEVERS.items()}, cast={}, props={}, places={"main": ""},
+        title="", logline="", style=canva.STYLE, levers={k: v[0] for k, v in LEVERS.items()}, cast=canva.CAST, props={}, places={"main": ""},
         shots=[shot(i + 1, b, 3.0) for i, b in enumerate(BEATS)],
         publish=dict(title="", description="", hashtags=[], instagram_caption="", synthetic=True)), ensure_ascii=False, indent=1), encoding="utf-8")
     return p / "story.json"

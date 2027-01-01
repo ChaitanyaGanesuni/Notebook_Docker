@@ -6,10 +6,10 @@ Researches what works, helps make original Hindi 3D-animated Shorts, checks them
 
 | Part | Who does it |
 |---|---|
-| Ideas, stories, judging pictures, paid image and video generation (Kling connector) | Claude, following `.claude/skills/make-short` |
+| Ideas, stories, scene pictures and video clips (Canva connector, or Kling), judging them | Claude, following `.claude/skills/make-short` |
 | Research statistics, story checks, spending limit, score, captions, editing, technical checks, approval, upload, results | This Python package |
 
-Kling can only be reached through Claude's connector, so the package prepares each paid request and Claude sends it.
+Canva and Kling can only be reached through Claude's connectors, so the package prepares each request and Claude sends it.
 
 ## Set up
 
@@ -22,18 +22,21 @@ studio install-voice                                  # free Hindi voices for dr
 ## Make one video
 
 ```bash
-studio new my-story          # then fill in projects/my-story/story.json
+studio new my-story          # starts with the house look and the two standing characters
 studio check my-story        # timing, structure, title limits, copied phrases
-studio animatic my-story     # free moving storyboard with sound
-studio plan my-story         # list the paid jobs and their estimated credits
-studio allow my-story 330 --words "yes, make the draft"
-studio send 6                # releases one job, only inside the agreed budget
-studio finish 6 --output draft.mp4 --credits 295
-studio assemble my-story draft.mp4
+studio pictures my-story     # Canva requests: the cast, then three scenes per picture
+studio split my-story sheet.png 01
+studio preview my-story      # free film from the pictures: camera moves, voice, music, captions
+studio clips my-story cast=MA… 01=MA… 02=MA…    # Canva video requests, five scenes per clip
+studio assemble my-story clip1.mp4 clip2.mp4 clip3.mp4
 studio qc my-story --listen
 studio approve my-story --words "looks great, post it" --at 2027-01-05T19:30:00+05:30
 studio upload my-story       # or `studio package my-story` to post by hand
 ```
+
+Three scenes share one picture because faces and objects stay the same far better inside one picture than between pictures.
+
+For Kling instead of Canva, `studio plan` lists the paid jobs, `studio allow` records the credits you agreed to, and `studio send` and `studio finish` go around each job.
 
 `studio status` shows where every video stands. `studio learn` says what your own results show and proposes the next video.
 
@@ -73,6 +76,7 @@ studio analyse reference.mp4 --sheet sheet.jpg
 
 ```bash
 pytest tests/test_research.py tests/test_story_and_jobs.py     # about 2 s
+pytest tests/test_canva.py                                     # about 10 s
 pytest tests/test_publish.py                                   # about 20 s
 pytest tests/test_film.py                                      # about 20 s, real renders
 ```
