@@ -77,7 +77,25 @@ Picture and music both loop: the last ember sits exactly where the opening sun a
 ## 5. Quality control
 
 <!--QC-->
-_Pending: final renders are in progress; measured results will replace this line._
+All three exports pass. Each was measured on the finished file, and its frames and transitions were reviewed as stills.
+
+| | Master | Reel | Long version |
+|---|---|---|---|
+| Length | 43.33 s, 1,300 frames | 20.00 s, 600 frames | 93.33 s, 2,800 frames |
+| Format | 1080 × 1920, 30 fps, H.264 High | same | same |
+| Size | 76.7 MB, 14.2 Mbit/s | 37.3 MB, 14.9 Mbit/s | 91.6 MB, 7.9 Mbit/s |
+| Decode errors, frozen frames | none | none | none |
+| Black frames | only the closing fade | none | only the closing fade |
+| Largest sky change between frames (limit 1.6 of 255) | 1.12 | 1.53 | 1.00 |
+| Largest sun offset in a dissolve (limit 16 px) | 13.3 px | 11.7 px | 9.8 px |
+| Edit points off the beat | 0 ms | 0 ms | 0 ms |
+| Loudness, true peak | −16.0 LUFS, −1.5 dB | −14.1 LUFS, −1.5 dB | −16.0 LUFS, −1.5 dB |
+| Framing past the source edge | 0 px | 0 px | 0 px |
+| Text inside safe margins | yes | no text | no text |
+
+- **Reel loop:** the change from the last frame to the first matches any other pair of frames (1.57 against 1.2–1.4), and the sound joins without a click.
+- **Remaining softness:** in the master, the sun's upper edge blurs for a few frames at 13.3 s, because the sun really sank between those two shots.
+- **Not checked by ear:** the sound was verified by measurement, not by listening.
 <!--/QC-->
 
 ## 6. Changes made after watching the renders
