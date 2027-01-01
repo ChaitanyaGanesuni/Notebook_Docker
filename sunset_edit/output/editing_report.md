@@ -56,7 +56,7 @@ Picture and music both loop: the last ember sits exactly where the opening sun a
 
 **The single take in 4K** (`sunset_single_take_4k.mp4`, 20.0 s, 2160 × 3840) is one unbroken real-time shot, source 30.7–50.7 s: the sharpest water in the clip, a strong sun, and birds crossing. The frame is fixed. There are no cuts, zooms, speed changes, titles, added glow or vignette; the colour grade is the same as the other versions. The 4K size is an enlargement of the 576 × 1024 original, so it adds pixels, not new detail; the water is smoothed slightly to hide compression marks that 4K would expose.
 
-**The Instagram short** (`sunset_instagram_short.mp4`, 20.0 s, 1080 × 1920) is the complete sunset in one fixed shot, source 20.0–100.7 s at a constant 4× speed. No cuts, zooms, speed changes, titles, added glow or vignette. Each frame blends about two seconds of footage, so the water is smooth and the phone's compression marks disappear. Birds are too quick to survive that blending; the boat stays. The music loops; the picture restarts with a plain cut.
+**The Instagram short** (`sunset_instagram_short.mp4`, 20.0 s, 1080 × 1920) is the complete sunset in one fixed shot, source 20.0–100.7 s at a constant 4× speed. No cuts, zooms, speed changes, titles, added glow or vignette. Each frame blends about two seconds of footage, so the water is smooth and the phone's compression marks disappear. Birds are too quick to survive that blending; the boat stays until it drifts out of frame. The music loops; the picture restarts with a plain cut.
 
 **The long version (93.3 s)** keeps nearly all usable footage in real time, with no text. It is 0–6.2 s, 7.2–13.3 s, and one unbroken 82-second take from 19.6 s to 101.8 s.
 
@@ -99,10 +99,11 @@ All exports pass. Each was measured on the finished file, and its frames and tra
 | Framing past the source edge | 0 px | 0 px | 0 px |
 | Text inside safe margins | yes | no text | no text |
 
-The two later versions pass the same checks:
+The three later versions pass the same checks:
 
 - **Master without text:** 43.33 s, 1080 × 1920, 77.6 MB, largest sky change 1.09, −16.0 LUFS.
 - **Single take in 4K:** 20.00 s, 600 frames, 2160 × 3840, 95.0 MB, 38 Mbit/s, largest sky change 0.59, −14.2 LUFS. The sun stays within 1.4 px of its natural path, measured at 1080 × 1920.
+- **Instagram short:** 20.00 s, 600 frames, 1080 × 1920, 41.8 MB, largest sky change 0.69, −14.2 LUFS. The sun stays within 2.1 px of its natural path, and no part of the sky differs from its surroundings by more than 2 levels out of 255.
 
 - **Reel loop:** the change from the last frame to the first matches any other pair of frames (1.57 against 1.2–1.4), and the sound joins without a click.
 - **Remaining softness:** in the master, the sun's upper edge blurs for a few frames at 13.3 s, because the sun really sank between those two shots.
