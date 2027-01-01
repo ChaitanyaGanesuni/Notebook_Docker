@@ -911,10 +911,16 @@
        1200
       ],
       [
-       1000,
-       1.52,
+       982,
+       2.0,
        540,
-       1280
+       1107
+      ],
+      [
+       1000,
+       2.04,
+       540,
+       1109
       ]
      ],
      "why": "The sun really sinks here; a speed ramp shows it, locked on the horizon"
@@ -956,10 +962,16 @@
        1200
       ],
       [
-       1000,
-       1.52,
+       982,
+       2.0,
        540,
-       1280
+       1107
+      ],
+      [
+       1000,
+       2.04,
+       540,
+       1109
       ]
      ],
      "why": "The sun dissolving into haze; the last steady footage before the camera drops",

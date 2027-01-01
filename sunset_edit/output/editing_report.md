@@ -39,7 +39,7 @@ At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to t
 | 0:33.3–0:36.7 | 87.3–90.6 s | Dark water, lifting to the last of the sun | tilt up | release |
 | 0:36.7–0:43.3 | 95.2–101.8 s | Ember in the haze, *"Chasing sunsets."* | slow push in, fade | solo piano |
 
-**The Reel (33.3 s)** is a separate cut: text within the first half second, faster hook, slightly richer grade, louder mix, larger type kept clear of Instagram's interface. Picture and music both loop: the last ember melts back into the opening sun.
+**The Reel (33.3 s)** is a separate cut: text within the first half second, faster hook, slightly richer grade, louder mix, larger type kept clear of Instagram's interface. Picture and music both loop: the last ember sits exactly where the opening sun appears, so the full sun blooms out of it.
 
 **The long version (93.3 s)** keeps nearly all usable footage in real time, with no text. It is 0–6.2 s, 7.2–13.3 s, and one unbroken 82-second take from 19.6 s to 101.8 s.
 
@@ -80,6 +80,7 @@ _Pending: final renders are in progress; measured results will replace this line
 
 7. Sky stepped brighter in the pull-back (frame 175) as the phone's exposure dipped: fixed by the second sky anchor described in section 3. The largest frame-to-frame change there fell from 2.01 to 0.86 levels out of 255, and the same dip in the long version from 1.77 to 0.91.
 8. The dissolve at 10.0 s showed a second sun in the water, and the one at 13.3 s doubled the sun's edge: the first is now a clean cut on the beat, and every dissolve in all three edits shares one camera path. The checker missed this at first, so it now measures the distance between the two suns in every dissolve.
+9. The Reel's loop showed the ember as a second sun under the opening one, 195 px away: the closing shot now pushes in until the two are in the same place (5.6 px), and the check covers loops too.
 
 ## 7. Reproduce
 

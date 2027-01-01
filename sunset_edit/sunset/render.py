@@ -218,6 +218,10 @@ class Renderer:
                 f = np.arange(q.a - q.fade_in // 2, q.a + q.fade_in // 2 + 1)
                 d = np.abs([at(q, k) - at(p, k) for k in f]).max(0)
                 out.append(dict(frame=q.a, framing_px=round(float(d[:2].max()), 1), sun_px=round(float(np.hypot(d[0], d[2])), 1)))
+        lp = self.edit.get("loop")
+        if lp:                                                      # the loop matches on the sun, not the horizon
+            d = np.abs([at(self.shots[0], k - self.frames) - at(self.shots[-1], k) for k in range(self.frames - lp, self.frames)]).max(0)
+            out.append(dict(frame=self.frames - lp, loop=True, sun_px=round(float(np.hypot(d[0], d[2])), 1)))
         return out
 
     def check(self):
