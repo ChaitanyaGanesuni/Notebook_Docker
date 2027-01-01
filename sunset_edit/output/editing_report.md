@@ -39,6 +39,8 @@ At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to t
 | 0:33.3–0:36.7 | 87.3–90.6 s | Dark water, lifting to the last of the sun | tilt up | release |
 | 0:36.7–0:43.3 | 95.2–101.8 s | Ember in the haze, *"Chasing sunsets."* | slow push in, fade | solo piano |
 
+**The master without text** (`sunset_cinematic_master_no_text.mp4`) is the same cut, grade and music with the three titles left out.
+
 **The Reel (20.0 s)** is a separate, faster cut with no text, made for Reels and Shorts. It is exactly six bars of the score at its strongest point, slightly louder and richer in colour than the master.
 
 | Out | Source | Shot | Music |

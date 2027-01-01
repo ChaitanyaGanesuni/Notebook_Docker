@@ -1290,6 +1290,11 @@
      "why": "The whole descent in one unbroken real-time take"
     }
    ]
+  },
+  "master_no_text": {
+   "extends": "master",
+   "file": "sunset_cinematic_master_no_text.mp4",
+   "titles": []
   }
  },
  "thumbnail": {

@@ -22,7 +22,7 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / "output")
     ap.add_argument("--assets", type=Path, default=ROOT / "assets", help="folder filled by fetch_assets.sh")
     ap.add_argument("--sf2", type=Path, default=Path("/usr/share/sounds/sf2/MuseScore_General_Full.sf2"))
-    ap.add_argument("--only", nargs="*", choices=["master", "reel", "enhanced"])
+    ap.add_argument("--only", nargs="*", choices=["master", "master_no_text", "reel", "enhanced"])
     ap.add_argument("--stage", nargs="*", default=["analyse", "score", "render", "qc"], choices=["analyse", "score", "render", "qc"])
     ap.add_argument("--workers", type=int, default=4)
     o = ap.parse_args()
@@ -35,6 +35,7 @@ def main():
         sys.exit(f"source not found: {o.source}")
     before = sha(o.source)
     cfg = json.loads((ROOT / "config.json").read_text())
+    cfg["edits"] = {k: {**cfg["edits"].get(e.get("extends"), {}), **e} for k, e in cfg["edits"].items()}     # a variant only lists what differs
     cfg["work"] = str(o.work)
     font = next(o.assets.glob("fontsource-cormorant-garamond-*/package/files/cormorant-garamond-latin-400-italic.woff2"), None)
     if font is None:
