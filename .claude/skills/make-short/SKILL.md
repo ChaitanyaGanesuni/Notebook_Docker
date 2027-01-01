@@ -31,12 +31,13 @@ The owner chose three reference films. Every video keeps their look and their sh
 3. **`studio check`** until there are no errors. Read the warnings and decide.
 4. **Draw the scenes in Canva.** `studio pictures <slug>` prints the requests. Send them in order with `generate-image`, passing the pictures named in `references` as `imageReferences`.
    - Canva allows about one picture every five minutes. During a pause `generate-image` fails with "must have required property 'jobId'": nothing was made, so wait and send it once more.
-   - Save each picture at full size: put it on a page of its own size in a scratch design, commit, then `export-design` as PNG. Commit at once, because unsaved pages are lost after an hour.
+   - Save each picture at full size, free: place up to three stacked on one 1600×1200 scratch page with `edit-design-v2`, commit in the same turn (unsaved changes are lost), `export-design` as a 3776×2832 PNG, then crop. Do not use `upscale-image`: it uses up the AI credits that scenes and clips need.
    - Run `studio split <slug> <picture> <first scene id>`.
 5. **Check continuity by eye, scene by scene:** same face, beard, clothes and ash stripes; the object identical, with its mark on the same side; same place and light; two arms, five fingers; no text. Redraw a sheet that fails. Do not go on with a broken one.
 6. **`studio preview <slug>`** makes a free film from the pictures with voice, music and captions. Send it to the owner. Story changes are still cheap here.
-7. **Bring the scenes to life.** Upload each scene with `create-upload-url`, then `studio clips <slug> cast=<id> 01=<id> …` prints the `create-video` requests (engine `h3max`, five scenes in 15 seconds). Any other engine, and Kling, needs the owner's agreement first.
-8. **`studio assemble <slug> clip1.mp4 clip2.mp4 clip3.mp4`** cuts each scene to story length and adds voice, music and captions. `--from 09=0.8` picks a better part of a scene. Put recorded lines in `projects/<slug>/voice/<shot>.wav`.
+7. **Bring the scenes to life.** Upload each scene with `create-upload-url`, then `studio clips <slug> cast=<id> 01=<id> …` prints the `create-video` requests (engine `h3max`, five scenes in 15 seconds). Any other engine, and Kling, needs the owner's agreement first. Allow about six minutes between requests; when Canva is paused it names the time to try again.
+   - Look at every scene of every clip. The model adds what you mention, even in "no water comes out", so describe only what should be seen.
+8. **`studio assemble <slug> clip1.mp4 clip2.mp4 clip3.mp4`** cuts each scene to story length and adds voice, music and captions. `--from 09=0.8` picks a better part of a scene, and `--from 06=0.3-0.8` plays only that stretch in slow motion when the rest went wrong. Put recorded lines in `projects/<slug>/voice/<shot>.wav`.
 9. **`studio qc <slug> --listen`**, then look at the frames yourself.
 10. **Send the film** with its title, description and suggested time, and ask for approval.
 11. **`studio upload`**, or `studio package` for posting by hand.

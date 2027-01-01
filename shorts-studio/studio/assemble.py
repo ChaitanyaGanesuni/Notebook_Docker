@@ -83,21 +83,28 @@ def clip_frames(path: Path, total: float, skip: float = 0):
 def encode(frames, wav: Path, out: Path, captions: list[tuple[float, float, np.ndarray]]) -> None:
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
-           "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", str(out)]
+           "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", "-f", "mp4", str(part := out.with_suffix(".part"))]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     prepared = [(a, b, c[y0:y1, :, 2::-1].astype(np.float32), c[y0:y1, :, 3:].astype(np.float32) / 255, y0, y1)
                 for a, b, c in captions for y0, y1 in [(int(np.nonzero(c[..., 3].any(1))[0][0]), int(np.nonzero(c[..., 3].any(1))[0][-1]) + 1)]]
-    for i, f in enumerate(frames):
-        t = i / FPS
-        for a, b, rgb, al, y0, y1 in prepared:
-            if a <= t < b:
-                k = al * min(1, (t - a) / .12 + .3, (b - t) / .12 + .1)
-                f = f.copy()
-                f[y0:y1] = (f[y0:y1] * (1 - k) + rgb * k).astype(np.uint8)
-        p.stdin.write(f.tobytes())
-    p.stdin.close()
-    if p.wait():
-        raise RuntimeError("ffmpeg could not write the film")
+    try:
+        for i, f in enumerate(frames):
+            t = i / FPS
+            for a, b, rgb, al, y0, y1 in prepared:
+                if a <= t < b:
+                    k = al * min(1, (t - a) / .12 + .3, (b - t) / .12 + .1)
+                    f = f.copy()
+                    f[y0:y1] = (f[y0:y1] * (1 - k) + rgb * k).astype(np.uint8)
+            p.stdin.write(f.tobytes())
+        p.stdin.close()
+        if p.wait():
+            raise RuntimeError("ffmpeg could not write the film")
+        part.replace(out)                                    # a stopped run never leaves a broken film behind
+    finally:
+        if p.poll() is None:
+            p.kill()
+            p.wait()
+        part.unlink(missing_ok=True)
 
 
 def build(slug: str, clip: Path | None = None, frames=None, skip: float = 0, native_audio: bool = False, english: bool = True, name: str = "film") -> dict:

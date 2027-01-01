@@ -11,7 +11,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from . import assemble, paths, reference
+from . import assemble, paths
 from . import story as st
 
 PER_SHEET, PER_CLIP, CLIP_SECONDS = 3, 5, 15
@@ -146,15 +146,63 @@ def clip_specs(story: dict, assets: dict[str, str]) -> list[dict]:
     return out
 
 
-def film_frames(story: dict, clips: list[Path], start: dict[str, float] | None = None):
-    """Each scene's best part, at story length. `start` can name where to begin inside a scene (seconds after its cut)."""
+def scenes_in(clip: Path, want: int) -> list[dict]:
+    """Where each of a clip's known number of scenes starts. Two night scenes can look alike, so this takes the
+    strongest changes at least a second apart instead of judging each cut alone."""
+    cap = cv2.VideoCapture(str(clip))
+    fps, prev, jump = cap.get(cv2.CAP_PROP_FPS) or 24, None, [0.0]
+    while (f := cap.read()[1]) is not None:
+        g = cv2.resize(f, (96, 170), interpolation=cv2.INTER_AREA).astype(np.int16)
+        if prev is not None:
+            jump.append(float(np.abs(g - prev).mean()))
+        prev = g
+    jump, cuts = np.array(jump), []
+    for i in np.argsort(-jump):
+        if len(cuts) == want - 1 or jump[i] < max(8, 4 * np.median(jump)):
+            break
+        if fps <= i <= len(jump) - fps and all(abs(i - c) >= fps for c in cuts):
+            cuts.append(int(i))
+    edges = [0, *sorted(cuts), len(jump)]
+    return [dict(start=a / fps, length=(b - a) / fps) for a, b in zip(edges, edges[1:])]
+
+
+def slow_frames(path: Path, begin: float, end: float, total: float):
+    """A short good stretch played slowly, with the in-between pictures worked out from how things move."""
+    cap = cv2.VideoCapture(str(path))
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    first, last = round(begin * fps), round(end * fps)
+    if last - first < 2:
+        raise ValueError(f"The stretch {begin:g}-{end:g}s is too short to slow down")
+    frames = [f for k in range(last) if (f := cap.read()[1]) is not None and k >= first]
+    grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames]
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    y, x = np.mgrid[:grey[0].shape[0], :grey[0].shape[1]].astype(np.float32)
+    n, at, flow = round(total * assemble.FPS), -1, None
+    for k in range(n):
+        pos = k / max(1, n - 1) * (len(frames) - 1)
+        i = min(int(pos), len(frames) - 2)
+        t = pos - i
+        if i != at:
+            at, flow = i, (dis.calc(grey[i], grey[i + 1], None), dis.calc(grey[i + 1], grey[i], None))
+        a = cv2.remap(frames[i], x - t * flow[0][..., 0], y - t * flow[0][..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        b = cv2.remap(frames[i + 1], x - (1 - t) * flow[1][..., 0], y - (1 - t) * flow[1][..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        yield assemble.fit(cv2.addWeighted(a, 1 - t, b, t, 0))
+
+
+def film_frames(story: dict, clips: list[Path], start: dict[str, float | tuple[float, float]] | None = None):
+    """Each scene's best part, at story length. `start` can name where to begin inside a scene (seconds after its cut),
+    or a (begin, end) stretch to play in slow motion when only that part is usable."""
     start = start or {}
     for clip, shots in zip(clips, _groups(story["shots"], PER_CLIP), strict=True):
-        found = reference.shots(clip)
+        found = scenes_in(clip, len(shots))
         if len(found) != len(shots):
-            at = ", ".join(f"{x['start']:g}s" for x in found)
+            at = ", ".join(f"{x['start']:.1f}s" for x in found)
             raise ValueError(f"{Path(clip).name}: expected {len(shots)} scenes but found {len(found)} (at {at})")
         for s, f in zip(shots, found):
+            if isinstance(start.get(s["id"]), tuple):
+                a, b = start[s["id"]]
+                yield from slow_frames(clip, f["start"] + a, f["start"] + min(b, f["length"]), s["dur"])
+                continue
             spare = f["length"] - s["dur"]
             if spare < -.05:
                 raise ValueError(f"Scene {s['id']} is {f['length']:.1f}s in the clip; the story needs {s['dur']:g}s")

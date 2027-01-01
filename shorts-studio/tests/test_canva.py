@@ -77,6 +77,41 @@ def test_film_takes_each_scene_from_its_own_slot(tmp_path):
         at += n
 
 
+def test_cut_between_two_similar_night_scenes_is_found(tmp_path):
+    path = clip(tmp_path / "n.mp4", [(40, 20, 10), (70, 45, 30), (30, 60, 160)])
+    assert [round(x["start"]) for x in canva.scenes_in(path, 3)] == [0, 3, 6]
+
+
+def test_stopped_run_leaves_the_old_film_alone(tmp_path):
+    def broken():
+        yield np.zeros((assemble.H, assemble.W, 3), np.uint8)
+        raise ValueError("scene missing")
+    assemble.audio.save(np.zeros((4800, 2)), tmp_path / "a.wav")
+    (tmp_path / "film.mp4").write_bytes(b"old film")
+    with pytest.raises(ValueError, match="scene missing"):
+        assemble.encode(broken(), tmp_path / "a.wav", tmp_path / "film.mp4", [])
+    assert (tmp_path / "film.mp4").read_bytes() == b"old film" and not list(tmp_path.glob("*.part"))
+
+
+def test_short_good_stretch_is_slowed_smoothly(tmp_path):
+    """A patch crossing 40 pixels in half a second is played over two seconds: no jumps, no frames from outside the stretch."""
+    w = cv2.VideoWriter(str(tmp_path / "m.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 24, (270, 480))
+    rng = np.random.default_rng(1)
+    tex = cv2.resize(rng.integers(90, 255, (20, 20, 3), np.uint8), (80, 80))
+    for i in range(48):
+        f = np.full((480, 270, 3), 30, np.uint8)
+        if i < 24:
+            f[200:280, 40 + 4 * i:120 + 4 * i] = tex
+        w.write(f)
+    w.release()
+    left = [np.nonzero(f[960].max(1) > 70)[0][0] / 4 for f in canva.slow_frames(tmp_path / "m.mp4", .25, .71, 2)]
+    steps = np.diff(left)
+    assert len(left) == 60 and abs(left[0] - 64) < 4 and abs(left[-1] - 104) < 4
+    assert steps.min() > -1.5 and steps.max() < 2.5                     # playing the same frames twice would jump by 4
+    with pytest.raises(ValueError, match="too short"):
+        list(canva.slow_frames(tmp_path / "m.mp4", .2, .23, 1))
+
+
 def test_missing_scene_in_a_clip_is_reported(tmp_path):
     s = make_story()
     with pytest.raises(ValueError, match="expected 5 scenes but found 1"):

@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     cmd("send", "release one paid job and print its request", ("id", dict(type=int)))
     cmd("finish", "record what a paid job returned", ("id", dict(type=int)), ("--generation", {}), ("--output", {}), ("--credits", dict(type=float)), ("--failed", dict(action="store_true")))
     cmd("sheet", "join approved designs into a reference sheet", slug, ("images", dict(nargs="+", type=Path)))
-    cmd("assemble", "cut the finished film from one Kling clip or the Canva clips in order", slug, ("clip", dict(type=Path, nargs="+")), ("--from", dict(nargs="*", default=[], dest="begin", metavar="scene=seconds", help="where to begin inside a scene")), ("--native-audio", dict(action="store_true", help="keep the clip's own sound")),
+    cmd("assemble", "cut the finished film from one Kling clip or the Canva clips in order", slug, ("clip", dict(type=Path, nargs="+")), ("--from", dict(nargs="*", default=[], dest="begin", metavar="scene=seconds", help="where to begin inside a scene; 06=0.3-0.8 plays only that stretch, slowed to fit")), ("--native-audio", dict(action="store_true", help="keep the clip's own sound")),
         ("--no-english", dict(action="store_true")))
     cmd("qc", "technical checks on the film", slug, ("--animatic", dict(action="store_true")), ("--listen", dict(nargs="?", const="small", metavar="MODEL", help="also transcribe the speech (Whisper model name or folder)")))
     cmd("package", "folder for posting by hand", slug)
@@ -148,7 +148,7 @@ def run(a, con) -> int | None:
             skip = assemble.sheet_frames(a.clip[0], sheet) if sheet.exists() else 0
             show(dict(trimmed_seconds=skip, **assemble.build(a.slug, clip=a.clip[0], skip=skip, native_audio=a.native_audio, english=not a.no_english)))
         else:
-            begin = {k: float(v) for k, v in (x.split("=", 1) for x in a.begin)}
+            begin = {k: tuple(map(float, v.split("-"))) if "-" in v else float(v) for k, v in (x.split("=", 1) for x in a.begin)}
             show(assemble.build(a.slug, frames=canva.film_frames(story, a.clip, begin), english=not a.no_english))
         publish.register(con, a.slug)
     elif c == "qc":
