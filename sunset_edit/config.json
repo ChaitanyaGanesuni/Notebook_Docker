@@ -1357,6 +1357,95 @@
      "why": "One unbroken real-time take with a fixed frame: sharpest water, strong sun, birds crossing"
     }
    ]
+  },
+  "complete_short": {
+   "file": "sunset_instagram_short.mp4",
+   "frames": 600,
+   "crf": 16,
+   "maxrate": "25M",
+   "bufsize": "36M",
+   "audio": {
+    "bars": [
+     5,
+     6,
+     9,
+     10,
+     12,
+     13
+    ],
+    "lufs": -14.0,
+    "loop": true
+   },
+   "look": {
+    "warm_chroma": 1.65,
+    "sea_contrast": 1.36,
+    "tone": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.155
+     ],
+     [
+      0.5,
+      0.37
+     ],
+     [
+      0.6,
+      0.505
+     ],
+     [
+      0.7,
+      0.65
+     ],
+     [
+      0.8,
+      0.79
+     ],
+     [
+      0.9,
+      0.905
+     ],
+     [
+      1.0,
+      0.985
+     ]
+    ],
+    "glow": 0,
+    "vignette": 0,
+    "grain": 0.005
+   },
+   "titles": [],
+   "shots": [
+    {
+     "name": "whole-sunset",
+     "out": [
+      0,
+      600
+     ],
+     "source": [
+      [
+       0,
+       600
+      ],
+      [
+       600,
+       3020
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       1.5,
+       540,
+       1225
+      ]
+     ],
+     "why": "The complete sunset in one fixed shot at one constant speed"
+    }
+   ]
   }
  },
  "thumbnail": {
