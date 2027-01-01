@@ -1,0 +1,1180 @@
+{
+ "source": {
+  "usable_frames": 3056,
+  "tight_last": 186,
+  "wide_first": 213,
+  "steady_runs": [
+   [
+    0,
+    186
+   ],
+   [
+    213,
+    398
+   ],
+   [
+    556,
+    3055
+   ]
+  ],
+  "ambience_windows": [
+   [
+    28.0,
+    30.8
+   ],
+   [
+    60.5,
+    63.0
+   ],
+   [
+    67.0,
+    69.4
+   ]
+  ],
+  "scale_keys": [
+   [
+    0,
+    2.03
+   ],
+   [
+    186,
+    2.03
+   ],
+   [
+    189,
+    2.0
+   ],
+   [
+    192,
+    1.84
+   ],
+   [
+    195,
+    1.54
+   ],
+   [
+    198,
+    1.28
+   ],
+   [
+    201,
+    1.185
+   ],
+   [
+    204,
+    1.095
+   ],
+   [
+    219,
+    1.09
+   ],
+   [
+    225,
+    1.07
+   ],
+   [
+    231,
+    1.04
+   ],
+   [
+    237,
+    1.0
+   ]
+  ]
+ },
+ "look": {
+  "haze_keys": [
+   [
+    0,
+    149,
+    135,
+    143
+   ],
+   [
+    186,
+    148,
+    135,
+    143
+   ],
+   [
+    400,
+    143,
+    134,
+    142
+   ],
+   [
+    700,
+    143,
+    138,
+    149
+   ],
+   [
+    1250,
+    149,
+    137,
+    149
+   ],
+   [
+    1900,
+    150,
+    136,
+    151
+   ],
+   [
+    2250,
+    135,
+    124,
+    141
+   ],
+   [
+    2500,
+    121,
+    115,
+    135
+   ],
+   [
+    3055,
+    112,
+    106,
+    125
+   ]
+  ],
+  "exposure_keys": [
+   [
+    0,
+    1.0
+   ],
+   [
+    3055,
+    1.0
+   ]
+  ],
+  "tone": [
+   [
+    0,
+    0
+   ],
+   [
+    0.3,
+    0.16
+   ],
+   [
+    0.5,
+    0.365
+   ],
+   [
+    0.6,
+    0.495
+   ],
+   [
+    0.7,
+    0.635
+   ],
+   [
+    0.8,
+    0.775
+   ],
+   [
+    0.9,
+    0.895
+   ],
+   [
+    1.0,
+    0.98
+   ]
+  ],
+  "warm_hue": 30,
+  "warm_chroma": 1.55,
+  "cool_chroma": 1.25,
+  "warm_shift": 13,
+  "chroma_max": 0.27,
+  "high_ab": [
+   0.006,
+   0.022
+  ],
+  "low_ab": [
+   -0.001,
+   -0.018
+  ],
+  "glow": 0.6,
+  "glow_tint": [
+   1.0,
+   0.62,
+   0.5
+  ],
+  "sea_contrast": 1.3,
+  "sea_grad": 0.3,
+  "vignette": 0.16,
+  "grain": 0.0075
+ },
+ "encode": {
+  "preset": "medium",
+  "crf": 19,
+  "maxrate": "16M",
+  "bufsize": "24M",
+  "audio_bitrate": "256k"
+ },
+ "edits": {
+  "master": {
+   "frames": 1300,
+   "fade_out": 50,
+   "shots": [
+    {
+     "name": "hook-sun",
+     "out": [
+      0,
+      78
+     ],
+     "source": [
+      [
+       0,
+       98
+      ],
+      [
+       90,
+       186
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       2.72,
+       540,
+       1290
+      ],
+      [
+       74,
+       2.5,
+       540,
+       1288
+      ],
+      [
+       132,
+       1.6,
+       540,
+       1250
+      ],
+      [
+       200,
+       1.13,
+       540,
+       1215
+      ]
+     ],
+     "ease": false,
+     "why": "Largest, cleanest sun in the clip; opens on the subject with no fade"
+    },
+    {
+     "name": "hook-pullback",
+     "out": [
+      78,
+      200
+     ],
+     "dissolve": 20,
+     "source": [
+      [
+       60,
+       215
+      ],
+      [
+       200,
+       355
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       2.72,
+       540,
+       1290
+      ],
+      [
+       74,
+       2.5,
+       540,
+       1288
+      ],
+      [
+       132,
+       1.6,
+       540,
+       1250
+      ],
+      [
+       200,
+       1.13,
+       540,
+       1215
+      ]
+     ],
+     "ease": false,
+     "why": "Turns the phone's abrupt digital zoom-out into one continuous reveal of the peach sky"
+    },
+    {
+     "name": "boat",
+     "out": [
+      200,
+      300
+     ],
+     "source": [
+      [
+       200,
+       0
+      ],
+      [
+       300,
+       100
+      ]
+     ],
+     "camera": [
+      [
+       200,
+       2.45,
+       330,
+       1150
+      ],
+      [
+       300,
+       2.62,
+       350,
+       1165
+      ]
+     ],
+     "why": "Only human scale in the footage: a real fishing boat on the horizon"
+    },
+    {
+     "name": "tilt-down",
+     "out": [
+      300,
+      400
+     ],
+     "dissolve": 14,
+     "source": [
+      [
+       290,
+       281
+      ],
+      [
+       409,
+       398
+      ]
+     ],
+     "camera": [
+      [
+       292,
+       2.0,
+       540,
+       2060
+      ],
+      [
+       409,
+       1.25,
+       552,
+       1200
+      ]
+     ],
+     "why": "Best sky colour in the clip, used as a reveal that lands on the sun"
+    },
+    {
+     "name": "birds",
+     "out": [
+      400,
+      600
+     ],
+     "dissolve": 18,
+     "source": [
+      [
+       388,
+       968
+      ],
+      [
+       600,
+       1180
+      ]
+     ],
+     "camera": [
+      [
+       391,
+       1.25,
+       552,
+       1200
+      ],
+      [
+       600,
+       1.17,
+       560,
+       1195
+      ]
+     ],
+     "why": "Sharpest water in the clip, with birds crossing the frame"
+    },
+    {
+     "name": "time-slips",
+     "out": [
+      600,
+      1000
+     ],
+     "source": [
+      [
+       600,
+       1180
+      ],
+      [
+       1016,
+       2640
+      ]
+     ],
+     "ramp": {
+      "in": 0.35,
+      "out": 0.3
+     },
+     "camera": [
+      [
+       600,
+       2.2,
+       540,
+       1300
+      ],
+      [
+       1016,
+       1.42,
+       540,
+       1225
+      ]
+     ],
+     "why": "The sun really sinks here; a speed ramp shows it, locked on the horizon"
+    },
+    {
+     "name": "dusk-water",
+     "out": [
+      1000,
+      1100
+     ],
+     "source": [
+      [
+       1000,
+       2618
+      ],
+      [
+       1120,
+       2738
+      ]
+     ],
+     "camera": [
+      [
+       1000,
+       2.15,
+       540,
+       445
+      ],
+      [
+       1104,
+       1.34,
+       540,
+       1080
+      ],
+      [
+       1160,
+       1.18,
+       540,
+       1165
+      ],
+      [
+       1300,
+       1.44,
+       540,
+       1215
+      ]
+     ],
+     "why": "Water first, then the last of the sun",
+     "ease": false
+    },
+    {
+     "name": "last-light",
+     "out": [
+      1100,
+      1300
+     ],
+     "dissolve": 30,
+     "source": [
+      [
+       1080,
+       2835
+      ],
+      [
+       1300,
+       3055
+      ]
+     ],
+     "camera": [
+      [
+       1000,
+       2.15,
+       540,
+       445
+      ],
+      [
+       1104,
+       1.34,
+       540,
+       1080
+      ],
+      [
+       1160,
+       1.18,
+       540,
+       1165
+      ],
+      [
+       1300,
+       1.44,
+       540,
+       1215
+      ]
+     ],
+     "why": "The sun dissolving into haze; the last steady footage before the camera drops",
+     "ease": false
+    }
+   ],
+   "titles": [
+    {
+     "out": [
+      14,
+      112
+     ],
+     "lines": [
+      "Some sunsets",
+      "feel like a goodbye."
+     ],
+     "y": 400,
+     "size": 104
+    },
+    {
+     "out": [
+      640,
+      800
+     ],
+     "lines": [
+      "Some moments",
+      "deserve to last forever."
+     ],
+     "y": 430,
+     "size": 96,
+     "fade": [
+      28,
+      26
+     ]
+    },
+    {
+     "out": [
+      1135,
+      1272
+     ],
+     "lines": [
+      "Chasing sunsets."
+     ],
+     "y": 560,
+     "size": 96,
+     "fade": [
+      34,
+      30
+     ]
+    }
+   ],
+   "audio": {
+    "bars": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ],
+    "lufs": -16.0
+   },
+   "file": "sunset_cinematic_master.mp4"
+  },
+  "reel": {
+   "file": "sunset_instagram_reel.mp4",
+   "frames": 1000,
+   "loop": 36,
+   "audio": {
+    "bars": [
+     1,
+     2,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13
+    ],
+    "lufs": -14.0,
+    "loop": true
+   },
+   "look": {
+    "warm_chroma": 1.65,
+    "sea_contrast": 1.36,
+    "tone": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.155
+     ],
+     [
+      0.5,
+      0.37
+     ],
+     [
+      0.6,
+      0.505
+     ],
+     [
+      0.7,
+      0.65
+     ],
+     [
+      0.8,
+      0.79
+     ],
+     [
+      0.9,
+      0.905
+     ],
+     [
+      1.0,
+      0.985
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "name": "hook-sun",
+     "out": [
+      0,
+      50
+     ],
+     "source": [
+      [
+       -36,
+       96
+      ],
+      [
+       54,
+       186
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       2.78,
+       540,
+       1290
+      ],
+      [
+       46,
+       2.56,
+       540,
+       1288
+      ],
+      [
+       86,
+       1.66,
+       540,
+       1252
+      ],
+      [
+       150,
+       1.13,
+       540,
+       1215
+      ]
+     ],
+     "ease": false,
+     "why": "Largest, cleanest sun in the clip; opens on the subject with no fade"
+    },
+    {
+     "name": "hook-pullback",
+     "out": [
+      50,
+      150
+     ],
+     "dissolve": 8,
+     "source": [
+      [
+       44,
+       225
+      ],
+      [
+       150,
+       331
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       2.78,
+       540,
+       1290
+      ],
+      [
+       46,
+       2.56,
+       540,
+       1288
+      ],
+      [
+       86,
+       1.66,
+       540,
+       1252
+      ],
+      [
+       150,
+       1.13,
+       540,
+       1215
+      ]
+     ],
+     "ease": false,
+     "why": "Turns the phone's abrupt digital zoom-out into one continuous reveal of the peach sky"
+    },
+    {
+     "name": "boat",
+     "out": [
+      150,
+      200
+     ],
+     "source": [
+      [
+       150,
+       20
+      ],
+      [
+       200,
+       70
+      ]
+     ],
+     "camera": [
+      [
+       150,
+       2.5,
+       330,
+       1150
+      ],
+      [
+       200,
+       2.66,
+       345,
+       1160
+      ]
+     ],
+     "why": "Only human scale in the footage: a real fishing boat on the horizon"
+    },
+    {
+     "name": "tilt-down",
+     "out": [
+      200,
+      300
+     ],
+     "source": [
+      [
+       200,
+       286
+      ],
+      [
+       310,
+       396
+      ]
+     ],
+     "camera": [
+      [
+       196,
+       2.0,
+       540,
+       2060
+      ],
+      [
+       307,
+       1.25,
+       552,
+       1200
+      ]
+     ],
+     "why": "Best sky colour in the clip, used as a reveal that lands on the sun"
+    },
+    {
+     "name": "birds",
+     "out": [
+      300,
+      400
+     ],
+     "dissolve": 12,
+     "source": [
+      [
+       290,
+       972
+      ],
+      [
+       400,
+       1082
+      ]
+     ],
+     "camera": [
+      [
+       294,
+       1.25,
+       552,
+       1200
+      ],
+      [
+       400,
+       1.18,
+       560,
+       1195
+      ]
+     ],
+     "why": "Sharpest water in the clip, with birds crossing the frame"
+    },
+    {
+     "name": "time-slips",
+     "out": [
+      400,
+      800
+     ],
+     "source": [
+      [
+       400,
+       1180
+      ],
+      [
+       816,
+       2700
+      ]
+     ],
+     "ramp": {
+      "in": 0.3,
+      "out": 0.25
+     },
+     "camera": [
+      [
+       400,
+       2.25,
+       540,
+       1300
+      ],
+      [
+       816,
+       1.42,
+       540,
+       1225
+      ]
+     ],
+     "why": "The sun really sinks here; a speed ramp shows it, locked on the horizon"
+    },
+    {
+     "name": "last-light",
+     "out": [
+      800,
+      1000
+     ],
+     "dissolve": 30,
+     "source": [
+      [
+       780,
+       2836
+      ],
+      [
+       999,
+       3055
+      ]
+     ],
+     "camera": [
+      [
+       784,
+       1.42,
+       540,
+       1225
+      ],
+      [
+       872,
+       1.24,
+       540,
+       1200
+      ],
+      [
+       1000,
+       1.52,
+       540,
+       1280
+      ]
+     ],
+     "why": "The sun dissolving into haze; the last steady footage before the camera drops",
+     "ease": false
+    }
+   ],
+   "titles": [
+    {
+     "out": [
+      3,
+      96
+     ],
+     "lines": [
+      "Some sunsets",
+      "feel like a goodbye."
+     ],
+     "y": 440,
+     "size": 112,
+     "stagger": 3,
+     "fade": [
+      14,
+      16
+     ]
+    },
+    {
+     "out": [
+      430,
+      566
+     ],
+     "lines": [
+      "Some moments",
+      "deserve to last forever."
+     ],
+     "y": 450,
+     "size": 100,
+     "fade": [
+      24,
+      24
+     ]
+    },
+    {
+     "out": [
+      826,
+      962
+     ],
+     "lines": [
+      "Chasing sunsets."
+     ],
+     "y": 560,
+     "size": 108,
+     "fade": [
+      28,
+      24
+     ]
+    }
+   ],
+   "crf": 19
+  },
+  "enhanced": {
+   "file": "sunset_original_enhanced.mp4",
+   "frames": 2800,
+   "fade_out": 60,
+   "crf": 21,
+   "audio": {
+    "bars": [
+     1,
+     2,
+     3,
+     4,
+     3,
+     4,
+     5,
+     6,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     3,
+     4,
+     11,
+     12,
+     13,
+     14
+    ],
+    "lufs": -16.0,
+    "intensity": {
+     "8": 0.42,
+     "9": 0.46,
+     "10": 0.5,
+     "11": 0.6,
+     "12": 0.68,
+     "13": 0.74,
+     "14": 0.8,
+     "15": 0.7,
+     "22": 0.3,
+     "23": 0.32,
+     "24": 0.3,
+     "25": 0.24
+    }
+   },
+   "shots": [
+    {
+     "name": "close-sun",
+     "out": [
+      0,
+      175
+     ],
+     "source": [
+      [
+       0,
+       0
+      ],
+      [
+       187,
+       186
+      ]
+     ],
+     "camera": [
+      [
+       0,
+       2.5,
+       425,
+       1290
+      ],
+      [
+       70,
+       2.45,
+       425,
+       1290
+      ],
+      [
+       187,
+       2.46,
+       540,
+       1305
+      ]
+     ],
+     "ease": false,
+     "why": "Opening seconds at full zoom, levelled and steadied"
+    },
+    {
+     "name": "wide-peach",
+     "out": [
+      175,
+      350
+     ],
+     "dissolve": 24,
+     "source": [
+      [
+       163,
+       213
+      ],
+      [
+       348,
+       398
+      ]
+     ],
+     "camera": [
+      [
+       163,
+       1.3,
+       540,
+       1200
+      ],
+      [
+       365,
+       1.14,
+       540,
+       1215
+      ]
+     ],
+     "why": "Peach sky before the exposure lock slipped"
+    },
+    {
+     "name": "long-take",
+     "out": [
+      350,
+      2800
+     ],
+     "dissolve": 36,
+     "source": [
+      [
+       332,
+       587
+      ],
+      [
+       2800,
+       3055
+      ]
+     ],
+     "camera": [
+      [
+       332,
+       1.2,
+       530,
+       1205
+      ],
+      [
+       480,
+       1.27,
+       515,
+       1205
+      ],
+      [
+       900,
+       1.27,
+       545,
+       1215
+      ],
+      [
+       1300,
+       1.45,
+       540,
+       1230
+      ],
+      [
+       1900,
+       1.5,
+       530,
+       1225
+      ],
+      [
+       2350,
+       1.6,
+       540,
+       1225
+      ],
+      [
+       2800,
+       1.2,
+       540,
+       1190
+      ]
+     ],
+     "ease": false,
+     "why": "The whole descent in one unbroken real-time take"
+    }
+   ]
+  }
+ },
+ "thumbnail": {
+  "source_frame": 150,
+  "camera": [
+   2.35,
+   540,
+   1330
+  ]
+ }
+}

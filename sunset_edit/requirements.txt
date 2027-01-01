@@ -1,0 +1,9 @@
+numpy
+scipy
+opencv-python-headless
+numba
+pillow
+soundfile
+mido
+fonttools
+brotli

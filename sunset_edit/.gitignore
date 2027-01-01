@@ -1,0 +1,8 @@
+# footage, renders and third-party samples stay out of this public repository
+output/*.mp4
+output/*.jpg
+output/*.png
+assets/
+__pycache__/
+*.wav
+*.bgr
