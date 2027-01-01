@@ -43,11 +43,11 @@ At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to t
 
 | Out | Source | Shot | Music |
 |---|---|---|---|
-| 0:00–0:03.3 | 3.3–5.4, 7.4–9.9 s | Coral sun, opening out to the full sky | piano already moving |
+| 0:00–0:03.3 | 5.0–6.0, 7.2–9.9 s (4.0–5.0 s at the loop) | Coral sun, opening out to the full sky | piano already moving |
 | 0:03.3–0:05 | 0.7–2.3 s | Fishing boat | build |
 | 0:05–0:06.7 | 33.0–34.7 s | Birds crossing | build |
 | 0:06.7–0:10 | 9.5–12.9 s | Tilt down the peach sky to the sun | strings arrive |
-| 0:10–0:16.7 | 39.3–89 s | The sun sinks, up to 9.6× speed | peak, top melody note at 0:13.3 |
+| 0:10–0:16.7 | 39.3–90 s | The sun sinks, up to 9.6× speed | peak, top melody note at 0:13.3 |
 | 0:16.7–0:20 | 98.5–101.8 s | Ember in the haze, blooming into the opening sun | release |
 
 Picture and music both loop: the last ember sits exactly where the opening sun appears, so the full sun grows out of it.
