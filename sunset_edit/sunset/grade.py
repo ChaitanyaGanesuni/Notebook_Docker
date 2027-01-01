@@ -8,7 +8,6 @@ from __future__ import annotations
 import numpy as np
 from numba import njit
 from scipy.interpolate import PchipInterpolator
-from scipy.ndimage import gaussian_filter1d
 
 M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
 M2 = np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.4285922050, .4505937099], [.0259040371, .7827717662, -.8086757660]])
@@ -21,7 +20,7 @@ def normalise(haze_bgr: np.ndarray, keys) -> np.ndarray:
     k = np.array(keys, float)
     f = np.arange(len(haze_bgr))
     tgt = np.stack([PchipInterpolator(k[:, 0], k[:, c])(np.clip(f, k[0, 0], k[-1, 0])) for c in (1, 2, 3)], 1)
-    got = gaussian_filter1d(haze_bgr[:, ::-1], 2.0, axis=0, mode="nearest")
+    got = haze_bgr[:, ::-1]                                       # unsmoothed: these jumps happen in one frame, and the reading is good to 0.2/255
     return (lin(tgt / 255) / lin(got / 255)).astype(np.float32)
 
 
@@ -95,3 +94,13 @@ def tables():
     x = np.arange(4082) / 16 / 255
     e = (np.arange(4097) / 4095.0) ** 2
     return enc(e).astype(np.float32), lin(x).astype(np.float32)
+
+
+@njit(cache=True, fastmath=True, nogil=True)
+def accumulate(acc, img, b, g, r):
+    """acc += img * (b, g, r) in one pass, straight from 8-bit."""
+    for y in range(img.shape[0]):
+        for x in range(img.shape[1]):
+            acc[y, x, 0] += img[y, x, 0] * b
+            acc[y, x, 1] += img[y, x, 1] * g
+            acc[y, x, 2] += img[y, x, 2] * r

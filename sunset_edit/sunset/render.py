@@ -34,6 +34,7 @@ class Renderer:
         self.track = Track(arr, s["tight_last"], s["wide_first"], s["scale_keys"], s["usable_frames"])
         look = {**cfg["look"], **self.edit.get("look", {})}
         self.look = look
+        self.haze = np.maximum(self.track.haze, 1.0)
         self.gain = grade.normalise(self.track.haze, look["haze_keys"])
         self.lut = grade.build_lut(look)
         self.enc, self.lin = grade.tables()
@@ -55,13 +56,17 @@ class Renderer:
     def _half(self, i):
         return cv2.resize(self.fr[i], (W // 2, H // 2), interpolation=cv2.INTER_AREA)
 
-    def _stack(self, idx, wts, view, y0, y1):
+    def _match(self, i, c):
+        """Per-channel factor that brings frame i to frame c's exposure and white balance, so averaging never mixes two."""
+        return (self.haze[c] / self.haze[i]).astype(np.float32)
+
+    def _stack(self, idx, wts, view, y0, y1, c):
         acc = np.zeros((y1 - y0, OW, 3), np.float32)
         z, ox, oy = view
         for i, w in zip(idx, wts):
             m = self.track.matrix(int(i), z, ox, oy - y0)
             t = cv2.warpAffine(self.fr[int(i)], m, (OW, y1 - y0), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-            cv2.scaleAdd(t.astype(np.float32), float(w), acc, acc)
+            grade.accumulate(acc, t, *(self._match(int(i), c) * np.float32(w)))
         return acc
 
     def plate(self, shot: Shot, f: float):
@@ -89,9 +94,9 @@ class Renderer:
             m = self.track.matrix(int(i), z, ox, oy) / LOW
             m[:, 2] -= .5 - .5 / LOW
             t = cv2.warpAffine(self._half(int(i)), m @ np.array([[2, 0, .5], [0, 2, .5], [0, 0, 1.0]]), (lw, lh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-            cv2.scaleAdd(t.astype(np.float32), float(q), small, small)
+            grade.accumulate(small, t, *(self._match(int(i), c) * np.float32(q)))
         ys0 = int(np.clip(min(oy - sh - 1.4 * rad, oy - 60), 0, yh - 8))                # sun and horizon: averaged at full output resolution
-        strip = self._stack(idx, w, view, ys0, yh)
+        strip = self._stack(idx, w, view, ys0, yh, c)
         ds = cv2.resize(d, (lw, lh), interpolation=cv2.INTER_AREA)
         ys = (np.arange(lh, dtype=np.float32)[:, None] + .5) * LOW
         mk = ((ds > 1.22) & (ys < oy - 12)).astype(np.float32)
@@ -122,7 +127,7 @@ class Renderer:
         if (w > .015 * w.max()).sum() < len(w):
             j, w = j[w > .015 * w.max()], w[w > .015 * w.max()]
         if y0 < OH - 2:
-            sea = self._stack(j, w / w.sum(), view, y0, OH)
+            sea = self._stack(j, w / w.sum(), view, y0, OH, c)
             # Phone codecs store water colour in coarse blocks. Keep the fine brightness texture, rebuild colour as a smooth field.
             lum = sea @ np.array([.114, .587, .299], np.float32)
             dif = cv2.resize(sea - lum[..., None], (OW // 12, max(2, (OH - y0) // 12)), interpolation=cv2.INTER_AREA)
@@ -137,7 +142,7 @@ class Renderer:
             sea = q + (sea - q) * (1 + (k - 1) * far)
         # --- birds (real-time only)
         if v < 1.6:
-            one = self._stack([c], [1.0], view, 0, max(8, min(yh, int(oy - 14))))
+            one = self._stack([c], [1.0], view, 0, max(8, min(yh, int(oy - 14))), c)
             n = one.shape[0]
             dark = (sky_out[:n] - one).mean(2)
             b = np.clip((cv2.GaussianBlur(dark, (0, 0), 1.2) - 9) / 10, 0, 1) * (d[:n] > 1.35)

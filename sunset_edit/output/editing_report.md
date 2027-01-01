@@ -1,0 +1,88 @@
+# Sunset edit: editing report
+
+**Source:** `1000155022.mp4`, 576 × 1024, 30 fps, 125.07 s, H.264 at 0.66 Mbit/s. Never modified: its SHA-256 is compared before and after every run.
+
+**The idea:** the clip is one unbroken take in which the sun really does sink and dissolve into haze. Every edit tells that story in order, from a full coral sun to a last ember.
+
+## 1. Shot selection
+
+Every frame was measured for sharpness, camera motion, horizon tilt, exposure, white balance, and how strongly the sun stands out from the haze.
+
+| Source time | What is there | Measured | Decision |
+|---|---|---|---|
+| 0.0–6.2 s | Full zoom, largest sun, fishing boat | 1.6° tilt, slow drift, soft water | **Hook**, boat detail |
+| 6.2–7.1 s | The phone zooms out abruptly (2.03× to 1.09×) | up to 13 px/frame | Cut; hidden inside a matched dissolve |
+| 7.1–11.0 s | Widest view, strongest peach sky | steady, 0.45 px/frame | **Pull-back**, **tilt-down** |
+| 11.0–13.3 s | Same view, auto-exposure dips 25% | steady | Used, exposure evened out |
+| 13.3–18.5 s | Botched re-zoom, whip pan, refocus | up to 64 px/frame, badly blurred | **Rejected** |
+| 18.5–31.5 s | Steady, flat, cyan cast | steady, 2.0° tilt | Long version only |
+| 31.5–40.0 s | Sharpest water, birds crossing | sharpest in the clip | **Birds** |
+| 40–88 s | Sun sinks and fades; white balance jumps at 81.0 s | very steady | **Time-lapse peak** |
+| 88–101.8 s | Last ember in the haze, low contrast | steady | **Closing** |
+| 101.9–125 s | Phone being put away: fabric, hands, passers-by | 82 px/frame average, zero sharpness | **Rejected**, unusable; also shows other people |
+
+- **Best opening:** 3.3 s. The sun is at its largest and cleanest, with no wait for a zoom.
+- **Best closing:** 95–101.8 s. The last steady seconds, with the sun almost gone.
+
+## 2. Master timeline (43.3 s, 72 BPM)
+
+At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to the frame.
+
+| Out | Source | Shot | Move | Music |
+|---|---|---|---|---|
+| 0:00–0:02.5 | 3.3–5.7 s | Coral sun, *"Some sunsets feel like a goodbye."* | slow drift out | solo piano |
+| 0:02.5–0:06.7 | 7.7–11.8 s | Same move opens to the peach sky | pull-back 2.5× → 1.13× | piano, pad |
+| 0:06.7–0:10 | 0.0–3.3 s | Sun and fishing boat | slow push | left hand enters |
+| 0:10–0:13.3 | 9.7–13.0 s | Sky, tilting down to find the sun | reveal | strings begin |
+| 0:13.3–0:20 | 32.7–39.3 s | Birds cross; real time | almost still | build |
+| 0:20–0:33.3 | 39.3–87.5 s | **Peak:** the sun sinks, *"Some moments deserve to last forever."* | pull-back 2.2× → 1.42×, 1× → ~4.6× → 1× | full strings, top melody note |
+| 0:33.3–0:36.7 | 87.3–90.6 s | Dark water, lifting to the last of the sun | tilt up | release |
+| 0:36.7–0:43.3 | 95.2–101.8 s | Ember in the haze, *"Chasing sunsets."* | slow push in, fade | solo piano |
+
+**The Reel (33.3 s)** is a separate cut: text within the first half second, faster hook, slightly richer grade, louder mix, larger type kept clear of Instagram's interface. Picture and music both loop: the last ember melts back into the opening sun.
+
+**The long version (93.3 s)** keeps nearly all usable footage in real time, with no text. It is 0–6.2 s, 7.2–13.3 s, and one unbroken 82-second take from 19.6 s to 101.8 s.
+
+## 3. Picture
+
+- **Stabilisation.** Ordinary stabilisers follow texture, and here the only texture is moving water. The horizon and sun were tracked instead and the frame locked to them. Tilt of 1.2–2.3° is levelled in every shot. Framing never looks past the edge of the source, so there are no borders or invented pixels.
+- **Exposure and white balance.** The haze just above the horizon is held to one slow colour path, which removes the phone's automatic jumps while letting dusk fall naturally.
+- **Grade.** Lower mid-tones with protected highlights; peach, coral and rose lifted more than blues; slightly cool shadows against warm highlights; a limit on saturation so nothing goes neon; graduated darkening on the water; light glow taken from the sun's own light; fine grain.
+- **Sky and sun.** The phone's compression had broken the gradient into blocks and the fading sun into notches. Averaging neighbouring locked frames recovers the smooth shape that was filmed.
+- **Water.** Texture keeps its original brightness detail, and its blocky colour is rebuilt as a smooth field. In the time-lapse, each frame averages about two seconds of footage for a long-exposure look.
+- **Nothing was generated.** The sun, sky, water, boat and birds are all from the clip.
+
+**Limits.** 1080 × 1920 is an upscale of a 576 × 1024 original, and close shots use only part of that frame. Averaging removes noise and blocks, but it cannot restore fine detail that was never recorded, so the water is soft when viewed very close.
+
+## 4. Sound
+
+- **Original audio:** wind rumble with people talking through most of it, so it is not used directly. Short grains from three stretches with the least speech (28–30.8, 60.5–63 and 67–69.4 s) sit under the mix as real shore ambience.
+- **Ocean:** synthesised swells, mixed to step back as the strings rise.
+- **Music:** an original piece in D major written for this edit. No commercial music was used.
+- **Instruments:** piano from Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0); strings from MuseScore General (MIT).
+
+**Credit to include in the caption:** `Piano samples: Salamander Grand Piano by Alexander Holm (CC BY 3.0)`. Typeface: Cormorant Garamond (OFL 1.1).
+
+## 5. Quality control
+
+<!--QC-->
+_Pending: final renders are in progress; measured results will replace this line._
+<!--/QC-->
+
+## 6. Changes made after watching the renders
+
+1. Peak was greyer than the shots before it: recoloured, and the push-in became a pull-back that opens up with the strings.
+2. Water in the time-lapse was busy: swell there stays correlated for about 18 frames, so the exposure was lengthened to about 2 s.
+3. Two dissolves showed a second sun: framings were matched so the suns land on each other.
+4. Dusk ran long and dark: one bar removed, brightness lifted, two shots joined into one camera move.
+5. White balance jump at 81.0 s caused a visible pop: each averaged frame is now matched in colour first.
+6. The quiet intro was 12 dB below the peak: lifted so the hook is audible on a phone.
+
+## 7. Reproduce
+
+```
+./fetch_assets.sh && pip install -r requirements.txt
+python run.py --source 1000155022.mp4 --work /tmp/sunset --out output
+```
+
+All creative choices are in `config.json`.

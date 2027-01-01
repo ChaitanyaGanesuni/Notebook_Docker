@@ -24,22 +24,20 @@ def scan(path: Path):
 
 
 def beats(path: Path, cuts, bpm=72.0, fps=30):
-    """Distance from each edit point to the nearest beat, and to the nearest measured note attack."""
+    """Distance from each edit point to the nearest beat, and to the strongest note attack within 150 ms."""
     sr = 16000
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
-    n, h = 1024, 160
-    w = np.hanning(n)
-    fr = np.lib.stride_tricks.sliding_window_view(np.pad(x, n // 2), n)[::h] * w
-    mag = np.log1p(200 * np.abs(np.fft.rfft(fr, axis=1))[:, 8:260])
-    flux = np.r_[0, np.maximum(np.diff(mag, axis=0), 0).mean(1)]
-    t = np.arange(len(flux)) * h / sr
-    pk = np.array([i for i in range(2, len(flux) - 2) if flux[i] == flux[i - 2:i + 3].max() and flux[i] > np.median(flux[max(0, i - 100):i + 100]) * 1.9])
+    n, h = 1024, 80                                                   # 5 ms steps
+    fr = np.lib.stride_tricks.sliding_window_view(np.pad(x, n // 2), n)[::h] * np.hanning(n)
+    mag = np.log1p(30 * np.abs(np.fft.rfft(fr, axis=1))[:, 12:200])   # 190 Hz - 3 kHz: piano attacks, not surf
+    flux = np.maximum(mag[6:] - mag[:-6], 0).mean(1)                  # rise over 30 ms
+    t = (np.arange(len(flux)) + 3) * h / sr
+    near = lambda s: t[(k := np.where(np.abs(t - s) < .15)[0])][np.argmax(flux[k])] if s > .15 else 0.0
     out = []
     for c in cuts:
         s = c / fps
         b = round(s * bpm / 60) * 60 / bpm
-        near = t[pk][np.argmin(np.abs(t[pk] - s))] if len(pk) else float("nan")
-        out.append((c, s, (s - b) * 1000, (near - s) * 1000))
+        out.append((c, s, (s - b) * 1000, float(near(s) - s) * 1000))
     return out
 
 
@@ -70,6 +68,8 @@ def check(path: Path, cfg: dict, edit: str, lufs: float) -> dict:
     for x, y in soft:
         mask[int(max(0, x)): int(y) + 2] = False
     mask[0] = False
+    if tail:
+        mask[-tail:] = False                                          # the fade to black is intended
     if e.get("loop"):
         mask[-e["loop"] - 1:] = False
     js = np.abs(np.diff(sky, axis=0, prepend=sky[:1])).max(1)
