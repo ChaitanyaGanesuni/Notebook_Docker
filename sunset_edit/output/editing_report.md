@@ -58,6 +58,8 @@ Picture and music both loop: the last ember sits exactly where the opening sun a
 
 **The Instagram short** (`sunset_instagram_short.mp4`, 20.0 s, 1080 × 1920) is the complete sunset in one fixed shot, source 20.0–100.7 s at a constant 4× speed. No cuts, zooms, speed changes, titles, added glow or vignette. Each frame blends about two seconds of footage, so the water is smooth and the phone's compression marks disappear. Birds are too quick to survive that blending; the boat stays until it drifts out of frame. The music loops; the picture restarts with a plain cut.
 
+**The Instagram short in 4K** (`sunset_instagram_short_4k.mp4`, 2160 × 3840) is the same shot rendered again and enlarged. It adds pixels, not new detail.
+
 **The long version (93.3 s)** keeps nearly all usable footage in real time, with no text. It is 0–6.2 s, 7.2–13.3 s, and one unbroken 82-second take from 19.6 s to 101.8 s.
 
 ## 3. Picture

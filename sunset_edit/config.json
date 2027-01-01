@@ -1446,6 +1446,18 @@
      "why": "The complete sunset in one fixed shot at one constant speed"
     }
    ]
+  },
+  "complete_short_4k": {
+   "extends": "complete_short",
+   "file": "sunset_instagram_short_4k.mp4",
+   "size": [
+    2160,
+    3840
+   ],
+   "crf": 17,
+   "maxrate": "45M",
+   "bufsize": "60M",
+   "level": "5.1"
   }
  },
  "thumbnail": {

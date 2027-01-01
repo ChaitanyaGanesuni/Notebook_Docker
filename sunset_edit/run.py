@@ -22,7 +22,7 @@ def main():
     ap.add_argument("--out", type=Path, default=ROOT / "output")
     ap.add_argument("--assets", type=Path, default=ROOT / "assets", help="folder filled by fetch_assets.sh")
     ap.add_argument("--sf2", type=Path, default=Path("/usr/share/sounds/sf2/MuseScore_General_Full.sf2"))
-    ap.add_argument("--only", nargs="*", choices=["master", "master_no_text", "reel", "enhanced", "single_take", "complete_short"])
+    ap.add_argument("--only", nargs="*", choices=["master", "master_no_text", "reel", "enhanced", "single_take", "complete_short", "complete_short_4k"])
     ap.add_argument("--stage", nargs="*", default=["analyse", "score", "render", "qc"], choices=["analyse", "score", "render", "qc"])
     ap.add_argument("--workers", type=int, default=4)
     o = ap.parse_args()
