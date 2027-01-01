@@ -22,6 +22,7 @@ The owner chose three reference films. Every video keeps their look and their sh
 - **Look:** `studio new` fills in the house style and the two standing characters, the old devotee (`baba`) and Shiva. Keep their descriptions word for word. Change them only when the owner asks.
 - **Shape:** humble devotee, one impossible obstacle, wordless striving, tears, the world reacts first, the god appears and touches or looks, one short line that changes the meaning, a wide shot to close.
 - **Numbers:** about 30 seconds, 13 to 20 shots, first shot under 2 seconds, average 1.5 to 2.2 seconds, mostly locked camera, one small object that carries the story, tear close-up in the middle, no "follow us" ending.
+- **Never the same story twice.** YouTube does not pay channels that put characters "in the same situation over and over again with the same outcome" (support.google.com/youtube/answer/1311392, read January 2027). Keep the look and the pace. Change the person, the problem, how help comes and what the last line reveals, and compare each new idea with the last five films before drawing anything.
 - Structure comes from research. Lines, events and pictures are always new, and no frame of anyone's film is uploaded or reused.
 
 ## Steps
