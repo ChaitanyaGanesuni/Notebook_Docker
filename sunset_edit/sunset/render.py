@@ -40,6 +40,7 @@ class Renderer:
         self.enc, self.lin = grade.tables()
         self.shots = [Shot(x, self.track) for x in self.edit["shots"]]
         self.ranges = s["steady_runs"]
+        self.profile = grade.SkyProfile(self.fr, self.track, self.ranges)
         fonts = {k: prepare_font(Path(v), w / (Path(v).stem + ".ttf")) for k, v in cfg["fonts"].items()}
         self.titles = [Title(t, fonts) for t in self.edit.get("titles", [])]
         self.frames = self.edit["frames"]
@@ -83,7 +84,7 @@ class Renderer:
         idx = np.unique(np.clip(c + np.round(np.arange(-k, k + 1) * max(1.8, sg * 2 / k)).astype(int), lo, hi))
         w = np.exp(-.5 * ((idx - p) / sg) ** 2)
         yh = int(np.clip(oy + 40, 60, OH))
-        w = w / w.sum()
+        w = sky_w = w / w.sum()
         sh = float(self.track.sunh[c]) * z * BASE
         rad = 26.5 * z * BASE
         y, x = self.yy[:yh, None], self.xx[None]
@@ -149,6 +150,7 @@ class Renderer:
             if b.max() > .3:
                 b = np.clip(cv2.GaussianBlur(cv2.dilate(b.astype(np.float32), np.ones((7, 7))), (0, 0), 2), 0, 1)[..., None]
                 sky_out[:n] += (one - sky_out[:n]) * b
+        sky_out *= self.profile.gain(idx, sky_w, p, np.maximum(oy - self.yy[:yh], 0) / (z * BASE))[:, None]
         # --- join at the horizon
         out = np.empty((OH, OW, 3), np.float32)
         out[:yh] = sky_out

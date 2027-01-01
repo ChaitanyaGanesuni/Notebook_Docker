@@ -46,7 +46,7 @@ At 72 BPM one beat is exactly 25 frames, so every edit point sits on a beat to t
 ## 3. Picture
 
 - **Stabilisation.** Ordinary stabilisers follow texture, and here the only texture is moving water. The horizon and sun were tracked instead and the frame locked to them. Tilt of 1.2–2.3° is levelled in every shot. Framing never looks past the edge of the source, so there are no borders or invented pixels.
-- **Exposure and white balance.** The haze just above the horizon is held to one slow colour path, which removes the phone's automatic jumps while letting dusk fall naturally.
+- **Exposure and white balance.** The haze just above the horizon is held to one slow colour path, which removes the phone's automatic jumps while letting dusk fall naturally. The upper sky needed a second anchor, because the phone brightens it separately whenever exposure dips; its height profile is now held to a slow path too.
 - **Grade.** Lower mid-tones with protected highlights; peach, coral and rose lifted more than blues; slightly cool shadows against warm highlights; a limit on saturation so nothing goes neon; graduated darkening on the water; light glow taken from the sun's own light; fine grain.
 - **Sky and sun.** The phone's compression had broken the gradient into blocks and the fading sun into notches. Averaging neighbouring locked frames recovers the smooth shape that was filmed.
 - **Water.** Texture keeps its original brightness detail, and its blocky colour is rebuilt as a smooth field. In the time-lapse, each frame averages about two seconds of footage for a long-exposure look.
@@ -77,6 +77,8 @@ _Pending: final renders are in progress; measured results will replace this line
 4. Dusk ran long and dark: one bar removed, brightness lifted, two shots joined into one camera move.
 5. White balance jump at 81.0 s caused a visible pop: each averaged frame is now matched in colour first.
 6. The quiet intro was 12 dB below the peak: lifted so the hook is audible on a phone.
+
+7. Sky stepped brighter in the pull-back (frame 175) as the phone's exposure dipped: fixed by the second sky anchor described in section 3. The largest frame-to-frame change there fell from 2.01 to 0.86 levels out of 255, and the same dip in the long version from 1.77 to 0.91.
 
 ## 7. Reproduce
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 import numpy as np
 from numba import njit
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter1d
 
 M1 = np.array([[.4122214708, .5363325363, .0514459929], [.2119034982, .6806995451, .1073969566], [.0883024619, .2817188376, .6299787005]])
 M2 = np.array([[.2104542553, .7936177850, -.0040720468], [1.9779984951, -2.4285922050, .4505937099], [.0259040371, .7827717662, -.8086757660]])
@@ -22,6 +23,47 @@ def normalise(haze_bgr: np.ndarray, keys) -> np.ndarray:
     tgt = np.stack([PchipInterpolator(k[:, 0], k[:, c])(np.clip(f, k[0, 0], k[-1, 0])) for c in (1, 2, 3)], 1)
     got = haze_bgr[:, ::-1]                                       # unsmoothed: these jumps happen in one frame, and the reading is good to 0.2/255
     return (lin(tgt / 255) / lin(got / 255)).astype(np.float32)
+
+
+class SkyProfile:
+    """Holds the sky's vertical brightness profile steady.
+
+    The haze anchor fixes the horizon, but a phone tone-maps the upper sky separately: when exposure dips, the top of the
+    frame brightens against the horizon in visible steps. The sky-to-haze ratio is measured at fixed heights above the
+    horizon in every frame, and the correction moves it onto a slow path. Nothing is invented; it is a smooth gain."""
+    STEP = 40                                                       # px above the horizon, at the wide zoom
+
+    def __init__(self, frames, track, runs, sigma: float = 45):
+        h = np.arange(0, 721, self.STEP)
+        raw = np.full((track.n, len(h), 3), np.nan)
+        for a, b in runs:
+            for i in range(a, b + 1):
+                hy, s, sx = track.hy[i], track.scale[i], track.sx[i]
+                keep = np.abs(np.arange(frames.shape[2]) - sx) > 72 * s
+                keep[:20] = keep[-20:] = False
+                for k, y in enumerate(np.round(hy - h * s).astype(int)):
+                    if k and y >= 8:
+                        raw[i, k] = frames[i, y - 8:y + 8][:, keep].mean((0, 1))
+        self.log = np.log(np.maximum(raw, 1) / np.maximum(track.haze[:, None], 1))
+        self.log[:, 0] = 0                                          # the horizon itself is already held by the haze gains
+        ok = np.isfinite(self.log)
+        self.slow = np.zeros_like(self.log)
+        for a, b in runs:
+            v, w = (gaussian_filter1d(x, sigma, axis=0, mode="nearest") for x in
+                    (np.where(ok, self.log, 0)[a:b + 1], ok[a:b + 1].astype(float)))
+            self.slow[a:b + 1] = np.where(w > .02, v / np.maximum(w, 1e-6), 0)
+        self.h = h
+
+    def gain(self, idx, w, p: float, height: np.ndarray) -> np.ndarray:
+        """Gain per output row, for a plate blended from frames idx with weights w and centred on frame p."""
+        g = self.log[idx]
+        ok = np.isfinite(g[..., 0])
+        q = w[:, None] * ok
+        now = (np.where(ok[..., None], g, 0) * q[..., None]).sum(0) / np.maximum(q.sum(0), 1e-9)[:, None]
+        i = int(p)
+        slow = self.slow[i] + (self.slow[min(i + 1, len(self.slow) - 1)] - self.slow[i]) * (p - i)
+        use = q.sum(0) > .3                                         # heights this plate really saw
+        return np.exp(np.stack([np.interp(height, self.h[use], np.clip(slow - now, -.3, .3)[use, c]) for c in range(3)], 1)).astype(np.float32)
 
 
 def build_lut(p: dict, n: int = 49) -> np.ndarray:
